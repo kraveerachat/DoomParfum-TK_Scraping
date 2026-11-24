@@ -1,4 +1,15 @@
 # Source registry — mandatory deny by default
+## P1a owned fixture grant v1
+Owner-generated fictional fixtures, authorized by TKS-IMP-001. Source ID `owned-fixtures-v1`;
+origin exactly `http://127.0.0.1:4173`; paths `/fixtures/catalogue`, `/fixtures/table`,
+`/fixtures/single`, `/fixtures/nested`, `/fixtures/mutation`, `/fixtures/navigation`,
+`/fixtures/alternate`, `/fixtures/large`, `/fixtures/stress`. No userinfo, query or fragment.
+Action: inspect visible DOM structure and stable synthetic record IDs only. No extraction,
+AI use, export, external download or live navigation. Grant expires `2027-11-25T00:00:00Z`.
+Revision requires reviewed code change; no runtime grant editor. Test evidence may be
+retained in this public-safe vault. Generated profiles/logs remain ignored and disposable.
+No third-party assets or network resources. Other localhost names/ports/paths are denied.
+
 | Source | Rights / evidence as of 2026-11-25 | Status |
 |---|---|---|
 | Owned synthetic fixtures | generated fictional data, no external network | ALLOWED for test |

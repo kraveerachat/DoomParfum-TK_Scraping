@@ -1,3 +1,5 @@
+> Current gate reconciliation (2026-11-25): Owner merged the master plan in PR #1 at ca385cb07d64df2e71303df7a003990d4d7bee0f. Proposal-era wording below is historical; implementation compatibility, source rights and per-task acceptance gates still apply. P1a current evidence: [[TKS-IMP-001_Extension_Foundation]].
+
 # Tk-Web-Scraper — Master Specification v0.2
 Date: 2026-11-25 | Task: TKS-PLAN-001 S2 | State: PROPOSED / Gate P pending
 This is the normative proposed master plan for the independent DoomParfum-TK_Scraping repository. The S1 blueprint documents remain summaries; where additional precision is needed the detailed S2 specification controls once merged. Nothing here is evidence of implemented code or permission to scrape. Decisions marked proposed require Owner merge; later material changes require a planning amendment.

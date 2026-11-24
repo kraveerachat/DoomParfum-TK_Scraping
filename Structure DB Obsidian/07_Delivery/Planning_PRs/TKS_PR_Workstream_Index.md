@@ -1,10 +1,14 @@
-# TKS PR workstream index — proposed governance
-Snapshot intake 2026-11-25. Verify live state before any action.
-| Task | PR | Branch | Base/dependency | State | Next |
-|---|---|---|---|---|---|
-| TKS-PLAN-001 | [#1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1) | plan/tks-001-system-blueprint | main 40166f338ed3cf5c198a8e9add1217633812ab6b | OPEN DRAFT, head 317e7b425f691d067c3b8aea60ef900611146a9a at intake | Owner keeps draft; revise when requested |
-| TKS-GOV-001 | [PR #2](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/2) | plan/tks-gov-001-agent-workflow | main 40166f338ed3cf5c198a8e9add1217633812ab6b | OPEN DRAFT; initial head 49bcd977492d8cab2ec725056a84a5bf50d26fae | Owner review governance |
-| TKS-IMP-001 | NOT CREATED | feat/tks-imp-001 proposed | accepted plan + governance + root integration | NOT STARTED | blocked on both gates |
-Both planning PRs intentionally independent and docs-only. No implementation on either. Root AGENTS/workflow and common vault files belong to PR #1 draft; governance root pointer and two folder paths belong to PR #2. After both accepted, reconcile links/status/logs in authorized docs checkpoint before coding. If #2 merged first, update #1 in its existing task when Owner authorizes; if #1 merged first, separate docs-only reconciliation from latest main after #2 merge. Owner alone merges, no direct main writes. PR index is living, update from verified remote state.
+# TKS PR workstream index — current verified state
+Verified 2026-11-25 by GitHub connector and fetched Git history.
 
-Publication verified; final HEAD in live PR. PR #1 unchanged; disjoint changed paths verified.
+| Task | PR | Branch | State / exact evidence | Next |
+|---|---|---|---|---|
+| TKS-PLAN-001 | [#1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1) | plan/tks-001-system-blueprint | MERGED ca385cb07d64df2e71303df7a003990d4d7bee0f | Approved baseline for P1a |
+| TKS-GOV-001 | [#2](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/2) | plan/tks-gov-001-agent-workflow | MERGED ffb9468dad7e383232fa7144e9cbfdbde58835ac | Governs implementation/publication |
+| TKS-IMP-001 | NOT CREATED | feat/tks-imp-001 | LOCAL_ONLY; implementation and automated checks complete; Owner browser verification and independent review pending | Dedicated scoped identity or explicit Owner exception before Draft publication |
+
+Do not assume PR #3. No implementation remote branch yet. Current main equals plan merge;
+no other open implementation PR at intake. Historical planning reports remain unchanged.
+GitHub CLI and connector both use Owner login. Main branch-protection endpoint says
+Branch not protected; sole listed Ruleset-X01 is disabled. No settings changed or merge
+attempted. See [[TKS-IMP-001_Extension_Foundation]] and session evidence for exact checkpoint.

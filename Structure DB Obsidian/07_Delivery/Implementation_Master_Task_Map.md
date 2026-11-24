@@ -1,3 +1,5 @@
+> Current gate reconciliation (2026-11-25): Owner merged the master plan in PR #1 at ca385cb07d64df2e71303df7a003990d4d7bee0f. Proposal-era wording below is historical; implementation compatibility, source rights and per-task acceptance gates still apply. P1a current evidence: [[TKS-IMP-001_Extension_Foundation]].
+
 # Implementation master task map — P0 through P8
 TKS-PLAN-001 / S2. Detailed review units; all proposed, not started. No runtime source before Owner merges P0. The ten implementation task IDs from S1 remain stable. Subtasks are internal checkpoints, not separate PRs by default. One task -> one branch -> one Draft PR -> one immutable acceptance receipt. If scope needs split, update task map and dependencies; material changes require planning amendment. Exact source paths below are planned, not created.
 

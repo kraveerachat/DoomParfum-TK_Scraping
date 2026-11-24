@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.runtime/
+test-results/
+playwright-report/
+coverage/
+*.log
+.env
+.env.*
+output/
+downloads/
+profiles/
+.obsidian/
+.agent-tools/

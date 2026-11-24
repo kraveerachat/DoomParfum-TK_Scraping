@@ -1,0 +1,75 @@
+---
+id: TKS-IMP-001-DESIGN
+project: DoomParfum-TK_Scraping
+type: implementation-note
+status: acceptance-pending
+updated: 2026-11-25
+---
+# P1a implementation decisions
+
+Approved baseline: PR #1 `ca385cb07d64df2e71303df7a003990d4d7bee0f`, governance PR #2
+`ffb9468dad7e383232fa7144e9cbfdbde58835ac`. These are bounded implementation choices,
+not amendments granting live source access or enabling subsequent phases.
+
+## Modules and lifecycle
+Native HTML/CSS/TypeScript side panel, isolated content script, MV3 service worker;
+shared Zod contracts, source policy and DOM group detector. esbuild is the minimal
+bundling alternative explicitly permitted by the plan. Only Zod ships in browser
+bundles; its MIT license is copied into the unpacked extension. Validators run with
+`jitless:true`, preserving the MV3 CSP without unsafe-eval. No remote JS or Node imports.
+
+The toolbar gesture grants activeTab; Start Selection separately consents to inspecting
+the exact authorized document. Source policy runs before injection and on each command.
+Small leases in storage.session contain tab ID, authorized fixture URL, browser document
+ID and selection generation. Per-tab commands are serialized. Revocation epochs prevent
+an in-flight asynchronous response from resurrecting a revoked lease. No page message
+listener, externally_connectable or web-accessible resources exist. Only the extension's
+exact sidepanel.html sender is accepted, including the standalone popup fallback.
+
+Worker restart clears saved leases and cancels existing content selection. This is a
+deliberate safe reset, not automatic resumption. Panel heartbeat is one second; content
+watchdog checks each second and clears after more than 4.5 seconds without a heartbeat.
+Closing the panel therefore cleans within approximately 5.5 seconds. Reopening reports
+safe reset/idle or requires toolbar activation. Tab switch, navigation, permission removal,
+Escape, DOM mutation and cancel clean overlays and page listeners. One document-scoped
+runtime message listener remains for subsequent explicit activation; pointer/keyboard/
+focus/scroll/resize listeners and MutationObserver exist only during selection.
+
+The popup fallback remembers only the explicitly activated source tab. Actual Brave
+Side Panel behavior and fallback acceptance remain Owner verification obligations.
+
+## Deterministic detection
+Ancestor limit 8; direct siblings at most 1,200; signature at most 16 direct child tags.
+Larger groups are declined rather than silently counted partially. Signatures use tag,
+semantic role and shallow visible structure, never text or fixture-specific selectors.
+Matching tag/role contributes 0.4; child-tag Jaccard similarity contributes 0.6.
+Matching threshold 0.66 permits missing optional fields. Score uses approved weights:
+structure 0.35, scoped coverage 0.25, containment 0.20, repeat evidence 0.10, visibility
+0.10; unrelated-sibling penalty 0.30. Repeat evidence saturates at five records.
+Score >=0.90 means high; otherwise medium. Top score distance <0.035 means ambiguous.
+Confidence is an algorithm category, not a calibrated statistical probability.
+Ties prefer nearest ancestor. Parent/child traversal follows containment, not rank.
+
+Semantic table candidates are scoped to tbody; thead/tfoot/table containers are rejected.
+Selectors use direct child tags and common shallow child structure with :has; the visible
+match set must equal the candidate set. Stable unique data-record-id values permit scoped
+include/exclude and undo. No ordinal exclusion is approved. Manual singleton is explicitly
+labelled manual; it never claims repeat detection. Confirmation revalidates the full group.
+Nothing persists as a recipe or extracts fields in P1a.
+
+Overlay geometry uses fixed positioning inside a separate ShadowRoot. Hover and geometry
+work is animation-frame throttled. At most 200 record boxes are painted, with actual count
+and truncation notice. All candidates remain bounded. Mutation invalidates selection rather
+than silently broadening it. Hidden inputs, forms, scripts, frames, controls and hidden
+elements are ineligible. Closed shadow roots and frames are unsupported.
+
+## Verification limits
+The automation test extension is an ignored copy of the production build. It adds one exact
+loopback host permission and a removable alarms permission for negative-control testing.
+The harness supplies a synthetic toolbar lease. This exercises the real broker/content/UI
+but does not establish real toolbar activeTab activation or native Chrome/Brave Side Panel
+behavior. Production manifest has neither host permissions nor alarms. These native cases
+must be recorded separately. Read the session report for exact executed results.
+
+Independent review, Owner verification, publication identity and implementation merge remain
+separate gates. No final receipt until required acceptance evidence exists.

@@ -1,0 +1,34 @@
+{
+  "name": "tk-web-scraper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "apps/extension",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "eslint apps packages tests scripts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "test:e2e": "playwright test",
+    "test:security": "node --test tests/unit/security.test.mjs tests/integration/broker.test.mjs",
+    "fixtures:start": "node scripts/fixture-server.mjs",
+    "fixtures:stop": "node scripts/fixture-server.mjs --stop"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/chrome": "0.3.8",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

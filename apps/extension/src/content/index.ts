@@ -1,0 +1,299 @@
+import { Request, emptyView } from '@tks/contracts';
+import type { PickerView, ReplyMessage, RequestMessage } from '@tks/contracts';
+import { authorize } from '@tks/source-policy';
+import { detect, manual, intact, stableRecordId, eligible, LIMITS } from '@tks/picker';
+import type { Candidate } from '@tks/picker';
+// This marker belongs to the isolated world, not the host page's window.
+const isolated = globalThis as typeof globalThis & {
+    __tksInstalled?: boolean;
+};
+if (!isolated.__tksInstalled && authorize(location.href).allowed) {
+    isolated.__tksInstalled = true;
+    install();
+}
+function install() {
+    let view: PickerView = emptyView();
+    let candidates: Candidate[] = [];
+    let selected: Candidate | null = null;
+    let hover: Element | null = null;
+    let host: HTMLDivElement | null = null;
+    let shadow: ShadowRoot | null = null;
+    let abort: AbortController | null = null;
+    let observer: MutationObserver | null = null;
+    let frame = 0;
+    let heartbeat = 0;
+    let watchdog: ReturnType<typeof setInterval> | undefined;
+    let focus: HTMLElement | null = null;
+    let excluded = new Set<string>();
+    let history: {
+        index: number;
+        excluded: string[];
+    }[] = [];
+    let lastPointer: {
+        x: number;
+        y: number;
+    } | null = null;
+    const current = () => selected;
+    function save() { history.push({ index: view.candidateIndex, excluded: [...excluded] }); if (history.length > 30)
+        history.shift(); }
+    function cleanup() {
+        abort?.abort();
+        abort = null;
+        observer?.disconnect();
+        observer = null;
+        if (frame)
+            cancelAnimationFrame(frame);
+        frame = 0;
+        if (watchdog)
+            clearInterval(watchdog);
+        watchdog = undefined;
+        host?.remove();
+        host = null;
+        shadow = null;
+        focus?.focus({ preventScroll: true });
+        focus = null;
+    }
+    function end(state: 'idle' | 'error', message: string) {
+        cleanup();
+        candidates = [];
+        selected = null;
+        hover = null;
+        excluded.clear();
+        history = [];
+        view = { ...emptyView(view.tabId), documentId: view.documentId, generation: view.generation + 1, state, message };
+    }
+    function refresh() {
+        const candidate = current();
+        if (!candidate) {
+            view = { ...view, count: 0, scope: 'No repeating group. Point to an item or use Manual singleton.', confidence: 'none', recordIds: [], excludedIds: [] };
+            return;
+        }
+        const items = candidate.items.filter(el => !excluded.has(stableRecordId(el, candidate.root) || ''));
+        const root = candidate.root;
+        // Scope contains structural labels only, never text or form values.
+        view = { ...view, count: items.length, scope: `${root.tagName.toLowerCase()} > ${candidate.items[0]?.tagName.toLowerCase() || 'element'}`, confidence: candidate.confidence, candidateTotal: candidates.length, recordIds: items.map(el => stableRecordId(el, root)).filter((id): id is string => id !== null), excludedIds: [...excluded] };
+    }
+    function box(element: Element, kind: string) {
+        const rect = element.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > innerHeight || rect.right < 0 || rect.left > innerWidth)
+            return;
+        const node = document.createElement('div');
+        node.className = kind;
+        Object.assign(node.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` });
+        shadow?.append(node);
+    }
+    function draw() {
+        frame = 0;
+        if (!shadow || !selected)
+            return;
+        shadow.querySelectorAll('div,output').forEach(el => el.remove());
+        box(selected.root, 'group');
+        for (const item of selected.items.filter(el => !excluded.has(stableRecordId(el, selected!.root) || '')).slice(0, LIMITS.overlays))
+            box(item, 'item');
+        if (hover)
+            box(hover, 'hover');
+        const label = document.createElement('output');
+        label.textContent = `${view.count} ${view.confidence === 'manual' ? 'manual item' : 'matched items'} · ${view.state}${view.confirmed ? ' · confirmed' : ''} · Esc cancels${selected.items.length > LIMITS.overlays ? ' · first 200 outlined' : ''}`;
+        shadow.append(label);
+    }
+    function schedule() { if (!frame)
+        frame = requestAnimationFrame(draw); }
+    function choose(target: Element) {
+        if (!eligible(target))
+            return;
+        hover = target;
+        candidates = detect(target);
+        selected = candidates[0] || null;
+        excluded.clear();
+        history = [];
+        view = { ...view, candidateIndex: 0, candidateTotal: candidates.length, confirmed: false, message: candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Manual singleton is available.' };
+        refresh();
+        schedule();
+    }
+    function cycle(direction: 1 | -1) {
+        if (!selected)
+            return;
+        // Traverse containment, not score order. Sibling scopes cannot masquerade as parents.
+        const alternatives = candidates.map((candidate, index) => ({ candidate, index })).filter(({ candidate }) => candidate !== selected && (direction === 1 ? candidate.root.contains(selected!.root) : selected!.root.contains(candidate.root)));
+        alternatives.sort((a, b) => direction === 1 ? a.candidate.depth - b.candidate.depth : b.candidate.depth - a.candidate.depth);
+        const next = alternatives[0];
+        if (!next)
+            return;
+        save();
+        selected = next.candidate;
+        excluded.clear();
+        view = { ...view, candidateIndex: next.index, confirmed: false };
+        refresh();
+        schedule();
+    }
+    function begin() {
+        cleanup();
+        selected = null;
+        candidates = [];
+        hover = null;
+        excluded.clear();
+        history = [];
+        focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        view = { ...emptyView(view.tabId), documentId: view.documentId, generation: view.generation + 1, state: 'selecting', message: 'Hover or Tab to a record. Enter locks; Alt+Up/Down changes scope; Escape cancels.' };
+        host = document.createElement('div');
+        host.setAttribute('data-tks-overlay', '');
+        host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important;contain:layout style!important;';
+        shadow = host.attachShadow({ mode: 'open' });
+        const style = document.createElement('style');
+        style.textContent = ':host{pointer-events:none}div{position:fixed;box-sizing:border-box;pointer-events:none}.group{border:2px solid #197c62;background:#197c6208}.item{border:1px dashed #197c62}.hover{outline:2px solid #bf6300;outline-offset:2px}output{position:fixed;bottom:16px;left:16px;background:#143e33;color:white;padding:10px 14px;border-radius:8px;font:13px system-ui;box-shadow:0 2px 8px #0003}';
+        shadow.append(style);
+        document.documentElement.append(host);
+        abort = new AbortController();
+        const signal = abort.signal;
+        document.addEventListener('pointermove', event => {
+            if (view.state !== 'selecting')
+                return;
+            lastPointer = { x: event.clientX, y: event.clientY };
+            if (frame)
+                return;
+            frame = requestAnimationFrame(() => { frame = 0; const target = lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
+                choose(target); });
+        }, { signal, passive: true });
+        document.addEventListener('focusin', event => { if (view.state === 'selecting' && event.target instanceof Element)
+            choose(event.target); }, { signal });
+        document.addEventListener('click', event => {
+            if (view.state !== 'selecting' || !selected)
+                return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            view = { ...view, state: 'locked', message: 'Group locked. Review scope and Confirm Selection.' };
+            schedule();
+        }, { capture: true, signal });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                end('idle', 'Selection cancelled. Normal page controls restored.');
+            }
+            else if (event.altKey && event.key === 'ArrowUp') {
+                event.preventDefault();
+                cycle(1);
+            }
+            else if (event.altKey && event.key === 'ArrowDown') {
+                event.preventDefault();
+                cycle(-1);
+            }
+            else if (event.key === 'Enter' && view.state === 'selecting' && selected) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                view = { ...view, state: 'locked', message: 'Group locked. Confirm in the panel.' };
+                schedule();
+            }
+        }, { capture: true, signal });
+        window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
+        window.addEventListener('resize', schedule, { passive: true, signal });
+        window.addEventListener('pagehide', () => end('error', 'Document changed. Activate toolbar again.'), { signal });
+        observer = new MutationObserver(records => {
+            if (records.some(record => record.target !== host && !(host?.contains(record.target)))) {
+                if (selected)
+                    end('error', 'DOM changed. Selection invalidated; reselect explicitly.');
+            }
+        });
+        observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+        heartbeat = Date.now();
+        watchdog = setInterval(() => {
+            if (!authorize(location.href).allowed || Date.now() - heartbeat > 4500)
+                end('error', 'Authorization or panel connection ended. Start again.');
+        }, 1000);
+    }
+    chrome.runtime.onMessage.addListener((raw, sender, respond) => {
+        if (sender.id !== chrome.runtime.id || sender.tab || !raw || raw.channel !== 'tks-broker')
+            return false;
+        const { channel: _channel, ...body } = raw;
+        void _channel;
+        const parsed = Request.safeParse(body);
+        if (!parsed.success)
+            return false;
+        const request = parsed.data;
+        const reply = (ok = true, error?: ReplyMessage['error']) => respond({ requestId: request.requestId, ok, view, error });
+        if (!authorize(location.href).allowed) {
+            end('error', 'Source authorization ended.');
+            reply(false, { code: 'DENIED', message: 'Source denied.', retryable: false });
+            return false;
+        }
+        if (view.documentId && (view.documentId !== request.documentId || view.tabId !== request.tabId)) {
+            reply(false, { code: 'STALE_DOCUMENT', message: 'Document scope mismatch.', retryable: false });
+            return false;
+        }
+        view = { ...view, documentId: request.documentId, tabId: request.tabId };
+        if (!['START', 'STATUS', 'CANCEL'].includes(request.action) && request.generation !== view.generation) {
+            reply(false, { code: 'STALE_DOCUMENT', message: 'Selection generation changed.', retryable: false });
+            return false;
+        }
+        heartbeat = Date.now();
+        act(request);
+        reply();
+        return false;
+    });
+    function act(request: RequestMessage) {
+        switch (request.action) {
+            case 'STATUS': return;
+            case 'START':
+            case 'RESELECT':
+                begin();
+                return;
+            case 'CANCEL':
+                end('idle', 'Selection cancelled. Normal page controls restored.');
+                return;
+            case 'PARENT':
+                cycle(1);
+                return;
+            case 'CHILD':
+                cycle(-1);
+                return;
+            case 'MANUAL': {
+                if (view.state !== 'selecting' || !hover)
+                    return;
+                const candidate = manual(hover);
+                if (!candidate)
+                    return;
+                candidates = [candidate];
+                selected = candidate;
+                excluded.clear();
+                view = { ...view, candidateIndex: 0, state: 'locked', confirmed: false, message: 'Manual singleton, not a repeating group. Confirm this scope explicitly.' };
+                refresh();
+                schedule();
+                return;
+            }
+            case 'CONFIRM':
+                if (!selected || !intact(selected) || view.count < 1) {
+                    end('error', 'Selection no longer matches. Reselect.');
+                    return;
+                }
+                view = { ...view, state: 'locked', confirmed: true, message: 'Selection confirmed for this document. Extraction is not implemented in P1a.' };
+                schedule();
+                return;
+            case 'EXCLUDE':
+            case 'INCLUDE': {
+                if (!selected || !request.recordId || !selected.items.some(el => stableRecordId(el, selected!.root) === request.recordId))
+                    return;
+                if (request.action === 'EXCLUDE' && view.count <= 1)
+                    return;
+                save();
+                if (request.action === 'EXCLUDE')
+                    excluded.add(request.recordId);
+                else
+                    excluded.delete(request.recordId);
+                view = { ...view, confirmed: false, message: 'Filter uses a unique stable record ID within this scope. Review and confirm.' };
+                refresh();
+                schedule();
+                return;
+            }
+            case 'UNDO': {
+                const previous = history.pop();
+                if (!previous)
+                    return;
+                selected = candidates[previous.index] || selected;
+                excluded = new Set(previous.excluded);
+                view = { ...view, candidateIndex: previous.index, confirmed: false };
+                refresh();
+                schedule();
+                return;
+            }
+        }
+    }
+}

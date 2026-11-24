@@ -1,5 +1,9 @@
 # Project index — Tk-Web-Scraper
-## Start here (master plan S2, proposed)
+## Start here (master plan merged; P1a acceptance pending)
+- [[TKS-IMP-001_Extension_Foundation]] — active implementation and session evidence
+- [[P1a_Install_and_Verify]] — commands and native Chrome/Brave Owner checklist
+- [[P1a_Implementation_Notes]] — implemented algorithm, lifecycle and limits
+- [[P1a_Dependency_Review]] — exact versions, licenses, hooks and local setup
 - [[Master_Specification]] — end-to-end master plan and document map
 - [[Project_Status]] — current truth and gate status
 - [[TKS-PLAN-001_System_Blueprint]] — canonical planning task, S1/S2 sessions

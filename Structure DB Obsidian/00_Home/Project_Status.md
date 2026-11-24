@@ -1,4 +1,13 @@
 # Current truth — 2026-11-25
+## TKS-IMP-001 S1 — current implementation checkpoint
+Plan PR #1 MERGED at `ca385cb07d64df2e71303df7a003990d4d7bee0f`; governance PR #2
+MERGED at `ffb9468dad7e383232fa7144e9cbfdbde58835ac`, both verified against Git/GitHub.
+P1a implemented on `feat/tks-imp-001`; see [[TKS-IMP-001_Extension_Foundation]] for
+exact checks, remaining native browser verification, publication and independent review.
+P1b–P8 NOT STARTED. Owned fixtures only. No extraction, parent mutation, production or agent merge.
+No final acceptance receipt. [[P1a_Install_and_Verify]] provides Owner actions.
+
+## Historical planning snapshots (superseded by current checkpoint above)
 TKS-PLAN-001 / S1: proposed docs-only baseline, Owner acceptance pending; initial main 40166f338ed3cf5c198a8e9add1217633812ab6b; no prior PR at intake. See task and live PR for latest publication evidence. P1–P8 NOT STARTED. Runtime tests NOT RUN. Fragrantica live access NO-GO; synthetic fixtures only until source rights verified. Parent read-only. Next Owner reviews plan; only after merge Codex P1. Do not infer state from historical records.
 
 Publication verified: [Draft PR #1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1), OPEN, unmerged; original docs commit 2ec48ddff1dcf9192ebc452ee503220ff380c0b1. See live PR for current head. Owner acceptance pending.

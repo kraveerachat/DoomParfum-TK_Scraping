@@ -1,3 +1,5 @@
+> Current gate reconciliation (2026-11-25): Owner merged the master plan in PR #1 at ca385cb07d64df2e71303df7a003990d4d7bee0f. Proposal-era wording below is historical; implementation compatibility, source rights and per-task acceptance gates still apply. P1a current evidence: [[TKS-IMP-001_Extension_Foundation]].
+
 # Decision register and open design items
 S2 detailed proposed decisions; owner delegated architecture selection but Gate P remains unmerged. Record accepted revision on merge, no silent status conversion.
 
