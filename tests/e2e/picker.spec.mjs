@@ -51,6 +51,28 @@ test('ALG-05 locked match-set revalidation rejects replacement', async ({ page }
     await inspect(page, 'mutation', 'article');
     expect(await page.evaluate(() => { const group = globalThis.Picker.detect(document.querySelector('#catalogue h2'))[0]; document.querySelector('#mutate').click(); return globalThis.Picker.intact(group); })).toBe(false);
 });
+test('S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership', async ({ page }) => {
+    await inspect(page, 'catalogue', 'article');
+    const result = await page.evaluate(() => {
+        // Independent fixture: B and C each match A, but not one another.
+        const root = document.querySelector('#catalogue');
+        root.replaceChildren();
+        for (const [id, tags] of [['b', ['h2']], ['a', ['h2', 'p']], ['c', ['p']]]) {
+            const card = document.createElement('article'); card.dataset.recordId = id;
+            for (const tag of tags) { const field = document.createElement(tag); field.textContent = id; card.append(field); }
+            root.append(card);
+        }
+        return [...root.children].map(card => globalThis.Picker.detect(card).map(group => ({
+            ids: group.items.map(el => el.dataset.recordId), intact: globalThis.Picker.intact(group),
+            resolved: [...group.root.querySelectorAll(group.selector)].map(el => el.dataset.recordId)
+        })));
+    });
+    expect(result[1][0].ids).toEqual(['b', 'a', 'c']);
+    for (const groups of result) for (const group of groups) {
+        expect(group.intact).toBe(true);
+        expect(group.resolved).toEqual(group.ids);
+    }
+});
 test('bounded grouping supports 100 and 1000 cards; reports measured p95', async ({ page }) => {
     for (const [path, count] of [['large', 100], ['stress', 1000]]) {
         await inspect(page, path, 'article');

@@ -3,8 +3,11 @@ import type { PickerView, RequestMessage } from '@tks/contracts';
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 let view: PickerView = emptyView();
 let busy = false;
-let queued: RequestMessage['action'] | null = null;
+let queued: { action: RequestMessage['action']; snapshot: PickerView; recordId: string } | null = null;
 let tabId = -1;
+// Resolve once in this extension page, where current means its containing window.
+// Never use lastFocusedWindow: focus may move while this panel remains open.
+const hostWindow = chrome.windows.getCurrent();
 const controls = { start: 'START', cancel: 'CANCEL', parent: 'PARENT', child: 'CHILD', confirm: 'CONFIRM', reselect: 'RESELECT', manual: 'MANUAL', undo: 'UNDO', exclude: 'EXCLUDE', include: 'INCLUDE' } as const;
 function render() {
     for (const key of ['count', 'scope', 'confidence', 'state', 'message'] as const)
@@ -12,10 +15,10 @@ function render() {
     const active = view.state === 'selecting' || view.state === 'locked';
     for (const id of Object.keys(controls))
         el<HTMLButtonElement>(id).disabled = busy || tabId < 0 || (id !== 'start' && !active);
-    el<HTMLButtonElement>('confirm').disabled = busy || !active || view.count === 0 || view.confirmed;
+    el<HTMLButtonElement>('confirm').disabled = busy || view.state !== 'locked' || view.count === 0 || view.confirmed;
     el<HTMLButtonElement>('parent').disabled = busy || !active || view.candidateTotal < 2;
     el<HTMLButtonElement>('child').disabled = busy || !active || view.candidateTotal < 2;
-    el<HTMLButtonElement>('manual').disabled = busy || view.state !== 'selecting';
+    el<HTMLButtonElement>('manual').disabled = busy || view.state !== 'locked' || !view.manualAvailable;
     const select = el<HTMLSelectElement>('record');
     const previous = select.value;
     select.replaceChildren();
@@ -36,19 +39,27 @@ function render() {
     el<HTMLButtonElement>('exclude').disabled = busy || !active || !select.value || view.count < 2;
     el<HTMLButtonElement>('include').disabled = busy || !active || !view.excludedIds.length;
 }
-async function command(action: RequestMessage['action']) {
+async function command(action: RequestMessage['action'], snapshot = view, recordId = el<HTMLSelectElement>('record').value) {
     if (busy) {
         if (action !== 'STATUS')
-            queued = action;
+            queued = { action, snapshot, recordId };
         return;
     }
     busy = true;
     try {
-        let [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-        if (tab?.url === chrome.runtime.getURL('sidepanel.html')) {
-            const target = (await chrome.storage.session.get('fallbackTarget')).fallbackTarget;
-            if (typeof target === 'number')
-                tab = await chrome.tabs.get(target);
+        const window = await hostWindow;
+        if (window.id === undefined)
+            throw Error('Panel window unavailable.');
+        let tab: chrome.tabs.Tab | undefined;
+        if (window.type === 'popup') {
+            const key = `fallback:${window.id}`;
+            const target = (await chrome.storage.session.get(key))[key];
+            if (typeof target !== 'number')
+                throw Error('Popup target unavailable. Activate the source toolbar again.');
+            tab = await chrome.tabs.get(target);
+        }
+        else {
+            [tab] = await chrome.tabs.query({ active: true, windowId: window.id });
         }
         tabId = tab?.id ?? -1;
         if (tabId < 0)
@@ -56,16 +67,18 @@ async function command(action: RequestMessage['action']) {
         el('source').textContent = tab?.url ? new URL(tab.url).origin : 'Tab access unavailable — click its toolbar action';
         if (view.tabId !== tabId)
             view = emptyView(tabId);
-        const request: RequestMessage = { v: 1, requestId: crypto.randomUUID(), action, tabId, documentId: view.documentId, generation: view.generation };
+        if (!['START', 'STATUS', 'CANCEL'].includes(action) && snapshot.tabId !== tabId)
+            throw Error('Target tab changed. Review its current state.');
+        const request: RequestMessage = { v: 1, requestId: crypto.randomUUID(), action, tabId, documentId: snapshot.documentId, generation: snapshot.generation, candidateRevision: snapshot.candidateRevision };
         if (action === 'EXCLUDE' || action === 'INCLUDE')
-            request.recordId = el<HTMLSelectElement>('record').value;
+            request.recordId = recordId;
         const reply = Reply.parse(await timeout(chrome.runtime.sendMessage(request), 5500));
         if (reply.requestId !== request.requestId)
             throw Error('Mismatched response.');
         if (reply.view)
             view = reply.view;
         if (!reply.ok)
-            view = { ...emptyView(tabId), state: 'error', message: reply.error?.message || 'Request rejected.' };
+            view = { ...(reply.view || { ...emptyView(tabId), state: 'error' as const }), message: reply.error?.message || 'Request rejected.' };
         if (action === 'CANCEL')
             el('start').focus();
     }
@@ -78,7 +91,7 @@ async function command(action: RequestMessage['action']) {
         if (queued) {
             const next = queued;
             queued = null;
-            void command(next);
+            void command(next.action, next.snapshot, next.recordId);
         }
     }
 }

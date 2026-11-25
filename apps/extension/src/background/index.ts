@@ -35,7 +35,11 @@ chrome.action.onClicked.addListener(tab => {
     const tabId = tab.id;
     // Must be invoked synchronously in the browser gesture handler.
     const opening = chrome.sidePanel?.open ? chrome.sidePanel.open({ tabId }) : Promise.reject(new Error('Side Panel unavailable'));
-    void opening.catch(async () => { await chrome.storage.session.set({ fallbackTarget: tabId }); await chrome.windows.create({ url: chrome.runtime.getURL('sidepanel.html'), type: 'popup', width: 390, height: 740 }); });
+    void opening.catch(async () => {
+        const popup = await chrome.windows.create({ url: chrome.runtime.getURL('sidepanel.html'), type: 'popup', width: 390, height: 740 });
+        if (popup?.id !== undefined)
+            await chrome.storage.session.set({ [`fallback:${popup.id}`]: tabId });
+    });
     void ready.then(async () => {
         await revoke(tabId);
         const activationEpoch = epoch(tabId);
@@ -91,8 +95,11 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
             return fail('DENIED', authorize(tab.url || '').reason);
         }
         let current = await lease(request.tabId);
-        if (!current || current.url !== tab.url)
+        if (!current || current.url !== tab.url) {
+            if (current)
+                await revoke(request.tabId);
             return fail('DENIED', 'Click the extension toolbar on this fixture to authorize its current tab.');
+        }
         if (request.action === 'STATUS' && !current.documentId)
             return { requestId: request.requestId, ok: true, view: { ...emptyView(request.tabId), message: 'Fixture authorized. Start Selection to inspect structure.' } };
         if (request.action === 'START' && !current.documentId) {

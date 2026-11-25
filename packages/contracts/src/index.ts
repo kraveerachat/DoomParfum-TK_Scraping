@@ -4,11 +4,11 @@ export const Actions = z.enum(['STATUS', 'START', 'CANCEL', 'PARENT', 'CHILD', '
 export const Request = z.strictObject({
     v: z.literal(1), requestId: z.string().min(8).max(80), action: Actions,
     tabId: z.number().int().nonnegative(), documentId: z.string().max(128), generation: z.number().int().nonnegative(),
-    recordId: z.string().max(80).optional()
+    recordId: z.string().max(80).optional(), candidateRevision: z.number().int().nonnegative().optional()
 });
 export type RequestMessage = z.infer<typeof Request>;
 export const View = z.strictObject({
-    tabId: z.number().int(), documentId: z.string(), generation: z.number().int(),
+    tabId: z.number().int(), documentId: z.string(), generation: z.number().int(), candidateRevision: z.number().int().nonnegative(), manualAvailable: z.boolean(),
     state: z.enum(['idle', 'selecting', 'locked', 'error']), count: z.number().int().nonnegative(),
     scope: z.string().max(256), confidence: z.enum(['none', 'manual', 'ambiguous', 'medium', 'high']),
     candidateIndex: z.number().int(), candidateTotal: z.number().int(), confirmed: z.boolean(),
@@ -21,7 +21,7 @@ export const Reply = z.strictObject({
     error: z.strictObject({ code: z.enum(['DENIED', 'STALE_DOCUMENT', 'INVALID_MESSAGE', 'TIMEOUT', 'UNAVAILABLE', 'INVALID_SELECTION']), message: z.string().max(400), retryable: z.boolean() }).optional()
 });
 export type ReplyMessage = z.infer<typeof Reply>;
-export const emptyView = (tabId = -1): PickerView => ({ tabId, documentId: '', generation: 0, state: 'idle', count: 0, scope: 'No group selected', confidence: 'none', candidateIndex: 0, candidateTotal: 0, confirmed: false, message: 'Click the toolbar on an owned fixture, then Start Selection.', recordIds: [], excludedIds: [] });
+export const emptyView = (tabId = -1): PickerView => ({ tabId, documentId: '', generation: 0, candidateRevision: 0, manualAvailable: false, state: 'idle', count: 0, scope: 'No group selected', confidence: 'none', candidateIndex: 0, candidateTotal: 0, confirmed: false, message: 'Click the toolbar on an owned fixture, then Start Selection.', recordIds: [], excludedIds: [] });
 export function timeout<T>(operation: Promise<T>, ms = 4000): Promise<T> {
     return new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('TIMEOUT')), ms);

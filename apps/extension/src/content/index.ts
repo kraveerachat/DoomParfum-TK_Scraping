@@ -22,6 +22,9 @@ function install() {
     let observer: MutationObserver | null = null;
     let frame = 0;
     let heartbeat = 0;
+    let pointerFrame = 0;
+    let keyboardFocusPending = false;
+    let keyboardTimer: ReturnType<typeof setTimeout> | undefined;
     let watchdog: ReturnType<typeof setInterval> | undefined;
     let focus: HTMLElement | null = null;
     let excluded = new Set<string>();
@@ -44,6 +47,12 @@ function install() {
         if (frame)
             cancelAnimationFrame(frame);
         frame = 0;
+        if (pointerFrame)
+            cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+        lastPointer = null;
+        keyboardFocusPending = false;
+        clearTimeout(keyboardTimer);
         if (watchdog)
             clearInterval(watchdog);
         watchdog = undefined;
@@ -65,7 +74,7 @@ function install() {
     function refresh() {
         const candidate = current();
         if (!candidate) {
-            view = { ...view, count: 0, scope: 'No repeating group. Point to an item or use Manual singleton.', confidence: 'none', recordIds: [], excludedIds: [] };
+            view = { ...view, count: 0, scope: view.state === 'locked' ? 'Item locked. Choose Manual singleton.' : 'No repeating group. Point to an item, then click or Enter to lock.', confidence: 'none', recordIds: [], excludedIds: [] };
             return;
         }
         const items = candidate.items.filter(el => !excluded.has(stableRecordId(el, candidate.root) || ''));
@@ -110,9 +119,18 @@ function install() {
         selected = candidates[0] || null;
         excluded.clear();
         history = [];
-        view = { ...view, candidateIndex: 0, candidateTotal: candidates.length, confirmed: false, message: candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Manual singleton is available.' };
+        view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false, candidateIndex: 0, candidateTotal: candidates.length, confirmed: false, message: candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Click or Enter on the item to lock it, then use Manual singleton.' };
         if (!hover)
             view.message = 'This page control is not selectable. Point to a visible record.';
+        refresh();
+        schedule();
+    }
+    function lock(target: Element) {
+        // Capture from the trusted click/Enter itself, never a pending hover frame.
+        choose(target);
+        if (!hover || !manual(hover))
+            return;
+        view = { ...view, state: 'locked', manualAvailable: true, message: selected ? 'Group locked. Review scope and Confirm Selection.' : 'Item locked. Choose Manual singleton in the panel.' };
         refresh();
         schedule();
     }
@@ -128,7 +146,7 @@ function install() {
         save();
         selected = next.candidate;
         excluded.clear();
-        view = { ...view, candidateIndex: next.index, confirmed: false };
+        view = { ...view, candidateRevision: view.candidateRevision + 1, candidateIndex: next.index, confirmed: false };
         refresh();
         schedule();
     }
@@ -144,7 +162,7 @@ function install() {
         host = document.createElement('div');
         host.setAttribute('data-tks-overlay', '');
         host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important;contain:layout style!important;';
-        shadow = host.attachShadow({ mode: 'open' });
+        shadow = host.attachShadow({ mode: 'closed' });
         const style = document.createElement('style');
         style.textContent = ':host{pointer-events:none}div{position:fixed;box-sizing:border-box;pointer-events:none}.group{border:2px solid #197c62;background:#197c6208}.item{border:1px dashed #197c62}.hover{outline:2px solid #bf6300;outline-offset:2px}output{position:fixed;bottom:16px;left:16px;background:#143e33;color:white;padding:10px 14px;border-radius:8px;font:13px system-ui;box-shadow:0 2px 8px #0003}';
         shadow.append(style);
@@ -152,31 +170,42 @@ function install() {
         abort = new AbortController();
         const signal = abort.signal;
         document.addEventListener('pointermove', event => {
-            if (view.state !== 'selecting')
+            if (!event.isTrusted || view.state !== 'selecting')
                 return;
             lastPointer = { x: event.clientX, y: event.clientY };
-            if (frame)
+            if (pointerFrame)
                 return;
-            frame = requestAnimationFrame(() => { frame = 0; const target = lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
+            pointerFrame = requestAnimationFrame(() => { pointerFrame = 0; const target = view.state === 'selecting' && lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
                 choose(target); });
         }, { signal, passive: true });
-        document.addEventListener('focusin', event => { if (view.state === 'selecting' && event.target instanceof Element)
-            choose(event.target); }, { signal });
+        document.addEventListener('focusin', event => {
+            // Script focus() may be trusted; only a real Tab default action may
+            // steer keyboard preview. A real Enter/click can still lock its target.
+            if (event.isTrusted && keyboardFocusPending && view.state === 'selecting' && event.target instanceof Element) {
+                keyboardFocusPending = false;
+                choose(event.target);
+            }
+        }, { signal });
         document.addEventListener('click', event => {
-            if (!event.isTrusted || view.state !== 'selecting' || !selected)
+            if (!event.isTrusted || (view.state !== 'selecting' && view.state !== 'locked'))
                 return;
             const target = event.composedPath()[0];
-            if (!(target instanceof Element) || !eligible(target) || !selected.items.some(item => item === target || item.contains(target)))
+            if (!(target instanceof Element) || !manual(target))
                 return;
             event.preventDefault();
             event.stopImmediatePropagation();
-            view = { ...view, state: 'locked', message: 'Group locked. Review scope and Confirm Selection.' };
-            schedule();
+            if (view.state === 'selecting')
+                lock(target);
         }, { capture: true, signal });
         document.addEventListener('keydown', event => {
             if (!event.isTrusted)
                 return;
-            if (event.key === 'Escape') {
+            if (event.key === 'Tab') {
+                keyboardFocusPending = true;
+                clearTimeout(keyboardTimer);
+                keyboardTimer = setTimeout(() => { keyboardFocusPending = false; }, 0);
+            }
+            else if (event.key === 'Escape') {
                 event.preventDefault();
                 end('idle', 'Selection cancelled. Normal page controls restored.');
             }
@@ -188,21 +217,31 @@ function install() {
                 event.preventDefault();
                 cycle(-1);
             }
-            else if (event.key === 'Enter' && view.state === 'selecting' && selected) {
+            else if (event.key === 'Enter' && event.target instanceof Element && manual(event.target)) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
-                view = { ...view, state: 'locked', message: 'Group locked. Confirm in the panel.' };
-                schedule();
+                if (view.state === 'selecting')
+                    lock(event.target);
             }
         }, { capture: true, signal });
         window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
         window.addEventListener('resize', schedule, { passive: true, signal });
         window.addEventListener('pagehide', () => end('error', 'Document changed. Activate toolbar again.'), { signal });
         observer = new MutationObserver(records => {
-            if (records.some(record => record.target !== host && !(host?.contains(record.target)))) {
-                if (selected)
-                    end('error', 'DOM changed. Selection invalidated; reselect explicitly.');
+            if (!host?.isConnected || records.some(record => record.target === host)) {
+                end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
+                return;
             }
+            const root = selected?.root || hover;
+            if (!root)
+                return;
+            // Bounded batch work, no full-document query per mutation. Changes
+            // inside scope or to its ancestors can alter membership/visibility.
+            if (records.length > 100 || records.some(record => record.addedNodes.length + record.removedNodes.length > LIMITS.siblings || root.contains(record.target) ||
+                (record.type === 'attributes' && record.target.contains(root)) ||
+                [...record.addedNodes, ...record.removedNodes].some(node => node.contains(root)) ||
+                (record.target instanceof Element && record.target.closest('style,link[rel="stylesheet"]'))))
+                end('error', 'DOM changed. Selection invalidated; reselect explicitly.');
         });
         observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
         heartbeat = Date.now();
@@ -235,6 +274,10 @@ function install() {
             reply(false, { code: 'STALE_DOCUMENT', message: 'Selection generation changed.', retryable: false });
             return false;
         }
+        if (!['START', 'STATUS', 'CANCEL', 'RESELECT'].includes(request.action) && request.candidateRevision !== view.candidateRevision) {
+            reply(false, { code: 'STALE_DOCUMENT', message: 'Candidate changed. Review the current scope and try again.', retryable: false });
+            return false;
+        }
         heartbeat = Date.now();
         act(request);
         reply();
@@ -257,7 +300,7 @@ function install() {
                 cycle(-1);
                 return;
             case 'MANUAL': {
-                if (view.state !== 'selecting' || !hover)
+                if (view.state !== 'locked' || !view.manualAvailable || !hover)
                     return;
                 const candidate = manual(hover);
                 if (!candidate)
@@ -265,13 +308,14 @@ function install() {
                 candidates = [candidate];
                 selected = candidate;
                 excluded.clear();
-                view = { ...view, candidateIndex: 0, state: 'locked', confirmed: false, message: 'Manual singleton, not a repeating group. Confirm this scope explicitly.' };
+                history = [];
+                view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false, candidateIndex: 0, state: 'locked', confirmed: false, message: 'Manual singleton, not a repeating group. Confirm this scope explicitly.' };
                 refresh();
                 schedule();
                 return;
             }
             case 'CONFIRM':
-                if (!selected || !intact(selected) || view.count < 1) {
+                if (view.state !== 'locked' || !selected || !intact(selected) || view.count < 1) {
                     end('error', 'Selection no longer matches. Reselect.');
                     return;
                 }
@@ -289,7 +333,7 @@ function install() {
                     excluded.add(request.recordId);
                 else
                     excluded.delete(request.recordId);
-                view = { ...view, confirmed: false, message: 'Filter uses a unique stable record ID within this scope. Review and confirm.' };
+                view = { ...view, candidateRevision: view.candidateRevision + 1, confirmed: false, message: 'Filter uses a unique stable record ID within this scope. Review and confirm.' };
                 refresh();
                 schedule();
                 return;
@@ -300,7 +344,7 @@ function install() {
                     return;
                 selected = candidates[previous.index] || selected;
                 excluded = new Set(previous.excluded);
-                view = { ...view, candidateIndex: previous.index, confirmed: false };
+                view = { ...view, candidateRevision: view.candidateRevision + 1, candidateIndex: previous.index, confirmed: false };
                 refresh();
                 schedule();
                 return;

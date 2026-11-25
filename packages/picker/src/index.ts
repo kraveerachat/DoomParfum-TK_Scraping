@@ -76,9 +76,10 @@ export function intact(candidate: Candidate): boolean {
         return false;
     if (candidate.confidence === 'manual')
         return candidate.items.length === 1;
-    const first = candidate.items[0];
-    if (!first || candidate.root.children.length > LIMITS.siblings)
+    if (!candidate.items.length || candidate.root.children.length > LIMITS.siblings)
         return false;
-    const matches = Array.from(candidate.root.children).filter(el => eligible(el) && similarity(signature(first), signature(el)) >= 0.66);
+    // The exact scoped selector already defines detection's accepted membership.
+    // Re-anchoring on items[0] would apply a different, non-transitive similarity.
+    const matches = Array.from(candidate.root.querySelectorAll(candidate.selector)).filter(eligible);
     return matches.length === candidate.items.length && matches.every((el, i) => el === candidate.items[i]);
 }
