@@ -15,6 +15,7 @@ function install() {
     let view: PickerView = emptyView();
     let candidates: Candidate[] = [];
     let selected: Candidate | null = null;
+    let explicitScope = false;
     let hover: Element | null = null;
     let host: HTMLDivElement | null = null;
     let shadow: ShadowRoot | null = null;
@@ -70,6 +71,7 @@ function install() {
         cleanup();
         candidates = [];
         selected = null;
+        explicitScope = false;
         hover = null;
         excluded.clear();
         history = [];
@@ -115,35 +117,66 @@ function install() {
     }
     function schedule() { if (!frame)
         frame = requestAnimationFrame(draw); }
+    function sameScope(a: Candidate, b: Candidate) {
+        return a.root === b.root && a.items.length === b.items.length && a.items.every((item, index) => item === b.items[index]);
+    }
     function choose(target: Element) {
-        if (eligible(target) && (target === hover || selected?.items.some(item => item === target || item.contains(target)))) {
+        if (eligible(target) && target === hover) {
             if (selected && !intact(selected)) {
                 end('error', 'Selection no longer matches. Reselect.');
                 return;
             }
-            // Preserve the reviewed parent/child scope and filters while moving
-            // inside it. A changed Manual target still needs a new action revision.
-            if (target !== hover)
-                view = { ...view, candidateRevision: view.candidateRevision + 1 };
-            hover = target;
+            // Same-target motion preserves reviewed scope, filters and revision.
+            // A different target must refresh discovery, even inside an old item.
             schedule();
             return;
         }
         // Leaving a candidate must clear its scope, including over ineligible controls.
         // Otherwise old outlines remain visible and the next normal page click is stolen.
+        const previous = selected;
+        if (previous && !intact(previous)) {
+            end('error', 'Selection no longer matches. Reselect.');
+            return;
+        }
         hover = eligible(target) ? target : null;
-        candidates = hover ? detect(hover) : [];
-        selected = candidates[0] || null;
-        excluded.clear();
+        const discovered = hover ? detect(hover) : [];
+        let index = previous ? discovered.findIndex(candidate => sameScope(previous, candidate)) : -1;
+        if (index < 0 && previous && explicitScope) {
+            // A valid explicit scope is never silently replaced. Keep one extra
+            // retained scope (at most ancestors + 1), alongside fresh alternatives.
+            index = discovered.length;
+            discovered.push(previous);
+        }
+        candidates = discovered;
+        selected = candidates[index < 0 ? 0 : index] || null;
+        if (index < 0) {
+            excluded.clear();
+            explicitScope = false;
+        }
+        else if (selected && excluded.size) {
+            const valid = new Set(selected.items.map(item => stableRecordId(item, selected!.root)).filter((id): id is string => id !== null));
+            excluded = new Set([...excluded].filter(id => valid.has(id)));
+        }
+        // History stores candidate indexes. Every changed-target refresh clears
+        // it; current exclusions survive only for the retained identity scope.
         history = [];
-        view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false, candidateIndex: 0, candidateTotal: candidates.length, confirmed: false, message: candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Click or Enter on the item to lock it, then use Manual singleton.' };
+        view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false, candidateIndex: index < 0 ? 0 : index, candidateTotal: candidates.length, confirmed: false, message: explicitScope ? 'Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.' : candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Click or Enter on the item to lock it, then use Manual singleton.' };
         if (!hover)
-            view.message = 'This page control is not selectable. Point to a visible record.';
+            view.message = explicitScope ? 'Reviewed scope retained; this control is not selectable. Return inside the scope or Reselect.' : 'This page control is not selectable. Point to a visible record.';
         refresh();
         schedule();
     }
     function lock(target: Element) {
         // Capture from the trusted click/Enter itself, never a pending hover frame.
+        if (explicitScope && selected && !selected.items.some(item => item === target || item.contains(target))) {
+            view = { ...view, message: 'Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.' };
+            schedule();
+            return;
+        }
+        if (target !== hover)
+            choose(target);
+        if (view.state !== 'selecting')
+            return;
         if (selected?.items.some(item => item === target || item.contains(target))) {
             if (!intact(selected)) {
                 end('error', 'Selection no longer matches. Reselect.');
@@ -156,6 +189,7 @@ function install() {
         }
         if (!hover || !manual(hover))
             return;
+        explicitScope = true;
         view = { ...view, candidateRevision: view.candidateRevision + 1, state: 'locked', manualAvailable: true, message: selected ? 'Group locked. Review scope and Confirm Selection.' : 'Item locked. Choose Manual singleton in the panel.' };
         refresh();
         schedule();
@@ -174,6 +208,7 @@ function install() {
             return;
         }
         save();
+        explicitScope = true;
         selected = next.candidate;
         excluded.clear();
         view = { ...view, candidateRevision: view.candidateRevision + 1, candidateIndex: next.index, confirmed: false };
@@ -214,6 +249,7 @@ function install() {
     function begin() {
         cleanup();
         selected = null;
+        explicitScope = false;
         candidates = [];
         hover = null;
         excluded.clear();
@@ -383,6 +419,7 @@ function install() {
                 const candidate = manual(hover);
                 if (!candidate)
                     return;
+                explicitScope = true;
                 candidates = [candidate];
                 selected = candidate;
                 excluded.clear();
@@ -407,6 +444,7 @@ function install() {
                 if (request.action === 'EXCLUDE' && view.count <= 1)
                     return;
                 save();
+                explicitScope = true;
                 if (request.action === 'EXCLUDE')
                     excluded.add(request.recordId);
                 else
@@ -420,6 +458,7 @@ function install() {
                 const previous = history.pop();
                 if (!previous)
                     return;
+                explicitScope = true;
                 selected = candidates[previous.index] || selected;
                 excluded = new Set(previous.excluded);
                 view = { ...view, candidateRevision: view.candidateRevision + 1, candidateIndex: previous.index, confirmed: false };

@@ -8,10 +8,11 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import ts from 'typescript';
 
 const repo = fs.realpathSync(process.cwd());
+const session = process.argv.includes('--session=s6') ? 's6' : 's5';
 const runId = new Date().toISOString().replace(/[:.]/g, '-');
-const output = path.join(repo, '.runtime/s5/mutations', runId);
+const output = path.join(repo, `.runtime/${session}/mutations`, runId);
 fs.mkdirSync(output, { recursive: true });
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'tks-imp-001-s5-'));
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), `tks-imp-001-${session}-`));
 if (fs.realpathSync(scratch).startsWith(repo + path.sep)) throw Error('Scratch must be outside repository');
 const sha = value => createHash('sha256').update(value).digest('hex');
 const artifact = 'Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Review2_Original_Mutations.txt';
@@ -39,6 +40,23 @@ const greps = [
     'S4 L01', 'S4 L02', 'S5 L04 overlay host attribute', 'S4 L04 ALG-05 unrelated',
     'S4 L04 overlay is closed', 'S4 M01/L06', 'UNIT', 'UNIT', 'UNIT', 'UNIT', 'UNIT+SEC', 'UNIT'
 ];
+let d01Provenance;
+if (session === 's6') {
+    const sourceCommit = 'c62f5edb7abea1bf6123da647a34ef3db9833595';
+    const oldSource = execFileSync('git', ['show', `${sourceCommit}:${names.C}`], { cwd: repo, encoding: 'utf8' }).replace(/\r/g, '');
+    const currentSource = fs.readFileSync(path.join(repo, names.C), 'utf8').replace(/\r/g, '');
+    function chooseBlock(source) {
+        const start = source.indexOf('    function choose(target: Element) {');
+        const end = source.indexOf('    function lock(target: Element) {', start);
+        if (start < 0 || end < 0) throw Error('D01 function boundaries not found');
+        return source.slice(start, end);
+    }
+    const previous = chooseBlock(oldSource), current = chooseBlock(currentSource);
+    if (previous === current) throw Error('D01 mutation must restore different pre-fix logic');
+    definitions.push(['D01 exact S5 choose function', names.C, current, previous, null]);
+    greps.push('S6 D01 stepped');
+    d01Provenance = { sourceCommit, functionSha256: sha(previous), substitution: 'EXACT_S5_CHOOSE_FUNCTION' };
+}
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: repo, encoding: 'utf8' }).split('\0').filter(Boolean)
     .filter(file => /^(apps|packages|tests|scripts)\//.test(file) || ['package.json', 'package-lock.json', 'tsconfig.json', 'eslint.config.mjs', 'playwright.config.mjs', '.npmrc', '.gitattributes'].includes(file));
 const initial = new Map(files.map(file => [file, sha(fs.readFileSync(path.join(repo, file)))]));
@@ -60,11 +78,11 @@ for (const name of fs.readdirSync(path.join(repo, 'node_modules/@tks'))) {
 }
 const env = { ...process.env, PLAYWRIGHT_BROWSERS_PATH: path.join(repo, '.runtime/browsers'), FORCE_COLOR: '0' };
 const results = { definitionArtifact: artifact, definitionSha256: sha(original), scratchId: path.basename(scratch),
-    sourceFingerprint: sha(JSON.stringify([...initial])), baselineBefore: null, baselineAfter: null, cases: [] };
+    session, d01Provenance, sourceFingerprint: sha(JSON.stringify([...initial])), baselineBefore: null, baselineAfter: null, cases: [] };
 fs.writeFileSync(path.join(output, 'private-scratch-location.txt'), scratch); // ignored; no private path published
 function save() {
     fs.writeFileSync(path.join(output, 'results.json'), JSON.stringify(results, null, 2));
-    fs.writeFileSync(path.join(repo, '.runtime/s5/latest-mutation-results.json'), JSON.stringify(results, null, 2));
+    fs.writeFileSync(path.join(repo, `.runtime/${session}/latest-mutation-results.json`), JSON.stringify(results, null, 2));
 }
 function run(label, args, timeout = 600000) {
     const started = new Date().toISOString();
@@ -110,7 +128,7 @@ try {
         const target = path.join(scratch, file), bytes = fs.readFileSync(target);
         let modified = bytes.toString('utf8').replace(/\r/g, '');
         const changes = [];
-        const item = { id, name, file, previousSelector, currentSelector: greps[index], definition: 'EXACT_ORIGINAL_SUBSTITUTIONS', changes, executions: [], detected: false };
+        const item = { id, name, file, previousSelector, currentSelector: greps[index], definition: index === 20 ? 'EXACT_S5_CHOOSE_FUNCTION' : 'EXACT_ORIGINAL_SUBSTITUTIONS', changes, executions: [], detected: false };
         try {
             for (const [before, after] of Array.isArray(from) ? from : [[from, to]]) {
                 const at = modified.indexOf(before);
@@ -144,7 +162,7 @@ try {
     results.detected = results.cases.filter(item => item.detected && !item.invalid).length;
     results.survived = results.cases.filter(item => !item.detected && !item.invalid).map(item => item.id);
     results.invalid = results.cases.filter(item => item.invalid).map(item => item.id);
-    save(); console.log(`Final: ${results.detected}/20 detected; ${results.survived.length} survived; ${results.invalid.length} invalid. Unmodified before/after passed.`);
-    if (results.detected !== 20) process.exitCode = 1;
+    save(); console.log(`Final: ${results.detected}/${definitions.length} detected; ${results.survived.length} survived; ${results.invalid.length} invalid. Unmodified before/after passed.`);
+    if (results.detected !== definitions.length) process.exitCode = 1;
 }
 catch (error) { results.error = error.message; save(); console.error(error.message); process.exitCode = 1; }

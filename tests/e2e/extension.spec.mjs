@@ -76,8 +76,10 @@ test('S4 M01 real pointer travel preserves a locked reviewed group and rejects s
     expect(stale.view.confirmed).toBe(false);
     await w.source.locator('#catalogue h2 a').first().click();
     await expect(w.panel.locator('#state')).toHaveText('locked');
+    const lockedRevision = (await live(w)).view.candidateRevision;
     await w.source.locator('aside article').first().hover();
     await w.source.mouse.move(1279, 799);
+    expect((await live(w)).view.candidateRevision).toBe(lockedRevision);
     await w.panel.locator('#confirm').click();
     await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
     expect((await live(w)).view.recordIds).toEqual(Array.from({ length: 20 }, (_, i) => `p${String(i + 1).padStart(2, '0')}`));
@@ -115,6 +117,154 @@ async function nestedChild(w) {
     await w.source.locator('li').first().hover(); await expect(w.panel.locator('#count')).toHaveText('20');
     await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
 }
+async function syncPanel(w) {
+    const view = (await live(w)).view;
+    // Observe the app's next real polling reply, not a blind delay or a direct
+    // command that leaves the rendered panel holding an older action snapshot.
+    await w.panel.evaluate(view => new Promise((resolve, reject) => {
+        const original = chrome.runtime.sendMessage;
+        const timer = setTimeout(() => { chrome.runtime.sendMessage = original; reject(Error('Panel did not synchronize')); }, 5000);
+        chrome.runtime.sendMessage = async request => {
+            const reply = await original.call(chrome.runtime, request);
+            if (request.action === 'STATUS' && reply.view?.generation === view.generation && reply.view?.candidateRevision === view.candidateRevision) {
+                chrome.runtime.sendMessage = original; clearTimeout(timer);
+                setTimeout(resolve, 0); // allow the app's promise continuation/render first
+            }
+            return reply;
+        };
+    }), view);
+    return view;
+}
+async function steppedNested(w, origin) {
+    await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    const article = await w.source.locator('#catalogue article').first().boundingBox();
+    const heading = await w.source.locator('#catalogue h2').first().boundingBox();
+    const li = await w.source.locator('li').first().boundingBox();
+    const start = origin === 'article' ? { x: article.x + 3, y: article.y + 3 }
+        : origin === 'heading' ? { x: heading.x + 8, y: heading.y + 8 } : { x: 2, y: li.y + 12 };
+    await w.source.mouse.move(start.x, start.y, { steps: 10 });
+    await w.source.waitForTimeout(60);
+    await w.source.mouse.move(li.x + 14, li.y + 12, { steps: 30 });
+    await w.source.waitForTimeout(80); // deliver final pointer frame before observing broker state
+    await expect(w.panel.locator('#count')).toHaveText('20');
+    const before = await syncPanel(w);
+    await expect.poll(() => w.panel.locator('#child').isEnabled()).toBe(before.candidateTotal > 1);
+    return { before, point: { x: li.x + 14, y: li.y + 12 } };
+}
+for (const origin of ['article', 'heading', 'page']) test(`S6 D01 stepped ${origin} to li discovers Child and preserves its trusted lock`, async ({ workbench: w }) => {
+    const { before, point } = await steppedNested(w, origin);
+    const reply = await live(w, 'CHILD'); // exercise real boundary even when defective UI disables Child
+    console.log('S6_POINTER_OBSERVATION ' + JSON.stringify({ origin, before: { total: before.candidateTotal, count: before.count, scope: before.scope, index: before.candidateIndex }, after: { total: reply.view.candidateTotal, count: reply.view.count, scope: reply.view.scope, index: reply.view.candidateIndex } }));
+    expect(before.candidateTotal).toBe(2);
+    expect(before.scope).toBe('section > article');
+    await expect(w.panel.locator('#count')).toHaveText('3');
+    expect(reply.view.scope).toBe('ul > li'); expect(reply.view.candidateIndex).toBe(1);
+    expect(reply.view.recordIds).toEqual(['note-a', 'note-b', 'note-c']);
+    if (origin === 'heading') await w.source.keyboard.press('Enter'); else await w.source.mouse.click(point.x, point.y);
+    await expect(w.panel.locator('#state')).toHaveText('locked');
+    expect((await live(w)).view.count).toBe(3); expect((await live(w)).view.candidateTotal).toBe(2);
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions', async ({ workbench: w }) => {
+    const { point } = await steppedNested(w, 'article');
+    await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    const reviewed = (await live(w)).view;
+    await w.source.mouse.move(point.x + 2, point.y + 2, { steps: 4 }); await w.source.waitForTimeout(60);
+    expect((await live(w)).view.candidateRevision).toBe(reviewed.candidateRevision);
+    const sibling = await w.source.locator('li').nth(1).boundingBox();
+    await w.source.mouse.move(sibling.x + 14, sibling.y + 12, { steps: 12 }); await w.source.waitForTimeout(80);
+    let current = (await live(w)).view;
+    expect(current.count).toBe(3); expect(current.scope).toBe('ul > li'); expect(current.candidateIndex).toBe(1); expect(current.candidateTotal).toBe(2);
+    await syncPanel(w);
+    await w.action('parent'); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    await w.action('parent'); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.source.mouse.click(sibling.x + 14, sibling.y + 12);
+    await expect(w.panel.locator('#state')).toHaveText('locked');
+    current = (await live(w)).view;
+    expect(current.count).toBe(20); expect(current.candidateTotal).toBe(2); expect(current.candidateIndex).toBe(0);
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S6 D01 refresh preserves valid exclusions and clears positional Undo history', async ({ workbench: w }) => {
+    await steppedNested(w, 'heading');
+    await live(w, 'EXCLUDE', { recordId: 'p01' }); await live(w, 'EXCLUDE', { recordId: 'p02' });
+    await expect(w.panel.locator('#count')).toHaveText('18');
+    const sibling = await w.source.locator('li').nth(1).boundingBox();
+    await w.source.mouse.move(sibling.x + 14, sibling.y + 12, { steps: 12 }); await w.source.waitForTimeout(80);
+    let current = (await live(w)).view;
+    expect(current.count).toBe(18); expect(current.excludedIds).toEqual(['p01', 'p02']); expect(current.candidateTotal).toBe(2);
+    await live(w, 'UNDO'); current = (await live(w)).view;
+    expect(current.count).toBe(18); expect(current.excludedIds).toEqual(['p01', 'p02']); expect(current.candidateIndex).toBe(0);
+    await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S6 D01 changed alternative identities cannot be restored by Undo after refresh', async ({ workbench: w }) => {
+    await steppedNested(w, 'article');
+    await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    await live(w, 'EXCLUDE', { recordId: 'note-a' }); await live(w, 'EXCLUDE', { recordId: 'note-b' });
+    await syncPanel(w);
+    await w.action('parent'); await expect(w.panel.locator('#count')).toHaveText('20');
+    const nextRecord = w.source.locator('#catalogue article').nth(1);
+    const next = await nextRecord.locator('li').first().boundingBox();
+    await w.source.mouse.move(next.x + 14, next.y + 12, { steps: 30 }); await w.source.waitForTimeout(80);
+    await live(w, 'UNDO');
+    const current = (await live(w)).view;
+    expect(current.count).toBe(20); expect(current.candidateIndex).toBe(0); expect(current.candidateTotal).toBe(2); expect(current.excludedIds).toEqual([]);
+    await syncPanel(w);
+    await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    const expected = await nextRecord.locator('ul').boundingBox();
+    await expect.poll(async () => Math.abs((await overlay(w.source, '.group')).rects[0].x - expected.x)).toBeLessThan(2);
+    await w.source.mouse.click(next.x + 14, next.y + 12); await expect(w.panel.locator('#state')).toHaveText('locked');
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect', async ({ workbench: w }) => {
+    await steppedNested(w, 'article'); await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    await live(w, 'EXCLUDE', { recordId: 'note-a' });
+    const heading = await w.source.locator('#catalogue h2').first().boundingBox();
+    await w.source.mouse.move(heading.x + 10, heading.y + 8, { steps: 25 }); await w.source.waitForTimeout(80);
+    let current = (await live(w)).view;
+    expect(current.count).toBe(2); expect(current.scope).toBe('ul > li'); expect(current.candidateTotal).toBe(2);
+    expect(current.excludedIds).toEqual(['note-a']); expect(current.recordIds).toEqual(['note-b', 'note-c']);
+    await w.source.keyboard.press('Enter');
+    current = (await live(w)).view; expect(current.state).toBe('selecting'); expect(current.count).toBe(2); expect(current.confirmed).toBe(false);
+    await syncPanel(w);
+    await w.action('parent'); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S6 D01 discovery refresh rejects old revision instead of confirming another scope', async ({ workbench: w }) => {
+    await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    const article = await w.source.locator('#catalogue article').first().boundingBox();
+    await w.source.mouse.move(article.x + 3, article.y + 3, { steps: 10 }); await w.source.waitForTimeout(80);
+    const before = (await live(w)).view; expect(before.candidateTotal).toBe(1);
+    const li = await w.source.locator('li').first().boundingBox();
+    await w.source.mouse.move(li.x + 14, li.y + 12, { steps: 30 }); await w.source.waitForTimeout(80);
+    expect((await live(w)).view.candidateTotal).toBe(2);
+    await live(w, 'CHILD'); await expect(w.panel.locator('#count')).toHaveText('3');
+    await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');
+    const stale = await live(w, 'CONFIRM', { candidateRevision: before.candidateRevision });
+    expect(stale.ok).toBe(false); expect(stale.error.code).toBe('STALE_DOCUMENT'); expect(stale.view.count).toBe(3); expect(stale.view.confirmed).toBe(false);
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S6 D01 refreshed candidate membership still invalidates replaced items', async ({ workbench: w }) => {
+    await steppedNested(w, 'page'); await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    await w.source.locator('li').first().evaluate(el => el.replaceWith(el.cloneNode(true)));
+    const reply = await live(w, 'CONFIRM');
+    expect(reply.ok).toBe(false); expect(reply.view.confirmed).toBe(false); expect(reply.view.state).toBe('error'); expect(reply.view.count).toBe(0);
+    await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+});
+test('S6 D01 locking after stepped travel preserves reachable Child and Parent alternatives', async ({ workbench: w }) => {
+    const { point } = await steppedNested(w, 'page');
+    await w.source.mouse.click(point.x, point.y); await expect(w.panel.locator('#state')).toHaveText('locked');
+    expect((await live(w)).view.candidateTotal).toBe(2); expect((await live(w)).view.count).toBe(20);
+    await w.panel.locator('#child').click(); await expect(w.panel.locator('#count')).toHaveText('3');
+    await w.panel.locator('#parent').click(); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.panel.locator('#child').click(); await expect(w.panel.locator('#count')).toHaveText('3');
+    expect((await live(w)).view.scope).toBe('ul > li'); expect((await live(w)).view.candidateTotal).toBe(2);
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
 for (const method of ['click', 'Enter']) test(`S5 N01 reviewed child scope survives ${method} and same-target pointer movement`, async ({ workbench: w }) => {
     await nestedChild(w);
     const before = (await live(w)).view;
