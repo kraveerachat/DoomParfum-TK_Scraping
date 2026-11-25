@@ -186,3 +186,48 @@ test('EXT-11/SEC-18 unauthorized local path denied before injection', async ({ w
     await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
     expect(await w.worker.evaluate(async (tabId) => (await chrome.storage.session.get(`lease:${tabId}`))[`lease:${tabId}`], w.tabId)).toBeUndefined();
 });
+
+test('EXT-04 hovering a singleton clears old group outlines and outlines the hovered element', async ({ workbench: w }) => {
+    await select(w);
+    await expect.poll(() => w.source.locator('[data-tks-overlay] .item').count()).toBeGreaterThan(0);
+    await w.source.locator('header h1').hover();
+    await expect(w.panel.locator('#count')).toHaveText('0');
+    await expect(w.source.locator('[data-tks-overlay] .item')).toHaveCount(0);
+    await expect(w.source.locator('[data-tks-overlay] .group')).toHaveCount(0);
+    await expect(w.source.locator('[data-tks-overlay] .hover')).toHaveCount(1);
+});
+
+test('EXT-07/SEC-02 hovering a page control clears the old candidate and preserves its normal click', async ({ workbench: w }) => {
+    await w.source.evaluate(() => {
+        const button = document.createElement('button');
+        button.id = 'normal-control';
+        button.textContent = 'Normal fixture control';
+        button.addEventListener('click', () => { document.body.dataset.normalControlClicked = 'yes'; });
+        document.querySelector('header').append(button);
+    });
+    await select(w);
+    await w.source.locator('#normal-control').hover();
+    await expect(w.panel.locator('#count')).toHaveText('0');
+    await expect(w.source.locator('[data-tks-overlay] .item')).toHaveCount(0);
+    await w.source.locator('#normal-control').click();
+    await expect(w.source.locator('body')).toHaveAttribute('data-normal-control-clicked', 'yes');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+});
+
+test('SEC-01 page-dispatched input cannot lock a group on behalf of the user', async ({ workbench: w }) => {
+    await select(w);
+    for (const kind of ['click', 'keydown']) {
+        const accepted = await w.source.evaluate(kind => {
+            const event = kind === 'click'
+                ? new MouseEvent('click', { bubbles: true, cancelable: true })
+                : new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+            return document.querySelector('#catalogue article').dispatchEvent(event);
+        }, kind);
+        expect(accepted, kind).toBe(true);
+        const state = await w.panel.evaluate(async (tabId) => {
+            const reply = await chrome.runtime.sendMessage({ v: 1, requestId: crypto.randomUUID(), action: 'STATUS', tabId, documentId: '', generation: 0 });
+            return reply.view?.state;
+        }, w.tabId);
+        expect(state, kind).toBe('selecting');
+    }
+});

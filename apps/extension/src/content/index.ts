@@ -84,29 +84,35 @@ function install() {
     }
     function draw() {
         frame = 0;
-        if (!shadow || !selected)
+        if (!shadow)
             return;
         shadow.querySelectorAll('div,output').forEach(el => el.remove());
-        box(selected.root, 'group');
-        for (const item of selected.items.filter(el => !excluded.has(stableRecordId(el, selected!.root) || '')).slice(0, LIMITS.overlays))
-            box(item, 'item');
+        if (selected) {
+            box(selected.root, 'group');
+            for (const item of selected.items.filter(el => !excluded.has(stableRecordId(el, selected!.root) || '')).slice(0, LIMITS.overlays))
+                box(item, 'item');
+        }
         if (hover)
             box(hover, 'hover');
+        if (!selected && !hover)
+            return;
         const label = document.createElement('output');
-        label.textContent = `${view.count} ${view.confidence === 'manual' ? 'manual item' : 'matched items'} · ${view.state}${view.confirmed ? ' · confirmed' : ''} · Esc cancels${selected.items.length > LIMITS.overlays ? ' · first 200 outlined' : ''}`;
+        label.textContent = `${selected ? `${view.count} ${view.confidence === 'manual' ? 'manual item' : 'matched items'}` : 'No repeating group'} · ${view.state}${view.confirmed ? ' · confirmed' : ''} · Esc cancels${selected && selected.items.length > LIMITS.overlays ? ' · first 200 outlined' : ''}`;
         shadow.append(label);
     }
     function schedule() { if (!frame)
         frame = requestAnimationFrame(draw); }
     function choose(target: Element) {
-        if (!eligible(target))
-            return;
-        hover = target;
-        candidates = detect(target);
+        // Leaving a candidate must clear its scope, including over ineligible controls.
+        // Otherwise old outlines remain visible and the next normal page click is stolen.
+        hover = eligible(target) ? target : null;
+        candidates = hover ? detect(hover) : [];
         selected = candidates[0] || null;
         excluded.clear();
         history = [];
         view = { ...view, candidateIndex: 0, candidateTotal: candidates.length, confirmed: false, message: candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Manual singleton is available.' };
+        if (!hover)
+            view.message = 'This page control is not selectable. Point to a visible record.';
         refresh();
         schedule();
     }
@@ -157,7 +163,10 @@ function install() {
         document.addEventListener('focusin', event => { if (view.state === 'selecting' && event.target instanceof Element)
             choose(event.target); }, { signal });
         document.addEventListener('click', event => {
-            if (view.state !== 'selecting' || !selected)
+            if (!event.isTrusted || view.state !== 'selecting' || !selected)
+                return;
+            const target = event.composedPath()[0];
+            if (!(target instanceof Element) || !eligible(target) || !selected.items.some(item => item === target || item.contains(target)))
                 return;
             event.preventDefault();
             event.stopImmediatePropagation();
@@ -165,6 +174,8 @@ function install() {
             schedule();
         }, { capture: true, signal });
         document.addEventListener('keydown', event => {
+            if (!event.isTrusted)
+                return;
             if (event.key === 'Escape') {
                 event.preventDefault();
                 end('idle', 'Selection cancelled. Normal page controls restored.');
