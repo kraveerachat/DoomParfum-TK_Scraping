@@ -7,6 +7,33 @@ updated: 2026-11-25
 ---
 # P1a implementation decisions
 
+## S4 current correction to S3 behavior
+See [[P1a_S4_Finding_Dispositions]] and [[P1a_S4_Review_Provenance]]. Trusted click/Enter
+locks the actual target before panel Confirm or Manual. A singleton lock has count zero
+until explicitly converted with Manual; the page target then survives pointer travel.
+Candidate revisions bind commands to displayed state independently of document generation.
+Stale actions return a structured error/current view, never silently choose a newer hover.
+Only trusted pointer movement and a real Tab default focus action steer preview; a real
+Enter can lock its current eligible target. Eligible link navigation is blocked until exit;
+ineligible controls retain passthrough. Switching to Manual discards incompatible history.
+
+Panel targeting uses windows.getCurrent once, then that window's active tab. Popup fallback
+targets are keyed by popup window ID. Supported API semantics were checked in official
+[Windows documentation](https://developer.chrome.com/docs/extensions/reference/api/windows)
+and [Tabs documentation](https://developer.chrome.com/docs/extensions/reference/api/tabs).
+Native compatibility remains unverified. No additional permissions are needed.
+
+Group revalidation uses the already-validated scoped selector and exact ordered identities,
+not a new first-item similarity anchor. Detection may decline a hover proposal whose selector
+cannot represent exactly its items. Overlay now uses a closed ShadowRoot; tests inspect it
+read-only through CDP rather than shipping a test bridge. Host removal/attribute changes
+invalidate. Mutations inside the selected root, relevant ancestors or removed/added containing
+nodes invalidate; unrelated subtree updates do not. Batches over 100 records or a record
+over 1,200 added/removed nodes fail closed to bound processing. CSSOM-only changes are not
+claimed MutationObserver coverage; confirmation revalidates eligibility and membership.
+Lease URL mismatch now revokes directly. The earlier S1–S3 descriptions below are historical
+where superseded; actual native/re-review gates remain open.
+
 Approved baseline: PR #1 `ca385cb07d64df2e71303df7a003990d4d7bee0f`, governance PR #2
 `ffb9468dad7e383232fa7144e9cbfdbde58835ac`. These are bounded implementation choices,
 not amendments granting live source access or enabling subsequent phases.

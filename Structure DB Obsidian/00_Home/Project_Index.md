@@ -1,5 +1,8 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; P1a acceptance pending)
+- [[2026-11-25_TKS-IMP-001_S4_Report]] / [[2026-11-25_TKS-IMP-001_S4_Summary]] — latest local remediation checkpoint
+- [[P1a_S4_Review_Provenance]] / [[P1a_S4_Finding_Dispositions]] — original independent findings, corrections and pending re-review
+- [[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]] — actual command results and build hashes
 - [[TKS-IMP-001_Extension_Foundation]] — active implementation and session evidence
 - [[P1a_Install_and_Verify]] — commands and native Chrome/Brave Owner checklist
 - [[P1a_Implementation_Notes]] — implemented algorithm, lifecycle and limits

@@ -1,4 +1,14 @@
 # Verification and acceptance matrix
+## P1a S4 execution evidence (2026-11-25)
+The planning-era statement below describes the P0 baseline. Actual P1a execution is in
+[[2026-11-25_TKS-IMP-001_S4_Report]] and [[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]],
+source 3b0837f174402662fc968f93616f6d7c9f7c5dae: 12 unit/integration, 34 browser and
+8 overlapping security-subset tests pass. EXT-04–10, ALG-01–05 and applicable SEC cases
+have automated evidence with the disclosed harness limits; this is not blanket native
+acceptance of every case. EXT-01/02, real activeTab/revocation/fallback and full native
+EXT-12 remain NOT RUN. Independent review found issues in prior source; independent
+re-review of S4 remains NOT RUN. Planned expectations below are unchanged.
+
 All test cases are PLANNED / NOT RUN. No runtime exists at P0. Tests below are planned obligations, not scripts or claimed passes. Every case has stable ID, linked requirement and task. Security tests are repeated in applicable phases. Independent reviewer checks actual test semantics and code at exact HEAD. Use owned synthetic fixtures only; deny-policy tests must not contact prohibited sites.
 
 ## Fixture inventory and gold outputs

@@ -1,5 +1,27 @@
 # Current truth — 2026-11-25
-## TKS-IMP-001 S3 — Owner native verification preparation
+## TKS-IMP-001 S4 — remediation locally verified; acceptance pending
+Source checkpoint 3b0837f174402662fc968f93616f6d7c9f7c5dae, branch feat/tks-imp-001.
+Independent Claude review completed on prior source cd5ccc5/final checkpoint 692bfda:
+0 BLOCKER, 0 HIGH, 2 MEDIUM and 7 LOW after its qualifying addendum. Exact original
+and addendum preserved and hashed in [[P1a_S4_Review_Provenance]]. All nine findings
+corrected in author verification; dispositions/remaining limitations in
+[[P1a_S4_Finding_Dispositions]]. Corrected source has NOT been independently re-reviewed.
+Final clean offline ci/lint/typecheck/build pass; 12 unit/integration, 34 browser and
+8 security-subset tests pass (subset overlaps the 12). Zero fail/skip/flaky. Seven
+extension outputs byte-identical across clean install/rebuild. Build: apps/extension/dist.
+Native Chrome/Brave EXT-01/02, real activeTab/fallback/revocation and full EXT-12 remain
+NOT RUN / OWNER_VERIFICATION_REQUIRED. Existing Computer Use stop was not bypassed.
+Fixture server is stopped after isolated automation; Owner starts npm run fixtures:start.
+LOCAL_ONLY: no push/PR create/update/merge/security/production changes. No open PR returned
+by target-repository search; plan PR #1/governance #2 verified merged. Publication is
+explicitly prohibited this session; historical identity/protection blockers are not newly
+verified settings. Both original DoomParfum directories and migration backup untouched;
+keep the backup. No acceptance receipt, Owner acceptance or TKS-IMP-002.
+See [[2026-11-25_TKS-IMP-001_S4_Report]], [[2026-11-25_TKS-IMP-001_S4_Summary]] and
+[[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]]. Final documentation commit is identified
+by Git and the final handoff, rather than inserting a self-referential SHA in this report.
+
+## Historical TKS-IMP-001 S3 — Owner native verification preparation
 Continuation from b72c30b559fc2c9412a9b0858018eeee3f366211; existing build inspected,
 not rebuilt. Source still matches preserved implementation. Fixture server started and
 HTTP 200/loopback-only listener verified. Owned catalogue visibly loaded in actual Brave.

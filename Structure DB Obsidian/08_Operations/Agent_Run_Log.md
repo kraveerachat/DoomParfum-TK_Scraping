@@ -48,3 +48,13 @@ No GitHub/push/PR/security/merge/production/original-parent/backup operations in
 completion. Prior migration and immutable reports preserved. See [[P1a_S3_Self_Review]],
 [[2026-11-25_TKS-IMP-001_S3_Report]], [[2026-11-25_TKS-IMP-001_S3_Summary]], canonical
 task hash register and [[P1a_Install_and_Verify]]. Overall acceptance pending; no receipt.
+
+## 2026-11-25 / Codex / TKS-IMP-001 S4 / Class A / LOCAL_ONLY
+Continued clean feat/tks-imp-001 from 692bfda; verified merged plan/governance and remote.
+Implemented bounded review corrections, observed five browser RED cases and URL-mismatch
+broker RED, then focused/full regression. Source checkpoint 3b0837f174402662fc968f93616f6d7c9f7c5dae.
+Final 12 unit/integration, 34 browser, 8 overlapping security tests pass; reproducible seven
+outputs. First full suite's two stale-revision test assertions corrected with locked-state
+waits; failures retained, not hidden. Exact commands and evidence in S4 report. Independent
+Claude review of prior SHA preserved; corrected SHA re-review NOT RUN. Native NOT RUN.
+No push/PR/update/merge/security/production, original-parent or backup writes. No IMP-002.

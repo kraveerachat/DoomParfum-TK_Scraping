@@ -47,3 +47,14 @@ No GitHub/push/PR/security/merge/production/original-parent/backup operations in
 completion. Prior migration and immutable reports preserved. See [[P1a_S3_Self_Review]],
 [[2026-11-25_TKS-IMP-001_S3_Report]], [[2026-11-25_TKS-IMP-001_S3_Summary]], canonical
 task hash register and [[P1a_Install_and_Verify]]. Overall acceptance pending; no receipt.
+
+## 2026-11-25 / TKS-IMP-001 S4
+Codex used Caveman for concise chat, Context Mode for indexed long evidence, PowerShell/Git,
+Node24.22.3/npm11.19.1, existing lint/TypeScript/esbuild/Playwright scripts and read-only GitHub
+queries. Context Mode initial Bash/Get-Content mismatch retried successfully with powershell.
+Shell npm was absent from PATH; existing npm.cmd invoked explicitly. Existing owned fixture
+identified and stopped through its named-pipe command; synthetic tests ran with authorized
+loopback/process access. No browser Computer Use or new Claude review executed in S4.
+Previous actual Claude Code review results recovered exactly; provenance and model claims
+attributed to previous sessions. No external installs, global changes, paid-service setup,
+GitHub mutations or backup/original-parent operations. See S4 report for exact failures/results.

@@ -53,3 +53,13 @@ No GitHub/push/PR/security/merge/production/original-parent/backup operations in
 completion. Prior migration and immutable reports preserved. See [[P1a_S3_Self_Review]],
 [[2026-11-25_TKS-IMP-001_S3_Report]], [[2026-11-25_TKS-IMP-001_S3_Summary]], canonical
 task hash register and [[P1a_Install_and_Verify]]. Overall acceptance pending; no receipt.
+
+## 2026-11-25 / TKS-IMP-001 S4 bounded correction decisions
+Use explicit trusted page lock plus per-candidate revision, preserving reviewed snapshots
+for queued panel actions. Singleton target locks before Manual; actual click/Enter determines
+target. This implements the approved freeze behavior without changing extraction scope.
+Revalidation uses the previously validated scoped selector and exact identities. Resolve
+panel's containing window, bind popup by window ID; no last-focused fallback. Closed overlay
+and bounded relevant-mutation cancellation improve availability/integrity. These are author
+implementation choices within the Owner-authorized remediation, subject to independent
+re-review, not a new planning amendment or acceptance. No new permissions/dependencies.

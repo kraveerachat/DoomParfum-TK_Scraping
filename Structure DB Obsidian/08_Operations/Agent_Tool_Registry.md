@@ -54,3 +54,12 @@ No GitHub/push/PR/security/merge/production/original-parent/backup operations in
 completion. Prior migration and immutable reports preserved. See [[P1a_S3_Self_Review]],
 [[2026-11-25_TKS-IMP-001_S3_Report]], [[2026-11-25_TKS-IMP-001_S3_Summary]], canonical
 task hash register and [[P1a_Install_and_Verify]]. Overall acceptance pending; no receipt.
+
+## TKS-IMP-001 S4 verified use (2026-11-25)
+Existing Node24.22.3, npm11.19.1, TypeScript5.9.3, esbuild0.28.2, Playwright1.65.1 and pinned
+project dependencies used; no version/permission/dependency changes. Existing Chromium1255
+registry version159.0.8154.6/runtime directories inspected; this is the automated harness,
+not native Chrome/Brave acceptance. Context Mode healthy after explicit PowerShell fallback.
+GitHub connector read-only: PR1/2 merged, open-PR search returned none; no identity/security
+settings revalidation or mutation. Claude Code2.1.330/Opus5.5 provenance belongs to prior
+independent review, not a new S4 invocation. No candidate tool claimed installed.

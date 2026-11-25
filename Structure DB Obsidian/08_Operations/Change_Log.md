@@ -48,3 +48,13 @@ No GitHub/push/PR/security/merge/production/original-parent/backup operations in
 completion. Prior migration and immutable reports preserved. See [[P1a_S3_Self_Review]],
 [[2026-11-25_TKS-IMP-001_S3_Report]], [[2026-11-25_TKS-IMP-001_S3_Summary]], canonical
 task hash register and [[P1a_Install_and_Verify]]. Overall acceptance pending; no receipt.
+
+## 2026-11-25 / TKS-IMP-001 S4
+Source 3b0837f174402662fc968f93616f6d7c9f7c5dae remediates all nine independent-review
+findings within P1a. Candidate lock/revision, singleton navigation, scoped revalidation,
+window binding, real broker tests, closed overlay/relevant mutation, direct lease revoke,
+manual history and living status reconciled. Original review/addendum preserved verbatim
+and hashed. Final ci/lint/typecheck/build pass; unit/integration12, browser34, overlapping
+security8 pass; seven build hashes match across clean installation. Native/re-review/Owner
+acceptance pending; no receipt. LOCAL_ONLY, no publication, parent/backup/production mutation.
+See [[2026-11-25_TKS-IMP-001_S4_Report]] / [[2026-11-25_TKS-IMP-001_S4_Summary]].

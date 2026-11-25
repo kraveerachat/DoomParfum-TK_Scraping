@@ -7,7 +7,21 @@ updated: 2026-11-25
 ---
 # P1a local installation and Owner verification
 
-## S3 local-completion update
+## S4 current verification update
+Tested source 3b0837f174402662fc968f93616f6d7c9f7c5dae. Automated unit/integration 12/12,
+browser 34/34 and overlapping security subset 8/8 pass. Native worksheet remains NOT RUN.
+S4 fixture server is stopped after tests; run npm run fixtures:start before Owner checks.
+Use/reload apps/extension/dist from this checkpoint. On a singleton, click or Enter to
+lock the intended element first, then use Manual singleton and Confirm. Confirm/Manual
+require an explicit page lock; stale candidate actions are rejected for renewed review.
+After locking, move across unrelated groups/margins to the panel: the target must remain
+unchanged. Eligible links must not navigate until Cancel/Escape restores normal behavior.
+Add two-window targeting checks, unrelated versus selected-subtree mutation, overlay host
+hide/remove, and same-document navigation/revocation to the native worksheet. Test actual
+activeTab with the unmodified manifest, not the automated host-permission copy.
+[[P1a_S4_Finding_Dispositions]] identifies residual native cases and independent re-review.
+
+## S3 local-completion update (historical)
 Final tested source cd5ccc534172ddd3c4c0cc8d250049004e0e0956. Automated suite 24/24, unit/integration8/8,
 security subset4/4; native worksheet below remains pending. The final manual fixture
 server was restarted and HTTP200/loopback-only verified. It is running for Owner checks.
