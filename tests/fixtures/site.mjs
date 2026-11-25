@@ -10,9 +10,9 @@ export function fixture(name) {
             content = '<button id="mutate">Replace first card</button>' + content;
     }
     else if (name === 'table')
-        content = '<table><thead><tr><th>Name</th><th>Study</th></tr></thead><tbody>' + ['a', 'b', 'c', 'd'].map(x => `<tr data-record-id="row-${x}"><td>Fiction ${x}</td><td>Study</td></tr>`).join('') + '</tbody><tfoot><tr><td colspan="2">Footer is not a record</td></tr></tfoot></table>';
+        content = '<table><thead><tr><th>Name</th><th>Study</th></tr></thead><tbody>' + ['a', 'b', 'c', 'd'].map(x => `<tr tabindex="0" data-record-id="row-${x}"><td>Fiction ${x}</td><td>Study</td></tr>`).join('') + '</tbody><tfoot><tr><td colspan="2">Footer is not a record</td></tr></tfoot></table>';
     else if (name === 'single')
-        content = '<section id="single"><article data-record-id="only-record"><h2>One fictional record</h2><p>No repeating siblings</p></article></section>';
+        content = '<section id="single"><article tabindex="0" data-record-id="only-record"><h2>One fictional record</h2><p>No repeating siblings</p></article></section>';
     else if (name === 'navigation' || name === 'alternate')
         content = '<section><a id="next" href="/fixtures/catalogue">Open catalogue</a><button id="reload">Reload document</button><p>Navigation clears selection authorization.</p></section>';
     else

@@ -18,12 +18,14 @@ function install() {
     let hover: Element | null = null;
     let host: HTMLDivElement | null = null;
     let shadow: ShadowRoot | null = null;
+    let hostStyle = '';
     let abort: AbortController | null = null;
     let observer: MutationObserver | null = null;
     let frame = 0;
     let heartbeat = 0;
     let pointerFrame = 0;
     let keyboardFocusPending = false;
+    let expectedFocus: Element | null = null;
     let keyboardTimer: ReturnType<typeof setTimeout> | undefined;
     let watchdog: ReturnType<typeof setInterval> | undefined;
     let focus: HTMLElement | null = null;
@@ -52,6 +54,7 @@ function install() {
         pointerFrame = 0;
         lastPointer = null;
         keyboardFocusPending = false;
+        expectedFocus = null;
         clearTimeout(keyboardTimer);
         if (watchdog)
             clearInterval(watchdog);
@@ -59,6 +62,7 @@ function install() {
         host?.remove();
         host = null;
         shadow = null;
+        hostStyle = '';
         focus?.focus({ preventScroll: true });
         focus = null;
     }
@@ -112,6 +116,19 @@ function install() {
     function schedule() { if (!frame)
         frame = requestAnimationFrame(draw); }
     function choose(target: Element) {
+        if (eligible(target) && (target === hover || selected?.items.some(item => item === target || item.contains(target)))) {
+            if (selected && !intact(selected)) {
+                end('error', 'Selection no longer matches. Reselect.');
+                return;
+            }
+            // Preserve the reviewed parent/child scope and filters while moving
+            // inside it. A changed Manual target still needs a new action revision.
+            if (target !== hover)
+                view = { ...view, candidateRevision: view.candidateRevision + 1 };
+            hover = target;
+            schedule();
+            return;
+        }
         // Leaving a candidate must clear its scope, including over ineligible controls.
         // Otherwise old outlines remain visible and the next normal page click is stolen.
         hover = eligible(target) ? target : null;
@@ -127,10 +144,19 @@ function install() {
     }
     function lock(target: Element) {
         // Capture from the trusted click/Enter itself, never a pending hover frame.
-        choose(target);
+        if (selected?.items.some(item => item === target || item.contains(target))) {
+            if (!intact(selected)) {
+                end('error', 'Selection no longer matches. Reselect.');
+                return;
+            }
+            hover = target;
+        }
+        else {
+            choose(target);
+        }
         if (!hover || !manual(hover))
             return;
-        view = { ...view, state: 'locked', manualAvailable: true, message: selected ? 'Group locked. Review scope and Confirm Selection.' : 'Item locked. Choose Manual singleton in the panel.' };
+        view = { ...view, candidateRevision: view.candidateRevision + 1, state: 'locked', manualAvailable: true, message: selected ? 'Group locked. Review scope and Confirm Selection.' : 'Item locked. Choose Manual singleton in the panel.' };
         refresh();
         schedule();
     }
@@ -143,12 +169,47 @@ function install() {
         const next = alternatives[0];
         if (!next)
             return;
+        if (!intact(next.candidate)) {
+            end('error', 'Alternative scope changed. Reselect.');
+            return;
+        }
         save();
         selected = next.candidate;
         excluded.clear();
         view = { ...view, candidateRevision: view.candidateRevision + 1, candidateIndex: next.index, confirmed: false };
         refresh();
         schedule();
+    }
+    function overlayIntact() {
+        if (!host || host.parentNode !== document.documentElement || !host.isConnected)
+            return false;
+        const style = getComputedStyle(host), rootStyle = getComputedStyle(document.documentElement);
+        const rect = host.getBoundingClientRect();
+        // Fixed insets follow the layout viewport, which may reserve a scrollbar
+        // gutter inside innerWidth. Validate our exact style and visible origin,
+        // rather than mistaking that legitimate gutter for overlay truncation.
+        return host.style.cssText === hostStyle && style.position === 'fixed' && style.pointerEvents === 'none' &&
+            style.display !== 'none' && style.visibility === 'visible' && style.opacity !== '0' &&
+            rootStyle.display !== 'none' && rootStyle.visibility === 'visible' && rootStyle.opacity !== '0' &&
+            rect.width > 0 && rect.height > 0 && Math.abs(rect.left) <= 1 && Math.abs(rect.top) <= 1;
+    }
+    function clickTarget(event: MouseEvent): Element | null {
+        const path = event.composedPath().filter((node): node is Element => node instanceof Element);
+        const leaf = path[0];
+        // Genuine form controls keep their normal action, including descendants.
+        if (!leaf || leaf.closest('button,input,textarea,select,form'))
+            return null;
+        const link = path.find(node => node.matches('a[href]') && eligible(node));
+        return link || (manual(leaf) ? leaf : null);
+    }
+    function nextFocus(backwards: boolean): Element | null {
+        const nodes = document.querySelectorAll<HTMLElement>('a[href],button,input,select,textarea,[tabindex],[contenteditable="true"]');
+        if (nodes.length > LIMITS.siblings)
+            return null;
+        const order = Array.from(nodes).filter(node => node.tabIndex >= 0 && !node.matches(':disabled') && !node.closest('[inert],[hidden]') && node.getClientRects().length && getComputedStyle(node).visibility === 'visible');
+        order.sort((a, b) => (a.tabIndex > 0 ? a.tabIndex : Infinity) - (b.tabIndex > 0 ? b.tabIndex : Infinity));
+        const current = order.indexOf(document.activeElement as HTMLElement);
+        return order[current < 0 ? (backwards ? order.length - 1 : 0) : current + (backwards ? -1 : 1)] || null;
     }
     function begin() {
         cleanup();
@@ -162,6 +223,7 @@ function install() {
         host = document.createElement('div');
         host.setAttribute('data-tks-overlay', '');
         host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important;contain:layout style!important;';
+        hostStyle = host.style.cssText;
         shadow = host.attachShadow({ mode: 'closed' });
         const style = document.createElement('style');
         style.textContent = ':host{pointer-events:none}div{position:fixed;box-sizing:border-box;pointer-events:none}.group{border:2px solid #197c62;background:#197c6208}.item{border:1px dashed #197c62}.hover{outline:2px solid #bf6300;outline-offset:2px}output{position:fixed;bottom:16px;left:16px;background:#143e33;color:white;padding:10px 14px;border-radius:8px;font:13px system-ui;box-shadow:0 2px 8px #0003}';
@@ -181,26 +243,35 @@ function install() {
         document.addEventListener('focusin', event => {
             // Script focus() may be trusted; only a real Tab default action may
             // steer keyboard preview. A real Enter/click can still lock its target.
-            if (event.isTrusted && keyboardFocusPending && view.state === 'selecting' && event.target instanceof Element) {
+            if (event.isTrusted && keyboardFocusPending && view.state === 'selecting' && event.target instanceof Element && event.target === expectedFocus) {
                 keyboardFocusPending = false;
                 choose(event.target);
             }
         }, { signal });
-        document.addEventListener('click', event => {
+        const selectClick = (event: MouseEvent) => {
             if (!event.isTrusted || (view.state !== 'selecting' && view.state !== 'locked'))
                 return;
-            const target = event.composedPath()[0];
-            if (!(target instanceof Element) || !manual(target))
+            const target = clickTarget(event);
+            if (!target || event.button > 1)
                 return;
             event.preventDefault();
             event.stopImmediatePropagation();
             if (view.state === 'selecting')
                 lock(target);
+        };
+        document.addEventListener('click', selectClick, { capture: true, signal });
+        document.addEventListener('auxclick', selectClick, { capture: true, signal });
+        document.addEventListener('pointerdown', event => {
+            if (event.isTrusted && event.button <= 1 && clickTarget(event)) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
         }, { capture: true, signal });
         document.addEventListener('keydown', event => {
             if (!event.isTrusted)
                 return;
             if (event.key === 'Tab') {
+                expectedFocus = nextFocus(event.shiftKey);
                 keyboardFocusPending = true;
                 clearTimeout(keyboardTimer);
                 keyboardTimer = setTimeout(() => { keyboardFocusPending = false; }, 0);
@@ -217,18 +288,18 @@ function install() {
                 event.preventDefault();
                 cycle(-1);
             }
-            else if (event.key === 'Enter' && event.target instanceof Element && manual(event.target)) {
+            else if (event.key === 'Enter' && !(event.target instanceof Element && event.target.closest('button,input,textarea,select,form'))) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
-                if (view.state === 'selecting')
-                    lock(event.target);
+                if (view.state === 'selecting' && hover)
+                    lock(hover);
             }
         }, { capture: true, signal });
         window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
         window.addEventListener('resize', schedule, { passive: true, signal });
         window.addEventListener('pagehide', () => end('error', 'Document changed. Activate toolbar again.'), { signal });
         observer = new MutationObserver(records => {
-            if (!host?.isConnected || records.some(record => record.target === host)) {
+            if (!host?.isConnected || records.some(record => record.target === host) || host.parentNode !== document.documentElement) {
                 end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
                 return;
             }
@@ -246,7 +317,9 @@ function install() {
         observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
         heartbeat = Date.now();
         watchdog = setInterval(() => {
-            if (!authorize(location.href).allowed || Date.now() - heartbeat > 4500)
+            if (!overlayIntact())
+                end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
+            else if (!authorize(location.href).allowed || Date.now() - heartbeat > 4500)
                 end('error', 'Authorization or panel connection ended. Start again.');
         }, 1000);
     }
@@ -260,6 +333,11 @@ function install() {
             return false;
         const request = parsed.data;
         const reply = (ok = true, error?: ReplyMessage['error']) => respond({ requestId: request.requestId, ok, view, error });
+        if ((view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
+            end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
+            reply(false, { code: 'INVALID_SELECTION', message: 'Overlay integrity ended. Reselect.', retryable: false });
+            return false;
+        }
         if (!authorize(location.href).allowed) {
             end('error', 'Source authorization ended.');
             reply(false, { code: 'DENIED', message: 'Source denied.', retryable: false });
@@ -279,11 +357,11 @@ function install() {
             return false;
         }
         heartbeat = Date.now();
-        act(request);
-        reply();
+        const error = act(request);
+        reply(!error, error);
         return false;
     });
-    function act(request: RequestMessage) {
+    function act(request: RequestMessage): ReplyMessage['error'] | undefined {
         switch (request.action) {
             case 'STATUS': return;
             case 'START':
@@ -317,7 +395,7 @@ function install() {
             case 'CONFIRM':
                 if (view.state !== 'locked' || !selected || !intact(selected) || view.count < 1) {
                     end('error', 'Selection no longer matches. Reselect.');
-                    return;
+                    return { code: 'INVALID_SELECTION', message: 'A valid locked selection is required.', retryable: false };
                 }
                 view = { ...view, state: 'locked', confirmed: true, message: 'Selection confirmed for this document. Extraction is not implemented in P1a.' };
                 schedule();

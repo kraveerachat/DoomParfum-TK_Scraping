@@ -15,7 +15,7 @@ async function broker() {
     const store = {};
     const forwarded = [];
     const tab = { id: 1, active: true, windowId: 10, url: 'http://127.0.0.1:4173/fixtures/catalogue' };
-    let gets = 0, injections = 0, mismatch = false;
+    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false;
     const event = name => ({ addListener(fn) { listeners[name] = fn; } });
     const previous = globalThis.chrome;
     globalThis.chrome = {
@@ -33,7 +33,7 @@ async function broker() {
             async sendMessage(tabId, command, options) {
                 forwarded.push({ tabId, command, options });
                 return { requestId: mismatch ? 'wrong-request' : command.requestId, ok: true,
-                    view: { ...emptyView(tabId), documentId: 'doc-a', generation: 2, state: 'locked' } };
+                    view: { ...emptyView(tabId), documentId: mismatchDocument ? 'wrong-doc' : 'doc-a', generation: 2, state: 'locked' } };
             }
         },
         scripting: { async executeScript() { injections++; return [{ documentId: 'doc-a' }]; } }
@@ -48,7 +48,7 @@ async function broker() {
         if (!keep && !replied) resolve(undefined);
     });
     return { store, forwarded, tab, grant, request, send,
-        counts: () => ({ gets, injections }), mismatch: () => { mismatch = true; },
+        counts: () => ({ gets, injections }), mismatch: () => { mismatch = true; }, wrongDocument: () => { mismatchDocument = true; },
         restore: () => { globalThis.chrome = previous; } };
 }
 test('EXT-09 real broker rejects wrong document and stale generation before forwarding', async () => {
@@ -56,7 +56,9 @@ test('EXT-09 real broker rejects wrong document and stale generation before forw
     try {
         b.grant();
         for (const patch of [{ documentId: 'wrong-doc' }, { generation: 1 }]) {
-            assert.equal((await b.send(b.request(patch))).error.code, 'STALE_DOCUMENT');
+            const reply = await b.send(b.request(patch));
+            assert.equal(reply.ok, false);
+            assert.equal(reply.error?.code, 'STALE_DOCUMENT');
             assert.equal(b.forwarded.length, 0);
         }
         assert.equal((await b.send(b.request())).ok, true); // positive control reaches tabs.sendMessage
@@ -79,8 +81,24 @@ test('EXT-09 real broker rejects mismatched reply request ID after actual forwar
     const b = await broker();
     try {
         b.grant(); b.mismatch();
-        assert.equal((await b.send(b.request())).error.code, 'STALE_DOCUMENT');
+        const reply = await b.send(b.request());
+        assert.equal(reply.ok, false);
+        assert.equal(reply.error?.code, 'STALE_DOCUMENT');
         assert.equal(b.forwarded.length, 1);
+    } finally { b.restore(); }
+});
+test('S5 N02.5 EXT-09 actual broker rejects reply documentId without publishing stale view', async () => {
+    const b = await broker();
+    try {
+        b.grant();
+        assert.equal((await b.send(b.request())).ok, true); // valid-reply positive control
+        b.wrongDocument();
+        const reply = await b.send(b.request());
+        assert.equal(reply.ok, false);
+        assert.equal(reply.error.code, 'STALE_DOCUMENT');
+        assert.equal(reply.view, undefined);
+        assert.equal(b.forwarded.length, 2);
+        assert.deepEqual(b.store['lease:1'], { tabId: 1, url: b.tab.url, documentId: 'doc-a', generation: 2 });
     } finally { b.restore(); }
 });
 test('SEC-01 actual broker listener rejects content-script sender before tab access', async () => {

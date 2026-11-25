@@ -90,6 +90,8 @@ test('S4 M01/L06 trusted singleton lock survives pointer travel and Manual clear
     await w.action('parent'); await expect(w.panel.locator('#count')).toHaveText('20');
     await w.panel.locator('#record').evaluate(el => { el.value = 'p01'; }); await w.action('exclude');
     await expect(w.panel.locator('#count')).toHaveText('19');
+    await w.panel.locator('#record').evaluate(el => { el.value = 'p02'; }); await w.action('exclude');
+    await expect(w.panel.locator('#count')).toHaveText('18');
     await w.panel.locator('#manual').click(); await expect(w.panel.locator('#confidence')).toHaveText('manual');
     await w.action('undo');
     let state = (await live(w)).view;
@@ -106,6 +108,184 @@ test('S4 M01/L06 trusted singleton lock survives pointer travel and Manual clear
     state = (await live(w)).view;
     expect(state.recordIds).toEqual(['only-record']);
     await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+async function nestedChild(w) {
+    await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    await w.source.locator('li').first().hover(); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+}
+for (const method of ['click', 'Enter']) test(`S5 N01 reviewed child scope survives ${method} and same-target pointer movement`, async ({ workbench: w }) => {
+    await nestedChild(w);
+    const before = (await live(w)).view;
+    const rect = await w.source.locator('li').first().boundingBox();
+    await w.source.mouse.move(rect.x + 12, rect.y + 12);
+    await w.source.waitForTimeout(80);
+    expect((await live(w)).view.candidateRevision).toBe(before.candidateRevision);
+    expect((await live(w)).view.recordIds).toEqual(['note-a', 'note-b', 'note-c']);
+    if (method === 'click') await w.source.locator('li').first().click(); else await w.source.keyboard.press('Enter');
+    await expect(w.panel.locator('#state')).toHaveText('locked');
+    expect((await live(w)).view.recordIds).toEqual(['note-a', 'note-b', 'note-c']);
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S5 N01 deliberate parent remains twenty and invalidated child fails closed', async ({ workbench: w }) => {
+    await nestedChild(w); await w.action('parent'); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.source.locator('li').first().click(); await expect(w.panel.locator('#state')).toHaveText('locked');
+    expect((await live(w)).view.count).toBe(20);
+    await w.action('reselect'); await expect(w.panel.locator('#state')).toHaveText('selecting');
+    await w.source.locator('li').first().hover(); await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.action('child'); await expect(w.panel.locator('#count')).toHaveText('3');
+    await w.source.locator('li').nth(2).evaluate(el => el.remove());
+    await w.source.locator('li').first().click();
+    const reply = await live(w, 'CONFIRM');
+    expect(reply.ok).toBe(false); expect(reply.view.confirmed).toBe(false); expect(reply.view.state).toBe('error');
+});
+for (const focus of ['body', 'nav']) test(`S5 N01b Enter freezes displayed catalogue with unrelated ${focus} focus`, async ({ workbench: w }) => {
+    await select(w);
+    if (focus === 'nav') await w.source.locator('nav a').first().focus();
+    expect(await w.source.evaluate(() => document.activeElement.tagName)).toBe(focus === 'nav' ? 'A' : 'BODY');
+    expect((await live(w)).view.count).toBe(20);
+    await w.source.keyboard.press('Enter');
+    await expect(w.panel.locator('#state')).toHaveText('locked');
+    expect((await live(w)).view.recordIds).toHaveLength(20);
+});
+for (const mode of ['icon', 'Control', 'middle']) test(`S5 M02-R eligible nested link ${mode} cannot navigate or open a tab`, async ({ workbench: w }) => {
+    await w.source.goto('http://127.0.0.1:4173/fixtures/navigation'); await w.grant();
+    await w.source.locator('#next').evaluate(el => { const icon = document.createElement('span'); icon.id = 'link-icon'; icon.setAttribute('aria-hidden', 'true'); icon.textContent = ' [icon] '; el.append(icon); });
+    await w.action('start'); await expect(w.panel.locator('#state')).toHaveText('selecting');
+    const pages = w.context.pages().length;
+    await w.source.locator('#link-icon').click(mode === 'Control' ? { modifiers: ['Control'] } : mode === 'middle' ? { button: 'middle' } : {});
+    await w.source.waitForTimeout(200);
+    await expect(w.source).toHaveURL(/navigation$/); expect(w.context.pages()).toHaveLength(pages);
+    await w.action('cancel'); await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+    await w.source.locator('#link-icon').click(); await expect(w.source).toHaveURL(/catalogue$/);
+});
+test('S5 L04-R relocated overlay cannot survive or confirm inside a hidden container', async ({ workbench: w }) => {
+    await w.source.evaluate(() => { const hidden = document.createElement('div'); hidden.id = 'hidden-overlay-target'; hidden.style.display = 'none'; document.body.append(hidden); });
+    await select(w); await w.source.locator('#catalogue h2 a').first().click(); await expect(w.panel.locator('#state')).toHaveText('locked');
+    await w.source.evaluate(() => document.querySelector('#hidden-overlay-target').append(document.querySelector('[data-tks-overlay]')));
+    const reply = await live(w, 'CONFIRM');
+    expect(reply.ok).toBe(false); expect(reply.view.confirmed).toBe(false);
+    await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+});
+test('S5 N02.2 CONFIRM without lock is explicitly rejected by content boundary', async ({ workbench: w }) => {
+    await select(w);
+    const reply = await live(w, 'CONFIRM');
+    expect(reply.ok).toBe(false); expect(reply.error.code).toBe('INVALID_SELECTION');
+    expect(reply.view.confirmed).toBe(false);
+});
+test('S5 N02.3 queued panel action retains reviewed snapshot across delayed STATUS', async ({ workbench: w }) => {
+    await nestedChild(w); await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');
+    await expect(w.panel.locator('#count')).toHaveText('3');
+    const reviewed = (await live(w)).view;
+    await w.panel.evaluate(() => {
+        const original = chrome.runtime.sendMessage.bind(chrome.runtime);
+        globalThis.delayedStatus = { held: false, released: false, confirm: null };
+        chrome.runtime.sendMessage = async request => {
+            if (request.action === 'STATUS' && !globalThis.delayedStatus.held) {
+                globalThis.delayedStatus.held = true;
+                await new Promise(resolve => { globalThis.releaseStatus = () => { globalThis.delayedStatus.released = true; resolve(); }; });
+            }
+            const reply = await original(request);
+            if (request.action === 'CONFIRM') globalThis.delayedStatus.confirm = { request, reply };
+            return reply;
+        };
+    });
+    await expect.poll(() => w.panel.evaluate(() => globalThis.delayedStatus.held)).toBe(true);
+    await w.panel.locator('#confirm').click(); // queues while STATUS holds the broker round-trip
+    await w.source.bringToFront(); await w.source.keyboard.press('Alt+ArrowUp');
+    expect((await live(w)).view.count).toBe(20);
+    await w.panel.evaluate(() => globalThis.releaseStatus());
+    await expect.poll(() => w.panel.evaluate(() => globalThis.delayedStatus.confirm?.reply.ok)).toBe(false);
+    const result = await w.panel.evaluate(() => globalThis.delayedStatus.confirm);
+    expect(result.request.candidateRevision).toBe(reviewed.candidateRevision);
+    expect(result.reply.error.code).toBe('STALE_DOCUMENT'); expect(result.reply.view.confirmed).toBe(false);
+});
+test('S5 focus steering during real Tab cannot replace the reviewed preview', async ({ workbench: w }) => {
+    await select(w);
+    await w.source.locator('#catalogue h2 a').first().focus();
+    await w.source.evaluate(() => document.addEventListener('keydown', event => {
+        if (event.key === 'Tab') document.querySelector('nav a').focus();
+    }, { once: true }));
+    await w.source.keyboard.press('Tab');
+    expect((await live(w)).view.count).toBe(20);
+    await w.source.keyboard.press('Enter');
+    expect((await live(w)).view.count).toBe(20); expect((await live(w)).view.state).toBe('locked');
+});
+test('S5 M01 focus gate rejects script focus after the genuine Tab window expires', async ({ workbench: w }) => {
+    await select(w);
+    await w.source.locator('#catalogue h2 a').first().focus(); await w.source.keyboard.press('Tab');
+    await w.source.locator('aside article').first().hover(); await expect(w.panel.locator('#count')).toHaveText('3');
+    const before = (await live(w)).view;
+    await w.source.locator('nav a').first().focus(); // move away so the next focus emits an actual event
+    await w.source.locator('#catalogue h2 a').nth(1).focus();
+    await w.source.waitForTimeout(60);
+    expect((await live(w)).view.candidateRevision).toBe(before.candidateRevision);
+    expect((await live(w)).view.count).toBe(3);
+});
+for (const name of ['table', 'single']) test(`S5 EXT-12 keyboard-only ${name} fixture record is reachable`, async ({ workbench: w }) => {
+    await w.source.goto(`http://127.0.0.1:4173/fixtures/${name}`); await w.grant(); await w.action('start');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    const selector = name === 'table' ? 'tbody tr' : '#single article';
+    let reached = false;
+    for (let step = 0; step < 20; step++) {
+        await w.source.keyboard.press('Tab');
+        reached = await w.source.evaluate(selector => document.activeElement.matches(selector), selector);
+        if (reached) break;
+    }
+    expect(reached).toBe(true);
+    await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');
+    if (name === 'single') await w.panel.locator('#manual').click();
+    await expect(w.panel.locator('#count')).toHaveText(name === 'table' ? '4' : '1');
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+});
+test('S5 L04 overlay host attribute tampering cleans in the mutation microtask', async ({ workbench: w }) => {
+    await select(w);
+    const removed = await w.source.evaluate(async () => {
+        document.querySelector('[data-tks-overlay]').style.display = 'none';
+        await Promise.resolve(); // observer delivery; no heartbeat/STATUS fallback can mask this check
+        return !document.querySelector('[data-tks-overlay]');
+    });
+    expect(removed).toBe(true);
+});
+test('S5 alternative scope is revalidated before exposing a stale count', async ({ workbench: w }) => {
+    await nestedChild(w);
+    await w.source.locator('#catalogue article').last().evaluate(el => el.remove());
+    expect((await live(w)).view.count).toBe(3); // inner UL remains intact
+    await w.action('parent');
+    await expect(w.panel.locator('#state')).toHaveText('error');
+    expect((await live(w)).view.count).toBe(0);
+});
+test('S5 eligible link pointerdown handlers cannot navigate before picker capture', async ({ workbench: w }) => {
+    await w.source.locator('#catalogue h2 a').first().evaluate(el => el.addEventListener('pointerdown', () => { document.body.dataset.pointerHandlerRan = 'yes'; }));
+    await select(w); await w.source.locator('#catalogue h2 a').first().click();
+    await expect(w.panel.locator('#state')).toHaveText('locked');
+    expect(await w.source.locator('body').getAttribute('data-pointer-handler-ran')).toBeNull();
+    await expect(w.source).toHaveURL(/catalogue$/);
+});
+test('S5 CSSOM root hiding prevents confirmation even without an attribute mutation', async ({ workbench: w }) => {
+    await select(w); await w.source.locator('#catalogue h2 a').first().click(); await expect(w.panel.locator('#state')).toHaveText('locked');
+    await w.source.evaluate(() => document.styleSheets[0].insertRule('html { opacity: 0 !important; }'));
+    const reply = await live(w, 'CONFIRM');
+    expect(reply.ok).toBe(false); expect(reply.view.confirmed).toBe(false);
+    await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+});
+test('S5 L04 valid overlay with reserved scrollbar gutter remains selectable and confirmable', async ({ workbench: w }) => {
+    await w.source.evaluate(() => { document.documentElement.style.scrollbarGutter = 'stable'; });
+    await select(w);
+    await w.source.locator('#catalogue h2 a').first().click(); await expect(w.panel.locator('#state')).toHaveText('locked');
+    const geometry = await w.source.locator('[data-tks-overlay]').evaluate(el => ({ width: el.getBoundingClientRect().width, gutter: innerWidth - el.getBoundingClientRect().right }));
+    expect(geometry.width).toBeGreaterThan(0); expect(geometry.gutter).toBeGreaterThanOrEqual(0);
+    await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+    expect((await live(w)).view.count).toBe(20);
+});
+test('S5 popup mapping delay fails closed and recovers only its explicit source target', async ({ workbench: w }) => {
+    await w.worker.evaluate(async windowId => chrome.storage.session.remove(`fallback:${windowId}`), w.popup.id);
+    await w.panel.reload(); await expect(w.panel.locator('#message')).toContainText('Connection unavailable');
+    await expect(w.panel.locator('#start')).toBeDisabled(); await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+    await w.worker.evaluate(async ({ windowId, tabId }) => chrome.storage.session.set({ [`fallback:${windowId}`]: tabId }), { windowId: w.popup.id, tabId: w.tabId });
+    await expect(w.panel.locator('#message')).toContainText('Fixture authorized');
+    await select(w); expect((await live(w)).view.tabId).toBe(w.tabId);
 });
 test('S4 M01 synthetic pointer and programmatic focus cannot steer the preview', async ({ workbench: w }) => {
     await select(w);

@@ -51,6 +51,18 @@ test('ALG-05 locked match-set revalidation rejects replacement', async ({ page }
     await inspect(page, 'mutation', 'article');
     expect(await page.evaluate(() => { const group = globalThis.Picker.detect(document.querySelector('#catalogue h2'))[0]; document.querySelector('#mutate').click(); return globalThis.Picker.intact(group); })).toBe(false);
 });
+test('S5 N02.4 ALG-05 revalidation rejects an added eligible member outside the stored identities', async ({ page }) => {
+    await inspect(page, 'catalogue', 'article');
+    const result = await page.evaluate(() => {
+        const group = globalThis.Picker.detect(document.querySelector('#catalogue h2'))[0];
+        const before = group.items.map(el => el.dataset.recordId);
+        const added = group.items[0].cloneNode(true); added.dataset.recordId = 'added-record'; group.root.append(added);
+        return { before, stored: group.items.length, resolved: group.root.querySelectorAll(group.selector).length, intact: globalThis.Picker.intact(group) };
+    });
+    expect(result.before).toEqual(gold.catalogue);
+    expect(result.stored).toBe(20); expect(result.resolved).toBe(21);
+    expect(result.intact).toBe(false);
+});
 test('S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership', async ({ page }) => {
     await inspect(page, 'catalogue', 'article');
     const result = await page.evaluate(() => {
