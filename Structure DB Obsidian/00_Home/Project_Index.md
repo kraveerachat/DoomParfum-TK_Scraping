@@ -1,5 +1,10 @@
 # Project index — Tk-Web-Scraper
-## Start here (master plan merged; P1a acceptance pending)
+## Start here (master plan merged; source review PASS; native acceptance pending)
+- [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] — current local-only Owner preparation
+- [[P1a_S7_Review4_Provenance]] — exact fourth reviewer original, source PASS and limitations
+- [[P1a_S7_Owner_Native_Verification]] — Chrome/Brave20 categories each, all PENDING
+
+### Historical execution records
 - [[2026-11-25_TKS-IMP-001_S6_Report]] / [[2026-11-25_TKS-IMP-001_S6_Summary]] — current source 1496b73, D01 locally verified; bounded independent/native gates pending
 - [[P1a_S6_Review3_Provenance]] / [[P1a_S6_Finding_Dispositions]] — exact third review, D01 correction and nonblocking D02 deferral
 - [[2026-11-25_TKS-IMP-001_S6_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S6_Mutation_Evidence]] —66 browser; original20 plus D01 detected

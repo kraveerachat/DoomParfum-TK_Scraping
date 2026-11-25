@@ -1,6 +1,28 @@
 # Verification and acceptance matrix
 
-## P1a S6 execution evidence (2026-11-25)
+## P1a S7 acceptance boundary (2026-11-26)
+S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
+starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
+no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
+in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
+nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
+existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
+unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
+Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
+[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
+lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
+not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
+NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
+PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
+NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
+No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
+Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
+returned in Git/final handoff, avoiding self-reference.
+
+EXT-01/02, real production activeTab/revocation, native lifecycle and full EXT-12 are NOT RUN. No planned case is promoted by server HTTP availability or historical harness passes. S7 worksheet maps N01–N20 separately for both browsers.
+
+
+## Historical P1a S6 execution evidence (2026-11-25)
 R02.03 / EXT-06 / ALG-04 /001.08/N01: three real stepped RED traces and ten S6 cases cover all fourteen requested behaviors; see [[P1a_S6_Finding_Dispositions]]. Source 1496b73cf063806c4d728bac1fa696f9feb46c53; clean ci/lint/typecheck/build,13 unit/66 browser/9 overlapping security PASS,7 reproducible outputs. Original20 plus exact pre-fix D01 mutations21/21 detected; before/after66+13 PASS and actual source fingerprint unchanged. [[2026-11-25_TKS-IMP-001_S6_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S6_Mutation_Evidence]]. EXT-01/02/production activeTab and full native EXT-12 NOT RUN; D02 bound deferred nonblocking. Independent D01 re-check/Owner gates pending. Planning expectations remain unchanged.
 
 ## Historical P1a S5 execution evidence (2026-11-25)

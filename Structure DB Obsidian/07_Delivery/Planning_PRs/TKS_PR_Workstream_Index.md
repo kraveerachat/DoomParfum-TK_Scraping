@@ -1,4 +1,29 @@
-# TKS PR workstream index — current verified state
+# TKS PR workstream index — S7 verified current state
+S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
+starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
+no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
+in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
+nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
+existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
+unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
+Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
+[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
+lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
+not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
+NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
+PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
+NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
+No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
+Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
+returned in Git/final handoff, avoiding self-reference.
+
+Main read-only ls-remote: `ca385cb07d64df2e71303df7a003990d4d7bee0f`. PR1/PR2 are MERGED at approved SHAs;
+GitHub open PR query returned[] and no remote feat/tks-imp-001 ref. Local source review
+PASS does not create or mark an implementation PR ready. Owner native verification now;
+separate publishing authorization later. No branch-protection/ruleset mutation.
+
+## Historical workstream snapshots
+# Historical index
 S5 closeout 2026-11-25: local source c62f5edb7abea1bf6123da647a34ef3db9833595 on
 feat/tks-imp-001, final documentation checkpoint follows in Git/final handoff. S4 source
 3b0837f174402662fc968f93616f6d7c9f7c5dae/checkpoint07f87337db4c216d7afc1d804b595db732fb8c81 preserved. GitHub read-only confirms PR1/2 merged;

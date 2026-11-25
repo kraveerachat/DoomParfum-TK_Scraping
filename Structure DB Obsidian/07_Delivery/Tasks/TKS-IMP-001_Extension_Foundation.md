@@ -3,12 +3,32 @@ id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
 status: acceptance-pending
-updated: 2026-11-25
+updated: 2026-11-26
 planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S6 bounded D01 correction locally verified
+## Current Task — S7 Owner native verification ready; acceptance pending
+S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
+starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
+no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
+in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
+nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
+existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
+unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
+Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
+[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
+lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
+not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
+NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
+PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
+NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
+No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
+Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
+returned in Git/final handoff, avoiding self-reference.
+
+
+## Historical S6 checkpoint — S6 bounded D01 correction locally verified
 Class A / LOCAL_ONLY; existing feat/tks-imp-001, clean at intake6394a388792bce266024ed3b7bba5682c9847989, prior source c62f5edb7abea1bf6123da647a34ef3db9833595. Corrected source 1496b73cf063806c4d728bac1fa696f9feb46c53. D01 author LOCAL VERIFIED: three pre-fix stepped failures; ten new cases, final66 browser/13 unit/overlapping security9 PASS, clean ci/lint/typecheck/build,7 reproducible outputs. Original20 plus exact S5 D01 scratch mutation21/21 detected; normal before/after66+13 PASS, actual source unchanged. Exact third review preserved/hashed in [[P1a_S6_Review3_Provenance]]. D02 deferred nonblocking. Independent D01 re-check and native/Owner gates pending. Final documentation checkpoint is the subsequent commit containing these immutable S6 records and hash register; its exact SHA is returned in Git/final handoff because a document cannot contain its own commit SHA. No push/PR/update/merge/security/production/original-parent/backup operations. No receipt or IMP-002.
 
 ## S5 checkpoint (historical)
@@ -85,8 +105,8 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.05 | DONE (author automated) | Actual broker/sender negatives including reply doc ID, window/URL/restart cases and original mutations |
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
-| 001.08 | DONE (author automated) | D01 stepped discovery/explicit scope/history/exclusions/stale revisions PASS; independent D01 re-check pending |
-| 001.09 | PARTIAL | S6 unit13/browser66/overlapping security9, original20 + D01 mutations21/21 PASS; independent D01/native/Owner gates pending |
+| 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
+| 001.09 | PARTIAL | Fourth independent source review PASS; native Chrome/Brave and Owner acceptance PENDING; S7 worksheet prepared |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -105,9 +125,28 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 | S4 | Independent-review remediation M01–M02/L01–L07 and evidence preservation | Historical author LOCAL VERIFIED; subsequent independent review2 did not pass | Source3b0837f174402662fc968f93616f6d7c9f7c5dae; docs07f87337db4c216d7afc1d804b595db732fb8c81 | Immutable S4 records; review2 provenance |
 | S5 | Second-review N01/N01b/M02-R/L04-R/N02/L07-R remediation and isolated exact mutations | Author LOCAL VERIFIED; independent delta/native pending | Sourcec62f5edb7abea1bf6123da647a34ef3db9833595; final docs commit in Git/final handoff | S5 report/summary/automated/mutation evidence below |
 | S6 | Bounded third-review D01 correction; D02 deferred nonblocking | Author LOCAL VERIFIED; independent D01/native pending | Source1496b73cf063806c4d728bac1fa696f9feb46c53; final docs commit in Git/final handoff | S6 full/summary/automated/mutation records below |
+| S7 | Owner native verification/acceptance preparation; exact fourth review preservation | SOURCE REVIEW PASS; native/Owner PENDING | Source1496b73; starting docs29c6884; final local docs commit returned in Git/handoff | [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] |
 
 ## Test ledger
-Current S6: clean offline ci/lint/typecheck/build exit0; unit13/browser66/security9 overlapping PASS; no fail/skip/flaky;7 matching build outputs. Original20/20 plus D01 1/1 scratch mutations detected,0 survivors/invalid; normal before/after66+13 PASS. Three actual pre-fix D01 failures and initial focused14 pass/3 stale-test failures retained; corrected focused18 PASS. Fresh audit NOT RUN; S5 audit0 historical. Native/independent D01 re-check NOT RUN. See [[P1a_S6_Finding_Dispositions]].
+Current S7: S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
+starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
+no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
+in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
+nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
+existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
+unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
+Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
+[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
+lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
+not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
+NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
+PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
+NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
+No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
+Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
+returned in Git/final handoff, avoiding self-reference.
+
+Historical S6: clean offline ci/lint/typecheck/build exit0; unit13/browser66/security9 overlapping PASS; no fail/skip/flaky;7 matching build outputs. Original20/20 plus D01 1/1 scratch mutations detected,0 survivors/invalid; normal before/after66+13 PASS. Three actual pre-fix D01 failures and initial focused14 pass/3 stale-test failures retained; corrected focused18 PASS. Fresh audit NOT RUN; S5 audit0 historical. Native/independent D01 re-check NOT RUN. See [[P1a_S6_Finding_Dispositions]].
 
 Historical S5: clean offline ci/lint/typecheck/build exit0; unit13, browser56 (159.537535s),
 security subset9 PASS;0 fail/skip/flaky; audit0;7 matching build outputs after clean install.
@@ -163,8 +202,36 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 | S6 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Automated_Evidence.md | 3f068daf29d494bfddd27019b9dba2ed340e227829fcb95b9375984202accf75 | PUBLIC_SAFE / SANITIZED |
 | S6 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Mutation_Evidence.md | d13bb26b602d8e7556acf851236b54c520a1cc1d7e7d37de77809cb1eee0d36a | PUBLIC_SAFE / SANITIZED |
 
+### S7 artifact hashes
+
+| Session | Record path (vault-relative) | SHA-256 | Classification |
+|---|---|---|---|
+| Review4 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_Review4_Original.md | 3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+| S7 | 06_Engineering/P1a_S7_Review4_Provenance.md | 0ac2f92119f8c58313d2c84750037486a9c063e2bf7b460dc8621fb826b17e11 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+| S7 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 79f678eb13f213401f14e7181370d005e8ccb35ca2a1bcd2a43bdcf85ab8e527 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+| S7 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Report.md | be28f6b44ad255d3987748a38d71c57c5aa8b1baaf0dfdd30b214515be594742 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+| S7 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Summary.md | b7030b37eef3f45b7f05cb619f800f99c30050146fa43b141c52676725e000d0 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+
 ## Tools / permissions / limitations
-Current S6 LOCAL_ONLY. Existing PowerShell/Git/Node/npm/TypeScript/esbuild/Playwright/synthetic Chromium and Context Mode verified. Read-only approved merge/open-PR check; no publication or new settings assertion. Third Claude review recovered from retained session, not newly executed. Exact20 + D01 mutation utility verified in isolated scratch; no external/global install or native profile change. Native/independent re-check pending; parent projects and migration backup untouched.
+Current S7: S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
+starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
+no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
+in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
+nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
+existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
+unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
+Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
+[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
+lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
+not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
+NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
+PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
+NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
+No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
+Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
+returned in Git/final handoff, avoiding self-reference.
+
+Historical S6 LOCAL_ONLY. Existing PowerShell/Git/Node/npm/TypeScript/esbuild/Playwright/synthetic Chromium and Context Mode verified. Read-only approved merge/open-PR check; no publication or new settings assertion. Third Claude review recovered from retained session, not newly executed. Exact20 + D01 mutation utility verified in isolated scratch; no external/global install or native profile change. Native/independent re-check pending; parent projects and migration backup untouched.
 
 Historical S5 is explicitly LOCAL_ONLY. Existing tools/dependencies only; network-read-only npm
 audit authorized and executed with zero vulnerabilities. Read-only GitHub verifies plan PR1
@@ -187,6 +254,9 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
+Owner runs both-browser native worksheet on unchanged source1496b73/build7, records actual evidence and decides D02/D03/native acceptance. Publication needs separate authorization and identity/protection gates; no receipt or IMP-002 yet. See S7 report/summary.
+
+### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs
 checkpoint contains S5 records/hashes and is identified in Git/final handoff. Independent
 reviewer checks this S5 delta and original mutation evidence. Owner completes native

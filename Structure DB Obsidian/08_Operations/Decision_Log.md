@@ -79,3 +79,25 @@ and Owner acceptance required. Unsupported shadow/earlier-window-handler limits 
 ## 2026-11-25 / TKS-IMP-001 S6
 D01: always refresh discovery on changed target; retain root + exact ordered node scope. Automatic absent selection resets; explicit absent intact scope appends at most one retained candidate (max9), cannot lock from outside and requires containment-valid Parent/Child or Reselect. Valid scoped stable-ID exclusions persist; positional history clears on changed-target refresh. D02 bounded keyboard behavior deferred nonblocking; no redesign. Source1496b73cf063806c4d728bac1fa696f9feb46c53; independent re-check remains pending.
 No push/PR/update/merge/security/production/original-parent/backup mutation, acceptance receipt or TKS-IMP-002.
+
+
+## 2026-11-26 — TKS-IMP-001 S7
+Owner authorizes S7 documentation/local commit and existing fixture start only. D03 deferral remains PROPOSED; no final acceptance/publishing permission inferred. D02 remains deferred/nonblocking; no new runtime policy or source-rights approval.
+S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
+starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
+no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
+in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
+nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
+existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
+unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
+Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
+[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
+lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
+not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
+NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
+PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
+NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
+No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
+Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
+returned in Git/final handoff, avoiding self-reference.
+Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_Summary]].
