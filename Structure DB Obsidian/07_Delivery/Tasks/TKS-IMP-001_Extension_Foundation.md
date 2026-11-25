@@ -2,56 +2,70 @@
 id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
-status: in-progress
+status: acceptance-pending
 updated: 2026-11-25
 planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-
 ## Current Task
-Codex / S1 / Class B / P1a. Branch `feat/tks-imp-001` starts at current main
-`ca385cb07d64df2e71303df7a003990d4d7bee0f` (plan PR #1 merge).
-Governance PR #2 merge `ffb9468dad7e383232fa7144e9cbfdbde58835ac` is an ancestor.
-GitHub reports both PRs merged. No existing implementation branch or PR at intake.
-Root governance pointers already reconciled in planning S3; stale status wording will be updated here.
-IN PROGRESS; no production, parent tracked-file, main, source extraction or merge mutation.
+Codex / S1 / Class B / P1a. Branch feat/tks-imp-001. Code checkpoint 663d5a1fc0b2057a5a77d6a67b71b06b5efa6cd7.
+Base/approved plan PR #1 ca385cb07d64df2e71303df7a003990d4d7bee0f; governance PR #2
+ffb9468dad7e383232fa7144e9cbfdbde58835ac. Both merges and combined main verified.
+SOURCE IMPLEMENTED / LOCAL VERIFIED (automated scope); OWNER VERIFICATION REQUIRED.
+PR NOT CREATED / NOT PUSHED. No production, parent tracked-file, main or merge mutation.
 
-## Scope and boundaries
-Implement workspace, fictional fixtures, MV3 shell, typed broker, hover overlay,
-bounded deterministic repeating groups and selection lifecycle. No field extraction,
-export, daemon, AI, MCP, crawling or live websites. Only the exact owned fixture origin
-and named paths may be inspected. Preserve historical reports and unrelated repositories.
+## Scope / exclusions / dependencies
+Workspace, fictional fixtures, MV3 shell, strict broker, overlay, bounded repeating groups
+and selection lifecycle. R01.01–04 as applicable, R02.01–05, R13, R16.
+No extraction/export/daemon/MCP/AI/crawling/live sites/parent integration. Both planning
+gates merged; future tasks remain unstarted. Historical reports and unrelated work preserved.
 
-## Plan and expected evidence
-| Subtask | Scope | State | Expected evidence |
-|---|---|---|---|
-| 001.01 | Environment/dependencies | IN PROGRESS | Versions, licenses, hook review, lockfile |
-| 001.02 | Workspace/build | PLANNED | lint/type/test/build and clean install |
-| 001.03 | Fixture server | PLANNED | Loopback, independent gold identifiers |
-| 001.04 | MV3/UI shell | PLANNED | EXT-01–03, SEC-24 |
-| 001.05 | Broker/lifecycle | PLANNED | EXT-09–11, SEC-01/18 |
-| 001.06 | Hover overlay | PLANNED | EXT-04/05/07/08 |
-| 001.07 | Repeating groups | PLANNED | ALG-01–05 |
-| 001.08 | Selection controls | PLANNED | EXT-06/07/08/12 |
-| 001.09 | Verification | PLANNED | Automated suites; separate real Chrome/Brave evidence |
-
-Requirements R01.01–04 (connection claims bounded to P1a), R02.01–05, R13, R16.
-Meaningful TDD: independent fixture oracles first; actual RED/GREEN recorded only if observed.
-Independent review and Owner browser acceptance required before final receipt.
-
-## Tools and permission state
-PowerShell/Git, GitHub connector read operations, Caveman, Context Mode, Node 24,
-npm at explicit local installation path. Project-local dependencies to be reviewed before install.
-Connected GitHub identity is Owner; dedicated scoped publishing identity NOT VERIFIED.
-Publication will remain local unless governance-compliant identity/exception is established.
+## Task map and acceptance
+| Subtask | Status | Evidence |
+|---|---|---|
+| 001.01 | DONE | Windows/Node/npm/browser versions; pinned dependencies, license/hook review and clean install |
+| 001.02 | DONE | npm workspaces, TypeScript, lint, build and lockfile; all commands verified |
+| 001.03 | DONE | Independently authored fixtures and gold IDs; HTTP 200 and stop exit 0 |
+| 001.04 | DONE (source) | Native shell and MV3 bundle; automated UI verified; real Chrome/Brave acceptance remains in 001.09 |
+| 001.05 | DONE | Typed broker, sender/document/generation checks, restart and permission cleanup tests |
+| 001.06 | DONE | Overlay, scroll/resize, Escape, cancellation and repeated activation tests |
+| 001.07 | DONE | Exact 20 IDs, sidebar exclusion, table, singleton, nested and missing-field/ad tests |
+| 001.08 | DONE | Lock/confirm/reselect, parent/child, stable include/exclude/undo, manual fallback and keyboard tests |
+| 001.09 | PARTIAL | 21 browser + 8 unit/integration tests pass; native Owner verification and independent review NOT RUN |
 
 ## Session register
-| Session | Purpose | State | Starting SHA | Evidence |
+| Session | Purpose | State/result | Code checkpoint | Evidence |
 |---|---|---|---|---|
-| S1 | Complete P1a implementation and available verification | IN PROGRESS | ca385cb07d64df2e71303df7a003990d4d7bee0f | Report/summary pending |
+| S1 | Full P1a implementation and available verification | PARTIAL / acceptance pending | 663d5a1fc0b2057a5a77d6a67b71b06b5efa6cd7 | report/summary below |
 
-## Risks and remaining work
-Actual Chrome/Brave toolbar and Side Panel acceptance requires separate evidence.
-Default deny, stale document rejection, cleanup and worker recovery are mandatory.
-Next: review dependencies, create independent fixture expectations and focused tests, implement.
+## Test ledger
+Clean npm ci, lint, typecheck, build: exit 0. npm test: 8 pass, 0 fail/skip.
+npm run test:e2e: 21 pass, 0 fail/skip/flaky (55.5 s). Security subset 4 pass.
+npm audit: 0 vulnerabilities. Fixture HTTP 200/start/stop exit 0. Diff checks and staged
+privacy scan clean. See full report for initial RED, corrected failures and exact limitations.
+Native EXT-01/02 and full EXT-12 NOT RUN. Automated EXT-03–12 coverage does not establish
+real toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CREATED.
+
+## Records and evidence hashes
+| Session | Record path (vault-relative) | SHA-256 | Classification |
+|---|---|---|---|
+| S1 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S1_Report.md | a9fc4b6dc8dd5f9494a80b3122d7c0e5a2453ad03baaa714800cd3a8af32ac07 | PUBLIC_SAFE / SANITIZED |
+| S1 | 08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S1_Summary.md | cd478ec0601ba9f65a09c06adbbf588ffb315d99b6f0d58adcf9df523e86e584 | PUBLIC_SAFE |
+
+## Tools / permissions / limitations
+[[P1a_Dependency_Review]], [[P1a_Implementation_Notes]], [[P1a_Install_and_Verify]].
+All setup project-local; no global hooks or paid calls. Only Owner GitHub identity available;
+no dedicated scoped identity or task-bounded exception. AGENT_CREDENTIAL_REQUIRED.
+Main protection absent; listed ruleset disabled. Native extension install requires
+Computer Use action-time confirmation. Actual browser versions verified, interaction not run.
+No invented publication, independent review or acceptance. Test-only extra permissions
+are isolated to ignored harness copies; production remains activeTab-only.
+
+## Next exact action
+Owner completes or authorizes the native browser checklist and establishes bounded
+publishing authority. Publish one Draft PR for this existing branch; verify actual number
+and remote SHA. Independent reviewer checks exact code SHA. Fix findings, finish browser
+acceptance, create one final receipt only when ready, then Owner alone merges.
+Do not begin TKS-IMP-002. Final documentation commit is discoverable in Git history;
+the immutable report references the verified code checkpoint instead of a self-referential SHA.
