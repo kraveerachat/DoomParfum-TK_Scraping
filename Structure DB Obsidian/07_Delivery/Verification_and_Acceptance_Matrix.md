@@ -1,6 +1,11 @@
 # Verification and acceptance matrix
 
-## P1a S7 acceptance boundary (2026-11-26)
+## P1a S8 native evidence checkpoint (2026-11-26)
+S8 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b, existing feat/tks-imp-001; independently reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged. Independent source review PASS with zero mandatory findings; no repeated implementation/review. Existing production dist7/7 matches; all28 intake evidence hashes/Git blobs match. Existing owned fixture server verified at 127.0.0.1:4173, HTTP200 on all nine approved fixtures. Brave evidence is Owner-reported: installed extension, native Side Panel, direct-toolbar authorization, Start, catalogue preview20/High/section > article, outlines and exclusion of unrelated sidebar suggestions. Outer-container preview0 is consistent with the model. Lock/Confirm remain unevidenced. Chrome N01 installation is Owner-reported PARTIAL; its remaining19 categories are NOT RUN. Owner reported TKS-Brave-Test and TKS-Chrome-Test ready with catalogue open and extension installed, but refreshed Computer Use inventory did not expose those test windows at this checkpoint; no browser input or installation was performed. D02/D03 LOW nonblocking deferrals explicitly Owner-accepted in S8; this does not accept native results or the task. See [[P1a_S7_Owner_Native_Verification]] and [[P1a_S8_Native_Walkthrough]]. 001.09 PARTIAL; final acceptance/receipt pending. No source/rebuild/publication/security/production/original-parent/backup changes or IMP-002. The local documentation checkpoint containing these records is identified by Git/final handoff rather than a self-referential SHA.
+
+Native ledger N01–N20 maps EXT-01–12/ALG-01–05 and source/isolation boundaries. Owner-reported preview is partial evidence for EXT-04/05/ALG-01; it does not pass Lock/Confirm, cleanup, activeTab revocation or full EXT-12. No mandatory native failure demonstrated; absence of execution is not PASS. Actual remaining cases are in [[P1a_S8_Native_Walkthrough]].
+
+## Historical P1a S7 acceptance boundary (2026-11-26)
 S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
 starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
 no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`

@@ -95,3 +95,7 @@ No source/dependency edit, rebuild, production, original-parent/backup change or
 Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
 returned in Git/final handoff, avoiding self-reference.
 Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_Summary]].
+
+## 2026-11-26 / TKS-IMP-001 S8
+Codex / Class A / LOCAL_ONLY fromefe0edb3600e2cafeb6b48ec4cf4caab041e0a0b. Source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged and independent review already PASS. Existing7/7 build and28/28 intake evidence hashes verified; existing loopback server and nine HTTP200 fixtures verified. Owner-reported Brave install/panel/direct toolbar/Start/preview20/High/section > article, correct overlay and outer-container0 recorded without inferring Lock/Confirm. D02/D03 explicitly Owner-accepted. Computer Use available read-only; chosen separate test profiles not available, no native input/installation. Chrome and remaining cases NOT RUN. Grouped walkthrough and S8 report/summary/canonical checkpoint prepared.
+No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.

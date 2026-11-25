@@ -95,3 +95,7 @@ No source/dependency edit, rebuild, production, original-parent/backup change or
 Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
 returned in Git/final handoff, avoiding self-reference.
 Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_Summary]].
+
+## 2026-11-26 / TKS-IMP-001 S8
+Updated the living native ledger with attributed Owner observations and explicit D02/D03 deferral acceptance, keeping native Lock/Confirm and Chrome pending. Added grouped manual walkthrough; reconciled current task, status, verification/workstream pointers and S8 records. Runtime, dependencies, manifest, existing build and immutable reports/reviews unchanged.
+No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.

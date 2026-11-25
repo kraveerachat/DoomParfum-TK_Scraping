@@ -1,6 +1,6 @@
 # DoomParfum TK Scraping | Tk-Web-Scraper
 Local-first visual and agent-assisted extraction toolkit for DoomParfum By TK. Independent repository; manual operation remains useful without AI. Windows, Brave and Chrome first. No required paid scraping service.
-**Status:** P1a S6 D01 correction locally verified on feat/tks-imp-001;66 browser tests and original20 plus exact pre-fix D01 mutations21/21 detected. Bounded independent D01 re-check and native acceptance pending. D02 keyboard bound deferred nonblocking. No extraction/deployment; only named owned synthetic fixtures authorized.
+**Status:** P1a source review PASS at1496b73. S8 records Owner-reported Brave Side Panel, activation and catalogue preview; Lock/Confirm, Chrome and remaining native acceptance are pending. D02/D03 LOW deferrals are Owner-accepted. No extraction/deployment; named owned synthetic fixtures only.
 Start at [Obsidian index](Structure%20DB%20Obsidian/00_Home/Project_Index.md), [workflow](DEVELOPMENT_WORKFLOW.md), [agent rules](AGENTS.md).
 Parent repository: https://github.com/kraveerachat/DoomParfum-By-TK (read-only for this initiative). Exchange reviewed, versioned datasets, never write parent DB directly.
 Owner merged plan PR #1 at `ca385cb07d64df2e71303df7a003990d4d7bee0f` and governance PR #2 at `ffb9468dad7e383232fa7144e9cbfdbde58835ac`. Fragrantica is a reference for desired data shape only: automated access and reuse remain blocked absent written permission. See source registry.

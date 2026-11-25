@@ -1,8 +1,10 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
-- [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] — current local-only Owner preparation
+- [[2026-11-26_TKS-IMP-001_S8_Report]] / [[2026-11-26_TKS-IMP-001_S8_Summary]] — current partial native checkpoint; Owner D02/D03 decisions recorded
+- [[P1a_S8_Native_Walkthrough]] — grouped exact remaining native tests in both chosen profiles
+- [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] — historical S7 preparation
 - [[P1a_S7_Review4_Provenance]] — exact fourth reviewer original, source PASS and limitations
-- [[P1a_S7_Owner_Native_Verification]] — Chrome/Brave20 categories each, all PENDING
+- [[P1a_S7_Owner_Native_Verification]] — living S8 native ledger; Owner-reported Brave progress, Chrome NOT RUN
 
 ### Historical execution records
 - [[2026-11-25_TKS-IMP-001_S6_Report]] / [[2026-11-25_TKS-IMP-001_S6_Summary]] — current source 1496b73, D01 locally verified; bounded independent/native gates pending

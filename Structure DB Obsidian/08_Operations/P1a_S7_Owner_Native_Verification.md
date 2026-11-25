@@ -5,11 +5,72 @@ type: owner-evidence-template
 status: acceptance-pending
 updated: 2026-11-26
 ---
-# S7 — Owner native Chrome and Brave verification
+# S7/S8 — Owner native Chrome and Brave verification
 
-Classification PUBLIC_SAFE. Prepared 2026-11-26 Asia/Bangkok by Codex; no native actions
-executed in S7. All 40 browser/category cells are PENDING / NOT RUN. READY FOR OWNER
-VERIFICATION is not final acceptance. This is a living worksheet, not a final receipt.
+Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated in S8 on
+2026-11-26 Asia/Bangkok. S7 executed no native cases. S8 records the Owner's Brave observations
+below; they do not establish unexecuted Lock/Confirm or Chrome results. Unexecuted cells
+are NOT RUN and remain PENDING acceptance. This is not a final receipt.
+
+## S8 current evidence boundary
+
+Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b; independently reviewed source
+1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged. All seven existing production hashes
+and all 28 intake registered evidence hashes/Git blobs verified. No rebuild or test-suite
+rerun. Fixture endpoints HTTP200; denied path404 and wrong Host403 are server checks only.
+Installed binary versions: Chrome158.0.8127.38, Brave158.1.100.59; About versions, exact
+test profile labels, extension IDs and actual native execution times remain PENDING.
+No screenshots were supplied in the S8 prompt. A later Computer Use capture returned a mismatched foreground image; no valid native screenshot evidence file was retained or fabricated.
+
+The Owner selected separate test-profile windows. Until those windows are identifiable,
+Computer Use performs no native input and leaves unrelated work tabs untouched. The installed
+Computer Use skill/helper is AVAILABLE and read-only window inventory succeeded; this is
+not a claim that Computer Use is unavailable. Prior URL-identification restrictions remain
+in force; do not bypass them through alternate APIs, CDP, injected grants or another profile.
+The sky API has no standalone hover/move operation; physical D01 traces require the Owner.
+See [[P1a_S8_Native_Walkthrough]] for the grouped remaining procedure.
+
+## S8 Owner-reported observations — received 2026-11-26
+
+Evidence source: the Owner's S8 instruction in chat, not an agent-run native test. Actual
+observation time and screenshot references were not supplied. The source/build verification
+above establishes disk bytes, not which bytes were loaded in the earlier Owner profile.
+
+| Observation | Provenance and acceptance limit |
+|---|---|
+| Tk-Web-Scraper manually installed in Brave | Owner-reported; clean profile, extension ID/version/Errors and installed-build identity pending |
+| Native Side Panel opens | Owner-reported; fallback not exercised |
+| Toolbar authorization works after directly clicking extension icon | Owner-reported successful activation; real revocation/isolation not yet evidenced |
+| Start Selection works | Owner-reported; Lock and Confirm remain unevidenced |
+| Hovering an individual catalogue card detects exactly20 | Owner-reported detection only |
+| Confidence High; scope section > article | Owner-reported displayed values |
+| Overlay highlights repeating cards and excludes unrelated sidebar suggestions | Owner-reported preview; cleanup and exact locked ID list pending |
+| Hovering outer container produces zero repeating matches | Owner-reported, consistent with current model; not a demonstrated defect |
+
+No mandatory runtime defect has been demonstrated by these observations. N02 records an
+Owner-reported PASS only; aggregate native acceptance remains PARTIAL/PENDING. No Lock or
+Confirm PASS is inferred from detection. Chrome installation is now Owner-reported in TKS-Chrome-Test; N01 is PARTIAL and the remaining19 categories are NOT RUN.
+
+## S8 explicit Owner decisions
+
+The Owner replied **Accept both D02 and D03 deferrals** in the S8 chat on 2026-11-26.
+D02 remains the LOW nonblocking >1,200-focusable-element keyboard-preview limit. D03 remains
+the LOW nonblocking, fail-closed hover-revealed-list invalidation limitation. Deferrals are
+Owner-accepted; native results, other accessibility obligations and final task acceptance are
+not approved by that answer. The Owner also replied that separate test-profile windows
+would be opened; readiness was not implied by that future-tense instruction.
+
+## S8 follow-up Owner readiness report
+
+Owner reported **TKS-Brave-Test** and **TKS-Chrome-Test** ready, catalogue fixture open in
+both, and Tk-Web-Scraper installed in both. Assistance is authorized only in those profiles;
+original profiles remain untouched. This adds Chrome N01 setup evidence (PARTIAL), not
+toolbar/Lock/Confirm or any other execution PASS. Profile labels and readiness are
+Owner-reported; About versions, extension IDs/permissions and actual rendered URLs are not
+yet observed by the agent. The source/build loaded in either profile is still uncorroborated.
+Fresh sky list_windows/list_apps returned only the original Brave work window and no
+Chrome test window. Owner was asked to foreground TKS-Chrome-Test to resolve this mismatch.
+No fake handle, original-profile input, alternate automation or installation was attempted.
 
 ## Exact reviewed build and environment
 
@@ -74,26 +135,26 @@ children each; table4 body rows; singleton1. Server HTML counts do not establish
 
 | ID | Category / verification mapping | Procedure and expected boundary | Chrome | Brave |
 |---|---|---|---|---|
-| N01 | Install production extension; EXT-01/02 | In separate normal test profiles, Owner opens chrome://extensions or brave://extensions, enables Developer mode only if needed, then Load unpacked from apps/extension/dist. Record extension ID, version 0.1.0, Errors badge and actual permissions. No test harness copy or host_permissions. | PENDING | PENDING |
-| N02 | Toolbar activation; EXT-01/02 | Open the catalogue fixture in the same profile, use Extensions > Tk-Web-Scraper or its pinned icon, and click the toolbar action. Record actual activation and visible state. | PENDING | PENDING |
-| N03 | Native Side Panel / fallback; EXT-01/02 | Record native Side Panel opening and exact browser UI. If a popup fallback opens, record it explicitly; supported fallback acceptance requires Owner decision, especially Brave. No generic Chromium substitute. | PENDING | PENDING |
-| N04 | Real activeTab grant / revoke; EXT-09/11; SEC-01 | Use only the toolbar-granted current fixture tab. Open a second unactivated tab and verify no selection leaks. Navigate the activated tab to about:blank or the unapproved localhost host; stale selection must not act. Return to the fixture and record whether a fresh toolbar grant is required. Do not add persistent host access. | PENDING | PENDING |
-| N05 | Catalogue exact group; EXT-04/05; ALG-01 | Start Selection on catalogue, hover a card, review and lock its group: exactly p01 through p20, excluding aside-a/b/c. Confirm reviewed scope; cancel and repeat. This checks selection only, not extraction/export. | PENDING | PENDING |
-| N06 | Table body rows; ALG-03 | On table, choose the repeating body rows and lock/confirm exactly row-a through row-d; header/footer excluded. Use keyboard focus as a separate path. | PENDING | PENDING |
-| N07 | Nested Parent20 / Child3; EXT-06; ALG-04 | On nested, hover an inner li: Parent group20 and Child group3 must be distinguishable. Choose Child explicitly, then Parent and Child; record exact scope and count. | PENDING | PENDING |
-| N08 | Stepped physical pointer; D01; EXT-06 | Repeat from article edge, heading and page-left edge using natural intermediate pointer steps to inner li. Outer20 must expose Child, Child3 available. After explicit Child, move to a sibling li: retain reviewed scope; changed group requires deliberate Parent/Child or Reselect. | PENDING | PENDING |
-| N09 | Trusted click / Enter locking; EXT-06/09 | From fresh preview, click to lock Child3; repeat with trusted Enter on a focused item. Deliberate Parent locks20. Outside retained scope must neither navigate nor silently lock another scope. Confirm only the reviewed group. | PENDING | PENDING |
-| N10 | Manual singleton; ALG-02 | On single, verify no false repeating confidence; deliberately choose Manual singleton, trusted lock and confirm only-record, count1. | PENDING | PENDING |
-| N11 | Exclude/include/Undo; EXT-06; D01 | On Child3, exclude a unique stable ID to get2, include again to3; travel and verify exclusions persist. Undo must not restore incompatible indexes after changed scope. Child then Undo after lock returns to Parent20 as documented; record each action. | PENDING | PENDING |
-| N12 | Block links while selecting; EXT-07 | During active selection, click a fixture card link and record that navigation is prevented; the reviewed selection remains correct. No external site used. | PENDING | PENDING |
-| N13 | Restore navigation after cancel; EXT-07/08 | Cancel Selection or Esc, then click the same link normally: route navigation works. Repeat start/cancel to check no duplicate listener. | PENDING | PENDING |
-| N14 | Relevant DOM invalidation; EXT-09; ALG-05 | On mutation, establish preview/lock, then use Replace first card. Relevant replaced membership must invalidate stale confirmation with explicit reset/reselection. Record actual state/message and no stale success. | PENDING | PENDING |
-| N15 | Tab/window isolation; EXT-09; SEC-01/16 | Use two fixture tabs and a second browser window within that test profile. Activate only one at a time; old tab/window must not control the newly active document. No cross-tab/window injection or stale confirmation. | PENDING | PENDING |
-| N16 | Full and same-document navigation; EXT-09 | Use navigation fixture Reload document and its link; old grant/selection must reset safely. For same-document path change, Owner may use page DevTools history.pushState({}, "", "/fixtures/alternate") on the owned fixture; record document/URL/state behavior and reject stale actions. Never call extension internals. | PENDING | PENDING |
-| N17 | Panel / worker lifecycle; EXT-10 | Close/reopen panel; record safe reset/restoration. Owner may stop only this extension service worker in its test-profile extension DevTools, then reopen via toolbar. Record exact action and state. Do not kill host processes. | PENDING | PENDING |
-| N18 | Overlay cleanup; EXT-04/07/08 | After cancel, navigation and repeated sessions, inspect that overlays/listeners are cleaned up, page geometry/clicks/scroll are restored and no stale outline or duplicate control remains. | PENDING | PENDING |
-| N19 | Source denial; EXT-11 | Open http://127.0.0.1:4173/not-authorized (HTTP404 expected). Toolbar/start must deny DOM selection outside granted paths; check no overlay or data read. Also about:blank must fail safely. HTTP denial alone does not prove extension source-policy PASS. | PENDING | PENDING |
-| N20 | Keyboard / accessibility; EXT-12 | Record Tab/Shift+Tab, trusted Enter, Alt+Up/Down, Esc, all control labels and focus restoration. Separately observe actual screen reader announcements (name/version), contrast in light/dark, zoom80/100/125%, and panel280-480px usability. D02 >1200 focusables remains deferred; no blanket accessibility PASS from keyboard alone. | PENDING | PENDING |
+| N01 | Install production extension; EXT-01/02 | In separate normal test profiles, Owner opens chrome://extensions or brave://extensions, enables Developer mode only if needed, then Load unpacked from apps/extension/dist. Record extension ID, version 0.1.0, Errors badge and actual permissions. No test harness copy or host_permissions. | PARTIAL — Owner reports installed in TKS-Chrome-Test; ID/version/permissions not observed | PARTIAL — Owner-reported install; clean profile/ID/version/permissions pending |
+| N02 | Toolbar activation; EXT-01/02 | Open the catalogue fixture in the same profile, use Extensions > Tk-Web-Scraper or its pinned icon, and click the toolbar action. Record actual activation and visible state. | NOT RUN | PASS — Owner-reported direct toolbar activation; provenance incomplete |
+| N03 | Native Side Panel / fallback; EXT-01/02 | Record native Side Panel opening and exact browser UI. If a popup fallback opens, record it explicitly; supported fallback acceptance requires Owner decision, especially Brave. No generic Chromium substitute. | NOT RUN | PARTIAL — Owner-reported native Side Panel; fallback NOT RUN |
+| N04 | Real activeTab grant / revoke; EXT-09/11; SEC-01 | Use only the toolbar-granted current fixture tab. Open a second unactivated tab and verify no selection leaks. Navigate the activated tab to about:blank or the unapproved localhost host; stale selection must not act. Return to the fixture and record whether a fresh toolbar grant is required. Do not add persistent host access. | NOT RUN | NOT RUN |
+| N05 | Catalogue exact group; EXT-04/05; ALG-01 | Start Selection on catalogue, hover a card, review and lock its group: exactly p01 through p20, excluding aside-a/b/c. Confirm reviewed scope; cancel and repeat. This checks selection only, not extraction/export. | NOT RUN | PARTIAL — Owner-reported preview20/High/scope; Lock/Confirm NOT RUN |
+| N06 | Table body rows; ALG-03 | On table, choose the repeating body rows and lock/confirm exactly row-a through row-d; header/footer excluded. Use keyboard focus as a separate path. | NOT RUN | NOT RUN |
+| N07 | Nested Parent20 / Child3; EXT-06; ALG-04 | On nested, hover an inner li: Parent group20 and Child group3 must be distinguishable. Choose Child explicitly, then Parent and Child; record exact scope and count. | NOT RUN | NOT RUN |
+| N08 | Stepped physical pointer; D01; EXT-06 | Repeat from article edge, heading and page-left edge using natural intermediate pointer steps to inner li. Outer20 must expose Child, Child3 available. After explicit Child, move to a sibling li: retain reviewed scope; changed group requires deliberate Parent/Child or Reselect. | NOT RUN | NOT RUN |
+| N09 | Trusted click / Enter locking; EXT-06/09 | From fresh preview, click to lock Child3; repeat with trusted Enter on a focused item. Deliberate Parent locks20. Outside retained scope must neither navigate nor silently lock another scope. Confirm only the reviewed group. | NOT RUN | NOT RUN |
+| N10 | Manual singleton; ALG-02 | On single, verify no false repeating confidence; deliberately choose Manual singleton, trusted lock and confirm only-record, count1. | NOT RUN | NOT RUN |
+| N11 | Exclude/include/Undo; EXT-06; D01 | On Child3, exclude a unique stable ID to get2, include again to3; travel and verify exclusions persist. Undo must not restore incompatible indexes after changed scope. Child then Undo after lock returns to Parent20 as documented; record each action. | NOT RUN | NOT RUN |
+| N12 | Block links while selecting; EXT-07 | During active selection, click a fixture card link and record that navigation is prevented; the reviewed selection remains correct. No external site used. | NOT RUN | NOT RUN |
+| N13 | Restore navigation after cancel; EXT-07/08 | Cancel Selection or Esc, then click the same link normally: route navigation works. Repeat start/cancel to check no duplicate listener. | NOT RUN | NOT RUN |
+| N14 | Relevant DOM invalidation; EXT-09; ALG-05 | On mutation, establish preview/lock, then use Replace first card. Relevant replaced membership must invalidate stale confirmation with explicit reset/reselection. Record actual state/message and no stale success. | NOT RUN | NOT RUN |
+| N15 | Tab/window isolation; EXT-09; SEC-01/16 | Use two fixture tabs and a second browser window within that test profile. Activate only one at a time; old tab/window must not control the newly active document. No cross-tab/window injection or stale confirmation. | NOT RUN | NOT RUN |
+| N16 | Full and same-document navigation; EXT-09 | Use navigation fixture Reload document and its link; old grant/selection must reset safely. For same-document path change, Owner may use page DevTools history.pushState({}, "", "/fixtures/alternate") on the owned fixture; record document/URL/state behavior and reject stale actions. Never call extension internals. | NOT RUN | NOT RUN |
+| N17 | Panel / worker lifecycle; EXT-10 | Close/reopen panel; record safe reset/restoration. Owner may stop only this extension service worker in its test-profile extension DevTools, then reopen via toolbar. Record exact action and state. Do not kill host processes. | NOT RUN | NOT RUN |
+| N18 | Overlay cleanup; EXT-04/07/08 | After cancel, navigation and repeated sessions, inspect that overlays/listeners are cleaned up, page geometry/clicks/scroll are restored and no stale outline or duplicate control remains. | NOT RUN | NOT RUN |
+| N19 | Source denial; EXT-11 | Open http://127.0.0.1:4173/not-authorized (HTTP404 expected). Toolbar/start must deny DOM selection outside granted paths; check no overlay or data read. Also about:blank must fail safely. HTTP denial alone does not prove extension source-policy PASS. | NOT RUN | NOT RUN |
+| N20 | Keyboard / accessibility; EXT-12 | Record Tab/Shift+Tab, trusted Enter, Alt+Up/Down, Esc, all control labels and focus restoration. Separately observe actual screen reader announcements (name/version), contrast in light/dark, zoom80/100/125%, and panel280-480px usability. D02 >1200 focusables remains deferred; no blanket accessibility PASS from keyboard alone. | NOT RUN | NOT RUN |
 
 ## Per-run evidence entry — copy for each browser and executed case
 
@@ -109,8 +170,8 @@ children each; table4 body rows; singleton1. Server HTML counts do not establish
 
 | Decision | Current status | Owner evidence / date |
 |---|---|---|
-| Accept D02 LOW deferred bound and future limit-message work | deferred/nonblocking in source review; record Owner acknowledgement | PENDING |
-| Accept D03 LOW nonblocking deferral | PROPOSED; no agent acceptance | PENDING |
+| Accept D02 LOW deferred bound and future limit-message work | ACCEPTED by Owner; LOW/nonblocking unchanged | S8 chat, 2026-11-26; explicit acceptance of both deferrals |
+| Accept D03 LOW nonblocking deferral | ACCEPTED by Owner; LOW/nonblocking unchanged | S8 chat, 2026-11-26; explicit acceptance of both deferrals |
 | Accept actual Brave fallback if observed | NOT DECIDED; record observed behavior first | PENDING |
 | Accept all native results and remaining accessibility limits | PENDING; no blanket PASS | PENDING |
 | Final P1a task acceptance | PENDING; no receipt created | PENDING |
@@ -126,7 +187,23 @@ Server intentionally remains running for Owner; later stop only the owned proces
 with Node directory added only to that command's process PATH; no install/global changes.
 Do not stop unrelated services. Port conflict requires inspection, not a process kill.
 
-Owner returns completed per-browser observations and D03 decision. Source review is PASS,
+Owner returns the remaining per-browser results. D02/D03 deferrals are accepted in S8; native results are not. Source review is PASS,
 but native acceptance remains pending. Publishing requires a separate explicit authorization,
 scoped identity and verified main protection; S7 authorizes no remote update, new PR or merge.
 No TKS-IMP-002 before its gates. Preserve migration backups and both original DoomParfum roots.
+
+## Target-window verification follow-up
+
+After Owner foregrounded Chrome, sky exposed a returned fixture window. Its accessibility
+tree identified the exact approved catalogue URL, native Tk-Web-Scraper panel, state
+selecting, count20, High confidence and section > article. However, its actual profile
+label did not match the requested clean test profile, and unrelated profile content was
+present. Owner chose to open the clean TKS-Chrome-Test profile instead. No input was sent
+to the exposed window; these observations are not counted as clean-profile case PASS.
+A requested screenshot showed a different foreground app while accessibility described
+Chrome. It was rejected as native screenshot evidence and not saved. Prior screenshot
+coordinates will not be used. Re-select and observe the correct clean window before any
+action. Profile identity and reliable target state must be resolved; no alternate-control
+bypass. The original Brave work window and exposed non-test Chrome window are excluded.
+Only nonpersonal fixture metrics and this limitation are retained; no unrelated bookmark,
+profile identity, email or work-tab content is published.

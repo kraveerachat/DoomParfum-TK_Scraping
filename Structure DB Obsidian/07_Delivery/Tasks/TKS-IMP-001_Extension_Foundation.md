@@ -8,7 +8,10 @@ planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S7 Owner native verification ready; acceptance pending
+## Current Task — S8 Owner evidence recorded; native completion pending
+S8 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b, existing feat/tks-imp-001; independently reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged. Independent source review PASS with zero mandatory findings; no repeated implementation/review. Existing production dist7/7 matches; all28 intake evidence hashes/Git blobs match. Existing owned fixture server verified at 127.0.0.1:4173, HTTP200 on all nine approved fixtures. Brave evidence is Owner-reported: installed extension, native Side Panel, direct-toolbar authorization, Start, catalogue preview20/High/section > article, outlines and exclusion of unrelated sidebar suggestions. Outer-container preview0 is consistent with the model. Lock/Confirm remain unevidenced. Chrome N01 installation is Owner-reported PARTIAL; its remaining19 categories are NOT RUN. Owner reported TKS-Brave-Test and TKS-Chrome-Test ready with catalogue open and extension installed, but refreshed Computer Use inventory did not expose those test windows at this checkpoint; no browser input or installation was performed. D02/D03 LOW nonblocking deferrals explicitly Owner-accepted in S8; this does not accept native results or the task. See [[P1a_S7_Owner_Native_Verification]] and [[P1a_S8_Native_Walkthrough]]. 001.09 PARTIAL; final acceptance/receipt pending. No source/rebuild/publication/security/production/original-parent/backup changes or IMP-002. The local documentation checkpoint containing these records is identified by Git/final handoff rather than a self-referential SHA.
+
+## Historical S7 checkpoint — Owner native verification ready; acceptance pending
 S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
 starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
 no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
@@ -106,7 +109,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | Fourth independent source review PASS; native Chrome/Brave and Owner acceptance PENDING; S7 worksheet prepared |
+| 001.09 | PARTIAL | Independent source review PASS; Owner-reported Brave preview/panel/activation only; native Lock/Confirm, Chrome and remaining acceptance cases pending in S8 |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -126,8 +129,11 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 | S5 | Second-review N01/N01b/M02-R/L04-R/N02/L07-R remediation and isolated exact mutations | Author LOCAL VERIFIED; independent delta/native pending | Sourcec62f5edb7abea1bf6123da647a34ef3db9833595; final docs commit in Git/final handoff | S5 report/summary/automated/mutation evidence below |
 | S6 | Bounded third-review D01 correction; D02 deferred nonblocking | Author LOCAL VERIFIED; independent D01/native pending | Source1496b73cf063806c4d728bac1fa696f9feb46c53; final docs commit in Git/final handoff | S6 full/summary/automated/mutation records below |
 | S7 | Owner native verification/acceptance preparation; exact fourth review preservation | SOURCE REVIEW PASS; native/Owner PENDING | Source1496b73; starting docs29c6884; final local docs commit returned in Git/handoff | [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] |
+| S8 | Native verification, Owner observations and D02/D03 decisions | PARTIAL; separate native test profiles/results pending | Intakeefe0edb3600e2cafeb6b48ec4cf4caab041e0a0b; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 | [[2026-11-26_TKS-IMP-001_S8_Report]] / [[2026-11-26_TKS-IMP-001_S8_Summary]] |
 
 ## Test ledger
+Current S8: reviewed source unchanged; existing build7/7 match without rebuild; all28 intake evidence hashes/Git blobs match. Nine approved fixture HTTP200, denied path404 and wrong Host403; no native PASS inferred from server checks. Brave N02 Owner-reported PASS, N01/N03/N05 PARTIAL; other Brave cases and the remaining19 Chrome categories NOT RUN. Lock/Confirm not evidenced. D02/D03 deferrals Owner-accepted. Lint/type/build/unit/browser/security/audit NOT RERUN in S8 because runtime/dependencies unchanged and the task is native verification; prior independent results remain historical. Native target test profiles not yet available.
+
 Current S7: S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
 starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
 no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
@@ -208,11 +214,16 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 |---|---|---|---|
 | Review4 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_Review4_Original.md | 3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 06_Engineering/P1a_S7_Review4_Provenance.md | 0ac2f92119f8c58313d2c84750037486a9c063e2bf7b460dc8621fb826b17e11 | PUBLIC_SAFE; exact review immutable; native worksheet living |
-| S7 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 79f678eb13f213401f14e7181370d005e8ccb35ca2a1bcd2a43bdcf85ab8e527 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+| S8 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 6bbe397912bd5f7094c04a50cc1be04e7404cece24ca2a63c17eb9c6f02be255 | PUBLIC_SAFE; living native worksheet, S7 historical hash preserved in its report |
 | S7 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Report.md | be28f6b44ad255d3987748a38d71c57c5aa8b1baaf0dfdd30b214515be594742 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Summary.md | b7030b37eef3f45b7f05cb619f800f99c30050146fa43b141c52676725e000d0 | PUBLIC_SAFE; exact review immutable; native worksheet living |
+| S8 | 08_Operations/P1a_S8_Native_Walkthrough.md | a7ea16939cfd9a8e2ad544892ec23795168e459aac76b45facdcf8fb22b1450c | PUBLIC_SAFE / SANITIZED |
+| S8 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S8_Report.md | 72432ae0e3b9352165cbc8d1cf648f7028bd1e48d061b39c89420f7e4353e485 | PUBLIC_SAFE / SANITIZED |
+| S8 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S8_Summary.md | 06806464ec1abf966ef4a3779c81f7d3031743e81c0f8ad76aa5021b16548448 | PUBLIC_SAFE / SANITIZED |
 
 ## Tools / permissions / limitations
+S8: Computer Use skill and sky helper AVAILABLE; import, app/window inventory and read-only accessibility observation succeeded. No native input, profile change or installation. Owner chose separate test profiles, not yet targetable. Standalone hover/move is not in the documented sky API; Owner performs physical D01 travel. No alternative automation bypass. Existing fixture server reused after duplicate start returned EADDRINUSE. Installed binary versions differ from uncollected About-page evidence. Public-safe documentation/local commit only; no raw work-tab contents retained in Git.
+
 Current S7: S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
 starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
 no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
@@ -254,7 +265,7 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Owner runs both-browser native worksheet on unchanged source1496b73/build7, records actual evidence and decides D02/D03/native acceptance. Publication needs separate authorization and identity/protection gates; no receipt or IMP-002 yet. See S7 report/summary.
+Owner opens the separate test-profile fixture windows and identifies them. Complete [[P1a_S8_Native_Walkthrough]] and remaining per-browser native evidence, beginning with actual Lock/Confirm. D02/D03 deferrals accepted; native/task acceptance not granted. Source review already PASS. No receipt until mandatory native gates met. Future publication needs separate authorization and verified identity/protection; 002 requires001 accepted/merged and a separate task instruction.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs

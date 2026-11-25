@@ -77,3 +77,7 @@ for that session and no new independent review executed in S5. Native/delta revi
 ## 2026-11-25 / TKS-IMP-001 S6
 scripts/verify-targeted-mutations.mjs --session=s6 AVAILABLE/VERIFIED, bounded repository verification code using existing pinned tools. Default S5 path retained; S6 evidence path separate, exact original20 parsed inertly plus exact pre-fix choose from local Git object. All21 detected; baseline66+13 before/after and actual source fingerprint match. No new tool/browser/dependency/global install. Historical third-review model claude-opus-5-5 verified; no new Claude review executed. Native/independent re-check pending.
 No push/PR/update/merge/security/production/original-parent/backup mutation, acceptance receipt or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S8
+Computer Use skill and @oai/sky AVAILABLE/VERIFIED for import, returned app/window enumeration and read-only text observation. Actual native extension interaction NOT VERIFIED in S8; no suitable Owner-selected test-profile window yet. No pointer-move API in supported sky surface. Node/Git existing build/evidence hash and loopback HTTP checks VERIFIED. Chrome/Brave binary versions observed; native About versions PENDING. No new install, native profile mutation or alternate-control bypass.
+No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.

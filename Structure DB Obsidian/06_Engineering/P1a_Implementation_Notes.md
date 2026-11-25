@@ -7,6 +7,10 @@ updated: 2026-11-26
 ---
 # P1a implementation decisions
 
+## S8 acceptance evidence update
+Source 1496b73cf063806c4d728bac1fa696f9feb46c53 remains independently reviewed and unchanged. Owner accepted the existing D02/D03 LOW nonblocking deferrals in S8 chat on 2026-11-26. This does not change code, source-review dispositions or required native accessibility evidence. Brave Owner-reported panel/toolbar/preview observations are partial; Lock/Confirm, Chrome and remaining native cases are pending. See the living worksheet and S8 walkthrough; earlier proposed-decision statements below are historical.
+
+
 
 ## S7 exact-source review closure and known limits
 S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;

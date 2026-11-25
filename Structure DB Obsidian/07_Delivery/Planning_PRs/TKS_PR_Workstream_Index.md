@@ -1,26 +1,7 @@
-# TKS PR workstream index — S7 verified current state
-S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
-starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
-no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
-in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
-nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
-existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
-unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
-Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
-[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
-lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
-not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
-NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
-PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
-NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
-No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
-Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
-returned in Git/final handoff, avoiding self-reference.
+# TKS PR workstream index — S8 current state
+S8 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b, existing feat/tks-imp-001; independently reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged. Independent source review PASS with zero mandatory findings; no repeated implementation/review. Existing production dist7/7 matches; all28 intake evidence hashes/Git blobs match. Existing owned fixture server verified at 127.0.0.1:4173, HTTP200 on all nine approved fixtures. Brave evidence is Owner-reported: installed extension, native Side Panel, direct-toolbar authorization, Start, catalogue preview20/High/section > article, outlines and exclusion of unrelated sidebar suggestions. Outer-container preview0 is consistent with the model. Lock/Confirm remain unevidenced. Chrome N01 installation is Owner-reported PARTIAL; its remaining19 categories are NOT RUN. Owner reported TKS-Brave-Test and TKS-Chrome-Test ready with catalogue open and extension installed, but refreshed Computer Use inventory did not expose those test windows at this checkpoint; no browser input or installation was performed. D02/D03 LOW nonblocking deferrals explicitly Owner-accepted in S8; this does not accept native results or the task. See [[P1a_S7_Owner_Native_Verification]] and [[P1a_S8_Native_Walkthrough]]. 001.09 PARTIAL; final acceptance/receipt pending. No source/rebuild/publication/security/production/original-parent/backup changes or IMP-002. The local documentation checkpoint containing these records is identified by Git/final handoff rather than a self-referential SHA.
 
-Main read-only ls-remote: `ca385cb07d64df2e71303df7a003990d4d7bee0f`. PR1/PR2 are MERGED at approved SHAs;
-GitHub open PR query returned[] and no remote feat/tks-imp-001 ref. Local source review
-PASS does not create or mark an implementation PR ready. Owner native verification now;
-separate publishing authorization later. No branch-protection/ruleset mutation.
+Read-only GitHub fetch verified PR1 MERGED ca385cb07d64df2e71303df7a003990d4d7bee0f and PR2 MERGED ffb9468dad7e383232fa7144e9cbfdbde58835ac; both local ancestors. Fresh open-PR search returned none. Implementation PR NOT CREATED/NOT UPDATED; source review PASS does not publish a PR. Identity/protection settings were NOT revalidated in S8; S7 Owner-login/unprotected-main/disabled-ruleset observations remain historical blockers for any future separately authorized publication. No remote/security writes.
 
 ## Historical workstream snapshots
 # Historical index

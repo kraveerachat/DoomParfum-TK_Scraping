@@ -96,3 +96,7 @@ No source/dependency edit, rebuild, production, original-parent/backup change or
 Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
 returned in Git/final handoff, avoiding self-reference.
 Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_Summary]].
+
+## 2026-11-26 / TKS-IMP-001 S8
+Applied installed Caveman and Computer Use skills; used Context Mode for long documents. Existing sky helper import/app/window inventory/read-only accessibility worked, but selected native test profiles were absent; no native input, permission/security setting action or install. Standalone hover/move is unavailable in the documented sky API, so Owner performs physical traces. Existing Git/Node/hash/HTTP checks and read-only GitHub PR metadata only. An initially restricted listener read showed no listener; authoritative elevated read found existing S7 PID22676 after duplicate start exited EADDRINUSE. Reused that server; no kill/stop/replacement. No new tool/dependency/global setup.
+No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.

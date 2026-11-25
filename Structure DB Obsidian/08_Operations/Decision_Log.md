@@ -101,3 +101,7 @@ No source/dependency edit, rebuild, production, original-parent/backup change or
 Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
 returned in Git/final handoff, avoiding self-reference.
 Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_Summary]].
+
+## 2026-11-26 / TKS-IMP-001 S8
+Owner explicitly replied "Accept both D02 and D03 deferrals" in S8 chat on2026-11-26. Preserve their LOW nonblocking dispositions: keyboard preview above1200 focusables and fail-closed hover-revealed-list invalidation. This accepts those deferrals only, not native results/task acceptance. Owner chose separate test-profile windows; the agent does not use the existing work profile as a substitute. No source fix justified by the reported outer-container0 behavior.
+No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.
