@@ -70,3 +70,7 @@ Fresh npm audit authorized/read-only:0 vulnerabilities. Synthetic probes used ex
 not native profiles; initial default-runtime lookup corrected without installation. Three mutation
 runs/failed oracle results retained; final56 main browser pass. No CUA restriction bypass,
 global config/external install/production/original-parent/backup operation. Source c62f5ed.
+
+## 2026-11-25 / TKS-IMP-001 S6
+Existing PowerShell/Git/Node/npm/project checks and Context Mode used; read-only merged/open-PR preflight, exact historical Claude session recovery (no new inference). Mutation script --session=s6 VERIFIED in outside-repository scratch:20 exact original plus exact S5 choose21/21 detected, normal before/after66+13, actual fingerprint unchanged. Offline ci no download/install hooks/global settings; native CUA not attempted or bypassed. Author tests not independent approval.
+No push/PR/update/merge/security/production/original-parent/backup mutation, acceptance receipt or TKS-IMP-002.

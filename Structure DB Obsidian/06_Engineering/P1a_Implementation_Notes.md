@@ -7,7 +7,11 @@ updated: 2026-11-25
 ---
 # P1a implementation decisions
 
-## S5 current corrections and verification boundary
+## S6 current D01 lifecycle correction
+See [[P1a_S6_Finding_Dispositions]] for exact refresh/retention policy and fourteen-case mapping. Changed targets rerun bounded discovery; root plus ordered node identity preserves valid reviewed selection. Explicit absent scopes append one retained alternative (max9), require an inside target to lock, and offer Parent/Child/Reselect. Stable-ID exclusions survive for retained scopes; changed-target positional history clears. Same-target history/revision and locked state stay stable. No broker/overlay/picker architecture change. Source 1496b73cf063806c4d728bac1fa696f9feb46c53. Earlier S5 policy below is historical, superseded here for changed-target discovery. Native Chrome/Brave NOT RUN. Author tests do not replace independent review. Bounded independent D01 re-check, Owner native verification and acceptance remain required. D02 LOW/EXT-12 is deferred, nonblocking: preserve the 1,200-focusable-element bound; a future explicit limit message is recommended. No final acceptance receipt or TKS-IMP-002. Keep the migration backup; both original DoomParfum directories remain untouched.
+
+
+## Historical S5 corrections and verification boundary
 See [[P1a_S5_Review2_Provenance]] / [[P1a_S5_Finding_Dispositions]]. The second independent
 review did not pass S4. S5 retains the displayed parent/child candidate when a trusted
 target belongs to it, revalidates before locking and avoids resetting scope on same-target

@@ -11,7 +11,7 @@ server statements below do not describe current state. No push/PR/merge/security
 |---|---|---|---|---|
 | TKS-PLAN-001 | [#1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1) | plan/tks-001-system-blueprint | MERGED ca385cb07d64df2e71303df7a003990d4d7bee0f | Approved baseline for P1a |
 | TKS-GOV-001 | [#2](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/2) | plan/tks-gov-001-agent-workflow | MERGED ffb9468dad7e383232fa7144e9cbfdbde58835ac | Governs implementation/publication |
-| TKS-IMP-001 | NOT CREATED | feat/tks-imp-001 | S5 author LOCAL VERIFIED: 13 unit/integration, 56 browser, security subset9, exact mutations20/20; prior independent review2 not passed | Independent delta review, native/Owner acceptance; publication prohibited |
+| TKS-IMP-001 | NOT CREATED | feat/tks-imp-001 | S6 author LOCAL VERIFIED: source1496b73,13 unit/66 browser/security9 subset, original20 + D01 mutations21/21 | Bounded independent D01 re-check, native/Owner acceptance; publication prohibited |
 
 ## Historical S1 publication observations (not a current settings assertion)
 Do not assume PR #3. No implementation remote branch yet at that intake. Main then equalled plan merge;

@@ -73,3 +73,7 @@ before/after56 browser+13 unit PASS and production fingerprint unchanged. No dep
 new browser install or native profile mutation. Same existing dependency versions; fresh audit0.
 Second-review model claude-opus-5-5 verified from historical session; its CLI version NOT established
 for that session and no new independent review executed in S5. Native/delta review remain pending.
+
+## 2026-11-25 / TKS-IMP-001 S6
+scripts/verify-targeted-mutations.mjs --session=s6 AVAILABLE/VERIFIED, bounded repository verification code using existing pinned tools. Default S5 path retained; S6 evidence path separate, exact original20 parsed inertly plus exact pre-fix choose from local Git object. All21 detected; baseline66+13 before/after and actual source fingerprint match. No new tool/browser/dependency/global install. Historical third-review model claude-opus-5-5 verified; no new Claude review executed. Native/independent re-check pending.
+No push/PR/update/merge/security/production/original-parent/backup mutation, acceptance receipt or TKS-IMP-002.

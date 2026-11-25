@@ -1,5 +1,9 @@
 # Verification and acceptance matrix
-## P1a S5 execution evidence (2026-11-25)
+
+## P1a S6 execution evidence (2026-11-25)
+R02.03 / EXT-06 / ALG-04 /001.08/N01: three real stepped RED traces and ten S6 cases cover all fourteen requested behaviors; see [[P1a_S6_Finding_Dispositions]]. Source 1496b73cf063806c4d728bac1fa696f9feb46c53; clean ci/lint/typecheck/build,13 unit/66 browser/9 overlapping security PASS,7 reproducible outputs. Original20 plus exact pre-fix D01 mutations21/21 detected; before/after66+13 PASS and actual source fingerprint unchanged. [[2026-11-25_TKS-IMP-001_S6_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S6_Mutation_Evidence]]. EXT-01/02/production activeTab and full native EXT-12 NOT RUN; D02 bound deferred nonblocking. Independent D01 re-check/Owner gates pending. Planning expectations remain unchanged.
+
+## Historical P1a S5 execution evidence (2026-11-25)
 Source c62f5edb7abea1bf6123da647a34ef3db9833595; [[2026-11-25_TKS-IMP-001_S5_Report]],
 [[2026-11-25_TKS-IMP-001_S5_Automated_Evidence]] and [[2026-11-25_TKS-IMP-001_S5_Mutation_Evidence]].
 Clean ci/lint/typecheck/build PASS; unit/integration13, browser56 (46 extension/10 picker),

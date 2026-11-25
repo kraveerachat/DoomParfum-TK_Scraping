@@ -1,5 +1,8 @@
 # Current truth — 2026-11-25
-## TKS-IMP-001 S5 — local verification complete; independent delta/native gates pending
+## TKS-IMP-001 S6 — bounded D01 correction locally verified
+Class A / LOCAL_ONLY; existing feat/tks-imp-001, clean at intake6394a388792bce266024ed3b7bba5682c9847989, prior source c62f5edb7abea1bf6123da647a34ef3db9833595. Corrected source 1496b73cf063806c4d728bac1fa696f9feb46c53. D01 author LOCAL VERIFIED: three pre-fix stepped failures; ten new cases, final66 browser/13 unit/overlapping security9 PASS, clean ci/lint/typecheck/build,7 reproducible outputs. Original20 plus exact S5 D01 scratch mutation21/21 detected; normal before/after66+13 PASS, actual source unchanged. Exact third review preserved/hashed in [[P1a_S6_Review3_Provenance]]. D02 deferred nonblocking. Independent D01 re-check and native/Owner gates pending. Final documentation checkpoint is the subsequent commit containing these immutable S6 records and hash register; its exact SHA is returned in Git/final handoff because a document cannot contain its own commit SHA. No push/PR/update/merge/security/production/original-parent/backup operations. No receipt or IMP-002.
+
+## Historical TKS-IMP-001 S5 — local verification complete; independent delta/native gates pending
 Continues feat/tks-imp-001 from source 3b0837f174402662fc968f93616f6d7c9f7c5dae and
 S4 final checkpoint 07f87337db4c216d7afc1d804b595db732fb8c81. Independent review2 did
 not pass: 1 MEDIUM/5 LOW, five original findings resolved/four partial, 15/20 targeted

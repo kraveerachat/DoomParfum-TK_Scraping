@@ -69,3 +69,7 @@ Fixed scope/Enter, nested/aux links, relocated overlay and strengthened regressi
 positive scrollbar-gutter false rejection repaired. Current-task/workstream/status reconciled.
 Native/delta review/Owner gates pending. No push/PR/merge/security/production/original-parent/
 backup changes or IMP-002. See S5 report/summary and evidence, no acceptance receipt.
+
+## 2026-11-25 / TKS-IMP-001 S6
+Bounded content candidate refresh separated from identity-preserving explicit selection, filter/history reconciliation and stale revision checks; ten S6 real-pointer regressions. Exact Review3/provenance and S6 report/summary/evidence, living task/status/workstream reconciled. Source1496b73cf063806c4d728bac1fa696f9feb46c53; final66/13/security9 subset,21 mutations,7 reproducible outputs. No manifest/dependency/policy/broker/panel/overlay/algorithm changes.
+No push/PR/update/merge/security/production/original-parent/backup mutation, acceptance receipt or TKS-IMP-002.

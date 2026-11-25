@@ -1,9 +1,12 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; P1a acceptance pending)
-- [[2026-11-25_TKS-IMP-001_S5_Report]] / [[2026-11-25_TKS-IMP-001_S5_Summary]] — latest source c62f5ed, local verification complete; independent delta/native pending
+- [[2026-11-25_TKS-IMP-001_S6_Report]] / [[2026-11-25_TKS-IMP-001_S6_Summary]] — current source 1496b73, D01 locally verified; bounded independent/native gates pending
+- [[P1a_S6_Review3_Provenance]] / [[P1a_S6_Finding_Dispositions]] — exact third review, D01 correction and nonblocking D02 deferral
+- [[2026-11-25_TKS-IMP-001_S6_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S6_Mutation_Evidence]] —66 browser; original20 plus D01 detected
+- [[2026-11-25_TKS-IMP-001_S5_Report]] / [[2026-11-25_TKS-IMP-001_S5_Summary]] — historical S5 source c62f5ed, local verification complete; independent delta/native pending
 - [[P1a_S5_Review2_Provenance]] / [[P1a_S5_Finding_Dispositions]] — exact second review, all six residual and nine original findings
 - [[2026-11-25_TKS-IMP-001_S5_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S5_Mutation_Evidence]] — actual commands, 56 browser tests, all twenty original mutations
-- [[2026-11-25_TKS-IMP-001_S4_Report]] / [[2026-11-25_TKS-IMP-001_S4_Summary]] — latest local remediation checkpoint
+- [[2026-11-25_TKS-IMP-001_S4_Report]] / [[2026-11-25_TKS-IMP-001_S4_Summary]] — historical S4 remediation checkpoint
 - [[P1a_S4_Review_Provenance]] / [[P1a_S4_Finding_Dispositions]] — original independent findings, corrections and pending re-review
 - [[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]] — actual command results and build hashes
 - [[TKS-IMP-001_Extension_Foundation]] — active implementation and session evidence

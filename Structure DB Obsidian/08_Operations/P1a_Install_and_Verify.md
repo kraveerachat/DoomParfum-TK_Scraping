@@ -7,7 +7,11 @@ updated: 2026-11-25
 ---
 # P1a local installation and Owner verification
 
-## S5 current verification update (acceptance pending)
+## S6 current native verification handoff
+Source 1496b73cf063806c4d728bac1fa696f9feb46c53; build apps/extension/dist,7 matching outputs. Automated66 browser/13 unit/security9 overlapping, exact21 mutations PASS; native evidence remains NOT RUN. Start npm run fixtures:start, open http://127.0.0.1:4173/fixtures/nested. In each chosen Brave/Chrome test profile load/reload the exact production unpacked dist after required action-time installation confirmation. Follow the existing complete checklist below. Move naturally from article edge, heading and page edge to an inner LI: outer20 with Child available, Child3. Click or Enter must lock3; deliberate Parent locks20; Parent/Child remains usable. Move to sibling LI while selecting: keep reviewed Child3. Exclusions survive refresh; Undo must not restore old indexes. Locked pointer travel must not change scope/revision. Confirm exact reviewed scope. Record browser/version/profile/build SHA and actual observations; do not treat synthetic leases/host permissions as native evidence. D02 >1200 keyboard limitation is deferred nonblocking. Earlier S5 checklist observations below remain historical; use S6 build for current acceptance. Native Chrome/Brave NOT RUN. Author tests do not replace independent review. Bounded independent D01 re-check, Owner native verification and acceptance remain required. D02 LOW/EXT-12 is deferred, nonblocking: preserve the 1,200-focusable-element bound; a future explicit limit message is recommended. No final acceptance receipt or TKS-IMP-002. Keep the migration backup; both original DoomParfum directories remain untouched.
+
+
+## Historical S5 verification update (acceptance pending)
 Source c62f5edb7abea1bf6123da647a34ef3db9833595: final 13 unit/integration, 56 browser,
 overlapping security9, exact targeted mutations20/20 PASS; fresh audit0; seven reproducible
 build outputs. Server STOPPED, listener zero after tests; start npm run fixtures:start.

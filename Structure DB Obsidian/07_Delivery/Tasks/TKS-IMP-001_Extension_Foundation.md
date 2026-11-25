@@ -8,7 +8,10 @@ planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S5 independent re-review remediation
+## Current Task — S6 bounded D01 correction locally verified
+Class A / LOCAL_ONLY; existing feat/tks-imp-001, clean at intake6394a388792bce266024ed3b7bba5682c9847989, prior source c62f5edb7abea1bf6123da647a34ef3db9833595. Corrected source 1496b73cf063806c4d728bac1fa696f9feb46c53. D01 author LOCAL VERIFIED: three pre-fix stepped failures; ten new cases, final66 browser/13 unit/overlapping security9 PASS, clean ci/lint/typecheck/build,7 reproducible outputs. Original20 plus exact S5 D01 scratch mutation21/21 detected; normal before/after66+13 PASS, actual source unchanged. Exact third review preserved/hashed in [[P1a_S6_Review3_Provenance]]. D02 deferred nonblocking. Independent D01 re-check and native/Owner gates pending. Final documentation checkpoint is the subsequent commit containing these immutable S6 records and hash register; its exact SHA is returned in Git/final handoff because a document cannot contain its own commit SHA. No push/PR/update/merge/security/production/original-parent/backup operations. No receipt or IMP-002.
+
+## S5 checkpoint (historical)
 Class A / LOCAL_ONLY; starting source 3b0837f174402662fc968f93616f6d7c9f7c5dae,
 checkpoint 07f87337db4c216d7afc1d804b595db732fb8c81; branch feat/tks-imp-001, clean at intake.
 Owner authorized N01/N01b/M02-R/L04-R/N02/L07-R corrections, regression and isolated mutation
@@ -75,15 +78,15 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 ## Task map and acceptance
 | Subtask | Status | Evidence |
 |---|---|---|
-| 001.01 | DONE | Reviewed pins/lock unchanged; final offline clean install and fresh audit0 |
+| 001.01 | DONE | Pins/lock unchanged; S6 clean offline install PASS; S5 audit0 historical |
 | 001.02 | DONE | Workspace/scripts; lint/typecheck/build pass; 7 output files reproducible |
 | 001.03 | DONE | Owned fixtures; keyboard-reachable table/singleton, loopback lifecycle verified |
 | 001.04 | DONE (source/automated scope) | MV3/UI implemented, truthful future-feature states; native acceptance tracked in 001.09 |
 | 001.05 | DONE (author automated) | Actual broker/sender negatives including reply doc ID, window/URL/restart cases and original mutations |
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
-| 001.08 | DONE (author automated) | Reviewed child/parent/Enter, primary/aux links, Manual history, queued snapshot and trusted inputs |
-| 001.09 | PARTIAL | S5 unit13/browser56/overlapping security9, original mutations20/20 PASS; independent delta/native/Owner gates pending |
+| 001.08 | DONE (author automated) | D01 stepped discovery/explicit scope/history/exclusions/stale revisions PASS; independent D01 re-check pending |
+| 001.09 | PARTIAL | S6 unit13/browser66/overlapping security9, original20 + D01 mutations21/21 PASS; independent D01/native/Owner gates pending |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -101,9 +104,12 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 | S3 | Finish preparation, author review, focused fixes and final local verification | Automated scope LOCAL VERIFIED; native/review pending | cd5ccc534172ddd3c4c0cc8d250049004e0e0956 (source); docs follow | S3 report/summary below |
 | S4 | Independent-review remediation M01–M02/L01–L07 and evidence preservation | Historical author LOCAL VERIFIED; subsequent independent review2 did not pass | Source3b0837f174402662fc968f93616f6d7c9f7c5dae; docs07f87337db4c216d7afc1d804b595db732fb8c81 | Immutable S4 records; review2 provenance |
 | S5 | Second-review N01/N01b/M02-R/L04-R/N02/L07-R remediation and isolated exact mutations | Author LOCAL VERIFIED; independent delta/native pending | Sourcec62f5edb7abea1bf6123da647a34ef3db9833595; final docs commit in Git/final handoff | S5 report/summary/automated/mutation evidence below |
+| S6 | Bounded third-review D01 correction; D02 deferred nonblocking | Author LOCAL VERIFIED; independent D01/native pending | Source1496b73cf063806c4d728bac1fa696f9feb46c53; final docs commit in Git/final handoff | S6 full/summary/automated/mutation records below |
 
 ## Test ledger
-Current S5: clean offline ci/lint/typecheck/build exit0; unit13, browser56 (159.537535s),
+Current S6: clean offline ci/lint/typecheck/build exit0; unit13/browser66/security9 overlapping PASS; no fail/skip/flaky;7 matching build outputs. Original20/20 plus D01 1/1 scratch mutations detected,0 survivors/invalid; normal before/after66+13 PASS. Three actual pre-fix D01 failures and initial focused14 pass/3 stale-test failures retained; corrected focused18 PASS. Fresh audit NOT RUN; S5 audit0 historical. Native/independent D01 re-check NOT RUN. See [[P1a_S6_Finding_Dispositions]].
+
+Historical S5: clean offline ci/lint/typecheck/build exit0; unit13, browser56 (159.537535s),
 security subset9 PASS;0 fail/skip/flaky; audit0;7 matching build outputs after clean install.
 Original exact mutations20/20 DETECTED,0 survivor/invalid. Final scratch unmodified before/
 after56 browser+13 unit PASS; actual source unchanged. All five previous survivors detected.
@@ -151,9 +157,16 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 | S5 | 08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Summary.md | aaee37969465c2586405b72851dc7014e0fecb9dff652221551e277081da40e9 | PUBLIC_SAFE |
 | S5 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Automated_Evidence.md | 8e266e112fd7e587a869873314db061c7554d9c753f839fd3fbfc34558bba5bf | PUBLIC_SAFE / SANITIZED |
 | S5 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Mutation_Evidence.md | 350efc9c702f19a604c31dfcccb09fd795179c0a7d98f349a6195a7e9bec06e7 | PUBLIC_SAFE / SANITIZED |
+| Review3 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Claude_Review3_Original.md | 2ea98019dec378bd07354307f4dd54f910525ecbcd792baeb0c806412e9ec3ae | ATTRIBUTED exact original |
+| S6 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Report.md | a1d699266423c917be9080ac78c0d618c5649eea04f7f59564d18a65c13c9416 | PUBLIC_SAFE / SANITIZED |
+| S6 | 08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Summary.md | c17fa81e217e5a3803316fea6574a8417eb5e6ef1011a43427cdb23538bc8ad2 | PUBLIC_SAFE / SANITIZED |
+| S6 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Automated_Evidence.md | 3f068daf29d494bfddd27019b9dba2ed340e227829fcb95b9375984202accf75 | PUBLIC_SAFE / SANITIZED |
+| S6 | 08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Mutation_Evidence.md | d13bb26b602d8e7556acf851236b54c520a1cc1d7e7d37de77809cb1eee0d36a | PUBLIC_SAFE / SANITIZED |
 
 ## Tools / permissions / limitations
-Current S5 is explicitly LOCAL_ONLY. Existing tools/dependencies only; network-read-only npm
+Current S6 LOCAL_ONLY. Existing PowerShell/Git/Node/npm/TypeScript/esbuild/Playwright/synthetic Chromium and Context Mode verified. Read-only approved merge/open-PR check; no publication or new settings assertion. Third Claude review recovered from retained session, not newly executed. Exact20 + D01 mutation utility verified in isolated scratch; no external/global install or native profile change. Native/independent re-check pending; parent projects and migration backup untouched.
+
+Historical S5 is explicitly LOCAL_ONLY. Existing tools/dependencies only; network-read-only npm
 audit authorized and executed with zero vulnerabilities. Read-only GitHub verifies plan PR1
 and governance PR2 merged and no open PR returned. No new security/identity setting verification.
 Synthetic test server STOPPED; listener count zero after final checks.

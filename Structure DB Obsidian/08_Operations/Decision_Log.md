@@ -75,3 +75,7 @@ Recover/parse twenty original mutations as inert literals; separate Temp copies/
 links, no .git/production mutant. Exact raw review whitespace retained rather than falsifying
 hashes. Author choices within approved P1a, no new permissions/deps/planning scope; delta review
 and Owner acceptance required. Unsupported shadow/earlier-window-handler limits remain explicit.
+
+## 2026-11-25 / TKS-IMP-001 S6
+D01: always refresh discovery on changed target; retain root + exact ordered node scope. Automatic absent selection resets; explicit absent intact scope appends at most one retained candidate (max9), cannot lock from outside and requires containment-valid Parent/Child or Reselect. Valid scoped stable-ID exclusions persist; positional history clears on changed-target refresh. D02 bounded keyboard behavior deferred nonblocking; no redesign. Source1496b73cf063806c4d728bac1fa696f9feb46c53; independent re-check remains pending.
+No push/PR/update/merge/security/production/original-parent/backup mutation, acceptance receipt or TKS-IMP-002.
