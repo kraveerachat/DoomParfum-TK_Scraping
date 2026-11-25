@@ -39,3 +39,18 @@ main protection absent, ruleset disabled, no settings changed. LOCAL_ONLY/NOT_PU
 See [[2026-11-25_TKS-IMP-001_S2_Report]], [[2026-11-25_TKS-IMP-001_S2_Summary]],
 [[TKS-IMP-001_Extension_Foundation]] and [[P1a_Install_and_Verify]]. Report/summary hashes
 in canonical task. Production/merge/next-task NO. Final acceptance receipt NOT CREATED.
+
+
+## 2026-11-25 — TKS-IMP-001 S3 local completion
+Continued from b72c30b559fc2c9412a9b0858018eeee3f366211; tested source cd5ccc534172ddd3c4c0cc8d250049004e0e0956. Finished interrupted preparation
+records and author self-review. Fixed stale hover boxes, old candidate over page controls,
+and untrusted synthetic selection input. 3 focused regressions; actual RED/GREEN retained.
+Final offline ci/lint/typecheck/build exit0; unit/integration8, browser24 (79.025s), security
+subset4 pass; zero fail/skip/flaky; seven build outputs byte-identical after clean install.
+No dependency/permission expansion. Existing fixture verified and stopped for tests; final
+loopback fixture restarted/HTTP200 for Owner. Native consent received earlier, but Computer
+Use stopped before installation; native Chrome/Brave and independent review NOT RUN.
+No GitHub/push/PR/security/merge/production/original-parent/backup operations in local
+completion. Prior migration and immutable reports preserved. See [[P1a_S3_Self_Review]],
+[[2026-11-25_TKS-IMP-001_S3_Report]], [[2026-11-25_TKS-IMP-001_S3_Summary]], canonical
+task hash register and [[P1a_Install_and_Verify]]. Overall acceptance pending; no receipt.

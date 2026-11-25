@@ -1,4 +1,19 @@
 # Current truth — 2026-11-25
+## TKS-IMP-001 S3 — Owner native verification preparation
+Continuation from b72c30b559fc2c9412a9b0858018eeee3f366211; existing build inspected,
+not rebuilt. Source still matches preserved implementation. Fixture server started and
+HTTP 200/loopback-only listener verified. Owned catalogue visibly loaded in actual Brave.
+No extension installation or native picker case has yet been executed in S3 preparation.
+Owner authorized assisted test-profile loading. Computer Use then stopped on browser-URL
+policy enforcement before installation. No extension-native cases passed in that attempt.
+Full load instructions and native result worksheet: [[P1a_Install_and_Verify]].
+Publishing blockers and Owner actions: [[P1a_Publishing_Prerequisites]]. Owner identity only;
+main unprotected; disabled ruleset lacks PR/restricted-update rules. No settings changed,
+push/merge, original-parent or backup operations. Server intentionally left running for
+Owner verification at that earlier checkpoint. Local completion stopped that owned server
+for isolated regression tests. All unexecuted native tests remain PENDING. See the S3
+local-completion checkpoint/report for final automated results and source fixes.
+
 ## TKS-IMP-001 S2 — directory correction verified
 The independent `TK-Web-Scraping` project is the only active implementation checkout.
 Preserved code `663d5a1fc0b2057a5a77d6a67b71b06b5efa6cd7`; S1 records committed at

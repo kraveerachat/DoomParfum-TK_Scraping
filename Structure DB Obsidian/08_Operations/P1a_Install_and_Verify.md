@@ -7,6 +7,99 @@ updated: 2026-11-25
 ---
 # P1a local installation and Owner verification
 
+## S3 local-completion update
+Final tested source cd5ccc534172ddd3c4c0cc8d250049004e0e0956. Automated suite 24/24, unit/integration8/8,
+security subset4/4; native worksheet below remains pending. The final manual fixture
+server was restarted and HTTP200/loopback-only verified. It is running for Owner checks.
+
+S3 author review repaired stale hover boxes, retained candidate state over page controls,
+and synthetic selection input. The build was regenerated for those verified fixes; use the
+current `apps/extension/dist` rather than any previously loaded S1/S2 build. Reload an
+already installed unpacked extension through its extensions card before native checks.
+[[P1a_S3_Self_Review]] and [[2026-11-25_TKS-IMP-001_S3_Report]] give exact final evidence.
+
+The Owner authorized assisted loading in Brave/Chrome test profiles during S3 preparation.
+Computer Use subsequently stopped because it could not reliably identify the browser URL
+for policy enforcement. No extension installation occurred. Native cases below remain
+NOT RUN / OWNER_VERIFICATION_REQUIRED; consent is not execution evidence. No alternate
+control mechanism is used to bypass that stop. Owner can perform the exact load/checklist
+steps below and return observed outcomes. Developer mode/security changes remain Owner actions.
+
+The old S3 preparation fixture process was reachable but occupied the test port. Its owned
+loopback response was verified and it was stopped before Playwright ran its own fixture server.
+For new manual checks, run `npm run fixtures:start`; the prior "left running" statement below
+describes the earlier preparation checkpoint only. Stop later with `npm run fixtures:stop`.
+
+## Earlier S3 preparation — existing build and fixture
+The existing build was checked without rebuilding on 2026-11-25. The seven output files,
+production manifest and unchanged implementation were verified against the S2 checkpoint.
+Use `apps/extension/dist` in this independent repository. The fixture server was started
+and returned HTTP 200 at <http://127.0.0.1:4173/fixtures/catalogue>, listening only on
+127.0.0.1:4173. It is intentionally left running for Owner checks. If later stopped,
+restart with `npm run fixtures:start` from this root; never start a second server on that port.
+
+Brave fixture rendering was observed through Computer Use. No extension was installed,
+toolbar activated or native picker test completed in S3 preparation. Opening the page
+does not pass EXT-01/02/05. All native cases below remain PENDING until separately observed.
+S2's 8 unit/integration and 21 automated browser passes are historical S2 evidence, not S3 reruns.
+
+## Load the existing extension — Brave
+1. Use a separate normal test profile without sign-in/private tabs. Incognito is unnecessary.
+2. Enter `brave://extensions` in its address bar.
+3. Owner enables **Developer mode** if it is off. Record that setting; do not change other
+   browser security/privacy settings or bypass warnings.
+4. Click **Load unpacked**. In the folder chooser select this repository's
+   `apps/extension/dist` folder itself, not its parent and not a ZIP.
+5. Verify **Tk-Web-Scraper · Fixture Workbench**, version 0.1.0, loads without an Errors badge.
+   Inspect Details: no broad host or cookies permissions. Leave access on explicit activation.
+6. Open the catalogue fixture in a second tab in this same profile. Open the browser's
+   Extensions menu and select Tk-Web-Scraper (pinning the toolbar icon is optional).
+7. Click its toolbar action. Native Side Panel should open. If a fallback popup opens,
+   record that actual behavior and leave Brave acceptance pending Owner approval.
+8. Use the full checklist below. Do not grant permission on a real external site.
+
+## Load the existing extension — Chrome
+1. Use a separate normal test profile without sign-in/private tabs.
+2. Enter `chrome://extensions` in its address bar.
+3. Owner enables **Developer mode** if it is off.
+4. Click **Load unpacked** and select the same existing `apps/extension/dist` folder.
+5. Verify Tk-Web-Scraper version 0.1.0, no Errors badge, and the same limited permissions.
+6. Open the catalogue fixture in this profile, then use Extensions > Tk-Web-Scraper or
+   its pinned icon. Click the toolbar action to grant activeTab for this document.
+7. Verify the native Side Panel opens, then execute every checklist case separately.
+
+Computer Use assistance is available. The Computer Use skill's confirmation policy
+requires action-time confirmation for browser-extension installation. Confirm the exact
+browser/profile and this local build before assisted Load unpacked. If Developer mode
+or another security/privacy permission needs changing, Owner performs that step. No
+credential entry, browser sign-in, profile data transfer or security-warning bypass is needed.
+
+## Native result worksheet — S3 preparation
+Record the actual browser version, code SHA/build inventory, observed result, date and
+synthetic-only evidence. Never prefill PASS from automated tests. Pending rows may be
+updated only after execution; immutable session reports retain their original evidence.
+
+| Case | What must be observed | Brave | Chrome |
+|---|---|---|---|
+| EXT-01/02 | Load existing build and open native Side Panel | PENDING | PENDING |
+| EXT-03 / SEC-24 | Local shell usable; future tools disabled; no fake connection/extraction | PENDING | PENDING |
+| EXT-04 | Overlay follows scroll/resize with no layout shift | PENDING | PENDING |
+| EXT-05 / ALG-01 | Catalogue 20, no sidebar records, correct outlines | PENDING | PENDING |
+| EXT-06 / ALG-04 | Nested parent 20/child 3, scope and confidence | PENDING | PENDING |
+| EXT-07 | Escape/cancel cleans overlay and restores normal navigation | PENDING | PENDING |
+| EXT-08 | Three start/stop cycles, reselect and stable filter undo | PENDING | PENDING |
+| EXT-09 | Reload/navigation/tab switch revoke old selection | PENDING | PENDING |
+| EXT-10 | Panel close cleanup and worker recovery reset safely | PENDING | PENDING |
+| EXT-11 / SEC-18 | Unauthorized local path and native access revocation deny/clean | PENDING | PENDING |
+| EXT-12 | Keyboard/focus, 80/100/125% zoom, narrow widths, light/dark | PENDING | PENDING |
+| ALG-02/03/05 | Singleton no false repeat; table 4; mutation invalidates | PENDING | PENDING |
+
+For a native access-revocation control absent from a browser's UI, record NOT RUN with
+that limitation; do not remove a required permission through script or treat a different
+browser's result as a substitute. Service-worker stop can be done through browser developer
+tools after inspection: stop this extension's worker only, then reopen the panel and verify
+safe reset. Do not terminate unrelated workers or browser processes.
+
 ## Corrected project location (S2)
 Use the independent `TK-Web-Scraping` project directory selected for this chat.
 The former nested checkout under DoomParfum's ignored external-tools directory was

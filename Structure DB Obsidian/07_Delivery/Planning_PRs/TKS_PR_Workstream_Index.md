@@ -22,3 +22,20 @@ remain ancestors of current origin/main. Connector and CLI still identify Owner;
 agent identity or explicit task-bounded Owner-login exception established. Publication remains
 LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED / AGENT_CREDENTIAL_REQUIRED. Native browser checks
 and independent review pending. No assumption that the eventual PR number will be 3.
+
+## S3 manual verification preparation — 2026-11-25
+Fresh readback still has no open implementation PR or remote task branch. Current
+connector/CLI uses Owner identity. Branch protection absent. Disabled ruleset targets
+default branch with deletion/non-fast-forward rules only and administrator always-bypass;
+PR/restricted-update rules are absent. [[P1a_Publishing_Prerequisites]] gives exact Owner
+actions; no settings or remote writes performed. [[P1a_Install_and_Verify]] is ready for
+native checks against the existing build. Fixture server left running; installation
+consent later received, but Computer Use stopped before installation; native extension
+tests remain PENDING. No readiness promotion or receipt.
+
+## S3 local-only instruction
+Current Owner instruction forbids all push, PR create/update, merge and repository-security
+changes. Earlier metadata is historical read-only evidence; no new GitHub operation is
+needed for local completion. Author review and regression fixes remain on feat/tks-imp-001.
+Future publication requires a separate explicit authorization, governance-compliant identity
+and protection verification. Native evidence and independent review still gate acceptance.

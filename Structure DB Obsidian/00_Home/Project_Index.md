@@ -4,7 +4,10 @@
 - [[P1a_Install_and_Verify]] — commands and native Chrome/Brave Owner checklist
 - [[P1a_Implementation_Notes]] — implemented algorithm, lifecycle and limits
 - [[P1a_Dependency_Review]] — exact versions, licenses, hooks and local setup
+- [[P1a_S3_Self_Review]] — author findings, focused repairs and remaining native/review limits
 - [[2026-11-25_TKS-IMP-001_S2_Report]] / [[2026-11-25_TKS-IMP-001_S2_Summary]] — migration, cleanup and repeated verification
+- [[P1a_Publishing_Prerequisites]] — exact Owner identity and main-protection actions
+- [[2026-11-25_TKS-IMP-001_S3_Report]] / [[2026-11-25_TKS-IMP-001_S3_Summary]] — existing build and native-verification preparation
 - [[Master_Specification]] — end-to-end master plan and document map
 - [[Project_Status]] — current truth and gate status
 - [[TKS-PLAN-001_System_Blueprint]] — canonical planning task, S1/S2 sessions

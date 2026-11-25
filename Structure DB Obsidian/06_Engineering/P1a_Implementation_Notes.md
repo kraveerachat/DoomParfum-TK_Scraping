@@ -73,3 +73,11 @@ must be recorded separately. Read the session report for exact executed results.
 
 Independent review, Owner verification, publication identity and implementation merge remain
 separate gates. No final receipt until required acceptance evidence exists.
+
+## S3 author review and bounded lifecycle repairs
+[[P1a_S3_Self_Review]] records review against P1a requirements. Hover transitions now clear
+old scopes and outlines even when no repeating candidate exists or a control is ineligible.
+Eligible singleton hover remains visible for manual selection. Click locking requires a
+real user event targeting the current candidate; synthetic click/keyboard input is ignored.
+Focused regressions cover these repairs. Final commands/results and source checkpoint are
+in [[2026-11-25_TKS-IMP-001_S3_Report]]. This author review does not replace independent review.
