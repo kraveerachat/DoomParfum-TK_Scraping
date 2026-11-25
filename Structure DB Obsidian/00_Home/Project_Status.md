@@ -1,5 +1,27 @@
 # Current truth — 2026-11-25
-## TKS-IMP-001 S4 — remediation locally verified; acceptance pending
+## TKS-IMP-001 S5 — local verification complete; independent delta/native gates pending
+Continues feat/tks-imp-001 from source 3b0837f174402662fc968f93616f6d7c9f7c5dae and
+S4 final checkpoint 07f87337db4c216d7afc1d804b595db732fb8c81. Independent review2 did
+not pass: 1 MEDIUM/5 LOW, five original findings resolved/four partial, 15/20 targeted
+mutations detected. Exact original review and mutation definitions/results recovered;
+[[P1a_S5_Review2_Provenance]] records hashes and independent attribution.
+S5 source checkpoint c62f5edb7abea1bf6123da647a34ef3db9833595. N01/N01b/M02-R/L04-R/
+N02/L07-R corrected in author verification. Final clean offline ci/lint/typecheck/build,
+unit/integration13, browser56 and overlapping security9 PASS; zero fail/skip/flaky. Fresh
+dependency audit reports zero vulnerabilities; seven build hashes match across clean install.
+All 20 exact original source mutations detected, zero survivors/invalid cases. Final scratch
+baseline before/after: 56 browser +13 unit/integration PASS; actual checkout fingerprint unchanged.
+Earlier oracle corrections and scrollbar-gutter RED/GREEN retained in S5 report/evidence.
+Only [[TKS-IMP-001_Extension_Foundation]] Current Task (S5) is authoritative; S4 and older
+sections below are historical. Native Chrome/Brave and independent delta review NOT RUN.
+Fixture server is stopped; listener count zero after tests. Owner starts npm run fixtures:start
+for later native checks on the independently reviewed S5 build. See S5 report/summary,
+[[P1a_S5_Finding_Dispositions]] and [[2026-11-25_TKS-IMP-001_S5_Mutation_Evidence]]. Final
+documentation SHA is returned in Git/final handoff; no self-referential report hash.
+LOCAL_ONLY: no push/PR create/update/merge/security/production changes, original-parent or
+backup operations. Keep migration backup. No acceptance receipt or TKS-IMP-002.
+
+## Historical TKS-IMP-001 S4 — remediation locally verified; acceptance pending
 Source checkpoint 3b0837f174402662fc968f93616f6d7c9f7c5dae, branch feat/tks-imp-001.
 Independent Claude review completed on prior source cd5ccc5/final checkpoint 692bfda:
 0 BLOCKER, 0 HIGH, 2 MEDIUM and 7 LOW after its qualifying addendum. Exact original
@@ -36,7 +58,7 @@ Owner verification at that earlier checkpoint. Local completion stopped that own
 for isolated regression tests. All unexecuted native tests remain PENDING. See the S3
 local-completion checkpoint/report for final automated results and source fixes.
 
-## TKS-IMP-001 S2 — directory correction verified
+## Historical TKS-IMP-001 S2 — directory correction verified
 The independent `TK-Web-Scraping` project is the only active implementation checkout.
 Preserved code `663d5a1fc0b2057a5a77d6a67b71b06b5efa6cd7`; S1 records committed at
 `b648a6523ee39fcec65839e86c2ebaaed72ac98d`. Migration verified all 129 file hashes and
@@ -51,7 +73,7 @@ listed ruleset disabled, no settings changed. Keep the migration backup.
 See [[2026-11-25_TKS-IMP-001_S2_Report]], [[2026-11-25_TKS-IMP-001_S2_Summary]] and
 [[TKS-IMP-001_Extension_Foundation]]. No merge, production mutation or TKS-IMP-002 work.
 
-## TKS-IMP-001 S1 — current implementation checkpoint
+## Historical TKS-IMP-001 S1 — implementation checkpoint
 Plan PR #1 MERGED at `ca385cb07d64df2e71303df7a003990d4d7bee0f`; governance PR #2
 MERGED at `ffb9468dad7e383232fa7144e9cbfdbde58835ac`, both verified against Git/GitHub.
 P1a implemented on `feat/tks-imp-001`; see [[TKS-IMP-001_Extension_Foundation]] for
@@ -64,9 +86,9 @@ TKS-PLAN-001 / S1: proposed docs-only baseline, Owner acceptance pending; initia
 
 Publication verified: [Draft PR #1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1), OPEN, unmerged; original docs commit 2ec48ddff1dcf9192ebc452ee503220ff380c0b1. See live PR for current head. Owner acceptance pending.
 
-## S2 expanded master specification — current status
+## Historical S2 expanded master specification
 Same TKS-PLAN-001 / Draft PR #1 / class A. S1 summary was insufficient for implementation-level review; S2 expands the proposed plan from product scope through release. 17 major requirements, 65 detailed requirements, 9 phases, 10 implementation tasks, 83 ordered subtasks, 182 planned verification cases including conditional/deferred reviews. All 65 detailed requirements directly mapped; unique test IDs checked. See [[Master_Specification]], [[Implementation_Master_Task_Map]], [[Requirement_Traceability_Matrix]] and [[Verification_and_Acceptance_Matrix]].
 Gate P: ACCEPTANCE PENDING. P1–P8: NOT STARTED. Runtime tests: NOT RUN. Fragrantica: NO-GO absent written grant. Parent repository: read-only. Owner reviews S2 master plan and merges personally; only then start Codex TKS-IMP-001 after verifying merge SHA. See live PR for latest published SHA; no final receipt yet.
 
-## S3 — current verified state
+## Historical planning S3 — verified at that checkpoint
 Owner merged Governance PR #2 into main at ffb9468dad7e383232fa7144e9cbfdbde58835ac; PR #1 remains OPEN DRAFT at S3 intake 317e7b425f691d067c3b8aea60ef900611146a9a. Root instructions and vault navigation reconciled in this planning checkpoint; final combined-main verification remains pending PR #1 merge. Owner indicated planning complete and wishes to start coding; next Owner action review and merge PR #1 personally after confirming docs. Runtime P1–P8 NOT STARTED. First coding task TKS-IMP-001 P1a, only after both gates verified. No source authorization or deployment inferred. Skill packaging and standalone modes clarified, existing P5/P6 scope and counts retained. See live PR for checkpoint SHA. Report readiness explicitly at future reviews.

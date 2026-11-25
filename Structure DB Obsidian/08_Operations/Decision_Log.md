@@ -63,3 +63,15 @@ panel's containing window, bind popup by window ID; no last-focused fallback. Cl
 and bounded relevant-mutation cancellation improve availability/integrity. These are author
 implementation choices within the Owner-authorized remediation, subject to independent
 re-review, not a new planning amendment or acceptance. No new permissions/dependencies.
+
+## 2026-11-25 / TKS-IMP-001 S5 bounded remediation choices
+Preserve current group on trusted in-scope lock and same-target motion; Enter freezes displayed
+preview. Expected native Tab target rejects covered programmatic-focus diversions. Owned
+fixtures expose keyboard targets without modifying arbitrary page tabindex. Use composed-path
+eligible links and scoped auxiliary/pointerdown capture; keep genuine controls passing through.
+Validate overlay original parent/exact captured style/visible origin before commands, observer
+and watchdog; accept legitimate scrollbar gutter. Revalidate alternatives before count display.
+Recover/parse twenty original mutations as inert literals; separate Temp copies/local workspace
+links, no .git/production mutant. Exact raw review whitespace retained rather than falsifying
+hashes. Author choices within approved P1a, no new permissions/deps/planning scope; delta review
+and Owner acceptance required. Unsupported shadow/earlier-window-handler limits remain explicit.

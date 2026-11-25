@@ -1,5 +1,8 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; P1a acceptance pending)
+- [[2026-11-25_TKS-IMP-001_S5_Report]] / [[2026-11-25_TKS-IMP-001_S5_Summary]] — latest source c62f5ed, local verification complete; independent delta/native pending
+- [[P1a_S5_Review2_Provenance]] / [[P1a_S5_Finding_Dispositions]] — exact second review, all six residual and nine original findings
+- [[2026-11-25_TKS-IMP-001_S5_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S5_Mutation_Evidence]] — actual commands, 56 browser tests, all twenty original mutations
 - [[2026-11-25_TKS-IMP-001_S4_Report]] / [[2026-11-25_TKS-IMP-001_S4_Summary]] — latest local remediation checkpoint
 - [[P1a_S4_Review_Provenance]] / [[P1a_S4_Finding_Dispositions]] — original independent findings, corrections and pending re-review
 - [[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]] — actual command results and build hashes

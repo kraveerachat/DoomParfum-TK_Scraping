@@ -1,4 +1,16 @@
 # Verification and acceptance matrix
+## P1a S5 execution evidence (2026-11-25)
+Source c62f5edb7abea1bf6123da647a34ef3db9833595; [[2026-11-25_TKS-IMP-001_S5_Report]],
+[[2026-11-25_TKS-IMP-001_S5_Automated_Evidence]] and [[2026-11-25_TKS-IMP-001_S5_Mutation_Evidence]].
+Clean ci/lint/typecheck/build PASS; unit/integration13, browser56 (46 extension/10 picker),
+overlapping security9 PASS; zero fail/skip/flaky; audit0; seven reproducible outputs.
+All twenty exact original targeted source substitutions detected in isolated scratch;
+unmodified before/after56 browser+13 unit PASS, production source fingerprint unchanged.
+This is targeted mutation evidence, not overall coverage. N01 scope/Enter, nested/aux links,
+overlay relocation/CSSOM/gutter, queued revision, added membership and reply-document cases
+extend applicable EXT-04–12, ALG-05 and SEC boundaries. EXT-01/02, real production activeTab,
+full native EXT-12 and independent delta review remain NOT RUN. No acceptance receipt.
+
 ## P1a S4 execution evidence (2026-11-25)
 The planning-era statement below describes the P0 baseline. Actual P1a execution is in
 [[2026-11-25_TKS-IMP-001_S4_Report]] and [[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]],

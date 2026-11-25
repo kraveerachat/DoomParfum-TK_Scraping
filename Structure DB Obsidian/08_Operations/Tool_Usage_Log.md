@@ -58,3 +58,15 @@ loopback/process access. No browser Computer Use or new Claude review executed i
 Previous actual Claude Code review results recovered exactly; provenance and model claims
 attributed to previous sessions. No external installs, global changes, paid-service setup,
 GitHub mutations or backup/original-parent operations. See S4 report for exact failures/results.
+
+## 2026-11-25 / TKS-IMP-001 S5
+Existing Node24.22.3/npm11.19.1/TypeScript5.9.3/esbuild0.28.2/Playwright1.65.1 used; no upgrades.
+Context Mode indexed long docs/review/session-specific mutation material. Read-only related-chat
+attachment and local Claude session recovered exact final message/model/time and original runner;
+no new Claude inference. GitHub read-only PR1/2 merged, open search none; no publishing/settings.
+New repository script scripts/verify-targeted-mutations.mjs VERIFIED: actual final20/20, normal
+scratch before/after56+13, copied existing dependencies/local links and original browser runtime.
+Fresh npm audit authorized/read-only:0 vulnerabilities. Synthetic probes used existing Chromium,
+not native profiles; initial default-runtime lookup corrected without installation. Three mutation
+runs/failed oracle results retained; final56 main browser pass. No CUA restriction bypass,
+global config/external install/production/original-parent/backup operation. Source c62f5ed.

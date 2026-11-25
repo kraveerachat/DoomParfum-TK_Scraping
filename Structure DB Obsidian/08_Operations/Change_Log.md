@@ -58,3 +58,14 @@ and hashed. Final ci/lint/typecheck/build pass; unit/integration12, browser34, o
 security8 pass; seven build hashes match across clean installation. Native/re-review/Owner
 acceptance pending; no receipt. LOCAL_ONLY, no publication, parent/backup/production mutation.
 See [[2026-11-25_TKS-IMP-001_S4_Report]] / [[2026-11-25_TKS-IMP-001_S4_Summary]].
+
+## 2026-11-25 / TKS-IMP-001 S5
+Source c62f5edb7abea1bf6123da647a34ef3db9833595 addresses six second-review findings and all
+nine original author dispositions. Preserved exact second Claude review, twenty original
+mutation definitions and prior results. Final clean ci/lint/typecheck/build, unit13/browser56/
+overlapping security9 PASS; audit0; seven reproducible outputs. All twenty exact mutations
+detected in isolated scratch, normal before/after56+13 PASS, production source unchanged.
+Fixed scope/Enter, nested/aux links, relocated overlay and strengthened regression oracles;
+positive scrollbar-gutter false rejection repaired. Current-task/workstream/status reconciled.
+Native/delta review/Owner gates pending. No push/PR/merge/security/production/original-parent/
+backup changes or IMP-002. See S5 report/summary and evidence, no acceptance receipt.

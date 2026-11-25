@@ -63,3 +63,13 @@ not native Chrome/Brave acceptance. Context Mode healthy after explicit PowerShe
 GitHub connector read-only: PR1/2 merged, open-PR search returned none; no identity/security
 settings revalidation or mutation. Claude Code2.1.330/Opus5.5 provenance belongs to prior
 independent review, not a new S4 invocation. No candidate tool claimed installed.
+
+## TKS-IMP-001 S5 verified tool use (2026-11-25)
+Project verification utility scripts/verify-targeted-mutations.mjs: AVAILABLE/VERIFIED, authored
+repository test code, not an external/global installation or product feature. Uses pinned existing
+TypeScript AST parser, Node FS/process and existing synthetic Chromium in an isolated Temp copy.
+Exact twenty original substitutions recovered; final20 detected, zero survivor/invalid; normal
+before/after56 browser+13 unit PASS and production fingerprint unchanged. No dependency download,
+new browser install or native profile mutation. Same existing dependency versions; fresh audit0.
+Second-review model claude-opus-5-5 verified from historical session; its CLI version NOT established
+for that session and no new independent review executed in S5. Native/delta review remain pending.

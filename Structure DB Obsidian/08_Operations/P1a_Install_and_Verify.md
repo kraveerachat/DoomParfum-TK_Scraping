@@ -7,7 +7,28 @@ updated: 2026-11-25
 ---
 # P1a local installation and Owner verification
 
-## S4 current verification update
+## S5 current verification update (acceptance pending)
+Source c62f5edb7abea1bf6123da647a34ef3db9833595: final 13 unit/integration, 56 browser,
+overlapping security9, exact targeted mutations20/20 PASS; fresh audit0; seven reproducible
+build outputs. Server STOPPED, listener zero after tests; start npm run fixtures:start.
+Build/reload apps/extension/dist only after checking this task's independently reviewed SHA.
+S5 changes locking/Enter behavior again; use the S5 build identified by the final task
+checkpoint, not S4, for acceptance. Hover or use native Tab to a focusable record; choose
+Child/Parent while selecting; click or Enter must freeze the displayed scope (nested child3,
+parent20). Enter must not replace catalogue hover20 with unrelated focused navigation links.
+Owned table rows/single record now have tabindex=0 for actual keyboard-only fixture checks.
+Generic nonfocusable host DOM is not automatically made focusable. Native EXT-12 remains
+pending. After locking, pointer travel must preserve target. Nested hidden link icons,
+Control/middle click must not navigate/open tabs; real form controls keep their action.
+Cancel/Escape restores normal navigation. Relocated/hidden overlay must prevent confirmation.
+Native tests and independent delta re-review are NOT RUN; automation is not acceptance.
+Final S5 server state, tests and exact SHA: canonical task and S5 report/evidence.
+Author mutation rerun, from this repository root with existing dependencies/browser installed
+and fixture server stopped: node scripts/verify-targeted-mutations.mjs. It creates a fresh
+outside-repository Temp export, never mutates the actual source, and keeps ignored evidence
+under .runtime/s5/mutations. No native profile or dependency installation is performed by it.
+
+## S4 verification update (historical)
 Tested source 3b0837f174402662fc968f93616f6d7c9f7c5dae. Automated unit/integration 12/12,
 browser 34/34 and overlapping security subset 8/8 pass. Native worksheet remains NOT RUN.
 S4 fixture server is stopped after tests; run npm run fixtures:start before Owner checks.

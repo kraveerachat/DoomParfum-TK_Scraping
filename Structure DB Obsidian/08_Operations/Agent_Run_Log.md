@@ -58,3 +58,14 @@ outputs. First full suite's two stale-revision test assertions corrected with lo
 waits; failures retained, not hidden. Exact commands and evidence in S4 report. Independent
 Claude review of prior SHA preserved; corrected SHA re-review NOT RUN. Native NOT RUN.
 No push/PR/update/merge/security/production, original-parent or backup writes. No IMP-002.
+
+## 2026-11-25 / Codex / TKS-IMP-001 S5 / A / LOCAL_ONLY
+Continued 07f8733/source3b0837f on existing branch. Exact Claude session review2 + original
+mutation runner/log recovered and hashed. Source c62f5edb7abea1bf6123da647a34ef3db9833595.
+All six re-review findings corrected in author scope; original nine addressed, not independently
+closed. Actual RED/oracle/CSP/scrollbar corrections retained. Final unit13/browser56/security9
+subset PASS; ci/lint/type/build exit0; audit0;7 reproducible outputs. Final original20 mutations
+detected, zero survivor/invalid, separate scratch normal baselines56+13 before/after pass.
+Native and independent delta NOT RUN. Exact source/raw evidence log whitespace preserved;
+authored diff/privacy checks pass. No external/global install, source rights expansion,
+production/GitHub/parent/backup mutation. S5 records and canonical hashes identify final docs.

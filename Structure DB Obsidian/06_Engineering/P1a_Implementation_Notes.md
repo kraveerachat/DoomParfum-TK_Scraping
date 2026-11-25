@@ -7,7 +7,29 @@ updated: 2026-11-25
 ---
 # P1a implementation decisions
 
-## S4 current correction to S3 behavior
+## S5 current corrections and verification boundary
+See [[P1a_S5_Review2_Provenance]] / [[P1a_S5_Finding_Dispositions]]. The second independent
+review did not pass S4. S5 retains the displayed parent/child candidate when a trusted
+target belongs to it, revalidates before locking and avoids resetting scope on same-target
+motion. Enter freezes the displayed preview rather than substituting unrelated focus.
+Native Tab preview checks its expected next document focus target, within 1200 focusable
+elements; script focus outside that genuine Tab step cannot redirect preview. Owned table
+rows/singleton fixture are focusable; no arbitrary page tabindex changes are made.
+Real form controls retain passthrough. Composed-path eligible links consume primary/auxiliary
+navigation even through hidden icons; scoped pointerdown capture precedes target handlers.
+
+Overlay integrity now includes original parent, captured exact inline style/fixed position,
+visible origin/root styles, command-time and watchdog checks, plus immediate mutation cleanup.
+Reserved scrollbar space can place the valid fixed right edge at1265 with innerWidth1280;
+S5 observed/repaired that positive-case false rejection without weakening parent/style checks.
+Selected alternatives are revalidated before exposing stale counts. Invalid Confirm returns
+structured INVALID_SELECTION. Targeted mutations are parsed from the recovered original
+definitions and run only in a separate OS-temp export with copied dependencies/local links.
+Author test/mutation results do not replace independent delta review or native acceptance.
+Page shadow internals/frames and earlier window-capture host handlers remain explicit limits;
+no extraction, permissions, source grants or dependencies added.
+
+## S4 correction to S3 behavior (historical)
 See [[P1a_S4_Finding_Dispositions]] and [[P1a_S4_Review_Provenance]]. Trusted click/Enter
 locks the actual target before panel Confirm or Manual. A singleton lock has count zero
 until explicitly converted with Manual; the page target then survives pointer travel.
