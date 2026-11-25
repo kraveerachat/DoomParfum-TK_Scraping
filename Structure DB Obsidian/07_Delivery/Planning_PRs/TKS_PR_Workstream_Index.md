@@ -12,3 +12,13 @@ no other open implementation PR at intake. Historical planning reports remain un
 GitHub CLI and connector both use Owner login. Main branch-protection endpoint says
 Branch not protected; sole listed Ruleset-X01 is disabled. No settings changed or merge
 attempted. See [[TKS-IMP-001_Extension_Foundation]] and session evidence for exact checkpoint.
+
+## S2 directory correction — 2026-11-25
+Task continues Class A in the independent TK-Web-Scraping project, same branch and code
+checkpoint. S1 records committed locally at b648a6523ee39fcec65839e86c2ebaaed72ac98d.
+Post-migration regression: 8 unit/integration + 21 browser tests pass; security subset 4/4.
+Fresh GitHub readback: no open PRs; no remote feat/tks-imp-001 branch. Both approved merges
+remain ancestors of current origin/main. Connector and CLI still identify Owner; no scoped
+agent identity or explicit task-bounded Owner-login exception established. Publication remains
+LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED / AGENT_CREDENTIAL_REQUIRED. Native browser checks
+and independent review pending. No assumption that the eventual PR number will be 3.

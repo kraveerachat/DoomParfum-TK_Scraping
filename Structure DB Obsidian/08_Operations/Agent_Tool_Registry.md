@@ -23,3 +23,19 @@ Main protection absent, listed ruleset disabled; no setting change. LOCAL_ONLY/N
 Computer Use inventory only; native install/Side Panel acceptance and independent review pending.
 Report [[2026-11-25_TKS-IMP-001_S1_Report]], summary [[2026-11-25_TKS-IMP-001_S1_Summary]];
 hashes in [[TKS-IMP-001_Extension_Foundation]]. No final receipt, live source, parent, production or merge.
+
+
+## 2026-11-25 — TKS-IMP-001 S2 directory correction
+Independent TK-Web-Scraping project only; same feat/tks-imp-001/code 663d5a1fc0b2057a5a77d6a67b71b06b5efa6cd7.
+S1 records preserved in b648a6523ee39fcec65839e86c2ebaaed72ac98d. 129 migrated files hash-verified, complete Git bundle intact.
+Exact misplaced nested checkout removed after ownership inventory; both original DoomParfum
+HEAD/status/staging/worktree snapshots unchanged; unrelated untracked paths left untouched.
+Backup retained and not yet recommended for deletion while local-only. No source changes.
+Existing pinned Chromium copied locally; locked npm ci repeated, hooks remain disabled.
+Post-migration ci/lint/typecheck/build pass; 8 unit/integration + 21 browser tests pass,
+security subset 4/4, zero fail/skip/flaky; audit zero vulnerabilities; fixture start/stop
+and loopback HTTP 200 verified. Native browsers/review still pending. Owner identity only;
+main protection absent, ruleset disabled, no settings changed. LOCAL_ONLY/NOT_PUSHED/PR_NOT_CREATED.
+See [[2026-11-25_TKS-IMP-001_S2_Report]], [[2026-11-25_TKS-IMP-001_S2_Summary]],
+[[TKS-IMP-001_Extension_Foundation]] and [[P1a_Install_and_Verify]]. Report/summary hashes
+in canonical task. Production/merge/next-task NO. Final acceptance receipt NOT CREATED.

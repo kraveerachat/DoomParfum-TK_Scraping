@@ -1,4 +1,19 @@
 # Current truth — 2026-11-25
+## TKS-IMP-001 S2 — directory correction verified
+The independent `TK-Web-Scraping` project is the only active implementation checkout.
+Preserved code `663d5a1fc0b2057a5a77d6a67b71b06b5efa6cd7`; S1 records committed at
+`b648a6523ee39fcec65839e86c2ebaaed72ac98d`. Migration verified all 129 file hashes and
+the complete Git bundle. The misplaced nested checkout was removed; both original
+DoomParfum Git states and worktree registrations remain unchanged. Backup retained.
+Post-migration clean ci/lint/typecheck/build pass; 8 unit/integration and 21 browser
+tests pass with zero failures/skips; security subset 4/4; audit zero vulnerabilities.
+No implementation rewrite. 001.01–08 DONE for source/automated scope, 001.09 PARTIAL.
+Native browser verification, dedicated publishing identity/explicit exception and independent
+review remain pending. No implementation PR or remote task branch. Main protection absent;
+listed ruleset disabled, no settings changed. Keep the migration backup.
+See [[2026-11-25_TKS-IMP-001_S2_Report]], [[2026-11-25_TKS-IMP-001_S2_Summary]] and
+[[TKS-IMP-001_Extension_Foundation]]. No merge, production mutation or TKS-IMP-002 work.
+
 ## TKS-IMP-001 S1 — current implementation checkpoint
 Plan PR #1 MERGED at `ca385cb07d64df2e71303df7a003990d4d7bee0f`; governance PR #2
 MERGED at `ffb9468dad7e383232fa7144e9cbfdbde58835ac`, both verified against Git/GitHub.

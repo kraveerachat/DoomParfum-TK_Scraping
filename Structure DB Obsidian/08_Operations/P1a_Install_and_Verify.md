@@ -7,6 +7,18 @@ updated: 2026-11-25
 ---
 # P1a local installation and Owner verification
 
+## Corrected project location (S2)
+Use the independent `TK-Web-Scraping` project directory selected for this chat.
+The former nested checkout under DoomParfum's ignored external-tools directory was
+removed after hash-verified backup, migration and successful regression tests.
+Do not load an extension build from that removed path. Build output is now
+`apps/extension/dist` inside the independent project. Fixture URLs and commands below
+are unchanged. S2 results: [[2026-11-25_TKS-IMP-001_S2_Report]].
+
+Native Chrome/Brave verification is still NOT RUN / OWNER_VERIFICATION_REQUIRED.
+S2 observed installed versions: Chrome 158.0.8127.38; Brave 158.1.100.59.
+Run the checklist separately in each browser against the current local build SHA.
+
 Run commands from the scraper repository root, not the parent repository. Node 24 LTS
 and npm are required. On this host npm exists at `C:\Program Files\nodejs\npm.cmd`;
 if npm is absent from PATH, invoke that path with PowerShell `&` instead of `npm`.
