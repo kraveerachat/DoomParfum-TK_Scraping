@@ -105,3 +105,7 @@ Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_
 ## 2026-11-26 / TKS-IMP-001 S8
 Owner explicitly replied "Accept both D02 and D03 deferrals" in S8 chat on2026-11-26. Preserve their LOW nonblocking dispositions: keyboard preview above1200 focusables and fail-closed hover-revealed-list invalidation. This accepts those deferrals only, not native results/task acceptance. Owner chose separate test-profile windows; the agent does not use the existing work profile as a substitute. No source fix justified by the reported outer-container0 behavior.
 No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S9 continuation — native results and compatibility
+Exact initial Brave message maps to application lease denial, not a proven browser-specific or DOM failure. Shared Side Panel uses Error for denied authorization; controlled poll recovers Idle before Start without changing security. Native timing remains unobserved. Do not remedy by broadening source/host permissions. D02/D03 acceptance unchanged; optional readiness UX improvement not implemented. Early P1b/P2 compatibility proposal needs separate Class C/Gate P approval and individual source grants; not an authorization or002 start.
+No push/PR/update/merge/security/production/original-project/backup deletion or TKS-IMP-002.

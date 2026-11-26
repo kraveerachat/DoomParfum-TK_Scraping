@@ -103,3 +103,7 @@ No push/PR/update/merge/security/production/original-parent/backup mutation, rec
 ## 2026-11-26 / TKS-IMP-001 S9
 Opened S9 manual Owner-verification records and first-round per-browser evidence fields. Existing fixture server available at http://127.0.0.1:4173/fixtures/catalogue; seven unchanged production build hashes verified. Prior S8 observations and accepted D02/D03 deferrals preserved. Runtime, dependency, manifest, build and immutable records unchanged.
 No push/PR/update/merge/security/production/original-project/backup operation or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S9 continuation — native results and compatibility
+Recorded S9 Owner functional aggregate PASS with explicit per-case/metadata/accessibility gaps PENDING. Added initialization/source-policy/generic capability assessment and separate proposed14-case early authorized-site gate. Runtime/manifest/dependencies/build/source grants and accepted Master Plan unchanged; previous immutable S9 preparation records retained.
+No push/PR/update/merge/security/production/original-project/backup deletion or TKS-IMP-002.

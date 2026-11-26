@@ -7,6 +7,9 @@ updated: 2026-11-26
 ---
 # P1a implementation decisions
 
+## S9 diagnosis and compatibility boundary
+Reviewed runtime unchanged. Expected missing/mismatched application lease DENIED is displayed as Error by the shared Side Panel code; next STATUS after toolbar authorization can return Idle before Start. No Brave-only branch or mandatory source failure established. External origins are intentionally denied before injection. Structural detection is generic; unique data-record-id filtering, bounded/current-DOM behavior and fixture-only source policy limit broader claims. See [[P1a_S9_Initialization_and_Compatibility_Assessment]]. Any UX improvement or material compatibility work requires separate authorization; the P1b/P2 amendment is proposed only.
+
 ## S8 acceptance evidence update
 Source 1496b73cf063806c4d728bac1fa696f9feb46c53 remains independently reviewed and unchanged. Owner accepted the existing D02/D03 LOW nonblocking deferrals in S8 chat on 2026-11-26. This does not change code, source-review dispositions or required native accessibility evidence. Brave Owner-reported panel/toolbar/preview observations are partial; Lock/Confirm, Chrome and remaining native cases are pending. See the living worksheet and S8 walkthrough; earlier proposed-decision statements below are historical.
 

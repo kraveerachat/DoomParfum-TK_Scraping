@@ -8,16 +8,25 @@ planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S9 manual Owner verification in progress
-S9 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / MANUAL_OWNER_VERIFICATION.
-Intake 017aad27e4f019086982ec4776abe5197a6285fd; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
-Independent source review remains PASS. Computer Use is not retried. Existing production build7/7 matches;
-all31 intake evidence hashes verified. Owned fixture server started on127.0.0.1:4173, HTTP200 confirmed.
-Owner is testing manually; S9 catalogue Lock/Confirm results are PENDING for each browser.
-Prior S8 Owner observations and accepted D02/D03 deferrals are preserved without promotion.
-001.09 remains PARTIAL. No runtime/rebuild/publication/security/production/original-project/backup changes,
-final receipt or IMP-002. S9 preparation report/summary identify this checkpoint; later observations
-update the living ledger and append records without editing committed reports.
+## Current Task — S9 Owner results and compatibility assessment
+S9 r2 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / manual Owner evidence and diagnostic analysis.
+Actual intake a42af789816900c16bda4f86d887dcaea6047753 (later than the Owner's referenced017aad2); reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
+Owner reports performed functional fixture tests passed in both browsers, but explicitly did not individually
+record advanced cases. Preserve aggregate Owner report; only explicit observations are mapped PASS.
+Brave's exact pre-Start message matches the missing/schema-invalid/URL-mismatched application-lease DENIED branch;
+it recovers after direct toolbar activation and Start. Chrome Idle then Selecting is Owner-reported.
+Actual reviewed broker/Side Panel module reproduction with mocked browser/DOM boundaries:10/10 scenarios PASS,
+including Idle before Start after toolbar plus STATUS. This is not native Brave timing evidence. Security subset9/9 PASS.
+External origins are deliberately denied before injection; no Fragrantica access or DOM-compatibility test occurred.
+Detector core is structural/source-agnostic, while shipped authorization is fixture-only and filters require data-record-id.
+Early P1b/P2 compatibility proposal is PROPOSED/NOT APPROVED/NOT RUN; accepted Master Plan unchanged.
+D02/D03 accepted deferrals preserved. 001.09 remains PARTIAL pending specific native metadata/functional/advanced evidence;
+no new mandatory runtime defect established, source remediation, receipt, publication, production, backup deletion or002.
+
+## S9 manual preparation checkpoint (historical)
+Initial S9 preparation/report/summary at a42af789816900c16bda4f86d887dcaea6047753 remains immutable. Port4173 was opened and
+the first-round native results were pending at that checkpoint. This continuation records later
+Owner observations and diagnosis; it does not rewrite the preparation report.
 
 ## Historical S8 checkpoint — Owner evidence recorded; native completion pending
 S8 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b, existing feat/tks-imp-001; independently reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged. Independent source review PASS with zero mandatory findings; no repeated implementation/review. Existing production dist7/7 matches; all28 intake evidence hashes/Git blobs match. Existing owned fixture server verified at 127.0.0.1:4173, HTTP200 on all nine approved fixtures. Brave evidence is Owner-reported: installed extension, native Side Panel, direct-toolbar authorization, Start, catalogue preview20/High/section > article, outlines and exclusion of unrelated sidebar suggestions. Outer-container preview0 is consistent with the model. Lock/Confirm remain unevidenced. Chrome N01 installation is Owner-reported PARTIAL; its remaining19 categories are NOT RUN. Owner reported TKS-Brave-Test and TKS-Chrome-Test ready with catalogue open and extension installed, but refreshed Computer Use inventory did not expose those test windows at this checkpoint; no browser input or installation was performed. D02/D03 LOW nonblocking deferrals explicitly Owner-accepted in S8; this does not accept native results or the task. See [[P1a_S7_Owner_Native_Verification]] and [[P1a_S8_Native_Walkthrough]]. 001.09 PARTIAL; final acceptance/receipt pending. No source/rebuild/publication/security/production/original-parent/backup changes or IMP-002. The local documentation checkpoint containing these records is identified by Git/final handoff rather than a self-referential SHA.
@@ -120,7 +129,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | Independent source review PASS; Owner-reported Brave preview/panel/activation only; native Lock/Confirm, Chrome and remaining acceptance cases pending in S8 |
+| 001.09 | PARTIAL | Source review PASS; Owner-reported performed functional tests pass; exact startup transition, metadata, unitemized functional cases and advanced/accessibility native evidence PENDING |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -141,9 +150,11 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 | S6 | Bounded third-review D01 correction; D02 deferred nonblocking | Author LOCAL VERIFIED; independent D01/native pending | Source1496b73cf063806c4d728bac1fa696f9feb46c53; final docs commit in Git/final handoff | S6 full/summary/automated/mutation records below |
 | S7 | Owner native verification/acceptance preparation; exact fourth review preservation | SOURCE REVIEW PASS; native/Owner PENDING | Source1496b73; starting docs29c6884; final local docs commit returned in Git/handoff | [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] |
 | S8 | Native verification, Owner observations and D02/D03 decisions | PARTIAL; separate native test profiles/results pending | Intakeefe0edb3600e2cafeb6b48ec4cf4caab041e0a0b; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 | [[2026-11-26_TKS-IMP-001_S8_Report]] / [[2026-11-26_TKS-IMP-001_S8_Summary]] |
-| S9 | Manual Owner verification; fixture port and reviewed build check | IN PROGRESS; first both-browser catalogue Lock/Confirm observations pending | Intake017aad2; reviewed source1496b73 | [[2026-11-26_TKS-IMP-001_S9_Report]] / [[2026-11-26_TKS-IMP-001_S9_Summary]] |
+| S9 | Manual evidence, initialization/source-policy diagnosis and compatibility proposal | PARTIAL; Owner aggregate functional PASS, advanced evidence pending | Source1496b73cf063806c4d728bac1fa696f9feb46c53; prepa42af789816900c16bda4f86d887dcaea6047753; current docs commit returned in Git/handoff | S9 preparation plus r2 report/summary and assessment/proposal |
 
 ## Test ledger
+Current S9 r2: real reviewed modules with mocked browser/DOM boundaries10/10 diagnostics PASS,0 network; existing security subset9/9 PASS,0 fail/skip. No native automated test or external-site access. All33 intake evidence hashes and seven existing build hashes verified; source unchanged. Exact Owner authorization message mapped to broker101/panel81, with shared initialization timing reproduced. Native advanced cases remain PENDING, not inferred from generic functional success. See [[P1a_S9_Initialization_and_Compatibility_Assessment]].
+
 S9 preparation: HTTP200, loopback4173 listening, existing7/7 build hashes match; prior31 registered evidence hashes pass. No Computer Use calls, new native test results or source remediation. Owner manual outcomes remain PENDING; source/automated001.01–08 unchanged,001.09 PARTIAL.
 
 Current S8: reviewed source unchanged; existing build7/7 match without rebuild; all28 intake evidence hashes/Git blobs match. Nine approved fixture HTTP200, denied path404 and wrong Host403; no native PASS inferred from server checks. Brave N02 Owner-reported PASS, N01/N03/N05 PARTIAL; other Brave cases and the remaining19 Chrome categories NOT RUN. Lock/Confirm not evidenced. D02/D03 deferrals Owner-accepted. Lint/type/build/unit/browser/security/audit NOT RERUN in S8 because runtime/dependencies unchanged and the task is native verification; prior independent results remain historical. Native target test profiles not yet available.
@@ -228,7 +239,7 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 |---|---|---|---|
 | Review4 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_Review4_Original.md | 3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 06_Engineering/P1a_S7_Review4_Provenance.md | 0ac2f92119f8c58313d2c84750037486a9c063e2bf7b460dc8621fb826b17e11 | PUBLIC_SAFE; exact review immutable; native worksheet living |
-| S9 | 08_Operations/P1a_S7_Owner_Native_Verification.md | df17c61cf4adbc3e378daacf7acd0e877c4e5b537e076f85b66ebd6787799891 | PUBLIC_SAFE; living native worksheet updated in S9; previous snapshots remain in immutable records |
+| S9 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 15e78e664037635234e2025789df9b4db344817b66d510dac165a9e0ba50e60b | PUBLIC_SAFE; living native ledger, latest S9 Owner clarification |
 | S7 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Report.md | be28f6b44ad255d3987748a38d71c57c5aa8b1baaf0dfdd30b214515be594742 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Summary.md | b7030b37eef3f45b7f05cb619f800f99c30050146fa43b141c52676725e000d0 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S8 | 08_Operations/P1a_S8_Native_Walkthrough.md | a7ea16939cfd9a8e2ad544892ec23795168e459aac76b45facdcf8fb22b1450c | PUBLIC_SAFE / SANITIZED |
@@ -236,6 +247,10 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 | S8 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S8_Summary.md | 06806464ec1abf966ef4a3779c81f7d3031743e81c0f8ad76aa5021b16548448 | PUBLIC_SAFE / SANITIZED |
 | S9 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_Report.md | 5f9f8fdb75c81d111c7ff53e227a925d44287b1225da9aa7fb4b397f246149d3 | PUBLIC_SAFE |
 | S9 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_Summary.md | ff0be2255d4a7b627ac222b9f1502f94d1767ea667265ee8973bcff68a5441cf | PUBLIC_SAFE |
+| S9 | 06_Engineering/P1a_S9_Initialization_and_Compatibility_Assessment.md | f286d8650a5f03b52b570759d984bb474bea936a713c3f207a42db1ab7c7f39a | PUBLIC_SAFE |
+| S9 | 07_Delivery/Planning_PRs/TKS_P1b_P2_Compatibility_Amendment_Proposal.md | 57a23e1ec28a7884ef55e1f40332979da11b4453909a4bd9ec8936d5968ace52 | PUBLIC_SAFE; PROPOSED ONLY |
+| S9 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_r2_Report.md | 4bd93b302f1f19453a7b96db27835fe1d1f9a824c16f93b8146f06f3b120229a | PUBLIC_SAFE |
+| S9 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_r2_Summary.md | 48ca6f7054282e1c074270d980683289cbcd542a9b95186864d0e4e262026b5c | PUBLIC_SAFE |
 
 ## Tools / permissions / limitations
 S8: Computer Use skill and sky helper AVAILABLE; import, app/window inventory and read-only accessibility observation succeeded. No native input, profile change or installation. Owner chose separate test profiles, not yet targetable. Standalone hover/move is not in the documented sky API; Owner performs physical D01 travel. No alternative automation bypass. Existing fixture server reused after duplicate start returned EADDRINUSE. Installed binary versions differ from uncollected About-page evidence. Public-safe documentation/local commit only; no raw work-tab contents retained in Git.
@@ -281,7 +296,7 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Owner tests Brave and Chrome manually using the live fixture URL and [[P1a_S8_Native_Walkthrough]], beginning with catalogue20, trusted Lock and Confirm. Return actual versions/actions/results and fixture-only screenshots where available. Record each subcase; do not infer full native acceptance from preview. D02/D03 accepted deferrals remain unchanged. No receipt or002 until mandatory predecessor gates are met.
+Owner supplies specific already-performed functional outcomes where available, About/profile/build metadata, then completes only unverified native obligations (activeTab revoke, multiple windows, worker recovery, source denial, keyboard/focus/screen reader/zoom/contrast and any unitemized table/nested/Lock/Confirm/filter/navigation cases). No full implementation restart or Computer Use retry. Review the separate PROPOSED P1b/P2 amendment before any material compatibility change;001 acceptance/merge and new task authorization still gate002.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs

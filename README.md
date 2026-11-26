@@ -12,6 +12,9 @@ The S1 blueprint was intentionally expanded into a full proposed specification i
 ## Governance and usage
 [Governance PR #2](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/2) and product plan [PR #1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1) are merged. Read GOVERNANCE.md and the detailed policy before implementation. See [Installation and usage modes](Structure%20DB%20Obsidian/06_Engineering/Skill_Packaging_and_Usage_Modes.md) for planned entry points; only P1a is implemented here.
 
+## Compatibility boundary
+The current production extension intentionally permits named owned fixtures only. External pages are denied before content injection. The structural detector is generic, but filtering currently requires unique data-record-id attributes and live-site compatibility is unverified. See the [S9 assessment](Structure%20DB%20Obsidian/06_Engineering/P1a_S9_Initialization_and_Compatibility_Assessment.md) and [proposed P1b/P2 validation gate](Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/TKS_P1b_P2_Compatibility_Amendment_Proposal.md). Neither authorizes external access.
+
 ## Run P1a
 
 Node 24 LTS. From this repository root:

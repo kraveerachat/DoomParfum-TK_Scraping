@@ -1,5 +1,20 @@
 # Current truth — 2026-11-26
-## TKS-IMP-001 S9 — manual Owner testing in progress
+## TKS-IMP-001 S9 r2 — native report clarified; initialization and compatibility assessed
+S9 r2 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / manual Owner evidence and diagnostic analysis.
+Actual intake a42af789816900c16bda4f86d887dcaea6047753 (later than the Owner's referenced017aad2); reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
+Owner reports performed functional fixture tests passed in both browsers, but explicitly did not individually
+record advanced cases. Preserve aggregate Owner report; only explicit observations are mapped PASS.
+Brave's exact pre-Start message matches the missing/schema-invalid/URL-mismatched application-lease DENIED branch;
+it recovers after direct toolbar activation and Start. Chrome Idle then Selecting is Owner-reported.
+Actual reviewed broker/Side Panel module reproduction with mocked browser/DOM boundaries:10/10 scenarios PASS,
+including Idle before Start after toolbar plus STATUS. This is not native Brave timing evidence. Security subset9/9 PASS.
+External origins are deliberately denied before injection; no Fragrantica access or DOM-compatibility test occurred.
+Detector core is structural/source-agnostic, while shipped authorization is fixture-only and filters require data-record-id.
+Early P1b/P2 compatibility proposal is PROPOSED/NOT APPROVED/NOT RUN; accepted Master Plan unchanged.
+D02/D03 accepted deferrals preserved. 001.09 remains PARTIAL pending specific native metadata/functional/advanced evidence;
+no new mandatory runtime defect established, source remediation, receipt, publication, production, backup deletion or002.
+
+## Historical TKS-IMP-001 S9 preparation — manual Owner testing in progress
 S9 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / MANUAL_OWNER_VERIFICATION.
 Intake 017aad27e4f019086982ec4776abe5197a6285fd; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
 Independent source review remains PASS. Computer Use is not retried. Existing production build7/7 matches;

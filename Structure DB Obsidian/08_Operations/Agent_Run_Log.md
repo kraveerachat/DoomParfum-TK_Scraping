@@ -103,3 +103,7 @@ No push/PR/update/merge/security/production/original-parent/backup mutation, rec
 ## 2026-11-26 / TKS-IMP-001 S9
 Codex / Class A / MANUAL_OWNER_VERIFICATION / LOCAL_ONLY from017aad2. Read S8 report, living ledger and full walkthrough. Verified source1496b73 unchanged, seven build hashes and31 prior evidence hashes. Started existing loopback fixture server PID11576 on4173; HTTP200 confirmed. First Brave/Chrome catalogue preview/Lock/Confirm/cancel round is PENDING Owner observations. No Computer Use retry or source remediation. Full S9 preparation report/summary and living task/ledger updated; no acceptance receipt.
 No push/PR/update/merge/security/production/original-project/backup operation or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S9 continuation — native results and compatibility
+S9 continuation froma42af78, source1496b73 unchanged. Recorded Owner exact Brave authorization message and clarification that advanced native cases were not individually recorded. Actual reviewed broker/Side Panel modules with mocked browser/DOM boundaries:10/10 diagnostics PASS, zero network; existing security9/9 PASS. No native CUA/Brave reproduction or external-site access. Confirmed source-policy pre-injection denial and source-agnostic detector/fixture-ID limitation. Added proposed P1b/P2 compatibility amendment, not implemented/approved. Native001.09 remains PARTIAL.
+No push/PR/update/merge/security/production/original-project/backup deletion or TKS-IMP-002.
