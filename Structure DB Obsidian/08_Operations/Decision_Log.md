@@ -109,3 +109,7 @@ No push/PR/update/merge/security/production/original-parent/backup mutation, rec
 ## 2026-11-26 / TKS-IMP-001 S9 continuation — native results and compatibility
 Exact initial Brave message maps to application lease denial, not a proven browser-specific or DOM failure. Shared Side Panel uses Error for denied authorization; controlled poll recovers Idle before Start without changing security. Native timing remains unobserved. Do not remedy by broadening source/host permissions. D02/D03 acceptance unchanged; optional readiness UX improvement not implemented. Early P1b/P2 compatibility proposal needs separate Class C/Gate P approval and individual source grants; not an authorization or002 start.
 No push/PR/update/merge/security/production/original-project/backup deletion or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S10
+S10 design decisions are PROPOSED — OWNER APPROVAL REQUIRED: retain ten major tasks; add002.09–13 and003.09–11; separate document-bound opaque member tokens from reproducible but non-authoritative recipe locators; identical/no-key records are not automatically replayable; preserve grant/document/revision rejection. Capability-specific Source Management separates browser gesture, inspect/extract/store/export/nav; nav jobs remain005. Brave expected authorization Error UX belongs in proposed002.12, not reopened001. D02/D03 accepted dispositions unchanged. Candidate counts75/91/208 are not approved baseline.
+No push/PR/update/merge/production/original-project/backup operation, receipt or TKS-IMP-002.

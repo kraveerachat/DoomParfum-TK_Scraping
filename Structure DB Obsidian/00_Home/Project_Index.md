@@ -1,5 +1,8 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
+- [[2026-11-26_TKS-IMP-001_S10_Report]] / [[2026-11-26_TKS-IMP-001_S10_Summary]] — current docs-only closure and amendment planning
+- [[P1a_S10_Acceptance_Closure_Checklist]] — remaining per-browser evidence only; no completed-test reset
+- [[TKS_S10_Generic_Compatibility_Amendment_Candidate]] / [[TKS_S10_Generic_DOM_Identity_and_Source_Authorization]] — PROPOSED, Owner approval required; baseline unchanged
 - [[2026-11-26_TKS-IMP-001_S9_r2_Report]] / [[2026-11-26_TKS-IMP-001_S9_r2_Summary]] — latest Owner clarification, synthetic diagnosis and remaining native gates
 - [[P1a_S9_Initialization_and_Compatibility_Assessment]] — exact source trace and tested startup/denial conditions
 - [[TKS_P1b_P2_Compatibility_Amendment_Proposal]] — PROPOSED early authorized-site validation, not approved or started

@@ -7,6 +7,9 @@ updated: 2026-11-26
 ---
 # P1a implementation decisions
 
+## S10 planning boundary
+Current reviewed P1a code remains unchanged, including fixture-only authorization and data-record-id filtering. The dual live-token/durable-locator design, scoped capability grants/Sources UI and seven-state UX in [[TKS_S10_Generic_DOM_Identity_and_Source_Authorization]] are PROPOSED only. [[TKS_S10_Generic_Compatibility_Amendment_Candidate]] maps future002/003 changes and count deltas. Do not interpret them as current capabilities or an approved change. [[P1a_S10_Acceptance_Closure_Checklist]] preserves actual001 evidence and remaining native obligations.
+
 ## S9 diagnosis and compatibility boundary
 Reviewed runtime unchanged. Expected missing/mismatched application lease DENIED is displayed as Error by the shared Side Panel code; next STATUS after toolbar authorization can return Idle before Start. No Brave-only branch or mandatory source failure established. External origins are intentionally denied before injection. Structural detection is generic; unique data-record-id filtering, bounded/current-DOM behavior and fixture-only source policy limit broader claims. See [[P1a_S9_Initialization_and_Compatibility_Assessment]]. Any UX improvement or material compatibility work requires separate authorization; the P1b/P2 amendment is proposed only.
 

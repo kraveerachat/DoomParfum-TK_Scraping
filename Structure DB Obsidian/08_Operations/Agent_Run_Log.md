@@ -107,3 +107,7 @@ No push/PR/update/merge/security/production/original-project/backup operation or
 ## 2026-11-26 / TKS-IMP-001 S9 continuation — native results and compatibility
 S9 continuation froma42af78, source1496b73 unchanged. Recorded Owner exact Brave authorization message and clarification that advanced native cases were not individually recorded. Actual reviewed broker/Side Panel modules with mocked browser/DOM boundaries:10/10 diagnostics PASS, zero network; existing security9/9 PASS. No native CUA/Brave reproduction or external-site access. Confirmed source-policy pre-injection denial and source-agnostic detector/fixture-ID limitation. Added proposed P1b/P2 compatibility amendment, not implemented/approved. Native001.09 remains PARTIAL.
 No push/PR/update/merge/security/production/original-project/backup deletion or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S10
+Codex / S10 / Class A / LOCAL_ONLY documentation from297ea89; reviewed1496b73 unchanged. Read approved governance/specs and all S1–S9 reports. Consolidated17 remaining native evidence items in both Owner-designated profiles, preserving confirmed observations and accepted D02/D03. Prepared complete unapproved amendment:10 requirements,8 subtasks,26 cases; candidate75/91/208 versus65/83/182. Source-agnostic selection/identity, capability Source Management and seven-state UX documented; no runtime/native/source review repeated. Independent architecture/security review remains a future approval gate.
+No push/PR/update/merge/production/original-project/backup operation, receipt or TKS-IMP-002.

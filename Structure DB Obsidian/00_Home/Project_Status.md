@@ -1,5 +1,19 @@
 # Current truth — 2026-11-26
-## TKS-IMP-001 S9 r2 — native report clarified; initialization and compatibility assessed
+## TKS-IMP-001 S10 — closure checklist ready; amendment candidate proposed
+S10 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / documentation author.
+Clean intake297ea893311e6130edb6a2e7fb5a8ca1cd2969ae; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged and independent source review remains PASS.
+Read approved governance/specifications, canonical/native records and all ten S1–S9 full execution reports.
+Existing37 evidence hashes and seven build outputs verified; no completed behavioral/native tests or source review repeated.
+One consolidated closure checklist lists17 remaining evidence work items for both named test profiles, preserving
+confirmed Owner observations and accepted D02/D03 deferrals. Brave's initial authorization Error is diagnosed UX,
+not a demonstrated mandatory runtime defect; before-Start native timing remains unobserved.
+Complete candidate status PROPOSED — OWNER APPROVAL REQUIRED. It retains17 groups/ten major task IDs and proposes
+65→75 detailed requirements,83→91 subtasks (002:8→13;003:8→11),182→208 verification cases. Approved baseline unchanged.
+Dual live/durable identity, scoped operation grants/Source Management and seven-state UX are future designs only.
+001.09 remains PARTIAL; no receipt or002 until mandatory native/acceptance/merge and separate planning/source gates.
+No runtime, browser control, live access, permission/security change, remote publication, original-project or backup mutation.
+
+## Historical TKS-IMP-001 S9 r2 — native report clarified; initialization and compatibility assessed
 S9 r2 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / manual Owner evidence and diagnostic analysis.
 Actual intake a42af789816900c16bda4f86d887dcaea6047753 (later than the Owner's referenced017aad2); reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
 Owner reports performed functional fixture tests passed in both browsers, but explicitly did not individually

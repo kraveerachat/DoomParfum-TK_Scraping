@@ -15,6 +15,8 @@ The S1 blueprint was intentionally expanded into a full proposed specification i
 ## Compatibility boundary
 The current production extension intentionally permits named owned fixtures only. External pages are denied before content injection. The structural detector is generic, but filtering currently requires unique data-record-id attributes and live-site compatibility is unverified. See the [S9 assessment](Structure%20DB%20Obsidian/06_Engineering/P1a_S9_Initialization_and_Compatibility_Assessment.md) and [proposed P1b/P2 validation gate](Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/TKS_P1b_P2_Compatibility_Amendment_Proposal.md). Neither authorizes external access.
 
+The [S10 native closure checklist](Structure%20DB%20Obsidian/08_Operations/P1a_S10_Acceptance_Closure_Checklist.md) consolidates remaining Owner evidence. The [S10 amendment candidate](Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/TKS_S10_Generic_Compatibility_Amendment_Candidate.md) is proposed only; current permissions, runtime and approved65/83/182 baseline remain unchanged.
+
 ## Run P1a
 
 Node 24 LTS. From this repository root:

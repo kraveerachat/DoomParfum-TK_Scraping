@@ -12,6 +12,16 @@ Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated
 below; they do not establish unexecuted Lock/Confirm or Chrome results. Unexecuted cells
 are NOT RUN and remain PENDING acceptance. This is not a final receipt.
 
+## S10 consolidated acceptance closure
+
+Use [[P1a_S10_Acceptance_Closure_Checklist]] as the single practical list of remaining
+evidence, with both required profiles, exact actions, expected results, evidence and approved
+requirement/test IDs. S10 executes no native case and does not reset confirmed observations
+or mark unitemized functional/advanced success. Existing N01–N20 result cells and accepted
+D02/D03 decisions are preserved. Genuine fixture screenshots and current metadata remain
+outstanding; no final receipt. Brave's diagnosed authorization-state UX issue is proposed
+for future002.12 only if its separate amendment is approved; native timing uncertainty remains.
+
 ## S9 latest Owner results and initialization diagnosis
 
 Owner now reports both browsers passed the functional fixture tests actually performed,
