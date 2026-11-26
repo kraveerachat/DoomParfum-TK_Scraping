@@ -3,12 +3,12 @@ id: TKS-S10-GENERIC-ARCHITECTURE-CANDIDATE
 project: DoomParfum-TK_Scraping
 type: architecture-amendment-candidate
 status: proposed
-decision: PROPOSED — OWNER APPROVAL REQUIRED
+decision: PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED
 updated: 2026-11-26
 ---
 # Generic DOM, record identity and source authorization — design candidate
 
-**PROPOSED — OWNER APPROVAL REQUIRED. NOT IMPLEMENTED.** Companion to
+**PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED. NOT IMPLEMENTED.** Companion to
 [[TKS_S10_Generic_Compatibility_Amendment_Candidate]]. Current reviewed P1a source and
 fixture-only policy are unchanged. This document does not grant a site, approve a recipe,
 authorize a job, create a PR or start002. Complex architecture/security review must be
@@ -52,6 +52,18 @@ input contract validated per source/template, not a universal website accuracy c
 Missing HTML IDs or generated classes do not prevent live selection: node-bound tokens below
 identify actual elements. Persistent selector reproducibility still needs a unique valid
 scope and identity contract; inability to find one is reported explicitly.
+
+### 2.1 Picker membership versus extraction rows — LOW-3
+
+R02.06 owns repeating-member identity/count/scope and a validated confirmed selection. Existing
+R03.01 owns one extraction row per confirmed member and the separate field/schema/value contract.
+Picker success never proves field values or coverage. A strict SelectionRef carries source/grant,
+tab/document/generation, scope/session, candidate/render/confirmed revision and ordered member
+tokens. It is a validated reference, not permission to extract. An explicit extraction request
+adds current recipe/field schema and inspect+extract capabilities; the engine revalidates all
+bindings and resolves only confirmed member roots through the authorized DOM adapter. Storage/
+export remain separate gates. No global fallback, row association inference or raw DOM handles
+crossing untrusted messages. Dynamic/replaced membership invalidates the handoff before use.
 
 ## 3. Two identity layers — do not conflate them
 
@@ -155,6 +167,8 @@ configuration. No generic persistent exclusion replay for indistinguishable reco
 | export-records | Explicit user export of permitted data with current provenance/rights checks | Upload, remote sharing or automatic export |
 | automated-navigation | A separately approved implemented bounded navigation strategy/job | Generic clicking, wildcard browsing, evasion or access outside the grant |
 
+Proposed protected Fixture Grant v2 explicitly permits inspect/manual extraction/local dataset storage/local JSON/CSV export on the unchanged owned fixture scope. Current v1 remains inspect-only. Navigation, AI ingestion, unapproved assets/origins remain denied; ordinary Sources UI/imports cannot edit/replace/shadow either protected seed. See [[TKS_S11_Fixture_Grant_v2_Capability_Matrix]] for reviewed transition and002.04–07 checks.
+
 No capability silently grants another. New extraction requires current inspection and field
 permissions; saving requires store-records. Export of fresh extraction requires extract/export;
 export of already-stored data still revalidates current rights, provenance, allowed fields and
@@ -175,10 +189,13 @@ Propose a **Sources** page under Settings, plus a source-status card in the Side
 2. **Request:** trusted extension UI creates a pending source request containing exact origin,
    path rules, allowed query/fragment policy, requested operations/fields/budgets and permission
    evidence reference. Page text, imported recipes and agents cannot self-approve it.
-3. **Owner review:** show scope/action/retention summary, rights/terms evidence, expiry and
-   operation-specific consequences. Owner explicitly approves or denies a new immutable grant
-   revision. Trusted UI/manual attestation is a governance boundary, not cryptographic proof of
-   human identity; do not treat isTrusted alone as Owner authentication against privileged automation.
+3. **Owner-controlled review:** source approval, capability expansion and expiry extension
+   require an appropriate independently reviewed Owner authority mechanism, not a page/import/
+   agent request or ordinary trusted click. Source Management may request/show pending metadata;
+   it must not approve from isTrusted or a caller-supplied actor=owner label. No mechanism is
+   implemented or selected in S11. If a demonstrable Owner-only authority path is unavailable,
+   keep dynamic approval/activation BLOCKED; protected reviewed fixturev2 still supports the
+   independently approved offline P1b workflow.
 4. **Activate:** save the approved local metadata and request a fresh browser toolbar gesture
    on the approved page. Approval alone does not inject or retroactively authorize a tab.
 5. **Operate:** broker checks actual URL, active tab, grant revision/capability/budget and
@@ -207,6 +224,55 @@ Fragrantica remains blocked. Installing the extension or approving this amendmen
 source permission. Required written authorization, reviewed scope/rights and a separately
 approved grant/implementation must exist before any such source can be considered.
 
+### 6.1 Carried source-administration ban — MEDIUM-2
+
+Source grant approval, capability expansion and expiry extension must not be callable through
+MCP tools, daemon agent APIs/tokens, AI planners, recipe imports, page messages or automated
+agent workflows. Indirect browser/Computer Use UI automation is included: no privileged UI
+shortcut around API denial. Agents may prepare requests/proposals only, never approve them.
+Do not issue agent credentials a grant-admin scope or expose an approval action in free-form tools.
+
+A real trusted event is not proof of human Owner identity. An agent with unrestricted same-
+user OS/browser control can potentially operate a naïve Sources UI; acknowledge that threat,
+do not claim a human-only guarantee from a button or profile name. The eventual Owner-controlled
+authority must be outside agent-reachable authority/channels under the reviewed threat model.
+Possible mechanisms need separate security design; none is chosen, installed or implemented here.
+Policy text or self-declared actor labels alone do not satisfy that review.
+
+Manual-only002/003 does not gain a daemon/MCP/AI dependency. Protected fixture grants change
+only by reviewed configuration/code revisions. Non-fixture dynamic approval remains unavailable
+until its appropriate Owner-controlled mechanism is reviewed; a manual pilot still needs the
+separate PG-MANUAL-1 packet and explicit Owner approval. Before007 exposes any agent/browser
+workflow,006.03/006.06 and007.04/007.07/007.08 must independently test actual MCP/daemon/AI/
+browser/computer-use capabilities against this boundary. If isolation is not demonstrated,
+block affected approval/agent exposure. AUTH-10 plus SEC-18 and AGENT-05/07 carry this constraint.
+Fixturev2 AI-ingestion denial is not implicitly broadened to make agent demos pass.
+
+### 6.2 Wall-clock expiry at every operation — LOW-4
+
+Evaluate current wall clock against valid expiresAt/status/revision for every applicable
+privileged command and operation, not merely on alarms or lease creation. Reject expired,
+revoked, unknown, invalid-date, stale-document/revision or untrusted cached grants. Check after
+asynchronous boundaries and immediately before effects; cached successful checks confer no authority.
+
+| Boundary | Required fail-closed behavior |
+|---|---|
+| START/inspect/preview/Lock/Confirm/filter/Undo/Reselect and STATUS that exposes protected selection data | Check current grant/document and wall-clock expiry before authorized DOM/state disclosure; content event guards use bounded current context and expiry, broker reloads authoritative grant/revision |
+| Sleeping worker or worker restart | On wake/request re-read status/revision/expiry; reject old lease/cache before action; do not rely on an alarm having fired |
+| Expiry during active selection/content resume | On active event/check/resume invalidate unsafe selection/confirmation and clean overlay; no new DOM operation under expired authority |
+| Manual extraction | Check before field reads, bounded async chunks and result publication; stop with explicit partial/error, never fabricated success |
+| Local storage | Check before starting writes and immediately before commit; abort pending atomic work where possible if authority expires/revokes |
+| Export | Check current export rights/provenance and clock immediately before initiating download; prevent later exports under expired grant |
+| Pending responses/queue | Recheck before publishing/updating lease/view; no old completion revives authority or Confirmed |
+
+Alarms, heartbeat and watchdog are supplementary cleanup mechanisms. A suspended process
+cannot promise exact-deadline execution; on resumption no privileged work proceeds before
+validation. Clock-invalid/detected clock-anomaly conditions fail closed without fetching a
+remote clock or adding a backend dependency. Do not promise recall of a download or reversal
+of a commit already permissibly initiated/completed; preserve exact partial/effect evidence,
+stop subsequent work and follow retention review without automatic data/backup deletion.
+AUTH-03 expands across all rows; AUTH-05/06/07 and PG/AUTH-09 bind the relevant boundaries.
+
 ## 7. Network and least-privilege preservation
 
 Retain activeTab, scripting, sidePanel and storage as the default permission model. No all_urls,
@@ -214,14 +280,19 @@ blanket host grants, cookies, webRequest or unreviewed global settings. Any genu
 new permission needs its own reviewed minimum-purpose decision, not this candidate's implication.
 Fixed packaged code only; no remote JS or executable recipe/identity expression.
 
-The accepted redirect/subresource/egress requirements are not waived. First early website
-pilots must be Owner-controlled self-contained pages with approved assets/CSP/origins and
-observed request evidence. DOM inspection itself initiates no network fetch. A normal page's
-network traffic is not automatically controlled by an activeTab extension; do not claim such
-containment from an allowlist check alone. If required containment cannot be demonstrated
-without weakening the approved policy, mark LIVE_COMPATIBILITY_NOT_VERIFIED and stay offline/
-fixture-only. General live-job egress hardening remains006; explicit source approval cannot
-bypass that capability limitation. Controlled negative fixtures, not prohibited sites, test denial.
+The current Security Specification does not yet authorize the early pilot. The exact proposed
+exception text in [[TKS_S11_Proposed_Normative_Change_Inventory]] defines PG-MANUAL-1;
+[[TKS_S11_Scoped_Manual_Pilot_Security_Gate]] supplies all ten entry conditions and named control
+owners. Prefer dedicated controlled HTTPS pages, reviewed self-contained assets/CSP and actual
+browser request evidence, not reused fixture-loopback permission. The extension enforces its
+own source/command/read boundary; page/server/CSP/browser controls are separately evidenced.
+It cannot guarantee all host-page redirects or subresource requests are prevented. Unexpected/
+unapproved requests or unknown evidence block the pilot. No hosting or site access occurs here.
+
+Full automated/live-source security remains006. Failed early pilot means BLOCKED/NOT VERIFIED;
+reduced fixture-only task acceptance requires explicit reviewed Owner scope decision, not an
+automatic waiver or a cyclic dependency on006. Automated navigation remains005; no daemon/MCP/
+AI dependency introduced in002/003. Agent administration remains prohibited as above.
 
 ## 8. Proposed user-facing states
 
@@ -231,18 +302,24 @@ is a proposed UI projection/contract change for002.12; it does not modify curren
 | State | Entry/meaning | Enabled behavior and exit |
 |---|---|---|
 | Idle | Source inspection and actual tab lease verified; no active selection | Start available; do not show readiness before STATUS establishes it |
-| Awaiting Authorization | Source inspection approved or URL metadata awaiting browser gesture, but current browser/application lease absent or pending | Explain direct extension icon/authorization; Start cannot bypass the lease; fresh valid status leads Idle |
+| Awaiting Authorization | Typed reason=checking before authoritative source/tab status; or reason=browserGesture/leasePending when required authorization is absent | Checking has no privileged actions and is not an eighth state; explain gesture/pending step; validated status can lead Idle |
 | Source Not Authorized | Current source/path/capability required for inspection is pending/denied/expired/revoked | Show reason and Source Management review path; no DOM access; approval still requires fresh toolbar activation |
 | Selecting | Valid current context and reviewed candidate preview | Scope/filter/reselect/cancel allowed; Confirm disabled until trusted lock |
 | Locked | Current exact member snapshot is frozen | Explicit review/Confirm; any accepted edit invalidates confirmation and advances revision |
 | Confirmed | Explicit current-context confirmation succeeded | Confirmation is not permission for extraction/storage/export; document/grant/member/edit change clears it |
 | Runtime Error | Actual transport/timeout/injection/protocol failure or unexpected safety failure | Specific safe recovery message, no stale success or implicit reauthorization |
 
-Before initial status, display a neutral checking/authorization-required message, never green
-Idle by assumption. Expected DOM drift can return to Idle with a reselection notice after
-clearing unsafe state; revocation goes to Source Not Authorized or Awaiting Authorization
-as appropriate. An export/storage capability denial is shown on that action without pretending
-inspection itself is unapproved or silently destroying a valid inspected scope.
+Exactly one checking model: **Awaiting Authorization with reason=checking**. Initial pending
+STATUS renders “Checking current source and tab authorization…” and enables no privileged
+operation. It does not assert that the source is approved or the tab authorized. Resolution
+is Idle only after valid readiness, Source Not Authorized for policy denial/expiry/revocation,
+Awaiting Authorization with a specific gesture/lease reason for normal prerequisites, or
+Runtime Error for actual transport/injection/protocol failure. No eighth Checking state and
+no message-substring authority. UX-01/02/03 assert these exact transitions/semantics.
+
+Expected DOM drift clears confirmation and unsafe state with a reselection notice; denial of
+a storage/export capability is action-specific and does not fabricate inspection denial or
+permission success. No old response/grant/selection survives expiry or revision changes.
 
 Brave's initial exact authorization message is a shared-code expected-denial presentation
 issue. Put the UI distinction in002.12 after001 acceptance/merge and amendment approval,
@@ -262,6 +339,8 @@ measured change. D02/D03 accepted P1a limits remain documented. Pagination is ma
 document selection in002/003; no automatic aggregation. Virtualization covers mounted DOM only.
 Repeated identical records, replacement, recycled nodes, inaccessible frames/shadow roots and
 ambiguous durable locators are explicit limitations, not silently resolved by weaker identity.
+
+Optional display:contents/direct-tr/merged-cell diagnostics and deferred dl/dt/dd/heading-sibling ranges are explicitly classified in the revised candidate; they are not universal support obligations. Normal parser-inserted tbody remains standard-table coverage. Frames/shadow limits stay deferred.
 
 See the candidate's complete requirement/subtask/test/security/acceptance matrix. All new
 requirements/tests/counts are proposed; no capability in this document is reported installed,

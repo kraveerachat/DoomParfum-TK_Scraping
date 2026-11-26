@@ -7,7 +7,10 @@ updated: 2026-11-26
 ---
 # P1a implementation decisions
 
-## S10 planning boundary
+## S11 proposal boundary
+PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED. [[P1a_S11_Finding_Dispositions]] records author corrections to all seven S10 planning findings. See the scoped manual-pilot gate, protected Fixture v2 matrix and exact normative inventory; none changes current runtime or approved specifications. Source review PASS remains, native acceptance remains partial, and no independent re-check is claimed. Membership/SelectionRef handoff is separate from field extraction; trusted input is not Owner identity; per-operation clock checks are proposed future obligations.
+
+## Historical S10 planning boundary
 Current reviewed P1a code remains unchanged, including fixture-only authorization and data-record-id filtering. The dual live-token/durable-locator design, scoped capability grants/Sources UI and seven-state UX in [[TKS_S10_Generic_DOM_Identity_and_Source_Authorization]] are PROPOSED only. [[TKS_S10_Generic_Compatibility_Amendment_Candidate]] maps future002/003 changes and count deltas. Do not interpret them as current capabilities or an approved change. [[P1a_S10_Acceptance_Closure_Checklist]] preserves actual001 evidence and remaining native obligations.
 
 ## S9 diagnosis and compatibility boundary

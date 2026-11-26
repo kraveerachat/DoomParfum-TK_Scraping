@@ -1,8 +1,11 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
-- [[2026-11-26_TKS-IMP-001_S10_Report]] / [[2026-11-26_TKS-IMP-001_S10_Summary]] — current docs-only closure and amendment planning
+- [[2026-11-26_TKS-IMP-001_S11_Report]] / [[2026-11-26_TKS-IMP-001_S11_Summary]] — current proposal remediation; independent re-check pending
+- [[P1a_S11_Architecture_Review_Provenance]] / [[P1a_S11_Finding_Dispositions]] — exact attributed review and seven author dispositions
+- [[TKS_S11_Proposed_Normative_Change_Inventory]] / [[TKS_S11_Scoped_Manual_Pilot_Security_Gate]] / [[TKS_S11_Fixture_Grant_v2_Capability_Matrix]] — proposed, no rights activated
+- [[2026-11-26_TKS-IMP-001_S10_Report]] / [[2026-11-26_TKS-IMP-001_S10_Summary]] — historical S10 closure and amendment planning
 - [[P1a_S10_Acceptance_Closure_Checklist]] — remaining per-browser evidence only; no completed-test reset
-- [[TKS_S10_Generic_Compatibility_Amendment_Candidate]] / [[TKS_S10_Generic_DOM_Identity_and_Source_Authorization]] — PROPOSED, Owner approval required; baseline unchanged
+- [[TKS_S10_Generic_Compatibility_Amendment_Candidate]] / [[TKS_S10_Generic_DOM_Identity_and_Source_Authorization]] — PROPOSED, independent re-check and Owner approval required; baseline unchanged
 - [[2026-11-26_TKS-IMP-001_S9_r2_Report]] / [[2026-11-26_TKS-IMP-001_S9_r2_Summary]] — latest Owner clarification, synthetic diagnosis and remaining native gates
 - [[P1a_S9_Initialization_and_Compatibility_Assessment]] — exact source trace and tested startup/denial conditions
 - [[TKS_P1b_P2_Compatibility_Amendment_Proposal]] — PROPOSED early authorized-site validation, not approved or started

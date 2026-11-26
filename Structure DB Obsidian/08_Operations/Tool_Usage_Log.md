@@ -112,3 +112,7 @@ No push/PR/update/merge/security/production/original-project/backup deletion or 
 ## 2026-11-26 / TKS-IMP-001 S10
 Existing Git/PowerShell/Node and healthy Context Mode used for document reading, baseline counting and integrity/reference/allowlist checks. Read-only GitHub PR1/2/open metadata verified. No Computer Use, runtime diagnostics, completed tests, independent source review, new Claude inference, live source access, dependency/tool installation or permissions/security changes. Architecture authoring is not independent security approval.
 No push/PR/update/merge/production/original-project/backup operation, receipt or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S11
+TOOL DECISION: existing Git/PowerShell/Node, healthy Context Mode and read-only GitHub metadata; Caveman concise chat default, full durable-document clarity. No Computer Use or new Claude call. Recovered exact end_turn review text from retained local Claude session (model claude-opus-5-5); CLI version not established. Tool availability is not authorization or independent closure.
+TOOL EXECUTION: document/source/build/hash/traceability/dependency/link/privacy checks, local proposal/Obsidian writes and documentation commit only. No tests/install/rebuild/source edits, live source, hosting, permissions/security changes, push/PR/update/merge, original-project/backup mutation or IMP-002.

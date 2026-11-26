@@ -111,3 +111,20 @@ No push/PR/update/merge/security/production/original-project/backup deletion or 
 ## 2026-11-26 / TKS-IMP-001 S10
 Codex / S10 / Class A / LOCAL_ONLY documentation from297ea89; reviewed1496b73 unchanged. Read approved governance/specs and all S1–S9 reports. Consolidated17 remaining native evidence items in both Owner-designated profiles, preserving confirmed observations and accepted D02/D03. Prepared complete unapproved amendment:10 requirements,8 subtasks,26 cases; candidate75/91/208 versus65/83/182. Source-agnostic selection/identity, capability Source Management and seven-state UX documented; no runtime/native/source review repeated. Independent architecture/security review remains a future approval gate.
 No push/PR/update/merge/production/original-project/backup operation, receipt or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S11
+S11 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / proposal documentation.
+Clean intake a677726cd637ca2c09ad43911bd86721bf6fefd3; reviewed runtime 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
+Independent S10 architecture review: architecture PASS, security CONDITIONAL; one HIGH, two MEDIUM, four LOW.
+All seven have author-proposed corrections; none is independently closed by this session.
+Current amendment: **PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED**.
+Proposed totals: 75 detailed requirements, 91 subtasks, 210 cases (14 COMP +10 AUTH +4 UX additions).
+Approved baseline remains 65/83/182, 17 groups and ten major tasks. 002 retains 13 proposed subtasks; 003 retains 11.
+PG-MANUAL-1 defines ten mandatory pilot conditions, named control owners, BLOCKED fallback and unchanged full006 gate.
+Protected Fixture Grant v2 is a reviewed future revision, not current v1 broadening. Agent grant approval is prohibited;
+Checking is Awaiting Authorization reason=checking; expiry is checked at each applicable operation.
+See [[P1a_S11_Finding_Dispositions]], [[TKS_S11_Proposed_Normative_Change_Inventory]],
+[[2026-11-26_TKS-IMP-001_S11_Report]] and [[2026-11-26_TKS-IMP-001_S11_Summary]].
+001.01–08 statuses preserved; 001.09 PARTIAL. No new native evidence or receipt. D02/D03 accepted deferrals unchanged.
+No runtime/normative change, live access, hosting, publication, security-setting change, original-project/backup mutation or IMP-002.
+Full report and summary are separate immutable records; exact original review SHA-256 8cece7ce900a9bb57590913a2f4adca3f7bf299c6c624ca085ddde46259d2762. Local documentation commit only; its SHA is resolved from Git/final handoff to avoid self-reference.

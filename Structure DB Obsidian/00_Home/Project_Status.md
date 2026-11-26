@@ -1,5 +1,21 @@
 # Current truth — 2026-11-26
-## TKS-IMP-001 S10 — closure checklist ready; amendment candidate proposed
+## TKS-IMP-001 S11 — proposal remediation; independent re-check pending
+S11 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / proposal documentation.
+Clean intake a677726cd637ca2c09ad43911bd86721bf6fefd3; reviewed runtime 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
+Independent S10 architecture review: architecture PASS, security CONDITIONAL; one HIGH, two MEDIUM, four LOW.
+All seven have author-proposed corrections; none is independently closed by this session.
+Current amendment: **PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED**.
+Proposed totals: 75 detailed requirements, 91 subtasks, 210 cases (14 COMP +10 AUTH +4 UX additions).
+Approved baseline remains 65/83/182, 17 groups and ten major tasks. 002 retains 13 proposed subtasks; 003 retains 11.
+PG-MANUAL-1 defines ten mandatory pilot conditions, named control owners, BLOCKED fallback and unchanged full006 gate.
+Protected Fixture Grant v2 is a reviewed future revision, not current v1 broadening. Agent grant approval is prohibited;
+Checking is Awaiting Authorization reason=checking; expiry is checked at each applicable operation.
+See [[P1a_S11_Finding_Dispositions]], [[TKS_S11_Proposed_Normative_Change_Inventory]],
+[[2026-11-26_TKS-IMP-001_S11_Report]] and [[2026-11-26_TKS-IMP-001_S11_Summary]].
+001.01–08 statuses preserved; 001.09 PARTIAL. No new native evidence or receipt. D02/D03 accepted deferrals unchanged.
+No runtime/normative change, live access, hosting, publication, security-setting change, original-project/backup mutation or IMP-002.
+
+## Historical TKS-IMP-001 S10 — closure checklist ready; amendment candidate proposed
 S10 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / documentation author.
 Clean intake297ea893311e6130edb6a2e7fb5a8ca1cd2969ae; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged and independent source review remains PASS.
 Read approved governance/specifications, canonical/native records and all ten S1–S9 full execution reports.

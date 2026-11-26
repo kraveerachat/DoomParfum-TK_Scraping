@@ -8,7 +8,23 @@ planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S10 closure checklist and amendment candidate prepared
+## Current Task — S11 proposal remediation prepared; independent re-check pending
+S11 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / proposal documentation.
+Clean intake a677726cd637ca2c09ad43911bd86721bf6fefd3; reviewed runtime 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
+Independent S10 architecture review: architecture PASS, security CONDITIONAL; one HIGH, two MEDIUM, four LOW.
+All seven have author-proposed corrections; none is independently closed by this session.
+Current amendment: **PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED**.
+Proposed totals: 75 detailed requirements, 91 subtasks, 210 cases (14 COMP +10 AUTH +4 UX additions).
+Approved baseline remains 65/83/182, 17 groups and ten major tasks. 002 retains 13 proposed subtasks; 003 retains 11.
+PG-MANUAL-1 defines ten mandatory pilot conditions, named control owners, BLOCKED fallback and unchanged full006 gate.
+Protected Fixture Grant v2 is a reviewed future revision, not current v1 broadening. Agent grant approval is prohibited;
+Checking is Awaiting Authorization reason=checking; expiry is checked at each applicable operation.
+See [[P1a_S11_Finding_Dispositions]], [[TKS_S11_Proposed_Normative_Change_Inventory]],
+[[2026-11-26_TKS-IMP-001_S11_Report]] and [[2026-11-26_TKS-IMP-001_S11_Summary]].
+001.01–08 statuses preserved; 001.09 PARTIAL. No new native evidence or receipt. D02/D03 accepted deferrals unchanged.
+No runtime/normative change, live access, hosting, publication, security-setting change, original-project/backup mutation or IMP-002.
+
+## Historical S10 proposal checkpoint
 S10 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / documentation author.
 Clean intake297ea893311e6130edb6a2e7fb5a8ca1cd2969ae; reviewed source1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged and independent source review remains PASS.
 Read approved governance/specifications, canonical/native records and all ten S1–S9 full execution reports.
@@ -167,7 +183,11 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 | S9 | Manual evidence, initialization/source-policy diagnosis and compatibility proposal | PARTIAL; Owner aggregate functional PASS, advanced evidence pending | Source1496b73cf063806c4d728bac1fa696f9feb46c53; prepa42af789816900c16bda4f86d887dcaea6047753; current docs commit returned in Git/handoff | S9 preparation plus r2 report/summary and assessment/proposal |
 | S10 | Consolidated acceptance closure and complete generic compatibility amendment candidate | Documentation prepared; Owner review/native evidence PENDING | Intake297ea893311e6130edb6a2e7fb5a8ca1cd2969ae; source1496b73cf063806c4d728bac1fa696f9feb46c53; final docs SHA in Git/handoff | S10 report/summary, closure checklist and proposed candidate/architecture |
 
+| S11 | Seven architecture findings addressed in proposal documents; exact review retained | Author proposal ready; independent re-check and Owner approval PENDING | Intake a677726cd637ca2c09ad43911bd86721bf6fefd3; runtime 1496b73cf063806c4d728bac1fa696f9feb46c53; containing local checkpoint in Git/final handoff | S11 report/summary, original review/provenance, disposition ledger, pilot gate, Fixture v2 and normative inventory |
+
 ## Test ledger
+S11: documentation integrity/traceability checks only. Current proposal adds AUTH-09/10: 75/91/210; all 28 proposed cases NOT RUN. Seven build hashes and unchanged reviewed source/normative/native evidence verified separately. Author checks do not close independent findings.
+
 S10: document/count/reference/hash/source-preservation checks only; no completed native or runtime tests repeated.37 intake hashes and7 build outputs verified. Original65/83/182 counts parsed from approved tables; candidate10 requirements+8 subtasks+26 cases yields75/91/208, not an approved baseline. Native evidence gaps remain PENDING; D02/D03 accepted.
 
 Current S9 r2: real reviewed modules with mocked browser/DOM boundaries10/10 diagnostics PASS,0 network; existing security subset9/9 PASS,0 fail/skip. No native automated test or external-site access. All33 intake evidence hashes and seven existing build hashes verified; source unchanged. Exact Owner authorization message mapped to broker101/panel81, with shared initialization timing reproduced. Native advanced cases remain PENDING, not inferred from generic functional success. See [[P1a_S9_Initialization_and_Compatibility_Assessment]].
@@ -256,7 +276,7 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 |---|---|---|---|
 | Review4 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_Review4_Original.md | 3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 06_Engineering/P1a_S7_Review4_Provenance.md | 0ac2f92119f8c58313d2c84750037486a9c063e2bf7b460dc8621fb826b17e11 | PUBLIC_SAFE; exact review immutable; native worksheet living |
-| S10 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 65bc562970921bff5c61d2100a08e57664b766caaa16ea38de2a33d0a1bc8853 | PUBLIC_SAFE; living ledger points to S10 closure; prior results unchanged |
+| S11 | 08_Operations/P1a_S7_Owner_Native_Verification.md | a35b3ce80b97cee7d8e863b0e397a2d8fc2a32bbdd1660c9f188ec290a41ea96 | PUBLIC_SAFE; S11 proposal-only pointer; native outcomes/deferrals unchanged |
 | S7 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Report.md | be28f6b44ad255d3987748a38d71c57c5aa8b1baaf0dfdd30b214515be594742 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Summary.md | b7030b37eef3f45b7f05cb619f800f99c30050146fa43b141c52676725e000d0 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S8 | 08_Operations/P1a_S8_Native_Walkthrough.md | a7ea16939cfd9a8e2ad544892ec23795168e459aac76b45facdcf8fb22b1450c | PUBLIC_SAFE / SANITIZED |
@@ -269,10 +289,23 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 | S9 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_r2_Report.md | 4bd93b302f1f19453a7b96db27835fe1d1f9a824c16f93b8146f06f3b120229a | PUBLIC_SAFE |
 | S9 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_r2_Summary.md | 48ca6f7054282e1c074270d980683289cbcd542a9b95186864d0e4e262026b5c | PUBLIC_SAFE |
 | S10 | 08_Operations/P1a_S10_Acceptance_Closure_Checklist.md | b6398703e42b3d1dd25fe1139bb55600f2e3775291fbc2d20afa8774dc788111 | PUBLIC_SAFE |
-| S10 | 07_Delivery/Planning_PRs/TKS_S10_Generic_Compatibility_Amendment_Candidate.md | a1955548d67b186da000b4c20aa215c50b1e0b04c5c65563b68a6aa92ab3de7d | PUBLIC_SAFE; PROPOSED — OWNER APPROVAL REQUIRED |
-| S10 | 06_Engineering/Proposals/TKS_S10_Generic_DOM_Identity_and_Source_Authorization.md | dbc1d84dc5c934352c6314123e98a16a585a039f36c2815d50ebe0ecad8da225 | PUBLIC_SAFE; PROPOSED — OWNER APPROVAL REQUIRED |
+| S11 | 07_Delivery/Planning_PRs/TKS_S10_Generic_Compatibility_Amendment_Candidate.md | 219fdfe565b36dd53050cc7cc7b4685fff001f173fef5fd6c6f95030ab929295 | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 06_Engineering/Proposals/TKS_S10_Generic_DOM_Identity_and_Source_Authorization.md | a60420d27bf01f8d92b333d84e5756132bef408f007ddea03d1cad944cafb7ae | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
 | S10 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S10_Report.md | 14b2504db099507c7c5b6c9b74b64a1eac365d6948dcf25af7d406b2dc8a1013 | PUBLIC_SAFE |
 | S10 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S10_Summary.md | 02de2146f888476b082e279df433b837c7ed5552f41a625bba0964d090fe8654 | PUBLIC_SAFE |
+
+### S11 artifact hashes
+
+| Session | Vault-relative artifact | SHA-256 | Classification/status |
+|---|---|---|---|
+| S11 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_S10_Architecture_Review_Original.md | 8cece7ce900a9bb57590913a2f4adca3f7bf299c6c624ca085ddde46259d2762 | PUBLIC_SAFE; exact attributed independent original; immutable |
+| S11 | 06_Engineering/P1a_S11_Architecture_Review_Provenance.md | 723b14e7bd928f52e5cfc9bbb54d480a0532bc3ba2781a73e459811286440cf4 | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 06_Engineering/P1a_S11_Finding_Dispositions.md | 6c2461bf7e43d98901b28269b3f3c2efcf9d865ca0d53f4d87f68d0d0735d4b6 | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 06_Engineering/Proposals/TKS_S11_Scoped_Manual_Pilot_Security_Gate.md | b00a996b51b343c7c1b4b598a42c16e6d48e10275604acecf533d02eff5e0254 | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 06_Engineering/Proposals/TKS_S11_Fixture_Grant_v2_Capability_Matrix.md | 5b76cefd154255a73dd5d8c96bdc94c57953f6e0142b11142a4d510bd9a8e2fd | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 07_Delivery/Planning_PRs/TKS_S11_Proposed_Normative_Change_Inventory.md | df961d0fc20e529fd228b493d41298884a93ef7353288fa76fc5600157047b5f | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S11_Report.md | 32ee1f8b2f458ff2fc1e8f0724c89033a15ecaad5c87238462b7143ea2eda047 | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
+| S11 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S11_Summary.md | 4a6a771efafcb993fca029e19fe07fba06caf4cf22a41f436a12a30e9f80633e | PUBLIC_SAFE; PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED |
 
 ## Tools / permissions / limitations
 S8: Computer Use skill and sky helper AVAILABLE; import, app/window inventory and read-only accessibility observation succeeded. No native input, profile change or installation. Owner chose separate test profiles, not yet targetable. Standalone hover/move is not in the documented sky API; Owner performs physical D01 travel. No alternative automation bypass. Existing fixture server reused after duplicate start returned EADDRINUSE. Installed binary versions differ from uncollected About-page evidence. Public-safe documentation/local commit only; no raw work-tab contents retained in Git.
@@ -318,7 +351,7 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Owner fills only remaining evidence in [[P1a_S10_Acceptance_Closure_Checklist]], using completed observations first and running unverified parts only. Separately review [[TKS_S10_Generic_Compatibility_Amendment_Candidate]] and its architecture/security/count decisions. Native001 acceptance/merge, independently reviewed/Owner-approved amendment, individual source grants and a separate implementation instruction still gate002. No automatic receipt, publication or next task.
+Obtain bounded independent architecture/security re-check of the S11 proposal corrections and exact replacement inventory, without re-reviewing unchanged runtime unnecessarily. Owner decides the separate Class C docs-only amendment scope after that review. Continue only missing native evidence in [[P1a_S10_Acceptance_Closure_Checklist]]. No final receipt until mandatory001 gates pass. Native Owner acceptance/merge, amendment approval/merge, protected Fixture v2 review and a separate instruction gate002; actual source rights and PG-MANUAL-1 remain separate. Future007 requires independent source-admin isolation review. No publication is authorized now.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs

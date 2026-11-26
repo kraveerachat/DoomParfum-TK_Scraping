@@ -12,6 +12,13 @@ Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated
 below; they do not establish unexecuted Lock/Confirm or Chrome results. Unexecuted cells
 are NOT RUN and remain PENDING acceptance. This is not a final receipt.
 
+## S11 proposal-only checkpoint
+S11 adds no native observation and changes no N01–N20 result or D02/D03 accepted disposition.
+Use the existing S10 closure checklist; before-Start Brave timing, unitemized functional cases,
+metadata/screenshots and advanced activeTab/window/worker/accessibility evidence remain pending.
+Proposal corrections and independent architecture re-check are separate from native001 acceptance.
+See [[2026-11-26_TKS-IMP-001_S11_Report]]. No receipt.
+
 ## S10 consolidated acceptance closure
 
 Use [[P1a_S10_Acceptance_Closure_Checklist]] as the single practical list of remaining
