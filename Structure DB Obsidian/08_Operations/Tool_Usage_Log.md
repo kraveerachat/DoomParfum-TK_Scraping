@@ -100,3 +100,7 @@ Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_
 ## 2026-11-26 / TKS-IMP-001 S8
 Applied installed Caveman and Computer Use skills; used Context Mode for long documents. Existing sky helper import/app/window inventory/read-only accessibility worked, but selected native test profiles were absent; no native input, permission/security setting action or install. Standalone hover/move is unavailable in the documented sky API, so Owner performs physical traces. Existing Git/Node/hash/HTTP checks and read-only GitHub PR metadata only. An initially restricted listener read showed no listener; authoritative elevated read found existing S7 PID22676 after duplicate start exited EADDRINUSE. Reused that server; no kill/stop/replacement. No new tool/dependency/global setup.
 No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S9
+Used existing Git/PowerShell/Node checks and Context Mode; no Computer Use calls. Authoritative listener inspection found no4173 listener; Start-Process launched the existing Node fixture server hidden, PID11576. HTTP200 and loopback-only binding verified. Existing seven build hashes and prior31 evidence hashes pass; no install/rebuild/firewall/global settings. Read-only GitHub PR1/2 merge and open-PR metadata only.
+No push/PR/update/merge/security/production/original-project/backup operation or TKS-IMP-002.

@@ -99,3 +99,7 @@ Full [[2026-11-26_TKS-IMP-001_S7_Report]] / summary [[2026-11-26_TKS-IMP-001_S7_
 ## 2026-11-26 / TKS-IMP-001 S8
 Codex / Class A / LOCAL_ONLY fromefe0edb3600e2cafeb6b48ec4cf4caab041e0a0b. Source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged and independent review already PASS. Existing7/7 build and28/28 intake evidence hashes verified; existing loopback server and nine HTTP200 fixtures verified. Owner-reported Brave install/panel/direct toolbar/Start/preview20/High/section > article, correct overlay and outer-container0 recorded without inferring Lock/Confirm. D02/D03 explicitly Owner-accepted. Computer Use available read-only; chosen separate test profiles not available, no native input/installation. Chrome and remaining cases NOT RUN. Grouped walkthrough and S8 report/summary/canonical checkpoint prepared.
 No push/PR/update/merge/security/production/original-parent/backup mutation, receipt or TKS-IMP-002.
+
+## 2026-11-26 / TKS-IMP-001 S9
+Codex / Class A / MANUAL_OWNER_VERIFICATION / LOCAL_ONLY from017aad2. Read S8 report, living ledger and full walkthrough. Verified source1496b73 unchanged, seven build hashes and31 prior evidence hashes. Started existing loopback fixture server PID11576 on4173; HTTP200 confirmed. First Brave/Chrome catalogue preview/Lock/Confirm/cancel round is PENDING Owner observations. No Computer Use retry or source remediation. Full S9 preparation report/summary and living task/ledger updated; no acceptance receipt.
+No push/PR/update/merge/security/production/original-project/backup operation or TKS-IMP-002.

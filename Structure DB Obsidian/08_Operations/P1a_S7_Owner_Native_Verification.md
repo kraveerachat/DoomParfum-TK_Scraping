@@ -12,6 +12,31 @@ Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated
 below; they do not establish unexecuted Lock/Confirm or Chrome results. Unexecuted cells
 are NOT RUN and remain PENDING acceptance. This is not a final receipt.
 
+## S9 current manual verification round
+
+Computer Use is not retried. S9 verified the unchanged reviewed build (seven hash matches)
+and started the existing fixture server on127.0.0.1:4173; catalogue HTTP200. This is server/build
+readiness, not native PASS. Source review remains PASS; D02/D03 accepted deferrals are preserved.
+S8 historical evidence below is retained. No S9 native observations or screenshots received yet.
+
+First round: repeat in Brave and Chrome using the production dist already reviewed. Record
+About version/profile label, click the actual extension icon, Start Selection, hover one
+catalogue card (expect20/High/section > article), click inside it (expect locked20), Confirm
+(expect Selection confirmed), then Cancel/Esc (expect no overlay and normal page actions).
+
+| S9 group1 subcase | Brave | Chrome |
+|---|---|---|
+| Actual About version/profile/build identity | PENDING | PENDING |
+| Direct toolbar action and Start | PENDING | PENDING |
+| Individual catalogue preview20/High, correct scope and no sidebar distractors | PENDING | PENDING |
+| Trusted page click locks20 | PENDING | PENDING |
+| Confirm succeeds for the reviewed20 | PENDING | PENDING |
+| Cancel/Esc cleans overlay and restores usable page/focus | PENDING | PENDING |
+
+Owner reports and screenshots will be attributed to their actual browser/version/run.
+These subcases do not alone complete nested/table/activeTab/lifecycle/accessibility categories.
+Continue the seven practical groups in [[P1a_S8_Native_Walkthrough]] after this first round.
+
 ## S8 current evidence boundary
 
 Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b; independently reviewed source

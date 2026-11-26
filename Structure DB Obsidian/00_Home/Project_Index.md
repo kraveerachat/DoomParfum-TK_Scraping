@@ -1,5 +1,6 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
+- [[2026-11-26_TKS-IMP-001_S9_Report]] / [[2026-11-26_TKS-IMP-001_S9_Summary]] — manual Owner verification, live fixture port and first test round
 - [[2026-11-26_TKS-IMP-001_S8_Report]] / [[2026-11-26_TKS-IMP-001_S8_Summary]] — current partial native checkpoint; Owner D02/D03 decisions recorded
 - [[P1a_S8_Native_Walkthrough]] — grouped exact remaining native tests in both chosen profiles
 - [[2026-11-26_TKS-IMP-001_S7_Report]] / [[2026-11-26_TKS-IMP-001_S7_Summary]] — historical S7 preparation
