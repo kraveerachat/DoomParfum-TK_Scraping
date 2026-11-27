@@ -117,3 +117,6 @@ Revised only active proposal documents and living evidence/navigation. Added exa
 
 ## 2026-11-27 / TKS-IMP-001 S12
 Recovered exact independent delta review/provenance; reconciled original7 findings RESOLVED and LOW-5 nonblocking. Added separate proposed protected pilot grant,16-path Class C review patch/package,17-item grouped missing-native walkthrough and all13 proposed002 handoff; full report/summary and living records. S11 proposal set frozen; approved baseline/runtime/build/prior immutable/native outcomes preserved. No actual grant, receipt, publication, production, original-project/backup mutation or002.
+
+## 2026-11-28 / TKS-IMP-001 S13
+Recorded Owner Chrome-only decision (not effective baseline); four basic Chrome mouse workflows PASS with precise Owner-relayed screenshot provenance, no fabricated images; seven Chrome N-cell updates, Brave rows preserved plus recent failure report. Added Chrome-only remaining walkthrough, scope/evidence record and25-target Class C successor package/inventory/patch. Corrected amendment-first sequencing without001 cycle; updated inactive13-subtask handoff. Approved/runtime/build/reviewed architecture/immutable evidence unchanged; no source/remote/Brave/server/backup/002 action.

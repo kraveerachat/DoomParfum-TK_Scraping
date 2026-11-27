@@ -3,7 +3,7 @@ id: TKS-IMP-001-S7-NATIVE
 project: DoomParfum-TK_Scraping
 type: owner-evidence-template
 status: acceptance-pending
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 # S7/S8 — Owner native Chrome and Brave verification
 
@@ -12,7 +12,24 @@ Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated
 below; they do not establish unexecuted Lock/Confirm or Chrome results. Unexecuted cells
 are NOT RUN and remain PENDING acceptance. This is not a final receipt.
 
-## S12 review closure — no new native execution
+## S13 current evidence and proposed Chrome-only scope
+Use [[P1a_S13_Chrome_Remaining_Native_Walkthrough]] for only unresolved Chrome assertions.
+[[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]] maps all C/N assertions and image needs.
+Owner-relayed screenshot observations establish four mouse workflows PASS: catalogue20,
+table4, heading Manual1 and Amber Kite Child3, each locked/confirmed. No original images were
+accessible/inspected by Codex; no screenshot file/hash/capture metadata invented. Chrome
+reported About158.0.8127.89 official64-bit supersedes historical158.0.8127.38 for current evidence.
+Profile/folder/complete permission/build binding and exact IDs/advanced/keyboard/accessibility
+remain pending. Do not infer clean profile or whole-matrix PASS. Only seven Chrome N cells
+are updated; every old Brave cell and other Chrome outcome remains unchanged.
+Owner now discontinues Brave development and reports later unreliable activation despite
+recovery attempts (FAIL, Owner report; cause/details not supplied). Historical Brave successes
+remain. All Brave obligations PROPOSED OUT OF SCOPE only after Class C Owner merge, not PASS.
+Do not follow the historical two-browser rerun instructions below as a current work plan;
+no more Brave investigation. Until the scope amendment is effective, acceptance remains pending.
+D02/D03 accepted deferrals preserved. No final receipt, source/runtime edit or002 start.
+
+## Historical S12 review closure — no new native execution
 Independent architecture/security delta review PASS does not complete native001 acceptance.
 [[P1a_S12_Remaining_Native_Walkthrough]] groups only the17 remaining C work items, preserves
 existing per-browser results and accepts specific already-performed Owner observations first.
@@ -220,16 +237,16 @@ children each; table4 body rows; singleton1. Server HTML counts do not establish
 
 | ID | Category / verification mapping | Procedure and expected boundary | Chrome | Brave |
 |---|---|---|---|---|
-| N01 | Install production extension; EXT-01/02 | In separate normal test profiles, Owner opens chrome://extensions or brave://extensions, enables Developer mode only if needed, then Load unpacked from apps/extension/dist. Record extension ID, version 0.1.0, Errors badge and actual permissions. No test harness copy or host_permissions. | PENDING — About/profile/extension ID/loaded build details not supplied | PENDING — About/profile/extension ID/loaded build details not supplied |
+| N01 | Install production extension; EXT-01/02 | In separate normal test profiles, Owner opens chrome://extensions or brave://extensions, enables Developer mode only if needed, then Load unpacked from apps/extension/dist. Record extension ID, version 0.1.0, Errors badge and actual permissions. No test harness copy or host_permissions. | PARTIAL — PASS Owner-relayed screenshots: Chrome158.0.8127.89 official64-bit, Developer Mode, enabled Fixture Workbench0.1.0, worker entry; profile/ID/folder/complete permissions/build binding PENDING | PENDING — About/profile/extension ID/loaded build details not supplied |
 | N02 | Toolbar activation; EXT-01/02 | Open the catalogue fixture in the same profile, use Extensions > Tk-Web-Scraper or its pinned icon, and click the toolbar action. Record actual activation and visible state. | PASS — Owner reports Idle then successful Start/Selecting | PASS — Owner reports direct toolbar plus Start recovers Selecting; before-Start timing PENDING |
-| N03 | Native Side Panel / fallback; EXT-01/02 | Record native Side Panel opening and exact browser UI. If a popup fallback opens, record it explicitly; supported fallback acceptance requires Owner decision, especially Brave. No generic Chromium substitute. | PENDING — native/fallback per-case evidence not itemized | PARTIAL — earlier Owner-reported native panel opens; fallback/applicability not recorded |
+| N03 | Native Side Panel / fallback; EXT-01/02 | Record native Side Panel opening and exact browser UI. If a popup fallback opens, record it explicitly; supported fallback acceptance requires Owner decision, especially Brave. No generic Chromium substitute. | PARTIAL — PASS native Side Panel operational, Owner-relayed screenshot observation; Chrome fallback applicability/profile binding PENDING, no repeat panel opening needed | PARTIAL — earlier Owner-reported native panel opens; fallback/applicability not recorded |
 | N04 | Real activeTab grant / revoke; EXT-09/11; SEC-01 | Use only the toolbar-granted current fixture tab. Open a second unactivated tab and verify no selection leaks. Navigate the activated tab to about:blank or the unapproved localhost host; stale selection must not act. Return to the fixture and record whether a fresh toolbar grant is required. Do not add persistent host access. | PENDING — Owner did not individually record activeTab revocation | PENDING — Owner did not individually record activeTab revocation |
-| N05 | Catalogue exact group; EXT-04/05; ALG-01 | Start Selection on catalogue, hover a card, review and lock its group: exactly p01 through p20, excluding aside-a/b/c. Confirm reviewed scope; cancel and repeat. This checks selection only, not extraction/export. | PENDING — aggregate functional PASS; count/locked IDs/Confirm not itemized | PARTIAL — Owner confirms20; per-case Lock/Confirm/IDs not itemized |
-| N06 | Table body rows; ALG-03 | On table, choose the repeating body rows and lock/confirm exactly row-a through row-d; header/footer excluded. Use keyboard focus as a separate path. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
-| N07 | Nested Parent20 / Child3; EXT-06; ALG-04 | On nested, hover an inner li: Parent group20 and Child group3 must be distinguishable. Choose Child explicitly, then Parent and Child; record exact scope and count. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
+| N05 | Catalogue exact group; EXT-04/05; ALG-01 | Start Selection on catalogue, hover a card, review and lock its group: exactly p01 through p20, excluding aside-a/b/c. Confirm reviewed scope; cancel and repeat. This checks selection only, not extraction/export. | PARTIAL — PASS mouse20/High/section > article/outlines/displayed sidebar exclusion/Lock/Confirm via Owner-relayed screenshots; exact IDs/retained travel/cleanup PENDING | PARTIAL — Owner confirms20; per-case Lock/Confirm/IDs not itemized |
+| N06 | Table body rows; ALG-03 | On table, choose the repeating body rows and lock/confirm exactly row-a through row-d; header/footer excluded. Use keyboard focus as a separate path. | PARTIAL — PASS mouse4/High/tbody > tr/Fiction a–d/header-footer exclusion/Lock/Confirm via Owner-relayed screenshots; exact IDs/keyboard PENDING | PENDING — aggregate functional report, exact case not itemized |
+| N07 | Nested Parent20 / Child3; EXT-06; ALG-04 | On nested, hover an inner li: Parent group20 and Child group3 must be distinguishable. Choose Child explicitly, then Parent and Child; record exact scope and count. | PARTIAL — PASS Amber Kite Child3/High/ul > li/leaf-wood-cloud/displayed isolation/Lock/Confirm via Owner-relayed screenshots; Parent20/transitions/travel/IDs PENDING | PENDING — aggregate functional report, exact case not itemized |
 | N08 | Stepped physical pointer; D01; EXT-06 | Repeat from article edge, heading and page-left edge using natural intermediate pointer steps to inner li. Outer20 must expose Child, Child3 available. After explicit Child, move to a sibling li: retain reviewed scope; changed group requires deliberate Parent/Child or Reselect. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
-| N09 | Trusted click / Enter locking; EXT-06/09 | From fresh preview, click to lock Child3; repeat with trusted Enter on a focused item. Deliberate Parent locks20. Outside retained scope must neither navigate nor silently lock another scope. Confirm only the reviewed group. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
-| N10 | Manual singleton; ALG-02 | On single, verify no false repeating confidence; deliberately choose Manual singleton, trusted lock and confirm only-record, count1. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
+| N09 | Trusted click / Enter locking; EXT-06/09 | From fresh preview, click to lock Child3; repeat with trusted Enter on a focused item. Deliberate Parent locks20. Outside retained scope must neither navigate nor silently lock another scope. Confirm only the reviewed group. | PARTIAL — PASS Child3 mouse Lock/Confirm via Owner-relayed screenshots (catalogue/table also confirmed); Enter/Parent/alternatives/retention/outside-scope negative PENDING | PENDING — aggregate functional report, exact case not itemized |
+| N10 | Manual singleton; ALG-02 | On single, verify no false repeating confidence; deliberately choose Manual singleton, trusted lock and confirm only-record, count1. | PARTIAL — PASS heading Manual1/Manual/article > h2/locked-confirmed via Owner-relayed screenshots; initial0 was pre-Manual interaction, not defect; only-record article identity/keyboard PENDING | PENDING — aggregate functional report, exact case not itemized |
 | N11 | Exclude/include/Undo; EXT-06; D01 | On Child3, exclude a unique stable ID to get2, include again to3; travel and verify exclusions persist. Undo must not restore incompatible indexes after changed scope. Child then Undo after lock returns to Parent20 as documented; record each action. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
 | N12 | Block links while selecting; EXT-07 | During active selection, click a fixture card link and record that navigation is prevented; the reviewed selection remains correct. No external site used. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |
 | N13 | Restore navigation after cancel; EXT-07/08 | Cancel Selection or Esc, then click the same link normally: route navigation works. Repeat start/cancel to check no duplicate listener. | PENDING — aggregate functional report, exact case not itemized | PENDING — aggregate functional report, exact case not itemized |

@@ -1,6 +1,9 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
-- [[2026-11-27_TKS-IMP-001_S12_Report]] / [[2026-11-27_TKS-IMP-001_S12_Summary]] — current review closure and transition preparation
+- [[2026-11-28_TKS-IMP-001_S13_Report]] / [[2026-11-28_TKS-IMP-001_S13_Summary]] — current Chrome evidence and scope reconciliation
+- [[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]] / [[P1a_S13_Chrome_Remaining_Native_Walkthrough]] — four mouse workflows PASS as Owner-relayed screenshot observations; only unresolved Chrome assertions
+- [[TKS_S13_Proposed_Normative_Change_Inventory]] / [[TKS_S13_Class_C_Amendment_Package]] —25-target proposed Chrome-only amendment first, then001 acceptance; not effective yet
+- [[2026-11-27_TKS-IMP-001_S12_Report]] / [[2026-11-27_TKS-IMP-001_S12_Summary]] — historical S12 review closure and transition preparation
 - [[P1a_S12_Architecture_Delta_Review_Provenance]] / [[P1a_S11_Finding_Dispositions]] — independent architecture/security PASS, original7/7 resolved, LOW-5 nonblocking
 - [[TKS_S12_Protected_Pilot_Grant_Proposal]] / [[TKS_S12_Class_C_Amendment_Package]] — proposed LOW-5 and exact future Class C package, Owner approval pending
 - [[P1a_S12_Remaining_Native_Walkthrough]] / [[TKS_IMP_002_S12_Implementation_Handoff]] — missing evidence only and inactive13-subtask handoff

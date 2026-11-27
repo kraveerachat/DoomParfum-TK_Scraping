@@ -4,9 +4,19 @@ project: DoomParfum-TK_Scraping
 type: amendment-preparation-package
 status: owner-approval-pending
 classification: PUBLIC_SAFE
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 # Exact Class C docs-only amendment package — preparation only
+
+## S13 successor notice — current preparation route
+Use [[TKS_S13_Class_C_Amendment_Package]] and [[TKS_S13_Proposed_Normative_Change_Inventory]]
+for the proposed25-target Chrome-only successor. The16-target S12 patch/hash below is preserved
+as historical evidence, not the current Chrome-scope payload. The old preference to prepare
+amendment after001 merge is superseded: Class C must become effective before001 acceptance,
+without depending on001 acceptance/merge. Future branch integration requires separate explicit
+authorization and preserved history/source/evidence. Nothing has been applied or published.
+
+## Historical S12 snapshot
 
 Independent S11 architecture review PASS; security design review PASS; original findings7/7
 resolved; mandatory planning findings0. Ready for Owner amendment approval YES, approval PENDING.

@@ -3,12 +3,41 @@ id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
 status: acceptance-pending
-updated: 2026-11-27
+updated: 2026-11-28
 planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S12 independent planning review closed; acceptance/transition gates pending
+## Current Task — S13 four Chrome workflows evidenced; scope amendment/acceptance pending
+S13 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and evidence reconciliation.
+Clean intake986f62bf7afc1dceb47e8b8524bd1610f249f3b0, existing feat/tks-imp-001; reviewed runtime1496b73 unchanged.
+Owner explicitly chooses Chrome-only Windows roadmap and no further Brave investigation.
+Effective scope still requires separate Class C Owner approval/merge; current approved baseline
+remains both browsers. Brave obligations are PROPOSED OUT OF SCOPE, never PASS; acceptance pending.
+Chrome158.0.8127.89/official64-bit, enabled0.1.0/Developer Mode/worker entry/native panel and
+four mouse workflows are Owner-supplied screenshot observations relayed through ChatGPT;
+original images inaccessible to Codex, no fabricated files/hashes/capture metadata or clean-profile assumption.
+PASS demonstrated catalogue20, table4, heading Manual1, Amber Kite Child3 mouse selection/Lock/Confirm.
+Exact IDs and advanced/keyboard/lifecycle/accessibility assertions remain pending; N/C subcases
+reconciled without repeating basic successes. Profile/folder/complete-permission evidence pending.
+Singleton h2 is intentionally the selected element; its parent article owns only-record, not
+the heading. Count1 is not exact article identity; no runtime defect or Manual code change.
+Historical Brave results and later Owner-reported activation failure preserved. D02/D03 accepted.
+Generic architecture/security review PASS, original7/7 resolved and prior mandatory0 preserved;
+new Chrome scope requires focused Class C review, LOW-5 stays nonblocking/proposed.
+25-target successor amendment prepared from local main snapshotca385cb; no remote operation.
+Amendment must become effective before001 acceptance, then separately authorized history-
+preserving branch integration, remaining Chrome evidence, Owner001 acceptance/merge and only
+then a separately instructed002. No Class C dependency on001 acceptance/merge; no cycle.
+Proposed75 requirements/91 subtasks/210 registry IDs,00213/00311;28 new cases NOT RUN.
+EXT-02 retained historical/proposed OOS, not deleted/repurposed/PASS. All applicable security retained.
+No actual normative/source/build/permission/server/environment mutation, branch change, merge,
+rebase, push/PR/security-setting/live/production/original-project/backup action or IMP-002 start.
+See [[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]], [[P1a_S13_Chrome_Remaining_Native_Walkthrough]],
+[[TKS_S13_Proposed_Normative_Change_Inventory]], [[TKS_S13_Class_C_Amendment_Package]],
+[[2026-11-28_TKS-IMP-001_S13_Report]] and [[2026-11-28_TKS-IMP-001_S13_Summary]].
+
+## Historical S12 review-closure checkpoint
 S12 /2026-11-27 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and acceptance preparation.
 Clean intake bcf0afc5ca61b6fd65e4f77ff9b3096650b69b0a, existing feat/tks-imp-001; runtime1496b73 unchanged.
 Exact independent S11 delta review: ARCHITECTURE PASS, SECURITY DESIGN PASS; original findings7/7
@@ -182,7 +211,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | Source review PASS; Owner-reported performed functional tests pass; exact startup transition, metadata, unitemized functional cases and advanced/accessibility native evidence PENDING |
+| 001.09 | PARTIAL | Source review PASS; four Chrome mouse-workflow assertions PASS via Owner-relayed screenshots; exact IDs/profile/build/permissions and advanced/keyboard/accessibility PENDING; Chrome-only scope not yet effective; Brave obligations proposed OOS |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -210,7 +239,11 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 
 | S12 | Exact independent delta review closure; LOW-5 proposal, Class C package and13-subtask handoff | Planning review PASS,7/7 closed; Owner/native/implementation gates PENDING | Intakebcf0afc5ca61b6fd65e4f77ff9b3096650b69b0a; runtime1496b73 unchanged; containing docs SHA in Git/handoff | S12 original/provenance, LOW-5, Class C patch/package, native walkthrough,002 handoff, report/summary |
 
+| S13 | Chrome-only Owner scope decision and four mouse-workflow evidence reconciliation | Demonstrated assertions PASS; advanced evidence/plan effectiveness PENDING | Intake986f62bf7afc1dceb47e8b8524bd1610f249f3b0; source1496b73 unchanged; containing docs SHA in Git/handoff | S13 impact/evidence, Chrome walkthrough,25-target Class C package/inventory/patch, report/summary |
+
 ## Test ledger
+S13: no behavioral/native suite repeated. Four basic Chrome mouse-workflow PASS assertions attributed to Owner screenshot observations relayed through ChatGPT; raw images inaccessible. Seven Chrome N cells updated at assertion level, all Brave cells/other Chrome outcomes preserved. Source/build/normative/proposal/evidence/count/privacy and patch checks only. All28 new generic cases NOT RUN.
+
 S12: document-only preservation/count/reference/privacy and proposal-patch applicability checks. Exact independent review recovered, not rerun. All28 new cases NOT RUN; no native execution/results promoted. Existing source/build/normative/evidence unchanged; Class C snapshot is not applied to the repository.
 
 S11: documentation integrity/traceability checks only. Current proposal adds AUTH-09/10: 75/91/210; all 28 proposed cases NOT RUN. Seven build hashes and unchanged reviewed source/normative/native evidence verified separately. Author checks do not close independent findings.
@@ -303,7 +336,7 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 |---|---|---|---|
 | Review4 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_Review4_Original.md | 3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 06_Engineering/P1a_S7_Review4_Provenance.md | 0ac2f92119f8c58313d2c84750037486a9c063e2bf7b460dc8621fb826b17e11 | PUBLIC_SAFE; exact review immutable; native worksheet living |
-| S12 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 99fee2968b0cd200b7f180f20f90667b26b011644a74416fc2b9768841a87f42 | PUBLIC_SAFE; S12 pointer, native outcomes/deferrals unchanged |
+| S13 | 08_Operations/P1a_S7_Owner_Native_Verification.md | 35d024c2639d278357f6b648b9a11ff677288ff3c8511a5ce3f70c55c752bf7e | PUBLIC_SAFE; living S13 evidence/scope preparation, not effective baseline |
 | S7 | 08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Report.md | be28f6b44ad255d3987748a38d71c57c5aa8b1baaf0dfdd30b214515be594742 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S7 | 08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Summary.md | b7030b37eef3f45b7f05cb619f800f99c30050146fa43b141c52676725e000d0 | PUBLIC_SAFE; exact review immutable; native worksheet living |
 | S8 | 08_Operations/P1a_S8_Native_Walkthrough.md | a7ea16939cfd9a8e2ad544892ec23795168e459aac76b45facdcf8fb22b1450c | PUBLIC_SAFE / SANITIZED |
@@ -341,12 +374,24 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 | S12 | 08_Operations/Reports/TKS-IMP-001/2026-11-27_TKS-IMP-001_Claude_S11_Architecture_Delta_Review_Original.md | a1bc8b3a647055392ccec20e66520db5b3a9dc7fa0f1ab659466e2a90abbbdc0 | PUBLIC_SAFE; exact independent original; immutable |
 | S12 | 06_Engineering/P1a_S12_Architecture_Delta_Review_Provenance.md | 94936b500bf815f5206c54959a817557439a9149b2c32b5759781e29bb942b49 | PUBLIC_SAFE; evidence/preparation; no implementation authorization |
 | S12 | 06_Engineering/Proposals/TKS_S12_Protected_Pilot_Grant_Proposal.md | bb9a5e3470a70e704604d9b2ded1d725c35d3e0558069ee3764ba475f5bf6f84 | PUBLIC_SAFE; PROPOSED; Owner decision pending |
-| S12 | 07_Delivery/Planning_PRs/TKS_S12_Class_C_Amendment_Package.md | b0af7c641b26790909a991ccd5e01bfd0d81e7aa6206184a2d3bee11a18d42fc | PUBLIC_SAFE; PROPOSED; Owner decision pending |
+| S13 | 07_Delivery/Planning_PRs/TKS_S12_Class_C_Amendment_Package.md | c4eda3837f134fffa06e0ca2e01210552466656458c24ce8adc2664d6523f87d | PUBLIC_SAFE; living S13 evidence/scope preparation, not effective baseline |
 | S12 | 07_Delivery/Planning_PRs/TKS_S12_Class_C_Normative_Proposal.patch | 3ee2632f6d2fb188493d0331d09d9549b8d5412b7840d577c204740178cf8a69 | PUBLIC_SAFE; PROPOSED; Owner decision pending |
 | S12 | 08_Operations/P1a_S12_Remaining_Native_Walkthrough.md | 4ddb12344a5840c5f914cba59b5ef9b1f894341ae62c6a703bf18afe33bd835b | PUBLIC_SAFE; evidence/preparation; no implementation authorization |
-| S12 | 08_Operations/Handoffs/TKS_IMP_002_S12_Implementation_Handoff.md | 3d81b322a4f799260f9724c695d349ed15ec6e5ea2fd0da32678e37f7d663dd6 | PUBLIC_SAFE; evidence/preparation; no implementation authorization |
+| S13 | 08_Operations/Handoffs/TKS_IMP_002_S12_Implementation_Handoff.md | 3c7afeae4012cfe1543d98fed3822389283a04f2fe34077c4a50f0c9918aa391 | PUBLIC_SAFE; living S13 evidence/scope preparation, not effective baseline |
 | S12 | 08_Operations/Reports/TKS-IMP-001/2026-11-27_TKS-IMP-001_S12_Report.md | b8cca4a50cc247c3b0d8d6819ba586650d92afc87a0ebc36cb5a2904637033ea | PUBLIC_SAFE; evidence/preparation; no implementation authorization |
 | S12 | 08_Operations/Summaries/TKS-IMP-001/2026-11-27_TKS-IMP-001_S12_Summary.md | 1a6f354d6481d1a40a07cb56b26bce0fe0a8cefe3a36a1095cfcf6d005f72d1a | PUBLIC_SAFE; evidence/preparation; no implementation authorization |
+
+### S13 artifact hashes
+
+| Session | Vault-relative artifact | SHA-256 | Classification/status |
+|---|---|---|---|
+| S13 | 06_Engineering/P1a_S13_Browser_Scope_and_Evidence_Reconciliation.md | 57bda8da8d17db63510b35d4c858f7f823717ca0c8c7ebf8922423486eec07a2 | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
+| S13 | 08_Operations/P1a_S13_Chrome_Remaining_Native_Walkthrough.md | 96121834644acdc0371133e397522940555eeca1d9f1599faa279de37c1948db | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
+| S13 | 07_Delivery/Planning_PRs/TKS_S13_Proposed_Normative_Change_Inventory.md | 91a9cf7085c38f73b832678a9b4a48571cac3be06176fc89000c453bdf5b225b | PUBLIC_SAFE; PROPOSED, not effective scope |
+| S13 | 07_Delivery/Planning_PRs/TKS_S13_Class_C_Amendment_Package.md | 631295d5a7be8caeed7ebe119e13b4f73ef408cb138186c93db64417f441900c | PUBLIC_SAFE; PROPOSED, not effective scope |
+| S13 | 07_Delivery/Planning_PRs/TKS_S13_Class_C_Chrome_Only_Proposal.patch | 58fc9e6502cc1423d5374d584f66a0df72a1492e8e58f1f6a5e74fc2d13a2bab | PUBLIC_SAFE; PROPOSED, not effective scope |
+| S13 | 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S13_Report.md | 7b2a786e798984e30091fbbadfb295d530f5512e161f73d640e04610276d7866 | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
+| S13 | 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S13_Summary.md | de25c7733e9e80f42e888e902062382e05c0b69ebf5ceb155bd3c58890337ae2 | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
 
 ## Tools / permissions / limitations
 S8: Computer Use skill and sky helper AVAILABLE; import, app/window inventory and read-only accessibility observation succeeded. No native input, profile change or installation. Owner chose separate test profiles, not yet targetable. Standalone hover/move is not in the documented sky API; Owner performs physical D01 travel. No alternative automation bypass. Existing fixture server reused after duplicate start returned EADDRINUSE. Installed binary versions differ from uncollected About-page evidence. Public-safe documentation/local commit only; no raw work-tab contents retained in Git.
@@ -392,7 +437,7 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Owner reviews the independently passed amendment design and proposed LOW-5 protected issuance route. Independently verify affected LOW-5 clauses when preparing the separate authorized Class C unit; no repeat whole architecture/source review without material change. Complete only missing per-browser evidence in [[P1a_S12_Remaining_Native_Walkthrough]], reusing specific actual observations. Native001 acceptance/receipt/Owner merge, separately reviewed Owner amendment approval/merge and explicit002 instruction still gate implementation. Future Class C uses freshly verified applicable main, regenerates the16-path normative/readme patch without losing001 evidence, then follows separate publishing authorization/protection gates. Actual Fixture v2 and pilot grants need their own exact-SHA review and Owner decisions. No source, publication, receipt or002 authorization now.
+Prepare the separately authorized Class C unit from freshly verified applicable main, independent of001 acceptance/merge. Focused Chrome applicability/EXT-02/history/security/LOW-5 clause review, then Owner approval/merge makes scope effective. Only after that event and separate integration authorization bring the approved amendment into001 by a history-preserving merge; preserve code/evidence, verify source/build/requirements and close only remaining Chrome assertions in [[P1a_S13_Chrome_Remaining_Native_Walkthrough]]. Transfer existing sanitized screenshots; do not repeat basic mouse successes. Owner001 acceptance/merge, governance/identity and explicit002 instruction still gate002. No receipt until mandatory evidence under effective scope passes. No Brave investigation or source grant. Current remote operations prohibited; future publishing/identity/protection verification separately authorized.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs

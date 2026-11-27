@@ -4,7 +4,7 @@ project: DoomParfum-TK_Scraping
 type: implementation-handoff
 status: prepared-not-authorized
 classification: PUBLIC_SAFE
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 # IMP-002 — prepared implementation handoff, all thirteen proposed subtasks
 
@@ -14,6 +14,20 @@ Current approved map still has eight002 subtasks. The thirteen below are the exa
 LOW-5 protected pilot-grant proposal carried into the future Class C unit. No renumbering,
 fourteenth subtask or implicit normative adoption. After actual amendment merge, verify
 its final mapping and SHA; if Owner revisions differ, reconcile this handoff before coding.
+
+## S13 scope and sequencing addendum — not implementation authorization
+Owner chooses Chrome-only Windows; effective only after separate Class C Owner approval/merge.
+The Class C unit must be able to merge before001 acceptance, independently of001 acceptance/
+merge. Under separate authorization reconcile it into001 by a history-preserving merge,
+verify source/build and close remaining Chrome evidence, then Owner001 acceptance/merge.
+Only then may explicit002 instruction act. No branch/merge/rebase/publication in S13.
+Brave development/acceptance proposed OUT OF SCOPE, not PASS; keep historical successes and
+recent Owner-reported failure, do not investigate. Shared Chromium code and every applicable
+security/source control remain. Four P1a Chrome mouse workflows have Owner-relayed screenshot
+PASS assertions, not a whole native-matrix or future002 PASS. Profile/build/IDs/advanced gaps
+remain. Generic architecture findings7/7 closed, LOW-5 nonblocking/proposed; new scope requires
+Class C review. All13 proposed002 IDs/order unchanged,28 new cases NOT RUN. Use
+[[TKS_S13_Class_C_Amendment_Package]] and [[P1a_S13_Chrome_Remaining_Native_Walkthrough]].
 
 ## 1. Mandatory start gates
 
@@ -121,12 +135,12 @@ reconcile actual main after Owner merges rather than blindly copying that old ch
   Authorization, Source Not Authorized, Selecting, Locked, Confirmed, Runtime Error.
 - Checking is Awaiting Authorization reason=checking; no privileged command until readiness.
   Expected missing gesture/denial is not a Runtime Error. Next valid STATUS can return Idle
-  before Start in either browser without a lease bypass. No message-substring authority.
+  before Start in Chrome on Windows without a lease bypass. No message-substring authority.
 - Context/edit/expiry change clears unsafe confirmation. Denied store/export rights are
   action-specific. Protected grant/request displays cannot become grant-admin shortcuts.
 - Components: contracts, broker, Side Panel/request UI; keyboard/focus/announcements/zoom.
-- R01.05 and R13 lifecycle duties; UX-01–04,AUTH-01/03/05. Test Brave's reported preauthorization
-  message under controlled status timing; no blanket native pass from a browser-mocked test.
+- R01.05 and R13 lifecycle duties; UX-01–04,AUTH-01/03/05. Test shared expected preauthorization denial in Chrome under controlled status timing;
+  no Brave-specific investigation or blanket native pass from a browser-mocked test.
 
 ### 002.03 — field editor and bounded preview
 
@@ -179,7 +193,7 @@ reconcile actual main after Owner merges rather than blindly copying that old ch
 ### 002.08 — native offline installation and walkthrough
 
 - Integrates completed002 source; after002.12 and remaining implementation. Clean install/build
-  reproducibility, production build hashes, both native Brave/Chrome designated test profiles.
+  reproducibility, production build hashes, the designated native Chrome Windows test profile.
   Demonstrate group→fields→preview→extract→persist→Data Workspace→JSON/CSV without backend/AI.
 - Reuse valid001 observations only for unchanged assertions; do not carry native passes across
   materially changed code/build without applicable regression. Record actual About/profile,

@@ -3,11 +3,14 @@ id: TKS-IMP-001-DESIGN
 project: DoomParfum-TK_Scraping
 type: implementation-note
 status: acceptance-pending
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 # P1a implementation decisions
 
-## S12 review/transition boundary
+## S13 Chrome scope and singleton contract
+Owner explicitly requests Chrome-only Windows scope through Class C; current approved two-browser baseline remains until Owner merge. Four Chrome mouse workflows are demonstrated via Owner-relayed screenshot observations; original images not locally accessible. [[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]] distinguishes PASS subcases, remaining identities/advanced evidence and recent Brave activation failure, with no Brave investigation. Manual selects the actual target: article > h2 means heading, while only-record is on the containing article. Count1 does not prove article identity; no code fix/retest. Shared runtime, reviewed generic architecture/permissions/source controls and D02/D03 preserved. Class C must become effective before001 acceptance; actual integration requires separate authorization and preserved history. No source/grant/002 authorization.
+
+## Historical S12 review/transition boundary
 Independent S11 delta architecture/security reviews PASS; original7/7 resolved, mandatory0, LOW-5 nonblocking. [[P1a_S12_Architecture_Delta_Review_Provenance]] preserves exact evidence. S11 proposal bytes remain unchanged. [[TKS_S12_Protected_Pilot_Grant_Proposal]] is an author-proposed protected issuance route for Class C, requiring Owner decision/affected-clause verification, never an actual pilot grant. [[TKS_IMP_002_S12_Implementation_Handoff]] prepares13 proposed subtasks but authorizes no implementation. Current source/native/permission constraints and001.09 PARTIAL remain.
 
 ## Historical S11 proposal boundary

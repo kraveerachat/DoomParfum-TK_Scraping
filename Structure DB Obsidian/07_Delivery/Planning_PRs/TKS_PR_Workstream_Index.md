@@ -1,4 +1,35 @@
-# TKS PR workstream index — S12 current state
+# TKS PR workstream index — S13 current state
+S13 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and evidence reconciliation.
+Clean intake986f62bf7afc1dceb47e8b8524bd1610f249f3b0, existing feat/tks-imp-001; reviewed runtime1496b73 unchanged.
+Owner explicitly chooses Chrome-only Windows roadmap and no further Brave investigation.
+Effective scope still requires separate Class C Owner approval/merge; current approved baseline
+remains both browsers. Brave obligations are PROPOSED OUT OF SCOPE, never PASS; acceptance pending.
+Chrome158.0.8127.89/official64-bit, enabled0.1.0/Developer Mode/worker entry/native panel and
+four mouse workflows are Owner-supplied screenshot observations relayed through ChatGPT;
+original images inaccessible to Codex, no fabricated files/hashes/capture metadata or clean-profile assumption.
+PASS demonstrated catalogue20, table4, heading Manual1, Amber Kite Child3 mouse selection/Lock/Confirm.
+Exact IDs and advanced/keyboard/lifecycle/accessibility assertions remain pending; N/C subcases
+reconciled without repeating basic successes. Profile/folder/complete-permission evidence pending.
+Singleton h2 is intentionally the selected element; its parent article owns only-record, not
+the heading. Count1 is not exact article identity; no runtime defect or Manual code change.
+Historical Brave results and later Owner-reported activation failure preserved. D02/D03 accepted.
+Generic architecture/security review PASS, original7/7 resolved and prior mandatory0 preserved;
+new Chrome scope requires focused Class C review, LOW-5 stays nonblocking/proposed.
+25-target successor amendment prepared from local main snapshotca385cb; no remote operation.
+Amendment must become effective before001 acceptance, then separately authorized history-
+preserving branch integration, remaining Chrome evidence, Owner001 acceptance/merge and only
+then a separately instructed002. No Class C dependency on001 acceptance/merge; no cycle.
+Proposed75 requirements/91 subtasks/210 registry IDs,00213/00311;28 new cases NOT RUN.
+EXT-02 retained historical/proposed OOS, not deleted/repurposed/PASS. All applicable security retained.
+No actual normative/source/build/permission/server/environment mutation, branch change, merge,
+rebase, push/PR/security-setting/live/production/original-project/backup action or IMP-002 start.
+See [[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]], [[P1a_S13_Chrome_Remaining_Native_Walkthrough]],
+[[TKS_S13_Proposed_Normative_Change_Inventory]], [[TKS_S13_Class_C_Amendment_Package]],
+[[2026-11-28_TKS-IMP-001_S13_Report]] and [[2026-11-28_TKS-IMP-001_S13_Summary]].
+
+S13 performs NO remote operation, including GitHub metadata refresh. Last live main/PR/identity/protection snapshot is S12, not a new S13 verification. Future Class C publication requires fresh actual-main/PR/identity/effective-policy readback and specific authorization. Local successor patch does not create a branch/PR or grant merge authority. Old preference for amendment after001 merge is superseded: scope amendment precedes001 acceptance to avoid a cycle.
+
+## Historical S12 workstream checkpoint
 S12 /2026-11-27 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and acceptance preparation.
 Clean intake bcf0afc5ca61b6fd65e4f77ff9b3096650b69b0a, existing feat/tks-imp-001; runtime1496b73 unchanged.
 Exact independent S11 delta review: ARCHITECTURE PASS, SECURITY DESIGN PASS; original findings7/7
