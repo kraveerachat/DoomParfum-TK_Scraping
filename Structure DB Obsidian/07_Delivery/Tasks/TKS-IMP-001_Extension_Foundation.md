@@ -4,11 +4,32 @@ project: DoomParfum-TK_Scraping
 type: task
 status: acceptance-pending
 updated: 2026-11-28
-planning_pr: 1
+planning_pr: 3
+original_plan_pr: 1
+approved_amendment_pr: 3
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S14 three author corrections; targeted independent re-check pending
+## Current Task — S15 local integration / native acceptance pending
+S15 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY. Clean intake `901463aa11f2ac33f0339547927e85f672006845`.
+Owner merged Class C PR3 at `cde0623efd2288d768bd3c2c68841b22a8303705`; effective Chrome Windows sole mandatory target.
+Normal local history-preserving merge, seven docs conflicts, no runtime conflict/edit.
+Approved25 payloads preserved (24 exact files, README factual banner); useful pre-merge context
+moved to [[P1a_S15_Implementation_Context]]. Source/build/evidence intact. Final independent
+S14 review PASS in [[TKS_PLAN_002_S1_Review_Provenance]]; old re-check-pending text is historical.
+Approved17 groups/10 tasks/75 requirements/91 subtasks/210 cases,00213/00311,28 NOT RUN.
+Brave/EXT-02 OUT OF SCOPE, never new PASS. D02/D03 accepted LOW deferrals preserved.
+001.01–08 DONE within original source/automated scopes;001.09 PARTIAL. Four Chrome mouse
+workflows retain Owner-relayed screenshot observations; no original local image files or new
+native execution. Personal Chrome must not be used; Owner isolated-profile bootstrap pending.
+Missing exact IDs/profile/build/permissions/advanced/keyboard/accessibility evidence remains
+PENDING or NOT RUN, detailed in [[P1a_S15_Chrome_Owner_Walkthrough_TH]] and current native ledger.
+PLAN-002 MERGED; its publishing exception EXPIRED. IMP-001 push/PR authorization NO.
+No source grant, receipt or002 start. Main protections active/admin PR-only/X01 no bypass.
+Fixture server reachable on127.0.0.1:4173; nine approved routes200,negative404.
+See [[2026-11-28_TKS-IMP-001_S15_Report]], [[2026-11-28_TKS-IMP-001_S15_Summary]], [[P1a_S15_IMP001_Publication_Handoff]].
+
+## Historical Current Task — S14 three author corrections; targeted independent re-check pending
 S14 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /targeted proposal correction.
 Clean intake10902338663173a39a85832c2434a9a1c3dac9a0, existing feat/tks-imp-001; runtime1496b73 unchanged.
 Exact prior Claude Code2.1.330/claude-opus-5-5 review preserved: F1/F2 MEDIUM mandatory,
@@ -235,7 +256,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | Source review PASS; four Chrome mouse-workflow assertions PASS via Owner-relayed screenshots; exact IDs/profile/build/permissions and advanced/keyboard/accessibility PENDING; Chrome-only scope not yet effective; Brave obligations proposed OOS |
+| 001.09 | PARTIAL | Source review PASS; four Chrome mouse successes are retained Owner-relayed observations. Chrome-only scope now effective; exact IDs/profile/build/permissions, advanced/keyboard/accessibility remain PENDING or NOT RUN; Brave OUT OF SCOPE. S15 guide/ledger applies. |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -481,7 +502,12 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Obtain only the focused independent F1/F2/F3/hash re-check in [[TKS_IMP_001_S14_Targeted_Recheck]]. Do not initiate another full source/architecture/security/behavioral review. Author results do not close mandatory findings independently. Then Owner reviews/approves the separate Class C unit and merges only under future specific publishing identity/protection authorization. Reverify actual applicable main before that unit is prepared/published. Effective amendment must precede001 acceptance; separately authorized history-preserving integration and remaining Chrome evidence/Owner001 merge precede explicit002 instruction. No source/pilot authorization or receipt while mandatory gates pending. Native evidence and D02/D03 stay as recorded; no Brave investigation.
+Use [[P1a_S15_Chrome_Owner_Walkthrough_TH]] to obtain only unresolved native Chrome evidence after Owner identifies/sets
+up an isolated test profile. Preserve four basic successes and D02/D03; no personal Chrome,
+Brave or unapproved sources. Report actual runtime defects without editing source. Complete
+mandatory evidence before receipt/Owner acceptance. Publication requires separate IMP-001
+authorization and identity/protection verification; PLAN-002 exception expired. Owner alone
+merges001; explicit002 instruction after predecessor merge. Preserve backups.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs
@@ -513,3 +539,18 @@ cleanup boundaries, parent preservation, exact repeated checks, hashes and publi
 verified durable recovery/authorized publication and Owner retention review. It remains
 unchanged. No direct parent write, agent merge or TKS-IMP-002. Final S2 commit is identified
 in Git/final handoff rather than self-referenced inside immutable report bytes.
+
+
+## S15 session register
+| Session | Scope | State | Starting checkpoint |
+|---|---|---|---|
+| S15 | Approved amendment integration and remaining Chrome evidence | LOCAL VERIFIED integration / ACCEPTANCE PENDING | 901463aa11f2ac33f0339547927e85f672006845 |
+
+
+## S15 current artifact hashes
+| Record | SHA-256 | Classification |
+|---|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S15_Report.md | cf275846006c89825ad376d07cc32c945801da9ecba0d916ad4b9b20a1d35043 | PUBLIC_SAFE |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S15_Summary.md | b20ae80e226b3a03f35657636f5983d763e33dbc943f5a523c44cff55aa2936f | PUBLIC_SAFE |
+| 08_Operations/P1a_S15_Chrome_Owner_Walkthrough_TH.md | a76fed9c4784f4ef6e753f3e4b289cc88a96f9ea954430f8c0b74d1985c7fbd0 | PUBLIC_SAFE |
+| 06_Engineering/P1a_S15_Implementation_Context.md | ed744197b4f38eba56b33000b25f81f8d52334fd3db28cbfbc94dcf76c54820c | PUBLIC_SAFE |

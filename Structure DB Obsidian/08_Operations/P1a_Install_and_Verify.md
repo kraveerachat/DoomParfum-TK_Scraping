@@ -3,8 +3,18 @@ id: TKS-IMP-001-VERIFY
 project: DoomParfum-TK_Scraping
 type: runbook
 status: acceptance-pending
-updated: 2026-11-26
+updated: 2026-11-28
 ---
+
+## S15 effective-scope reconciliation
+Owner merged PR #3 at `cde0623efd2288d768bd3c2c68841b22a8303705`. Chrome Windows is the sole mandatory target;
+Brave/EXT-02 is OUT OF SCOPE, not a new PASS. Prior proposal-era or dual-browser wording below
+is historical and imposes no current Brave test obligation. Existing evidence is preserved;
+unverified Chrome assertions remain pending, unavailable execution NOT RUN. Use [[P1a_S15_Chrome_Owner_Walkthrough_TH]]
+and the effective S15 ledger in [[P1a_S7_Owner_Native_Verification]]. No runtime/build change,
+new source approval or full native acceptance follows from the amendment merge.
+
+
 # P1a local installation and Owner verification
 
 ## S8 current native execution checkpoint

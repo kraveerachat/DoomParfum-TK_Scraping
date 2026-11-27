@@ -203,3 +203,14 @@ then explicit002 instruction. No source/pilot grant, receipt, branch change or I
 See [[P1a_S14_Class_C_Review_Provenance]], [[P1a_S14_Targeted_Finding_Dispositions]],
 [[TKS_S14_Class_C_Amendment_Package]], [[TKS_S14_Standalone_Reference_Validation]],
 [[2026-11-28_TKS-IMP-001_S14_Report]] and [[2026-11-28_TKS-IMP-001_S14_Summary]].
+
+## Preserved TKS-PLAN-002 S1 preparation snapshot — superseded by S15 merge record
+
+2026-11-28 / Codex / TKS-PLAN-002 S1 / Class C / LOCAL_ONLY: verified main,
+recovered existing final independent review, created separate planning worktree and applied exact
+S14 patch; 25 normative hashes match, 75/91/210 registry and 28 NOT RUN preserved. Four new
+support records and seven existing governance records; original IMP-001 `901463aa11f2ac33f0339547927e85f672006845` unchanged.
+No source edit/new review/source grant/production/parent write. Local checkpoint only; publication
+BLOCKED. See [[2026-11-28_TKS-PLAN-002_S1_Report]] and [[2026-11-28_TKS-PLAN-002_S1_Summary]].
+
+2026-11-28 / TKS-IMP-001 S15: Codex / Class A / LOCAL_ONLY. Fetched approved main, resolved seven documentation conflicts in a history-preserving local merge; no runtime conflict/edit. Preserved source/config/build/evidence; reconciled PLAN-002 publication/merge and expired exception. Computer Use inventory only, personal Chrome not used; Owner isolated-profile bootstrap pending. No new native PASS. [[2026-11-28_TKS-IMP-001_S15_Report]] / [[2026-11-28_TKS-IMP-001_S15_Summary]].

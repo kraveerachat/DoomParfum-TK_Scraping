@@ -1,3 +1,28 @@
+# S15 effective entry points
+
+- [[TKS-IMP-001_Extension_Foundation]] — current IMP-001 acceptance state after approved main integration.
+- [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]] — PR #3 MERGED; exception expired.
+- [[2026-11-28_TKS-IMP-001_S15_Report]] / [[2026-11-28_TKS-IMP-001_S15_Summary]] — integration, conflicts, actual evidence and limits.
+- [[P1a_S15_Implementation_Context]] — current usage, moved implementation README context.
+- [[P1a_S15_Chrome_Owner_Walkthrough_TH]] — only remaining Chrome checks, Thai action/evidence walkthrough.
+- [[P1a_S15_IMP001_Publication_Handoff]] — exact future publication inventory; NOT AUTHORIZED.
+- [[TKS_IMP_002_S12_Implementation_Handoff]] — effective13-subtask planning handoff, no start.
+- [[TKS_PLAN_002_S1_Review_Provenance]] — passed final independent S14 review.
+
+Chrome-only policy is effective; old proposal-era headings/counts below are historical snapshots.
+No source grant or IMP-001 acceptance follows from Class C merge.
+
+
+# Current amendment navigation — 2026-11-28
+
+- [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]] — Class C local preparation; approval/publication pending.
+- [[2026-11-28_TKS-PLAN-002_S1_Report]] / [[2026-11-28_TKS-PLAN-002_S1_Summary]] — exact normative/support inventory and validation.
+- [[TKS_PLAN_002_S1_Review_Provenance]] — preserved independently passed S14 review.
+- [[Browser_Support_Policy]] — proposed Chrome Windows scope, effective only on Owner merge.
+- [[Project_Status]] — current gates. Main approved counts 65/83/182; proposed counts 75/91/210.
+
+## Original baseline navigation (historical counts retained)
+
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
 - [[2026-11-28_TKS-IMP-001_S14_Report]] / [[2026-11-28_TKS-IMP-001_S14_Summary]] — current targeted F1/F2/F3 correction checkpoint

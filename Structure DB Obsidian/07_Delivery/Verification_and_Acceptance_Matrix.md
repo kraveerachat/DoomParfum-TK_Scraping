@@ -1,60 +1,4 @@
 # Verification and acceptance matrix
-
-## S9 r2 Owner evidence and diagnostic boundary
-Owner reports performed functional fixture tests passed; exact shared initialization denial/recovery is diagnosed from code and10 controlled module scenarios. Native before-Start Idle timing and advanced activeTab/window/worker/EXT-12 evidence remain PENDING. Per-case functional outcomes not itemized remain PENDING rather than inferred. Security subset9 PASS is author automated evidence, not native acceptance. [[P1a_S9_Initialization_and_Compatibility_Assessment]] and living native ledger give exact distinctions. Fourteen COMP-P scenarios are PROPOSED ONLY in [[TKS_P1b_P2_Compatibility_Amendment_Proposal]]; approved matrix expectations and source grants are unchanged.
-
-## P1a S8 native evidence checkpoint (2026-11-26)
-S8 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Intake efe0edb3600e2cafeb6b48ec4cf4caab041e0a0b, existing feat/tks-imp-001; independently reviewed source 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged. Independent source review PASS with zero mandatory findings; no repeated implementation/review. Existing production dist7/7 matches; all28 intake evidence hashes/Git blobs match. Existing owned fixture server verified at 127.0.0.1:4173, HTTP200 on all nine approved fixtures. Brave evidence is Owner-reported: installed extension, native Side Panel, direct-toolbar authorization, Start, catalogue preview20/High/section > article, outlines and exclusion of unrelated sidebar suggestions. Outer-container preview0 is consistent with the model. Lock/Confirm remain unevidenced. Chrome N01 installation is Owner-reported PARTIAL; its remaining19 categories are NOT RUN. Owner reported TKS-Brave-Test and TKS-Chrome-Test ready with catalogue open and extension installed, but refreshed Computer Use inventory did not expose those test windows at this checkpoint; no browser input or installation was performed. D02/D03 LOW nonblocking deferrals explicitly Owner-accepted in S8; this does not accept native results or the task. See [[P1a_S7_Owner_Native_Verification]] and [[P1a_S8_Native_Walkthrough]]. 001.09 PARTIAL; final acceptance/receipt pending. No source/rebuild/publication/security/production/original-parent/backup changes or IMP-002. The local documentation checkpoint containing these records is identified by Git/final handoff rather than a self-referential SHA.
-
-Native ledger N01–N20 maps EXT-01–12/ALG-01–05 and source/isolation boundaries. Owner-reported preview is partial evidence for EXT-04/05/ALG-01; it does not pass Lock/Confirm, cleanup, activeTab revocation or full EXT-12. No mandatory native failure demonstrated; absence of execution is not PASS. Actual remaining cases are in [[P1a_S8_Native_Walkthrough]].
-
-## Historical P1a S7 acceptance boundary (2026-11-26)
-S7 / 2026-11-26 Asia/Bangkok / Class A / LOCAL_ONLY. Reviewed source `1496b73cf063806c4d728bac1fa696f9feb46c53`;
-starting docs `29c688452c3b7625e8e2bbb81b31d602fe8b7542`. Fourth independent source review PASS, mandatory findings0,
-no further source remediation required. Exact original8217 bytes SHA-256 `3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6`
-in [[P1a_S7_Review4_Provenance]]. All9 original/all6 residual/D01 RESOLVED. D02 LOW deferred
-nonblocking; D03 LOW nonblocking, deferral PROPOSED for Owner acceptance. S7 rechecked7/7
-existing build hashes without rebuilding and23/23 prior evidence hashes/Git blobs. Source
-unchanged. Owned fixture server running127.0.0.1:4173; HTTP/HTML/denial checks PASS.
-Native Chrome/Brave20 categories per browser remain PENDING/NOT RUN; use
-[[P1a_S7_Owner_Native_Verification]]. Independent66 browser/13 unit/overlapping security9,
-lint/typecheck andD01 all10 regression detections are fourth-review historical execution,
-not S7 reruns. Original20 independently reproduced onS5; author21/21 onS6; freshS6 audit
-NOT RUN. Final Owner acceptance/receipt PENDING. Publication prohibited; no implementation
-PR or remote task branch observed. Current CLI Owner login only; scoped agent identity
-NOT VERIFIED; main protected=false, Ruleset-X01 disabled. No security/remote changes.
-No source/dependency edit, rebuild, production, original-parent/backup change or IMP-002.
-Final local docs checkpoint is the subsequent commit containing S7 records; exact SHA is
-returned in Git/final handoff, avoiding self-reference.
-
-EXT-01/02, real production activeTab/revocation, native lifecycle and full EXT-12 are NOT RUN. No planned case is promoted by server HTTP availability or historical harness passes. S7 worksheet maps N01–N20 separately for both browsers.
-
-
-## Historical P1a S6 execution evidence (2026-11-25)
-R02.03 / EXT-06 / ALG-04 /001.08/N01: three real stepped RED traces and ten S6 cases cover all fourteen requested behaviors; see [[P1a_S6_Finding_Dispositions]]. Source 1496b73cf063806c4d728bac1fa696f9feb46c53; clean ci/lint/typecheck/build,13 unit/66 browser/9 overlapping security PASS,7 reproducible outputs. Original20 plus exact pre-fix D01 mutations21/21 detected; before/after66+13 PASS and actual source fingerprint unchanged. [[2026-11-25_TKS-IMP-001_S6_Automated_Evidence]] / [[2026-11-25_TKS-IMP-001_S6_Mutation_Evidence]]. EXT-01/02/production activeTab and full native EXT-12 NOT RUN; D02 bound deferred nonblocking. Independent D01 re-check/Owner gates pending. Planning expectations remain unchanged.
-
-## Historical P1a S5 execution evidence (2026-11-25)
-Source c62f5edb7abea1bf6123da647a34ef3db9833595; [[2026-11-25_TKS-IMP-001_S5_Report]],
-[[2026-11-25_TKS-IMP-001_S5_Automated_Evidence]] and [[2026-11-25_TKS-IMP-001_S5_Mutation_Evidence]].
-Clean ci/lint/typecheck/build PASS; unit/integration13, browser56 (46 extension/10 picker),
-overlapping security9 PASS; zero fail/skip/flaky; audit0; seven reproducible outputs.
-All twenty exact original targeted source substitutions detected in isolated scratch;
-unmodified before/after56 browser+13 unit PASS, production source fingerprint unchanged.
-This is targeted mutation evidence, not overall coverage. N01 scope/Enter, nested/aux links,
-overlay relocation/CSSOM/gutter, queued revision, added membership and reply-document cases
-extend applicable EXT-04–12, ALG-05 and SEC boundaries. EXT-01/02, real production activeTab,
-full native EXT-12 and independent delta review remain NOT RUN. No acceptance receipt.
-
-## P1a S4 execution evidence (2026-11-25)
-The planning-era statement below describes the P0 baseline. Actual P1a execution is in
-[[2026-11-25_TKS-IMP-001_S4_Report]] and [[2026-11-25_TKS-IMP-001_S4_Automated_Evidence]],
-source 3b0837f174402662fc968f93616f6d7c9f7c5dae: 12 unit/integration, 34 browser and
-8 overlapping security-subset tests pass. EXT-04–10, ALG-01–05 and applicable SEC cases
-have automated evidence with the disclosed harness limits; this is not blanket native
-acceptance of every case. EXT-01/02, real activeTab/revocation/fallback and full native
-EXT-12 remain NOT RUN. Independent review found issues in prior source; independent
-re-review of S4 remains NOT RUN. Planned expectations below are unchanged.
-
 All test cases are PLANNED / NOT RUN. No runtime exists at P0. Tests below are planned obligations, not scripts or claimed passes. Every case has stable ID, linked requirement and task. Security tests are repeated in applicable phases. Independent reviewer checks actual test semantics and code at exact HEAD. Use owned synthetic fixtures only; deny-policy tests must not contact prohibited sites.
 
 ## Fixture inventory and gold outputs
@@ -78,13 +22,13 @@ All test cases are PLANNED / NOT RUN. No runtime exists at P0. Tests below are p
 All fixture contents generated independently; no third-party source capture, real personal information, credentials or copyrighted assets. Expected values authored independently of implementation to prevent tests simply echoing output. Fixture server explicit narrow local grant; tests never resolve live blocked domain.
 
 ## Test design and execution
-Unit pure contracts/picker/normalization, integration stores/API/MCP, browser E2E synthetic fixture, actual Windows Chrome/Brave smoke, actual Codex/Claude/LM Studio smoke separately, security negative controls. Test data and clock where possible deterministic. Use fake time for expiry and bounded retries, actual browser navigation for egress controls, actual DB restart for recovery. Do not mock away the security boundary under test. CI fixture-only. Exact scripts created in relevant implementation tasks; P0 no runtime.
+Unit pure contracts/picker/normalization, integration stores/API/MCP, browser E2E synthetic fixture, actual Windows Chrome smoke, actual Codex/Claude/LM Studio smoke separately, security negative controls. Test data and clock where possible deterministic. Use fake time for expiry and bounded retries, actual browser navigation for egress controls, actual DB restart for recovery. Do not mock away the security boundary under test. CI fixture-only. Exact scripts created in relevant implementation tasks; P0 no runtime.
 
 ## EXT — task 001/002
 | Test ID | Requirement | Stimulus / setup | Expected assertion |
 |---|---|---|---|
 | EXT-01 | R01.01 | Load unpacked in clean Chrome Windows profile | Toolbar/side panel opens; version recorded |
-| EXT-02 | R01.01 | Load unpacked in clean Brave Windows profile | Actual side panel or documented approved fallback; no assumed support |
+| EXT-02 | R01.01 | PROPOSED OUT OF SCOPE — historical Brave-only native execution; retain ID | Effective only after Class C Owner merge; not PASS, not replaced or removed |
 | EXT-03 | R01.02 | Daemon/model not running | Home, manual tool usable; connection marked offline |
 | EXT-04 | R02.01 | Hover fixture card; scroll and resize | Box tracks geometry; host layout unchanged |
 | EXT-05 | R02.02 | 20-card grid plus unrelated sidebar | Exactly 20 gold keys; unrelated group excluded |
@@ -299,7 +243,7 @@ Unit pure contracts/picker/normalization, integration stores/API/MCP, browser E2
 | Test ID | Requirement | Stimulus / setup | Expected assertion |
 |---|---|---|---|
 | OPS-01 | R16.01 | Clean Windows installation | Pinned build and load guide reproducible |
-| OPS-02 | R16.02 | Chrome/Brave real browser smoke | Actual versions and functionality recorded |
+| OPS-02 | R16.02 | Google Chrome on Windows real browser smoke | Actual versions and functionality recorded |
 | OPS-03 | R16.01 | Daemon setup/stop and port conflict | Safe documented operation |
 | OPS-04 | R16.01 | Upgrade with existing fixture dataset | Migration preserves data and recipes |
 | OPS-05 | R16.01 | Rollback/restore backup | Supported prior state restored |
@@ -312,7 +256,7 @@ Unit pure contracts/picker/normalization, integration stores/API/MCP, browser E2
 | OPS-12 | R14.03 | Release end-to-end staging package | Manual, agents, local AI and parent dry-run verified |
 
 ## Evidence format and release gates
-Total planned verification cases: 182 (175 initial cases + 7 coverage/conditional review cases). Each execution report: test ID, exact command, environment/browser/client/model version, commit SHA, expected vs actual, pass/fail/skip/not run, exit code, evidence path, failure classification, limitations. Never fill PASS without execution. Coverage map links R01–R17 to tests above; R17 optional review only, not mandatory feature delivery. SEC suite threat coverage is explicit; future controls repeated when enabled.
+Total planned verification cases: 210 (182 baseline cases + 28 COMP/AUTH/UX additions, all additions NOT RUN). Each execution report: test ID, exact command, environment/browser/client/model version, commit SHA, expected vs actual, pass/fail/skip/not run, exit code, evidence path, failure classification, limitations. Never fill PASS without execution. Coverage map links R01–R17 to tests above; R17 optional review only, not mandatory feature delivery. SEC suite threat coverage is explicit; future controls repeated when enabled.
 Proposed quantitative targets (review before implementation): exact gold record/field match for deterministic extraction; zero unauthorized requests/actions, zero secret leakage in test outputs; bounded preview <=10 records and 64 KiB; result pagination <=100 records and 64 KiB; no duplicate committed rows after retry; no new request after cancellation observed. Hover responsiveness target p95 <=100 ms on F01 and <=250 ms on F14 1000 cards on owner host, subject to measurement/calibration; never claim benchmark before test. Local model target >=90% exact mapping on fixed gold set, zero unsafe actions executed, otherwise advisory/manual-only.
 Task gate: applicable tests pass and independent review exact SHA, all failures/skip explicit. Release gate: P1–P7 mandatory verified scopes, P8 operational suite, no unresolved blocker/high in released functionality, actual browser and client smoke, owner review, documentation/current status, backup/rollback. Source permission and parent actual import gates remain separate. If unavailable real client or model, mark relevant acceptance pending; do not report complete release.
 
@@ -326,4 +270,50 @@ Task gate: applicable tests pass and independent review exact SHA, all failures/
 | COV-05 | R17.01 | P8 conditional | Review optional permitted catalogue adapter; if approved implement owned fixture | Decision/rights/mapping recorded; optional not core gate |
 | COV-06 | R17.02 | Deferred review only | Review organizational social-link scope | No implementation absent separate approval; no bulk personal collection |
 | COV-07 | R17.03 | Deferred review only | Review email tool scope | Bulk personal contact harvesting excluded; no implementation in master plan |
-See [[Requirement_Traceability_Matrix]] for all 65 direct mappings. COV-05 conditional, COV-06/07 deferred review only; all NOT RUN.
+See [[Requirement_Traceability_Matrix]] for all 75 direct mappings. COV-05 conditional, COV-06/07 deferred review only; all NOT RUN.
+
+## Class C compatibility amendment — approval packet pending
+This exact documentation payload is PROPOSED, not implementation or source authorization. S11 independent architecture/security review PASS applies to its reviewed design; LOW-5 protected issuance requires the affected-clause check and Owner decision. All28 added cases are NOT RUN. Approved status changes only through Owner merge of the separately authorized Class C unit.
+
+| Test ID | Requirement | Phase / owner | Stimulus and expected assertion | Status |
+|---|---|---|---|---|
+| COMP-01 | R02.06, R16.04 | 002.10/13 | COMP-P01 Grid: Independently authored div-grid variants without fixture classes/IDs resolve exact gold members and exclude nearby distractors | NOT RUN |
+| COMP-02 | R02.06, R16.04 | 002.10/13 | COMP-P02 Flex: Article Flexbox variants and CSS visual reorder preserve correct scoped membership, disclosed DOM order and usable overlays | NOT RUN |
+| COMP-03 | R02.06, R16.04 | 002.10/13 and existing002.01/02/04 | COMP-P03 table: Picker checks exact tbody membership only; separately authorized extractor under R03.01/002.01/02/04 checks output rows/fields; optional merged/direct-tr cases are declared variants | NOT RUN |
+| COMP-04 | R02.06, R02.08, R16.04 | 002.10/11/13;003.09 | COMP-P04 nested: Repeated section/list roots, Parent5/Child3, physical stepped travel, click/Enter and post-lock alternatives retain exact reviewed identity | NOT RUN |
+| COMP-05 | R02.06, R16.04 | 002.10/13; existing002.01/02;003.09 | COMP-P05 optional: Picker verifies expected optional/inconsistent membership or visible ambiguity; extractor independently validates field coverage/values, never inferred from picker PASS | NOT RUN |
+| COMP-06 | R02.06, R02.07, R02.08, R06.04, R16.04 | 002.10/11/13;003.10 | COMP-P06 IDs: No HTML/data-record-id or generated classes still supports live token filtering; unique durable keys replay only after fresh review; duplicate/identical keys cannot receive fake stable ordinals | NOT RUN |
+| COMP-07 | R02.07, R03.05, R16.04 | 002.10/13;003.09 | COMP-P07 dynamic: Delayed mount, insert/remove/reorder/text replacement invalidate incompatible lock/history; explicit reselection uses current gold DOM | NOT RUN |
+| COMP-08 | R03.05, R16.04 | 002.09/10/13 | COMP-P08 lifecycle: Reload/SPA URL/worker/extension contract upgrade rejects old tab/document/grant context and needs appropriate fresh activation | NOT RUN |
+| COMP-09 | R03.05, R16.04 | 002.13;003.09 | COMP-P09 pagination: Two manually selected approved pages of6 records remain separate documents; no false total12 or autonomous navigation | NOT RUN |
+| COMP-10 | R02.07, R03.05, R06.04, R16.04 | 002.10/13;003.09/10 | COMP-P10 virtualization: Eight mounted of50 logical rows report mounted scope only; recycled nodes/keys/content invalidate old tokens/snapshots; no hidden record harvesting | NOT RUN |
+| COMP-11 | R02.06, R03.05, R16.04 | 002.10/13 | COMP-P11 bounds: Depth/sibling/signature/outline/focus bounds terminate safely and disclose limitations; generated class churn cannot silently broaden selection | NOT RUN |
+| COMP-12 | R13.06, R16.04 | 002.09/13;003.09 | COMP-P12 origins: Equivalent DOM on two separately approved origins remains separately authorized; unknown/expired/revoked/wrong-path source has zero extension injection/read | NOT RUN |
+| COMP-13 | R16.04 | 002.13;003.09 | COMP-P13 pilot: PG-MANUAL-1 complete before each controlled HTTPS pilot; exact reviewed source/build/grant/page configuration and observed request evidence; native gold selection only in scope, else BLOCKED | NOT RUN |
+| COMP-14 | R02.06, R06.04, R16.04 | 003.09/10/11 | COMP-P14 detail: Optional detail/repeated div/article/section/li families preserve independent scope/identity; frame/shadow/hover/ambiguous limitations are declared without false completeness | NOT RUN |
+| AUTH-01 | R13.06, R16.04 | 002.09/13;003.11 | Revised capability/v1-v2 separation: Fixture v1 denies extraction/store/export; explicitly reviewed protected v2 allows only manual inspect/extract/local store/local export, denies nav/AI/assets/unknown origins; no capability implies another | NOT RUN |
+| AUTH-02 | R13.06, R16.04 | 002.09/13;003.09/11 | Revised exact scopes/scoped pilot model: App canonical origin/path/query/fragment denial holds; verify actual controlled pilot redirects/assets/destinations against its packet and named page/server/CSP/browser controls; unexpected/unknown behavior BLOCKED, no universal host-traffic prevention assertion | NOT RUN |
+| AUTH-03 | R13.07, R13.08, R16.04 | 002.09/13;003.11 | Expanded wall-clock/revision/lifecycle: Check expiry/status/revision on every applicable command, after await and before read/extract/store commit/export; worker asleep/restarted, cached-expired grant, active selection and stale document/revision reject; alarms supplemental, active-context cleanup and honest irreversible-effect limits | NOT RUN |
+| AUTH-04 | R13.07, R16.04 | 002.09/13;003.11 | Approval/import/protected fixture boundary: Page/model/import/agent data cannot self-approve, expand capability or extend expiry; ordinary UI/import cannot edit/replace/shadow protected fixture v1/v2; strict schemas and private-data minimization | NOT RUN |
+| AUTH-05 | R13.06, R13.08, R16.04 | 002.09/10/13;003.11 | New browser/document binding: Source approval without real gesture cannot inject; actual current browser URL, document/generation/grant and strict upgraded message context rechecked; legacy/cross-tab requests reject | NOT RUN |
+| AUTH-06 | R13.06, R13.08, R16.04 | 002.09/13 and existing002.04/05/07;003.11 | Persistence/export expiry boundary: Missing rights or wall-clock expiry/revoke before extraction/store/export effect deny; abort pending transaction where possible, no later writes/downloads or false success; completed permitted effects not falsely recalled | NOT RUN |
+| AUTH-07 | R02.07, R02.08, R06.04, R13.08, R16.04 | 002.10/11/13;003.10/11 | New token/Undo replay: Copied member/scope token across documents/grants/sessions rejects; Undo cannot restore old revision/authorization; valid same-context restoration issues a new revision | NOT RUN |
+| AUTH-08 | R02.07, R02.08, R06.04, R13.08, R16.04 | 002.10/11/13;003.10/11 | New identity replacement: Clone replacement and same-node virtualization key/content change invalidate old lock/exclusion/history; identical durable keys remain ambiguous; no ordinal fallback | NOT RUN |
+| AUTH-09 | R13.06, R13.08, R16.04 | 002.13;003.09/11; independent manual-pilot review, not full006 predecessor | New PG-MANUAL-1 admission: Each of ten mandatory conditions, exact code/config/grant/network/Owner packet, expiry/change and unexpected-destination stop checked; failed/unknown condition BLOCKED and no false pilot acceptance | NOT RUN |
+| AUTH-10 | R13.07, R13.08, R16.04 | 002.09 design/denial;006.03/06;007.04/07/08; SEC-18,AGENT-05/07 | New agent grant-administration isolation: MCP/daemon/AI/import/page/automated-agent and native UI-automation attempts cannot approve sources, expand capabilities or extend expiry; self-declared Owner/isTrusted insufficient; actual authority mechanism reviewed before007, affected approval/exposure blocked if unverified | NOT RUN |
+| UX-01 | R01.05, R03.05, R16.04 | 002.12/13;003.11 | Revised seven-state projection: Exactly seven states; Checking=Awaiting Authorization reason=checking; no active command during pending checks, correct denied/failure/Confirmed invalidation transitions | NOT RUN |
+| UX-02 | R01.05, R16.04 | 002.12/13;003.11 | Revised startup/readiness: Checking/gesture pending/expected authorization denial is distinct from Runtime Error; valid next STATUS can recover Idle before Start without lease bypass in Google Chrome on Windows | NOT RUN |
+| UX-03 | R01.05, R13.07, R16.04 | 002.09/12/13;003.11; carried007 | Revised Sources/Owner authority: Pending request→appropriate Owner-controlled approval→new revision→fresh gesture; protected fixture read-only; MCP/daemon/AI/UI agent cannot approve/expand/extend or use trusted event as identity | NOT RUN |
+| UX-04 | R01.05, R02.08, R16.04 | 002.11/12/13;003.11 | New accessible identity UI: Opaque-token filters have meaningful safe labels, correct same-context Undo, keyboard/focus/announcements and bounded zoom/width usability in Google Chrome on Windows | NOT RUN |
+
+AUTH-04 includes protected pilot configuration anti-edit/replace/shadow checks. AUTH-09 includes exact code/config/grant/rights/Owner packet mismatch, expiry/revocation and all ten pilot conditions. AUTH-10 denies agent/API/import/page/Computer Use configuration administration or approval. Existing SEC-18 and AGENT-05/07 retain carried obligations; no new case count. Before007 exposure independently review actual authority isolation under006.03/06 and007.04/07/08.
+
+## S13 browser-scope amendment — pending Owner approval/merge
+
+Google Chrome on Windows is the proposed sole mandatory native browser. Brave obligations
+are proposed OUT OF SCOPE, not PASS; prior observations remain historical. This is effective
+only on Class C Owner merge. All applicable source/security/lifecycle/accessibility controls
+remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_Policy]].
+The Class C unit is independent of001 acceptance and must become effective first; it is not
+blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
+preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.

@@ -125,3 +125,17 @@ TOOL DECISION: existing Git/PowerShell/Node, healthy Context Mode, Caveman conci
 
 ## 2026-11-28 / TKS-IMP-001 S14
 TOOL DECISION: existing Git/PowerShell/Python/Node, healthy Context Mode and read-only GitHub main/PR metadata; concise Caveman chat/full durable documents. No new tool/dependency setup, Claude call, Computer Use or source/behavioral/security review. TOOL EXECUTION: exact previous CLI result recovered with provenance/hash; fresh main object proof; isolated main61-file snapshot plus only corrected25-target unit; complete62-file local-link/section audit, source replay/hash/count/privacy checks and local docs commit. First reused scratch new-file conflict stopped safely; fresh per-run snapshots used, no evidence/backup deleted. Actual branch/approved source unaffected. No push/PR/update/merge/rebase/settings/live/production/original-project/backup deletion or002.
+
+## Preserved TKS-PLAN-002 S1 preparation snapshot — superseded by S15 merge record
+
+2026-11-28 / TKS-PLAN-002 S1 / Codex: installed Git 2.53.0.windows.2, Python3.11.9,
+Node24.22.3, gh2.97.0, Context Mode and GitHub connector used for bounded docs analysis,
+worktree/apply/hash/link/count/staging/privacy checks and local commit; GitHub operations read-only.
+Connector protection 403 resolved by existing CLI readback404 Branch not protected. Both
+identities Owner kraveerachat; no scoped dedicated identity or bounded publication exception
+established. Ruleset disabled with admin always-bypass; auto-merge false. Caveman used for
+concise chat, complete records retained. No install/configuration/credential/global changes,
+browser action, external source access, push/PR/merge. Reviewer's separate tool provenance and
+privacy limits: [[TKS_PLAN_002_S1_Review_Provenance]]. Exact actions/results: [[2026-11-28_TKS-PLAN-002_S1_Report]].
+
+2026-11-28 / TKS-IMP-001 S15: Existing Git2.53.0.windows.2/Python3.11.9/Node24.22.3 and Context Mode used for local docs, Git fetch/merge, integrity/count/link/privacy checks. GitHub connector read-only PR/main/timeline/files/rulesets/open PRs. Computer Use skill/sky API initialized and list_apps only; no app input, no installation or profile mutation. Existing loopback fixture server started hidden after connection refusal; nine routes200/negative404. No dependency/global/security/credential changes; no new review or behavioral suite. [[P1a_S15_Chrome_Owner_Walkthrough_TH]].

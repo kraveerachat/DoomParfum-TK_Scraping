@@ -1,3 +1,37 @@
+## Current S15 scope and readiness — 2026-11-28
+
+[PR #3](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/3) MERGED by Owner at
+`cde0623efd2288d768bd3c2c68841b22a8303705`; head `3723244a49a9d9aa07913db52f6d7ad85f11472f`. Class C scope is effective: Chrome Windows sole mandatory target;
+Brave/EXT-02 OUT OF SCOPE, never a new PASS. Approved17 groups/10 tasks/75 requirements/
+91 subtasks/210 registry cases,00213/00311,all28 new cases NOT RUN. Fragrantica blocked;
+no source grant. Independent final S14 review PASS; old pending-review/proposal text is historical.
+
+Local integration preserves implementation history/source/build/evidence.001.01–08 DONE in
+their existing source/automated scopes;001.09 PARTIAL. Four Chrome mouse workflows are
+retained Owner-relayed screenshot observations; profile/build/IDs and advanced assertions
+remain pending. No new native PASS or acceptance receipt. D02/D03 accepted deferrals retained.
+Fixture server started using existing script; nine approved routes HTTP200, denied route404.
+No personal Chrome input; temporary isolated-profile bootstrap is pending Owner interaction.
+Steps/evidence: [[P1a_S15_Chrome_Owner_Walkthrough_TH]], [[P1a_S7_Owner_Native_Verification]], [[2026-11-28_TKS-IMP-001_S15_Report]].
+
+TKS-PLAN-002 publication exception EXPIRED. IMP-001 push/PR authorization NO. Current main
+protections are active; admin bypass PR-only, independent Ruleset-X01 has no bypass. Same
+Owner account has no technical actor isolation. Future publishing needs separate scoped identity
+or exact-task Owner exception and fresh checks; S15 does not publish. IMP-002 not authorized.
+
+## Prior status snapshots — historical
+
+# Current truth — TKS-IMP-001 S15 / IN PROGRESS
+
+Owner merged Class C PR #3 at cde0623efd2288d768bd3c2c68841b22a8303705. Chrome Windows
+is the sole mandatory browser target; Brave-only EXT-02 is OUT OF SCOPE, never PASS.
+Approved75/91/210,10 tasks,00213/00311;28 new cases NOT RUN. Local history-preserving
+integration is in progress; no runtime edits or remote writes. Native acceptance remains pending.
+TKS-PLAN-002 publication exception EXPIRED; IMP-001 publishing authorization NO.
+See [[TKS-IMP-001_Extension_Foundation]] and [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]].
+
+## Preserved implementation status snapshots — historical
+
 # Current truth — 2026-11-28
 ## TKS-IMP-001 S14 — targeted corrections prepared, re-check pending
 S14 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /targeted proposal correction.
@@ -249,3 +283,27 @@ Gate P: ACCEPTANCE PENDING. P1–P8: NOT STARTED. Runtime tests: NOT RUN. Fragra
 
 ## Historical planning S3 — verified at that checkpoint
 Owner merged Governance PR #2 into main at ffb9468dad7e383232fa7144e9cbfdbde58835ac; PR #1 remains OPEN DRAFT at S3 intake 317e7b425f691d067c3b8aea60ef900611146a9a. Root instructions and vault navigation reconciled in this planning checkpoint; final combined-main verification remains pending PR #1 merge. Owner indicated planning complete and wishes to start coding; next Owner action review and merge PR #1 personally after confirming docs. Runtime P1–P8 NOT STARTED. First coding task TKS-IMP-001 P1a, only after both gates verified. No source authorization or deployment inferred. Skill packaging and standalone modes clarified, existing P5/P6 scope and counts retained. See live PR for checkpoint SHA. Report readiness explicitly at future reviews.
+
+
+## Preserved S1 amendment preparation snapshot — historical, now merged
+
+# Current truth — 2026-11-28 / TKS-PLAN-002 S1
+
+LOCAL_ONLY amendment preparation complete on `plan/tks-plan-002-chrome-generic-compatibility` from verified main `ca385cb07d64df2e71303df7a003990d4d7bee0f`.
+Exact S14 patch applied; 25 normative hashes match. Proposed 75 requirements / 91 subtasks /
+210 registry cases; all 28 new NOT RUN. Owner Chrome-only decision becomes effective only
+after Class C approval/merge. EXT-02 retained proposed OUT OF SCOPE, never PASS.
+Independent S14 F1/F2/F3 resolved; Chrome/LOW-5/standalone/Class C PASS; mandatory findings 0.
+
+Main/PR #1 and governance PR #2 are merged; no open PR returned by fresh readback.
+Original IMP-001 branch remains clean at `901463aa11f2ac33f0339547927e85f672006845`; native acceptance remains incomplete;
+genuine observations and D02/D03 accepted deferrals preserved there. No runtime change,
+implementation approval, external grant, receipt or IMP-002 start.
+
+Publication BLOCKED: local-only authorization; Owner identity without verified dedicated identity
+or task-bounded publishing exception; main unprotected, ruleset disabled/incomplete with admin
+always-bypass. Auto-merge off. No remote settings or credential changes.
+Next: explicit publication authorization and governance gates; independent actual-commit review /
+Owner amendment merge; separately authorized history-preserving IMP-001 integration and remaining
+Chrome acceptance; Owner IMP-001 merge; separate IMP-002 instruction.
+See [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]], [[2026-11-28_TKS-PLAN-002_S1_Report]], [[2026-11-28_TKS-PLAN-002_S1_Summary]] and [[TKS_PLAN_002_S1_Review_Provenance]].

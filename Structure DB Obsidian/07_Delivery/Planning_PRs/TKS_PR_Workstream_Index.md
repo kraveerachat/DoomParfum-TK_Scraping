@@ -196,3 +196,31 @@ changes. Earlier metadata is historical read-only evidence; no new GitHub operat
 needed for local completion. Author review and regression fixes remain on feat/tks-imp-001.
 Future publication requires a separate explicit authorization, governance-compliant identity
 and protection verification. Native evidence and independent review still gate acceptance.
+
+## Preserved TKS-PLAN-002 S1 preparation snapshot — superseded by S15 merge record
+
+## TKS-PLAN-002 S1 / 2026-11-28 — verified successor workstream
+
+Fresh readback: PR #1 merged at `ca385cb07d64df2e71303df7a003990d4d7bee0f`; PR #2 merged at
+`ffb9468dad7e383232fa7144e9cbfdbde58835ac`. Earlier OPEN/DRAFT rows are historical snapshots.
+
+| Task | PR | Branch | Base/dependency | State | Next |
+|---|---|---|---|---|---|
+| TKS-PLAN-002 | NOT CREATED | plan/tks-plan-002-chrome-generic-compatibility | main `ca385cb07d64df2e71303df7a003990d4d7bee0f`; independent of IMP-001 acceptance | Local preparation complete; publication BLOCKED | Resolve identity/protection; separate publishing authorization and Owner amendment review/merge |
+| TKS-IMP-001 | No PR mutation in this task | feat/tks-imp-001 | Preserved checkpoint `901463aa11f2ac33f0339547927e85f672006845` | Unchanged; native acceptance pending | Separate history-preserving amendment integration authorization after Class C merge |
+
+Exact 25 normative plus 11 supporting paths: [[2026-11-28_TKS-PLAN-002_S1_Report]]. No implementation commits copied,
+push, PR, merge or settings change. Proposed successor ordering is non-circular; IMP-002 remains unauthorized.
+
+## S15 current workstream truth —2026-11-28
+
+| Task | PR / branch | Actual state | Dependency / next action |
+|---|---|---|---|
+| TKS-PLAN-002 | [#3](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/3); head `3723244a49a9d9aa07913db52f6d7ad85f11472f` | MERGED by kraveerachat; main `cde0623efd2288d768bd3c2c68841b22a8303705` | Scope effective; bounded publishing exception EXPIRED |
+| TKS-IMP-001 | feat/tks-imp-001; no open PR returned by fresh readback | S15 local merge; native acceptance PENDING; publication unauthorized | Remaining Chrome evidence, then Owner acceptance readiness and separately authorized Draft publication |
+| TKS-IMP-002 | No branch/task/PR created | NOT STARTED / NOT AUTHORIZED | IMP-001 acceptance/merge + explicit002 instruction |
+
+S2 push interruption was local confirmation loss, not publication failure: actual PR3 head and
+36-file inventory corroborate publication. Owner attributes Draft creation to ChatGPT; timeline
+ready_for_review and merge verified. No remote event caused by S15. Prior S1/implementation
+OPEN/DRAFT/BLOCKED settings snapshots above remain historical. [[2026-11-28_TKS-IMP-001_S15_Report]].

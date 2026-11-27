@@ -5,6 +5,56 @@ type: owner-evidence-template
 status: acceptance-pending
 updated: 2026-11-28
 ---
+
+## Effective S15 Chrome ledger — 2026-11-28
+
+PR #3 MERGED at `cde0623efd2288d768bd3c2c68841b22a8303705`. Chrome Windows is now the sole mandatory browser target.
+Brave/EXT-02 is OUT OF SCOPE, never a new PASS. Earlier dual-browser rows below are historical;
+their prior observations are preserved, not current Brave acceptance obligations.
+No new native assertion was executed by the agent in S15. Current Chrome fixture window is
+explicitly not confirmed isolated; Owner prohibits personal-profile interaction. No input sent.
+Owner authorizes a new temporary Chrome profile and extension loading, but Computer Use's
+launch API has no profile arguments and security-setting changes are prohibited. Owner setup
+requested. Do not reuse an unidentified window, inject activeTab, synthesize trusted events,
+load extensions by command-line bypass or replace real Chrome with automated Chromium.
+
+Historical N02 PASS and seven PARTIAL categories remain specific Owner observations. Twelve
+advanced categories have no sufficient execution evidence and are NOT RUN (mandatory gate PENDING).
+The original screenshot files remain unavailable locally: no fabricated filenames/hashes/images.
+Owner can supply already-completed specific observations without duplicate tests.
+See [[P1a_S15_Chrome_Owner_Walkthrough_TH]] for exact URL/action/pointer/expected/evidence instructions in five practical groups.
+
+| Native ID | C mapping | Effective Chrome status | Retained evidence | Remaining assertion / actual execution limit | Thai steps |
+|---|---|---|---|---|---|
+| N01 | C01 | PARTIAL | About158.0.8127.89/64-bit, enabled0.1.0, Developer Mode and worker entry: Owner-relayed screenshot observations | Isolated profile, current About, ID, loaded folder and complete permissions/build binding; new profile setup NOT RUN by agent | A |
+| N02 | C02 | PASS — retained Owner observation | Chrome Idle then toolbar/Start Selecting; previous observed profile is not relabelled isolated | No duplicate basic test; new profile authority remains tied to N01 | A |
+| N03 | C02 | PARTIAL | Native Side Panel visible/operational in Owner-relayed screenshots | Profile/build binding; fallback not encountered/exercised, no forced fallback or automatic fallback PASS | A |
+| N04 | C03 | NOT RUN | Aggregate functional statement does not prove real grant revocation | Unactivated tab, navigate away/return, stale denial and fresh toolbar recovery | D |
+| N05 | C04 | PARTIAL | Catalogue20/High/section > article/outlines/sidebar exclusion/mouse Lock/Confirm | p01–p20 exact IDs; locked margin travel and cleanup | B1/C |
+| N06 | C05 | PARTIAL | Table4/High/tbody > tr/header-footer exclusion/mouse Lock/Confirm | row-a–row-d exact IDs and Enter locking | B1 |
+| N07 | C06 | PARTIAL | Amber Kite Child3/High/ul > li/leaf-wood-cloud/isolation/mouse Lock/Confirm | Parent20, transitions, physical travel and exact note IDs | B2/B3 |
+| N08 | C06 | NOT RUN | No exact native physical-travel record | Article edge/heading/page-left intermediate pointer approaches and retained scope | B2 |
+| N09 | C07 | PARTIAL | Child3 mouse Lock/Confirm; catalogue/table mouse confirmation | Enter, explicit Parent20 lock, alternatives and outside-retained-scope rejection | B2 |
+| N10 | C08 | PARTIAL | Heading singleton1/Manual/article > h2/locked-confirmed; earlier0 was incomplete interaction | Outer article only-record identity and keyboard; heading success is not article evidence | B1 |
+| N11 | C09 | NOT RUN | No individually recorded filtering assertion | note-a Exclude/Include/Undo and changed-target incompatible history | B3 |
+| N12 | C10 | NOT RUN | No individually recorded link-suppression assertion | Normal/Ctrl/middle-click suppression while active | C |
+| N13 | C10 | NOT RUN | No individually recorded restored-navigation assertion | Cancel/Esc and normal link navigation restored | C |
+| N14 | C11 | NOT RUN | No individually recorded mutation assertion | Replace first card, stale Confirm rejection and deliberate reselection | C |
+| N15 | C12 | NOT RUN | Owner explicitly did not individually record multi-window tests | Two tabs/two windows in isolated profile, no cross-context authority | D |
+| N16 | C13 | NOT RUN | No individually recorded navigation assertion | Reload/full navigation and same-document pushState stale rejection | D |
+| N17 | C14 | NOT RUN | Worker entry visible is not lifecycle evidence | Panel close/reopen; targeted worker Stop/restart if control available | D |
+| N18 | C10 | NOT RUN | Visible screenshot outlines do not prove cleanup | Scroll/resize, repeated sessions, listener/outline cleanup after cancel/navigation | C |
+| N19 | C15 | NOT RUN | Code negatives and server404 are not native source-policy evidence | Extension denial on /not-authorized and about:blank, no old confirmation | D |
+| N20 | C16/C17 | NOT RUN | Owner explicitly left advanced accessibility/zoom/contrast unverified | Keyboard/focus, actual screen reader, measured widths/zoom and light/dark contrast | C/E |
+
+Fallback is conditional on actual supported environment; native panel success is preserved,
+but unexecuted fallback is not marked PASS. D02/D03 accepted LOW deferrals remain; no other
+keyboard/accessibility test is waived. All28 new COMP/AUTH/UX cases remain NOT RUN in their
+future phases. No final receipt. [[2026-11-28_TKS-IMP-001_S15_Report]] records integration/evidence checks separately.
+
+## Historical native worksheet and prior observations — preserved
+
+
 # S7/S8 — Owner native Chrome and Brave verification
 
 Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated in S8 on

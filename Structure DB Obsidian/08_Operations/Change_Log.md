@@ -123,3 +123,14 @@ Recorded Owner Chrome-only decision (not effective baseline); four basic Chrome 
 
 ## 2026-11-28 / TKS-IMP-001 S14
 Preserved exact Claude S13 review/provenance; corrected F1/F2/F3 through six source operations/four proposed documents and regenerated same25-target patch. Added standalone main+only-unit link/anchor validation record, corrected package/inventory/source, targeted re-check handoff, full report/separate summary and living pointers. Original patches/immutable history preserved. No source/approved baseline/native/security behavior or count change; independent re-check/Owner approval pending.
+
+## Preserved TKS-PLAN-002 S1 preparation snapshot — superseded by S15 merge record
+
+2026-11-28 / TKS-PLAN-002 S1: exact reviewed S14 docs-only amendment prepared on independent
+main-based branch. Chrome-only proposed scope, generic compatibility and protected grants/pilot
+design; 25 normative files preserved byte-for-byte against reviewed outputs. Added only task,
+report, summary and sanitized review provenance; updated existing governance navigation/logs.
+No approved main or IMP-001 files changed in their original checkout; no runtime/grant/remote mutation.
+See [[2026-11-28_TKS-PLAN-002_S1_Report]].
+
+2026-11-28 / TKS-IMP-001 S15: Integrated approved PR3 Chrome-only/generic compatibility scope;24 normative files exact and README approved payload retained beneath factual status banner. Moved pre-existing implementation context to supporting note; preserved both log streams. Updated living tasks/native ledger/status/index/handoff; added S15 report/summary/Thai guide/publication inventory. No runtime/source grant/remote mutation.

@@ -125,3 +125,16 @@ Explicit Owner decision: discontinue Brave development; propose Chrome Windows s
 
 ## 2026-11-28 / TKS-IMP-001 S14
 Author dispositions F1/F2/F3 ADDRESSED IN PROPOSAL only. Use included Source Registry/Security/Architecture sections rather than branch-only supporting proposals; no inventory expansion or underlying obligation deletion.002.12 shared denial validatedChrome, historicalBrave only; F3 duplicate word removed. Exact prior independent NOT-PASS/mandatory2 verdict preserved, LOW-5 PASS unchanged. Targeted re-check only, then separately approved Class C/Owner merge before001 acceptance; all prior source/grant/native/governance gates retained.
+
+## Preserved TKS-PLAN-002 S1 preparation snapshot — superseded by S15 merge record
+
+2026-11-28 / TKS-PLAN-002 S1: Owner explicitly authorizes local Class C preparation only.
+Carry forward explicit Chrome-only decision as a proposal effective on amendment approval/merge;
+no mandatory Brave target then, no historical result upgraded to PASS. Preserve final S14 review
+and protected LOW-5 pilot revision clauses; no actual grant. Four new support records plus
+required existing governance updates are separate from exact25 normative paths. Publication
+BLOCKED by authorization/identity/protection; no credential/settings changes. Amendment merge
+precedes separately authorized history-preserving IMP-001 integration, Chrome acceptance and
+Owner IMP-001 merge; IMP-002 requires separate authorization. See [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]].
+
+2026-11-28 / TKS-IMP-001 S15: Owner separately authorizes local normal merge only; prior planning publishing exception expired. PR3 now effective; Brave OUT OF SCOPE, four Chrome mouse successes retained without repeating/inferring advanced results. Runtime edits/push/PR/remote merge/source grants forbidden. Owner explicitly says current Chrome profile not confirmed isolated; no personal-profile interaction; authorizes temporary test profile. Setup requires Owner due Computer Use API/security limits. No acceptance receipt or002 start.

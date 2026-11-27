@@ -6,6 +6,27 @@ status: prepared-not-authorized
 classification: PUBLIC_SAFE
 updated: 2026-11-28
 ---
+
+## S15 effective approved handoff — supersedes proposal-era tense below
+Class C PR #3 is Owner-merged at `cde0623efd2288d768bd3c2c68841b22a8303705`; the exact13 IMP-002 IDs below are approved
+planning scope, not implementation authorization. Chrome Windows only; EXT-02 historical OOS.
+Current approved map:75 requirements/91 subtasks/210 cases;00213/00311;all28 added cases NOT RUN.
+LOW-5 protected issuance/configuration clauses passed final targeted review, preserved in
+[[TKS_PLAN_002_S1_Review_Provenance]] and approved architecture/source/security definitions.
+Bind exact grant revision/rights/scope/implementation SHA/configuration hashes/Owner decision
+in G01/G09; no page/import/MCP/daemon/AI/automated UI grant administration; recheck expiry,
+integrity/revocation/capabilities. No grant is issued and full006/later007 actor gates remain.
+
+Start gates still missing: mandatory P1a Chrome evidence; valid IMP-001 acceptance readiness;
+Owner IMP-001 acceptance/merge; separate explicit002 instruction. No task branch/code/start here.
+After gates, read approved main and the exact map, not old candidate documents as authority.
+Dependency order is002.09 foundation/v2,002.10 identity;002.01/02 field/contracts;002.11/12
+with002.03 editor;002.04 extraction;002.05 storage;002.06 workspace;002.07 export/deletion;
+002.08 native offline walkthrough;002.13 independent holdout/pilot closure after all prerequisites.
+Numeric ordering is not execution ordering. Pilot has separate PG-MANUAL-1/source rights and
+explicit Owner approval; no006→002 cycle. [[2026-11-28_TKS-IMP-001_S15_Report]] gives predecessor status.
+
+
 # IMP-002 — prepared implementation handoff, all thirteen proposed subtasks
 
 **HANDOFF ONLY. IMPLEMENTATION AUTHORIZATION: NO. IMP-002 NOT STARTED.**

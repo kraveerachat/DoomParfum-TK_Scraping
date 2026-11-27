@@ -3,8 +3,22 @@ id: TKS-IMP-001-PUBLISH
 project: DoomParfum-TK_Scraping
 type: owner-runbook
 status: pending-owner-action
-updated: 2026-11-27
+updated: 2026-11-28
 ---
+
+## S15 current publication gate — supersedes old settings below
+
+PR #3 is MERGED at `cde0623efd2288d768bd3c2c68841b22a8303705`. Main protected true; Ruleset-X01 active, required PR,
+deletion/non-fast-forward blocked, no bypass actors; Owner-Only-Merge active restricted updates,
+administrator bypass `pull_request`; auto-merge false. Protection is no longer the old disabled
+ruleset blocker. Shared Owner login is procedural, not technical identity isolation.
+TKS-PLAN-002 exception EXPIRED; IMP-001 publication is explicitly NOT AUTHORIZED in S15.
+Native001.09 remains PARTIAL; no receipt/PR created. Future Owner must separately authorize
+exact IMP-001 branch/Draft PR with verified dedicated scoped identity or bounded Owner-login
+exception. No token/scope/expiry is inferred from prior exception or existing client availability.
+Prepare only [[P1a_S15_IMP001_Publication_Handoff]]; no push/PR/remote merge/settings changes.
+
+
 # TKS-IMP-001 publishing prerequisites
 
 ## S12 current read-only verification —2026-11-27
