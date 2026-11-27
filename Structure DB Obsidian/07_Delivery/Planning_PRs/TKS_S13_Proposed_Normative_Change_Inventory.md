@@ -8,6 +8,17 @@ updated: 2026-11-28
 ---
 # Proposed Chrome-only and compatibility normative delta
 
+## S14 correction successor — current preparation
+Use [[TKS_S14_Class_C_Amendment_Package]] and [[TKS_S14_Proposed_Normative_Change_Inventory]]
+for the corrected same25-target unit. S13 inventory and original patch remain historical; F1/F2
+were independently mandatory, F3 nonblocking. Six exact source replacements/four documents,
+other21 contents unchanged. Fresh standalone main+only-unit resolves156 local references/
+4 anchors with0 unavailable dependencies. No new supporting files or count/security changes.
+Author corrections await focused independent re-check and Owner approval; no active scope
+adoption, actual target edit or publishing authorization.
+
+## Historical S13 preparation
+
 Owner explicitly requests Chrome-only Windows development. This inventory is a proposal,
 not mutation of the approved two-browser baseline. The separately reviewed/Owner-merged
 Class C unit must become effective before Brave is formally outside001 mandatory acceptance.

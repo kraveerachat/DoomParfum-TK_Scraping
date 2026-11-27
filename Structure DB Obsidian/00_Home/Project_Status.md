@@ -1,5 +1,29 @@
 # Current truth — 2026-11-28
-## TKS-IMP-001 S13 — Chrome successes recorded; scope/evidence gates pending
+## TKS-IMP-001 S14 — targeted corrections prepared, re-check pending
+S14 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /targeted proposal correction.
+Clean intake10902338663173a39a85832c2434a9a1c3dac9a0, existing feat/tks-imp-001; runtime1496b73 unchanged.
+Exact prior Claude Code2.1.330/claude-opus-5-5 review preserved: F1/F2 MEDIUM mandatory,
+F3 LOW/nonblocking, LOW-5 clauses PASS. Original verdict not changed into author approval.
+F1/F2/F3 ADDRESSED IN PROPOSAL, targeted independent re-check PENDING. Six source-text
+replacements across4 proposed files, other21 target contents identical to S13;25-target unit retained.
+F1:002.12 shared denial presentation validated on Chrome Windows, no active Brave work.
+F2: references target included normative sections; full isolated main+only-Class-C snapshot
+62 Markdown files/156 resolved local references/4 anchors/0 unresolved, no supporting expansion.
+F3: duplicated Windows word removed. All reviewed permission/identity/SelectionRef/Fixture v2/
+pilot/Owner/agent/expiry/revocation/full006 definitions and historical evidence preserved.
+Fresh S14 read-only GitHub main metadata matches localca385cb07d64df2e71303df7a003990d4d7bee0f;
+PR1/2 merged, no open query result, protected=false. No remote Git mutation or settings change.
+Approved65/83/182 untouched; proposed75/91/210,10 tasks,00213/00311,28 new cases NOT RUN.
+Retained Brave-only EXT-02 proposed OOS, not PASS.001.09 PARTIAL, existing native evidence/
+D02/D03 unchanged. No behavioral/source/architecture/security review or Brave investigation.
+Class C approval/merge still pending; correct sequence remains amendment first, separately
+authorized history-preserving001 integration, effective Chrome acceptance/Owner001 merge,
+then explicit002 instruction. No source/pilot grant, receipt, branch change or IMP-002 start.
+See [[P1a_S14_Class_C_Review_Provenance]], [[P1a_S14_Targeted_Finding_Dispositions]],
+[[TKS_S14_Class_C_Amendment_Package]], [[TKS_S14_Standalone_Reference_Validation]],
+[[2026-11-28_TKS-IMP-001_S14_Report]] and [[2026-11-28_TKS-IMP-001_S14_Summary]].
+
+## Historical TKS-IMP-001 S13 — Chrome successes recorded; scope/evidence gates pending
 S13 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and evidence reconciliation.
 Clean intake986f62bf7afc1dceb47e8b8524bd1610f249f3b0, existing feat/tks-imp-001; reviewed runtime1496b73 unchanged.
 Owner explicitly chooses Chrome-only Windows roadmap and no further Brave investigation.

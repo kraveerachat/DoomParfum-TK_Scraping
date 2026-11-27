@@ -7,7 +7,10 @@ updated: 2026-11-28
 ---
 # P1a implementation decisions
 
-## S13 Chrome scope and singleton contract
+## S14 targeted amendment correction boundary
+[[P1a_S14_Targeted_Finding_Dispositions]] records only F1/F2/F3 author corrections. Proposed002.12 is shared readiness denial tested in Chrome; references resolve to included normative sections in a fresh main+only-Class-C snapshot,0 unresolved; duplicate word removed. No underlying runtime/security contract changed. Exact prior independent review preserved in [[P1a_S14_Class_C_Review_Provenance]], LOW-5 PASS stays, author validation is not independent closure. Scope amendment/remaining native/Owner gates still pending. No code/native/Brave/source review rerun or002.
+
+## Historical S13 Chrome scope and singleton contract
 Owner explicitly requests Chrome-only Windows scope through Class C; current approved two-browser baseline remains until Owner merge. Four Chrome mouse workflows are demonstrated via Owner-relayed screenshot observations; original images not locally accessible. [[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]] distinguishes PASS subcases, remaining identities/advanced evidence and recent Brave activation failure, with no Brave investigation. Manual selects the actual target: article > h2 means heading, while only-record is on the containing article. Count1 does not prove article identity; no code fix/retest. Shared runtime, reviewed generic architecture/permissions/source controls and D02/D03 preserved. Class C must become effective before001 acceptance; actual integration requires separate authorization and preserved history. No source/grant/002 authorization.
 
 ## Historical S12 review/transition boundary

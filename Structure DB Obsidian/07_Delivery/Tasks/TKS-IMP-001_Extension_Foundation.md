@@ -8,7 +8,31 @@ planning_pr: 1
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
-## Current Task — S13 four Chrome workflows evidenced; scope amendment/acceptance pending
+## Current Task — S14 three author corrections; targeted independent re-check pending
+S14 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /targeted proposal correction.
+Clean intake10902338663173a39a85832c2434a9a1c3dac9a0, existing feat/tks-imp-001; runtime1496b73 unchanged.
+Exact prior Claude Code2.1.330/claude-opus-5-5 review preserved: F1/F2 MEDIUM mandatory,
+F3 LOW/nonblocking, LOW-5 clauses PASS. Original verdict not changed into author approval.
+F1/F2/F3 ADDRESSED IN PROPOSAL, targeted independent re-check PENDING. Six source-text
+replacements across4 proposed files, other21 target contents identical to S13;25-target unit retained.
+F1:002.12 shared denial presentation validated on Chrome Windows, no active Brave work.
+F2: references target included normative sections; full isolated main+only-Class-C snapshot
+62 Markdown files/156 resolved local references/4 anchors/0 unresolved, no supporting expansion.
+F3: duplicated Windows word removed. All reviewed permission/identity/SelectionRef/Fixture v2/
+pilot/Owner/agent/expiry/revocation/full006 definitions and historical evidence preserved.
+Fresh S14 read-only GitHub main metadata matches localca385cb07d64df2e71303df7a003990d4d7bee0f;
+PR1/2 merged, no open query result, protected=false. No remote Git mutation or settings change.
+Approved65/83/182 untouched; proposed75/91/210,10 tasks,00213/00311,28 new cases NOT RUN.
+Retained Brave-only EXT-02 proposed OOS, not PASS.001.09 PARTIAL, existing native evidence/
+D02/D03 unchanged. No behavioral/source/architecture/security review or Brave investigation.
+Class C approval/merge still pending; correct sequence remains amendment first, separately
+authorized history-preserving001 integration, effective Chrome acceptance/Owner001 merge,
+then explicit002 instruction. No source/pilot grant, receipt, branch change or IMP-002 start.
+See [[P1a_S14_Class_C_Review_Provenance]], [[P1a_S14_Targeted_Finding_Dispositions]],
+[[TKS_S14_Class_C_Amendment_Package]], [[TKS_S14_Standalone_Reference_Validation]],
+[[2026-11-28_TKS-IMP-001_S14_Report]] and [[2026-11-28_TKS-IMP-001_S14_Summary]].
+
+## Historical S13 Chrome-evidence checkpoint
 S13 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and evidence reconciliation.
 Clean intake986f62bf7afc1dceb47e8b8524bd1610f249f3b0, existing feat/tks-imp-001; reviewed runtime1496b73 unchanged.
 Owner explicitly chooses Chrome-only Windows roadmap and no further Brave investigation.
@@ -241,7 +265,11 @@ parent changes, backup changes, acceptance receipt or TKS-IMP-002.
 
 | S13 | Chrome-only Owner scope decision and four mouse-workflow evidence reconciliation | Demonstrated assertions PASS; advanced evidence/plan effectiveness PENDING | Intake986f62bf7afc1dceb47e8b8524bd1610f249f3b0; source1496b73 unchanged; containing docs SHA in Git/handoff | S13 impact/evidence, Chrome walkthrough,25-target Class C package/inventory/patch, report/summary |
 
+| S14 | F1/F2/F3 targeted source correction and isolated standalone validation | Author addressed; independent re-check/Owner approval PENDING | Intake10902338663173a39a85832c2434a9a1c3dac9a0; runtime1496b73; local containing docs SHA in Git/handoff | Exact review/provenance, correction source, corrected package/patch/inventory, standalone record, re-check handoff, report/summary |
+
 ## Test ledger
+S14: documentation checks only. Main61 files, main+S13 reproduced4 missing links, main+corrected unit62 files with156 resolved local links/4 anchors/0 unresolved. Source6 replacements/4 files; other21 contents preserved. Counts75/91/210 and28 new NOT RUN; no native/behavioral/source or independent review rerun. Runtime/build/approved baseline and historical evidence preserved.
+
 S13: no behavioral/native suite repeated. Four basic Chrome mouse-workflow PASS assertions attributed to Owner screenshot observations relayed through ChatGPT; raw images inaccessible. Seven Chrome N cells updated at assertion level, all Brave cells/other Chrome outcomes preserved. Source/build/normative/proposal/evidence/count/privacy and patch checks only. All28 new generic cases NOT RUN.
 
 S12: document-only preservation/count/reference/privacy and proposal-patch applicability checks. Exact independent review recovered, not rerun. All28 new cases NOT RUN; no native execution/results promoted. Existing source/build/normative/evidence unchanged; Class C snapshot is not applied to the repository.
@@ -387,11 +415,27 @@ toolbar/Side Panel acceptance. Independent review NOT RUN. Final receipt NOT CRE
 |---|---|---|---|
 | S13 | 06_Engineering/P1a_S13_Browser_Scope_and_Evidence_Reconciliation.md | 57bda8da8d17db63510b35d4c858f7f823717ca0c8c7ebf8922423486eec07a2 | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
 | S13 | 08_Operations/P1a_S13_Chrome_Remaining_Native_Walkthrough.md | 96121834644acdc0371133e397522940555eeca1d9f1599faa279de37c1948db | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
-| S13 | 07_Delivery/Planning_PRs/TKS_S13_Proposed_Normative_Change_Inventory.md | 91a9cf7085c38f73b832678a9b4a48571cac3be06176fc89000c453bdf5b225b | PUBLIC_SAFE; PROPOSED, not effective scope |
-| S13 | 07_Delivery/Planning_PRs/TKS_S13_Class_C_Amendment_Package.md | 631295d5a7be8caeed7ebe119e13b4f73ef408cb138186c93db64417f441900c | PUBLIC_SAFE; PROPOSED, not effective scope |
+| S14 | 07_Delivery/Planning_PRs/TKS_S13_Proposed_Normative_Change_Inventory.md | 3e6962a91b6e2cbaa4d7d3079ddb05e964b5580262ba249a8dab1cc4b36d5157 | PUBLIC_SAFE; living S14 successor pointer, historical patch preserved |
+| S14 | 07_Delivery/Planning_PRs/TKS_S13_Class_C_Amendment_Package.md | 66fb832397a6033ff44822a6f7dd5b1b3080f609461ed2a5a9582d63deca20d6 | PUBLIC_SAFE; living S14 successor pointer, historical patch preserved |
 | S13 | 07_Delivery/Planning_PRs/TKS_S13_Class_C_Chrome_Only_Proposal.patch | 58fc9e6502cc1423d5374d584f66a0df72a1492e8e58f1f6a5e74fc2d13a2bab | PUBLIC_SAFE; PROPOSED, not effective scope |
 | S13 | 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S13_Report.md | 7b2a786e798984e30091fbbadfb295d530f5512e161f73d640e04610276d7866 | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
 | S13 | 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S13_Summary.md | de25c7733e9e80f42e888e902062382e05c0b69ebf5ceb155bd3c58890337ae2 | PUBLIC_SAFE; Owner-attributed evidence/preparation; pending acceptance |
+
+### S14 artifact hashes
+
+| Session | Vault-relative artifact | SHA-256 | Classification/status |
+|---|---|---|---|
+| S14 | 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_Claude_S13_Class_C_Delta_Review_Original.md | a46e97bb2f2649dbb4dd22e72b79a0ccd25a484b9b21875f0a572103bc6d95b9 | PUBLIC_SAFE; exact independent original, immutable |
+| S14 | 06_Engineering/P1a_S14_Class_C_Review_Provenance.md | 830ed62ad5bf2e8f2bf3f64e2cf2e9a01b9a7db9546d16f5ea944b7e041a2d63 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 06_Engineering/P1a_S14_Targeted_Finding_Dispositions.md | c0b04e61e84842c6ef70877c2711bb726755893a85d00488c704c19fe393c097 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 07_Delivery/Planning_PRs/TKS_S14_Targeted_Correction_Source.md | b01af8a1c5ae949ff3c7b10e90755b05399771a0b6090edffca1c660ddedce5b | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 07_Delivery/Planning_PRs/TKS_S14_Class_C_Chrome_Only_Corrected.patch | d6c192a0849923592046321d3889966cf99db35b723129dfcf4d698a6d17d42a | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 07_Delivery/Planning_PRs/TKS_S14_Class_C_Amendment_Package.md | 7415ac1d74221bd1eb1baa7e08597f9e8053fbe88d6afb7d6e31b9341fc180e5 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 07_Delivery/Planning_PRs/TKS_S14_Proposed_Normative_Change_Inventory.md | a7e33c704200828f42133104ab641a546911cf0908eafa4f8072337cae70a252 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 07_Delivery/Planning_PRs/TKS_S14_Standalone_Reference_Validation.md | bf3064754b7a4f4515cb86d6a113a3245b11eedcf19875092cdcebe66aed7e80 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 08_Operations/Handoffs/TKS_IMP_001_S14_Targeted_Recheck.md | 85e368dacba6619893914f6a7d79c4d75c06f5eda3f7e2fa2add5dcf779654e5 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S14_Report.md | 67402742a550f49e65858cd391a406a3eef200b7d5c90de73a8a468d3f032fe9 | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
+| S14 | 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S14_Summary.md | 439334423e15837be7b3aa2403d5a3ed5b7270133ccf46723582e62fc382ef7d | PUBLIC_SAFE; author correction/evidence; independent re-check pending |
 
 ## Tools / permissions / limitations
 S8: Computer Use skill and sky helper AVAILABLE; import, app/window inventory and read-only accessibility observation succeeded. No native input, profile change or installation. Owner chose separate test profiles, not yet targetable. Standalone hover/move is not in the documented sky API; Owner performs physical D01 travel. No alternative automation bypass. Existing fixture server reused after duplicate start returned EADDRINUSE. Installed binary versions differ from uncollected About-page evidence. Public-safe documentation/local commit only; no raw work-tab contents retained in Git.
@@ -437,7 +481,7 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Prepare the separately authorized Class C unit from freshly verified applicable main, independent of001 acceptance/merge. Focused Chrome applicability/EXT-02/history/security/LOW-5 clause review, then Owner approval/merge makes scope effective. Only after that event and separate integration authorization bring the approved amendment into001 by a history-preserving merge; preserve code/evidence, verify source/build/requirements and close only remaining Chrome assertions in [[P1a_S13_Chrome_Remaining_Native_Walkthrough]]. Transfer existing sanitized screenshots; do not repeat basic mouse successes. Owner001 acceptance/merge, governance/identity and explicit002 instruction still gate002. No receipt until mandatory evidence under effective scope passes. No Brave investigation or source grant. Current remote operations prohibited; future publishing/identity/protection verification separately authorized.
+Obtain only the focused independent F1/F2/F3/hash re-check in [[TKS_IMP_001_S14_Targeted_Recheck]]. Do not initiate another full source/architecture/security/behavioral review. Author results do not close mandatory findings independently. Then Owner reviews/approves the separate Class C unit and merges only under future specific publishing identity/protection authorization. Reverify actual applicable main before that unit is prepared/published. Effective amendment must precede001 acceptance; separately authorized history-preserving integration and remaining Chrome evidence/Owner001 merge precede explicit002 instruction. No source/pilot authorization or receipt while mandatory gates pending. Native evidence and D02/D03 stay as recorded; no Brave investigation.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs

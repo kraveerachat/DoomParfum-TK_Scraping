@@ -120,3 +120,6 @@ Recovered exact independent delta review/provenance; reconciled original7 findin
 
 ## 2026-11-28 / TKS-IMP-001 S13
 Recorded Owner Chrome-only decision (not effective baseline); four basic Chrome mouse workflows PASS with precise Owner-relayed screenshot provenance, no fabricated images; seven Chrome N-cell updates, Brave rows preserved plus recent failure report. Added Chrome-only remaining walkthrough, scope/evidence record and25-target Class C successor package/inventory/patch. Corrected amendment-first sequencing without001 cycle; updated inactive13-subtask handoff. Approved/runtime/build/reviewed architecture/immutable evidence unchanged; no source/remote/Brave/server/backup/002 action.
+
+## 2026-11-28 / TKS-IMP-001 S14
+Preserved exact Claude S13 review/provenance; corrected F1/F2/F3 through six source operations/four proposed documents and regenerated same25-target patch. Added standalone main+only-unit link/anchor validation record, corrected package/inventory/source, targeted re-check handoff, full report/separate summary and living pointers. Original patches/immutable history preserved. No source/approved baseline/native/security behavior or count change; independent re-check/Owner approval pending.

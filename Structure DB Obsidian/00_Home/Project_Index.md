@@ -1,6 +1,10 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
-- [[2026-11-28_TKS-IMP-001_S13_Report]] / [[2026-11-28_TKS-IMP-001_S13_Summary]] — current Chrome evidence and scope reconciliation
+- [[2026-11-28_TKS-IMP-001_S14_Report]] / [[2026-11-28_TKS-IMP-001_S14_Summary]] — current targeted F1/F2/F3 correction checkpoint
+- [[P1a_S14_Class_C_Review_Provenance]] / [[P1a_S14_Targeted_Finding_Dispositions]] — exact independent review and author dispositions, re-check pending
+- [[TKS_S14_Class_C_Amendment_Package]] / [[TKS_S14_Proposed_Normative_Change_Inventory]] / [[TKS_S14_Targeted_Correction_Source]] — corrected25-target proposal, approval pending
+- [[TKS_S14_Standalone_Reference_Validation]] / [[TKS_IMP_001_S14_Targeted_Recheck]] — main+only-unit link proof and narrow re-check handoff
+- [[2026-11-28_TKS-IMP-001_S13_Report]] / [[2026-11-28_TKS-IMP-001_S13_Summary]] — historical S13 Chrome evidence and scope reconciliation
 - [[P1a_S13_Browser_Scope_and_Evidence_Reconciliation]] / [[P1a_S13_Chrome_Remaining_Native_Walkthrough]] — four mouse workflows PASS as Owner-relayed screenshot observations; only unresolved Chrome assertions
 - [[TKS_S13_Proposed_Normative_Change_Inventory]] / [[TKS_S13_Class_C_Amendment_Package]] —25-target proposed Chrome-only amendment first, then001 acceptance; not effective yet
 - [[2026-11-27_TKS-IMP-001_S12_Report]] / [[2026-11-27_TKS-IMP-001_S12_Summary]] — historical S12 review closure and transition preparation

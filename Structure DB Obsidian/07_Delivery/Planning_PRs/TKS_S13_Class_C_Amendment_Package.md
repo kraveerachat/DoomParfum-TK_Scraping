@@ -8,6 +8,17 @@ updated: 2026-11-28
 ---
 # Class C successor package — Chrome-only and generic compatibility
 
+## S14 correction successor — current preparation
+Use [[TKS_S14_Class_C_Amendment_Package]] and [[TKS_S14_Proposed_Normative_Change_Inventory]]
+for the corrected same25-target unit. S13 artifact and original patch remain historical; F1/F2
+were independently mandatory, F3 nonblocking. Six exact source replacements/four documents,
+other21 contents unchanged. Fresh standalone main+only-unit resolves156 local references/
+4 anchors with0 unavailable dependencies. No new supporting files or count/security changes.
+Author corrections await focused independent re-check and Owner approval; no active scope
+adoption, actual target edit or publishing authorization.
+
+## Historical S13 preparation
+
 **PROPOSED — OWNER APPROVAL/MERGE REQUIRED. NOT APPLIED.** The Owner's explicit Chrome-only
 decision authorizes this preparation; approved normative scope remains both browsers until
 the Class C merge. No actual source/pilot grant, runtime edit or implementation authorization.
