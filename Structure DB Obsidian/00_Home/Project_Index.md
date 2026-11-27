@@ -1,6 +1,10 @@
 # Project index — Tk-Web-Scraper
 ## Start here (master plan merged; source review PASS; native acceptance pending)
-- [[2026-11-26_TKS-IMP-001_S11_Report]] / [[2026-11-26_TKS-IMP-001_S11_Summary]] — current proposal remediation; independent re-check pending
+- [[2026-11-27_TKS-IMP-001_S12_Report]] / [[2026-11-27_TKS-IMP-001_S12_Summary]] — current review closure and transition preparation
+- [[P1a_S12_Architecture_Delta_Review_Provenance]] / [[P1a_S11_Finding_Dispositions]] — independent architecture/security PASS, original7/7 resolved, LOW-5 nonblocking
+- [[TKS_S12_Protected_Pilot_Grant_Proposal]] / [[TKS_S12_Class_C_Amendment_Package]] — proposed LOW-5 and exact future Class C package, Owner approval pending
+- [[P1a_S12_Remaining_Native_Walkthrough]] / [[TKS_IMP_002_S12_Implementation_Handoff]] — missing evidence only and inactive13-subtask handoff
+- [[2026-11-26_TKS-IMP-001_S11_Report]] / [[2026-11-26_TKS-IMP-001_S11_Summary]] — historical S11 author remediation; S12 records completed independent re-check
 - [[P1a_S11_Architecture_Review_Provenance]] / [[P1a_S11_Finding_Dispositions]] — exact attributed review and seven author dispositions
 - [[TKS_S11_Proposed_Normative_Change_Inventory]] / [[TKS_S11_Scoped_Manual_Pilot_Security_Gate]] / [[TKS_S11_Fixture_Grant_v2_Capability_Matrix]] — proposed, no rights activated
 - [[2026-11-26_TKS-IMP-001_S10_Report]] / [[2026-11-26_TKS-IMP-001_S10_Summary]] — historical S10 closure and amendment planning

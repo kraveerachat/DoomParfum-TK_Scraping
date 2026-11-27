@@ -3,7 +3,7 @@ id: TKS-IMP-001-S7-NATIVE
 project: DoomParfum-TK_Scraping
 type: owner-evidence-template
 status: acceptance-pending
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # S7/S8 — Owner native Chrome and Brave verification
 
@@ -11,6 +11,15 @@ Classification PUBLIC_SAFE. This living worksheet was prepared in S7 and updated
 2026-11-26 Asia/Bangkok. S7 executed no native cases. S8 records the Owner's Brave observations
 below; they do not establish unexecuted Lock/Confirm or Chrome results. Unexecuted cells
 are NOT RUN and remain PENDING acceptance. This is not a final receipt.
+
+## S12 review closure — no new native execution
+Independent architecture/security delta review PASS does not complete native001 acceptance.
+[[P1a_S12_Remaining_Native_Walkthrough]] groups only the17 remaining C work items, preserves
+existing per-browser results and accepts specific already-performed Owner observations first.
+N02/Brave preview and accepted D02/D03 are unchanged. No new native result or screenshot in S12;
+all existing PENDING cells remain.001.09 PARTIAL, no final receipt or002 start.
+Owner confirms in the S12 reply: no additional results since S9; reuse earlier observations,
+preserve PENDING/NOT RUN and do not repeat completed tests. No native cell promotion.
 
 ## S11 proposal-only checkpoint
 S11 adds no native observation and changes no N01–N20 result or D02/D03 accepted disposition.

@@ -3,11 +3,14 @@ id: TKS-IMP-001-DESIGN
 project: DoomParfum-TK_Scraping
 type: implementation-note
 status: acceptance-pending
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 # P1a implementation decisions
 
-## S11 proposal boundary
+## S12 review/transition boundary
+Independent S11 delta architecture/security reviews PASS; original7/7 resolved, mandatory0, LOW-5 nonblocking. [[P1a_S12_Architecture_Delta_Review_Provenance]] preserves exact evidence. S11 proposal bytes remain unchanged. [[TKS_S12_Protected_Pilot_Grant_Proposal]] is an author-proposed protected issuance route for Class C, requiring Owner decision/affected-clause verification, never an actual pilot grant. [[TKS_IMP_002_S12_Implementation_Handoff]] prepares13 proposed subtasks but authorizes no implementation. Current source/native/permission constraints and001.09 PARTIAL remain.
+
+## Historical S11 proposal boundary
 PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED. [[P1a_S11_Finding_Dispositions]] records author corrections to all seven S10 planning findings. See the scoped manual-pilot gate, protected Fixture v2 matrix and exact normative inventory; none changes current runtime or approved specifications. Source review PASS remains, native acceptance remains partial, and no independent re-check is claimed. Membership/SelectionRef handoff is separate from field extraction; trusted input is not Owner identity; per-operation clock checks are proposed future obligations.
 
 ## Historical S10 planning boundary

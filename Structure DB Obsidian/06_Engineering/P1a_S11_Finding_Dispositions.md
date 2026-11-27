@@ -3,10 +3,27 @@ id: TKS-IMP-001-S11-FINDINGS
 project: DoomParfum-TK_Scraping
 type: planning-finding-dispositions
 status: acceptance-pending
-decision: PROPOSED — INDEPENDENT RE-CHECK AND OWNER APPROVAL REQUIRED
-updated: 2026-11-26
+decision: INDEPENDENT REVIEW PASS — OWNER AMENDMENT APPROVAL PENDING; LOW-5 PROPOSED
+updated: 2026-11-27
 ---
 # S11 — seven architecture findings, author remediation ledger
+
+## Current independent closure — S12,2026-11-27
+Exact S11 delta review at bcf0afc independently records architecture PASS and security design PASS. Ready for Owner amendment approval YES; actual approval PENDING. Original7/7 RESOLVED, mandatory planning findings0. Attribution: [[P1a_S12_Architecture_Delta_Review_Provenance]]. This is reconciliation of actual reviewer evidence, not Codex self-closure.
+
+| Original finding | Independent disposition | Evidence |
+|---|---|---|
+| HIGH-1 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+| MEDIUM-1 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+| MEDIUM-2 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+| LOW-1 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+| LOW-2 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+| LOW-3 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+| LOW-4 | RESOLVED | Exact S11 independent delta review §2, checkpointbcf0afc |
+
+LOW-5 new LOW/nonblocking: pilot grant issuance route unspecified; fail-safe BLOCKED. [[TKS_S12_Protected_Pilot_Grant_Proposal]] proposes a protected reviewed configuration revision bound to G01/G09, explicit Owner decisions and per-operation predicates. Status: PROPOSED; Owner approval and affected-clause independent verification PENDING. No actual grant, runtime edit or implementation authorization. No new IDs/count changes. S11 author dispositions below are historical, preserved rather than relabeled as independent evidence.
+
+## Historical S11 author dispositions
 
 Exact original and provenance: [[P1a_S11_Architecture_Review_Provenance]]. Initial review is
 architecture PASS/security CONDITIONAL with two mandatory planning findings. “Addressed” below

@@ -3,9 +3,23 @@ id: TKS-IMP-001-PUBLISH
 project: DoomParfum-TK_Scraping
 type: owner-runbook
 status: pending-owner-action
-updated: 2026-11-25
+updated: 2026-11-27
 ---
 # TKS-IMP-001 publishing prerequisites
+
+## S12 current read-only verification —2026-11-27
+LOCAL_ONLY remains mandatory; no push/PR/update/merge/security-setting authorization. Main
+SHAca385cb07d64df2e71303df7a003990d4d7bee0f, public repository; PR1/2 merged, no open result.
+Connector identifies Owner kraveerachat; no dedicated scoped agent identity/task exception
+is established. Repository role metadata reports admin, but the integration cannot read the
+detailed protection endpoint:403 Resource not accessible by integration. Branch metadata
+reports protected=false. Ruleset-X01 still disabled, only deletion/non-fast-forward rules,
+administrator always-bypass; auto-merge false. Do not infer detailed protection contents
+from403 or reuse historical404 as a fresh result. Effective required-PR/Owner-only-main-update
+protection is not verified/satisfied. No settings changed.
+Owner actions1–3 below remain applicable templates. Future Class C publication is a separately
+authorized scope from001 publication. Authenticate/setup securely outside chat, then request
+read-only identity/effective-policy verification; do not paste credentials. No action by S12.
 
 ## Current local-only instruction
 The local-completion request explicitly authorizes local commits and vault records, and

@@ -1,5 +1,26 @@
-# Current truth — 2026-11-26
-## TKS-IMP-001 S11 — proposal remediation; independent re-check pending
+# Current truth — 2026-11-27
+## TKS-IMP-001 S12 — planning review PASS; native/Owner transition gates pending
+S12 /2026-11-27 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /documentation and acceptance preparation.
+Clean intake bcf0afc5ca61b6fd65e4f77ff9b3096650b69b0a, existing feat/tks-imp-001; runtime1496b73 unchanged.
+Exact independent S11 delta review: ARCHITECTURE PASS, SECURITY DESIGN PASS; original findings7/7
+RESOLVED, mandatory planning findings0; LOW-5 nonblocking. Ready for Owner amendment approval YES;
+amendment approval PENDING, implementation/source/pilot authorization NO. No review repeated.
+Reviewed S11 proposal bytes preserved. LOW-5 protected pilot configuration is a separate author
+proposal, pending Owner decision and independent affected-clause verification in Class C.
+Prepared exact Class C review patch/package against verified mainca385cb07d64df2e71303df7a003990d4d7bee0f;
+actual normative files unchanged. Proposed75 requirements/91 subtasks/210 cases,00213/00311;
+all28 added cases NOT RUN. Approved65/83/182 and ten major task IDs unchanged.
+Only missing native evidence consolidated; no new native results.001.01–08 retained DONE within
+their existing scopes;001.09 PARTIAL; D02/D03 accepted. No final receipt or IMP-002 start.
+Prepared all13 proposed002 subtask handoff. Source rights, pilot gates, native acceptance,
+Owner amendment/implementation merges and explicit002 instruction remain separate.
+See [[P1a_S12_Architecture_Delta_Review_Provenance]], [[P1a_S11_Finding_Dispositions]],
+[[TKS_S12_Class_C_Amendment_Package]], [[P1a_S12_Remaining_Native_Walkthrough]],
+[[TKS_IMP_002_S12_Implementation_Handoff]], [[2026-11-27_TKS-IMP-001_S12_Report]] and summary.
+No source, approved-specification, live-access, hosting, GitHub/security-setting, original-project
+or backup mutation. Local documentation commit only; exact containing SHA in Git/final handoff.
+
+## Historical TKS-IMP-001 S11 — proposal remediation; independent re-check pending
 S11 / 2026-11-26 Asia/Bangkok / Codex / Class A / LOCAL_ONLY / proposal documentation.
 Clean intake a677726cd637ca2c09ad43911bd86721bf6fefd3; reviewed runtime 1496b73cf063806c4d728bac1fa696f9feb46c53 unchanged.
 Independent S10 architecture review: architecture PASS, security CONDITIONAL; one HIGH, two MEDIUM, four LOW.
