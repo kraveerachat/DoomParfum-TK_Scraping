@@ -1,3 +1,10 @@
+## S17_r2 effective implementation acceptance navigation
+- [[TKS-IMP-001_Extension_Foundation]] — approved main integrated, mandatory safety evidence pending.
+- [[P1a_S17_Final_Safety_Walkthrough_TH]] — only ten remaining manual IDs, five practical groups.
+- [[P1a_Acceptance_Carry_Forward_Ledger]] — six effective002.08 transfers, execution not PASS.
+- [[2026-11-29_TKS-IMP-001_S17_r2_Report]] / [[2026-11-29_TKS-IMP-001_S17_r2_Summary]].
+## Historical planning/proposal navigation
+
 ## TKS-PLAN-003 current planning entry
 - [[TKS-PLAN-003_P1a_Acceptance_Timing]] —3 exact normative targets; pending Owner approval/merge.
 - [[2026-11-28_TKS-PLAN-003_S1_Report]] / [[2026-11-28_TKS-PLAN-003_S1_Summary]].

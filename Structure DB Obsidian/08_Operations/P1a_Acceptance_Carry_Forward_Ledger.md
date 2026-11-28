@@ -1,0 +1,44 @@
+---
+id: TKS-IMP-001-P1A-CARRY-FORWARD
+project: DoomParfum-TK_Scraping
+type: acceptance-carry-forward-ledger
+status: effective-open-before-002-acceptance
+classification: PUBLIC_SAFE
+updated: 2026-11-29
+---
+# P1a carry-forward ledger — effective approved timing
+
+Owner merged TKS-PLAN-003/PR4 at `070897caf11adac378d9b74434bcd1e085634136` on2026-11-28T16:35:23Z; published reviewed head
+4cb00e5f36237de34f2cb24f4dcaead8d89dceec. Owner separately authorized this local001 integration;
+two-parent merge `45b89a957d41188cb44d015e86fe9925b9392604`. Exact approved normative clauses now control this implementation
+branch. This ledger changes evidence timing only; no test execution or new PASS is asserted.
+
+Owner: IMP-002 implementer verifies; Owner accepts, with applicable independent review.
+Owning checkpoint: **existing002.08 UI hardening**, closing before IMP-002 acceptance and
+before affected002.13 pilot.002.13 already depends on002.01–08, so every external pilot follows
+that checkpoint. Closure evidence must identify actual implementation SHA/build, native Chrome
+profile/version, exact action/result, relevant ID and any real screenshot/observation.
+Unclosed items block that later gate. No automatic further deferral; no source grant/pilot.
+
+| Existing manual ID | Native/C mapping | Carried assertion | Execution status | Disposition | Owner/deadline |
+|---|---|---|---|---|---|
+| R03 | N09/C07; R02.04/EXT-12 positive-input subcase | Additional positive fresh nested Enter-lock/Confirm | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |
+| Remaining R10 | N20/C16; R02.04/EXT-12 | Remaining non-security keyboard-only control reachability | PENDING | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |
+| R11 | N20/C17; R02.04/EXT-12 | Actual reader/version/control/status announcements | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |
+| R12 | N20/C17; R02.04/EXT-12 | Zoom80/100/125% usability | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |
+| R13 | N20/C17; R02.04/EXT-12 | Measured panel-width usability | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |
+| R14 | N20/C17; R02.04/EXT-12 | Light/dark measured contrast | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |
+
+Full **EXT-12 remains PARTIAL** until all carried assertions close. Future UX-04/all28 added
+cases remain NOT RUN and independently required. Existing keyboard code and automated tests
+remain implemented; no deletion/weakening. Owner panel/Alt+Up/Down Parent20/Child3 after correct
+focus is already Owner-reported PASS, excluded from the outstanding R10 work. Table/article
+Enter, Start/Escape, focus restoration and earlier native/Owner evidence are preserved.
+
+No security/integrity assertion moves: exact identity/scope, untrusted input, filter/Undo
+history, outside-scope Enter, normal/Ctrl/middle suppression, cancel/cleanup, DOM/stale state,
+authorization/revocation/isolation, full/same-document navigation and panel/worker recovery
+remain P1a gates. Current unresolved manual IDs R01/R02/R04/R05/R06/R07/R08/R09/R15/R16 are in
+[[P1a_S17_Final_Safety_Walkthrough_TH]]; no native PASS inferred from amendment approval.
+D02/D03 prior accepted LOW deferrals are separate, unchanged. Brave OUT OF SCOPE, not PASS.
+Normative authority: [[Verification_and_Acceptance_Matrix#P1a acceptance timing — mouse-first milestone; limited evidence carry-forward]].

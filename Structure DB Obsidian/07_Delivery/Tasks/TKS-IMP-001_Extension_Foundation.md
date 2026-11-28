@@ -4,12 +4,27 @@ project: DoomParfum-TK_Scraping
 type: task
 status: acceptance-pending
 updated: 2026-11-28
-planning_pr: 3
+planning_pr: 4
 original_plan_pr: 1
-approved_amendment_pr: 3
+approved_amendment_pr: 4
+previous_amendment_pr: 3
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
+## Current Task — S17_r2 approved amendment integrated / acceptance pending
+Class A / LOCAL_ONLY. Owner PR4 merged `070897caf11adac378d9b74434bcd1e085634136`, separately authorized local merge `45b89a957d41188cb44d015e86fe9925b9392604`
+parents `cf22c35face479da98bb754bd662dd952c1450b4` and`070897caf11adac378d9b74434bcd1e085634136`. TKS-PLAN-003 APPROVED/EFFECTIVE, exact3 normative targets unchanged
+from review;7 living-doc conflicts resolved preserving all ours bytes/new approved entries.
+Only six explicit evidence subcases DEFERRED to002.08 with NOT RUN/PENDING status, full
+EXT-12 PARTIAL: R03, remainingR10(non-security),R11–14. Deadline before002 acceptance/affected
+pilot, no automatic deferral. [[P1a_Acceptance_Carry_Forward_Ledger]] is current transfer record.
+Remaining mandatory R01/R02/R04/R05/R06/R07/R08/R09/R15/R16 only, eight areas/five practical
+groups in [[P1a_S17_Final_Safety_Walkthrough_TH]]. Owner panel/Alt/mouse/native PASS evidence
+retained; no reruns/new native claims.001.01–08 DONE original scopes;001.09 PARTIAL/no receipt.
+Runtime32/build7,immutable63/evidence16 preserved; planning worktree audit retained. Current
+remote publication NO, IMP001 PR query0; no grant/production/original-project/backup change/002.
+[[2026-11-29_TKS-IMP-001_S17_r2_Report]] / [[2026-11-29_TKS-IMP-001_S17_r2_Summary]].
+## Historical S17 proposal checkpoint
 ## Current Task — S17 Owner simplification / Class C candidate pending
 2026-11-28 / LOCAL_ONLY / intake `175a1565ab148ce34a671496da53fb2f0a15e5bb`. Owner reports Parent20/Child3 by panel and
 Alt+Up/Down after correcting focus: PASS Owner-reported only; do not repeat. Existing keyboard
@@ -301,7 +316,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | S16 native evidence retained; S17 Owner reports panel/Alt Parent20/Child3 PASS. Remaining safety/integrity groups and evidence fields; non-security acceptance timing only PROPOSED for Class C, no effective waiver/receipt. |
+| 001.09 | PARTIAL | Approved PR4 timing integrated; six non-security subcases DEFERRED NOT RUN/PENDING to002.08. Ten safety/integrity/evidence IDs remain. Prior independent/native/Owner PASS preserved; no receipt/publication/002. |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -648,3 +663,19 @@ Local checkpoint follows175a156 with this report; own SHA in final chat/Git, no 
 Next: targeted Class C timing/security-exclusion review, Owner approval/publication authorization,
 separate Owner merge and authorized integration, remaining safety checks,001 acceptance/Owner
 merge, then separately authorized002. Do not start002 or issue grants from this proposal.
+
+## S17_r2 session register and hashes
+
+| Session | Scope | State | Intake / integration |
+|---|---|---|---|
+| S17_r2 | Approved PR4 normal local integration, effective carry-forward and final safety handoff | LOCAL VERIFIED integration / ACCEPTANCE PENDING | cf22c35face479da98bb754bd662dd952c1450b4 / 45b89a957d41188cb44d015e86fe9925b9392604 |
+
+| Record | SHA-256 | Classification |
+|---|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-29_TKS-IMP-001_S17_r2_Report.md | 69672bfe57bb3243410df8bf1ac3cfb5b8e13cf119269e8f7a2f464ec539f335 | PUBLIC_SAFE |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-29_TKS-IMP-001_S17_r2_Summary.md | 33a082bd7889e7711a626ff5e0c238747b873b8b3cd2e2e68fc35aff1d47dce2 | PUBLIC_SAFE |
+| 08_Operations/P1a_Acceptance_Carry_Forward_Ledger.md | 206e298cf34dfd1ad09051c3f69c08d5550f416599207b55a013d62d7c9e622e | PUBLIC_SAFE |
+| 08_Operations/P1a_S17_Final_Safety_Walkthrough_TH.md | 93267111699638ce14405a39d1ddd0e0862c337faa3cf65f0bb94a9da0012752 | PUBLIC_SAFE |
+
+Final local docs commit follows integration merge; own SHA in final chat/Git, not an immutable
+self-reference. Owner provides only outstanding observations; no Computer Use retry or002 start.

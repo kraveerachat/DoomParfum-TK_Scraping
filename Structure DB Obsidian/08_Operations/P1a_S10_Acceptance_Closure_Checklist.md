@@ -1,3 +1,12 @@
+## Effective S17_r2 closure — PR4 approved and integrated
+Main `070897caf11adac378d9b74434bcd1e085634136` locally merged at `45b89a957d41188cb44d015e86fe9925b9392604`. Historical C rows below retain full definitions;
+six non-security assertions are now DEFERRED NOT RUN/PENDING to002.08, full EXT-12 PARTIAL,
+not required again for P1a acceptance. Negative keyboard/security gates are not deferred.
+Current ten mandatory manual IDs and exact short actions: [[P1a_S17_Final_Safety_Walkthrough_TH]];
+[[P1a_Acceptance_Carry_Forward_Ledger]] and [[P1a_S7_Owner_Native_Verification]] control applicability.
+No new native PASS, no receipt; preserve all earlier genuine observations and D02/D03.
+## Historical S16/S10 closure records
+
 ## Current S16_r2 closure reconciliation —2026-11-28
 The C01–C17 rows below are historical action definitions, not current execution status.
 Effective Chrome-only statuses are reconciled individually at the top of

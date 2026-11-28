@@ -2,11 +2,23 @@
 id: TKS-PLAN-003
 project: DoomParfum-TK_Scraping
 type: task
-status: prepared-draft-publication-authorized
+status: merged
 classification: PUBLIC_SAFE
 updated: 2026-11-28
 ---
 # TKS-PLAN-003 — P1a acceptance timing
+
+## Current merged/integrated reconciliation — IMP001 S17_r2
+Owner PR4 CLOSED/merged=true at2026-11-28T16:35:23Z, merge main `070897caf11adac378d9b74434bcd1e085634136`, reviewed head
+4cb00e5f36237de34f2cb24f4dcaead8d89dceec. Separately authorized local001 integration `45b89a957d41188cb44d015e86fe9925b9392604`
+completed normally; approved timing now effective. No GitHub write/merge performed here.
+Prior preparation/publication-pending text below is historical; local planning audit at
+e8e03884eeea1f51050cd1cd2798a8fa10c9c679 remains preserved in its separate worktree, not rewritten.
+No reuse of expired publication exception.001 safety evidence/Owner acceptance/merge still
+pending,002 not authorized. [[P1a_Acceptance_Carry_Forward_Ledger]],
+[[2026-11-29_TKS-IMP-001_S17_r2_Report]].
+
+## Historical published S1 preparation snapshot
 
 ## Current Task
 

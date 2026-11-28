@@ -1,3 +1,32 @@
+## S17_r2 effective P1a acceptance after approved PR4 integration
+Owner merge `070897caf11adac378d9b74434bcd1e085634136` (2026-11-28T16:35:23Z), local integration `45b89a957d41188cb44d015e86fe9925b9392604`. New timing EFFECTIVE.
+No native test executed; no new PASS. All previous individual/native/Owner observations
+preserved, including panel/Alt Parent20/Child3. Source/build unchanged; source review not repeated.
+Full EXT-12 remains PARTIAL. R03 positive nested Enter, remainingR10 keyboard reachability,
+R11 reader,R12 zoom,R13 width,R14 contrast are execution NOT RUN/PENDING + **DEFERRED** to
+existing002.08 before002 acceptance/affected pilot, no automatic further carry. Full N20/C16/
+C17 not upgraded; UX-04/all28 added cases still NOT RUN. See [[P1a_Acceptance_Carry_Forward_Ledger]].
+
+| Pending P1a IDs | Native/C | Mandatory unresolved assertion / status |
+|---|---|---|
+| R01,R02 | N07/N08,C06 | NOT RUN physical three-approach travel and retained Child3 |
+| R05,R06 | N11,C09 | PENDING excluded2 travel/natural changed-target Undo; static/explicit-Reselect positives already passed |
+| R04 | N09,C07 | NOT RUN outside-retained-UL Enter rejection, not deferred |
+| R07 | N12,C10 | NOT RUN genuine Ctrl+click; normal/middle passed |
+| R08 | N16,C13 | NOT RUN same-document stale-context rejection; full navigation/reload passed |
+| R09 | N17,C14 | NOT RUN targeted worker recovery; panel close/reopen passed |
+| R15 | N01,C01 | PENDING Errors outcome only; metadata/permission/build binding retained |
+| R16 | N03,C02 | PENDING Owner conditional fallback N/A; no forced fallback/PASS |
+
+Only ten manual IDs/eight areas remain mandatory in P1a. [[P1a_S17_Final_Safety_Walkthrough_TH]]
+is current shortest action list; old S16 full guide/historical tables do not reimpose the six
+approved carry-forwards on this milestone. Full-registry/subcase results remain unchanged;
+do not equate adjusted milestone applicability with a newly passed test. All security/source/
+history/navigation/isolation/cleanup gates still apply. D02/D03 accepted, Brave OUT OF SCOPE.
+001.09 PARTIAL; no acceptance receipt; no remote publication/002 authorization.
+
+## Historical S17 proposal and S16 evidence ledgers
+
 ## S17 current reconciliation — Owner scope simplification, not yet effective
 2026-11-28 / intake `175a1565ab148ce34a671496da53fb2f0a15e5bb`. New **PASS—Owner-reported** subcases: Parent20/Child3 panel
 controls and Alt+Up/Down after correcting keyboard focus. No screenshot or agent rerun claimed;

@@ -1,3 +1,17 @@
+## TKS-IMP-001 S17_r2 /2026-11-29 — approved local integration
+Owner PR4/main `070897caf11adac378d9b74434bcd1e085634136` APPROVED/EFFECTIVE; normal local two-parent merge `45b89a957d41188cb44d015e86fe9925b9392604` from001 `cf22c35face479da98bb754bd662dd952c1450b4`.
+Seven living-doc conflicts union-resolved,3 normative payloads match main/review. Runtime32/
+build7,prior immutable63/evidence16 and planning audit worktree preserved. Six native subcases
+DEFERRED NOT RUN/PENDING to002.08 before002 acceptance/affected pilot; full EXT-12 PARTIAL.
+Ten safety/integrity/evidence IDs remain, existing Owner mouse/Alt/native PASS retained.
+[[P1a_S17_Final_Safety_Walkthrough_TH]], [[P1a_Acceptance_Carry_Forward_Ledger]],
+[[2026-11-29_TKS-IMP-001_S17_r2_Report]], [[2026-11-29_TKS-IMP-001_S17_r2_Summary]].
+001.09 PARTIAL/no receipt. No Computer Use/runtime edit/new review/source grant/Brave/push/PR/
+GitHub merge/production/original-project/backup change/002. Current session publication forbidden;
+IMP001 PR query0, later identity/protection/authorization readiness still required.
+
+## Historical planning/publication snapshots
+
 ## TKS-PLAN-003 S1 /2026-11-28 — exact reviewed timing amendment
 Class C separate branch `plan/tks-plan-003-p1a-acceptance-timing` from verified main `cde0623efd2288d768bd3c2c68841b22a8303705`. Exact3 normative +11 supporting
 records; independent review PASS/mandatory0/security preserved. Six non-security evidence
