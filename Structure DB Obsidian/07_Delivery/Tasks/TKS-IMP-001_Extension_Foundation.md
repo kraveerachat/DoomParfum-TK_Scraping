@@ -10,6 +10,19 @@ approved_amendment_pr: 3
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
+## Current Task — S16 native target unavailable / acceptance pending
+2026-11-28 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Clean intake `fe6c15d2296a122f1732c6e5d3ab26ee379e96d0`;
+approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Owner reports unsigned-in TKS-S15-Test and existing dist.
+Actual Computer Use exposes no Chrome target; profile/extension UI binding cannot be verified.
+No browser input, screenshots, new native PASS/FAIL or repeat basic workflows. Owner foreground/
+identification request pending.32 source/config and7 reviewed build hashes intact; fixture
+server restarted, nine approved routes200/negative404. Disk metadata is not native proof.
+001.01–08 retain original DONE scopes;001.09 PARTIAL. Existing four Owner mouse successes,
+accepted D02/D03 and all history remain. New native assertions NOT RUN; no receipt. Chrome
+Windows only; Brave OOS;75/91/210 and28 added NOT RUN retained. Source/publishing/IMP-002
+authorization NO. See [[2026-11-28_TKS-IMP-001_S16_Report]], [[2026-11-28_TKS-IMP-001_S16_Summary]] and existing Thai guide.
+
+## Historical S15 task snapshot
 ## Current Task — S15 local integration / native acceptance pending
 S15 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY. Clean intake `901463aa11f2ac33f0339547927e85f672006845`.
 Owner merged Class C PR3 at `cde0623efd2288d768bd3c2c68841b22a8303705`; effective Chrome Windows sole mandatory target.
@@ -502,12 +515,12 @@ No invented publication, independent review or acceptance. Test-only extra permi
 are isolated to ignored harness copies; production remains activeTab-only.
 
 ## Next exact action
-Use [[P1a_S15_Chrome_Owner_Walkthrough_TH]] to obtain only unresolved native Chrome evidence after Owner identifies/sets
-up an isolated test profile. Preserve four basic successes and D02/D03; no personal Chrome,
-Brave or unapproved sources. Report actual runtime defects without editing source. Complete
-mandatory evidence before receipt/Owner acceptance. Publication requires separate IMP-001
-authorization and identity/protection verification; PLAN-002 exception expired. Owner alone
-merges001; explicit002 instruction after predecessor merge. Preserve backups.
+Bring the already prepared TKS-S15-Test Chrome window onto the desktop exposed to Computer
+Use and identify its title. Do not recreate/reinstall or use a default/personal profile.
+Then verify actual profile/ID/version/loaded folder/permissions before fixture input, execute
+only unresolved native assertions and record genuine evidence. Existing Thai guide supplies
+exact actions; ask specific unsupported pointer/reader checks only when encountered. Preserve
+four mouse successes and D02/D03; no source edit, grant, receipt, push/PR or002 before gates.
 
 ### Historical S5 next action (superseded)
 S5 source c62f5edb7abea1bf6123da647a34ef3db9833595 is locally verified; subsequent docs
@@ -554,3 +567,16 @@ in Git/final handoff rather than self-referenced inside immutable report bytes.
 | 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S15_Summary.md | b20ae80e226b3a03f35657636f5983d763e33dbc943f5a523c44cff55aa2936f | PUBLIC_SAFE |
 | 08_Operations/P1a_S15_Chrome_Owner_Walkthrough_TH.md | a76fed9c4784f4ef6e753f3e4b289cc88a96f9ea954430f8c0b74d1985c7fbd0 | PUBLIC_SAFE |
 | 06_Engineering/P1a_S15_Implementation_Context.md | ed744197b4f38eba56b33000b25f81f8d52334fd3db28cbfbc94dcf76c54820c | PUBLIC_SAFE |
+
+
+## S16 session register
+| Session | Scope | State | Starting checkpoint |
+|---|---|---|---|
+| S16 | Genuine native Chrome execution availability | PARTIAL / target unavailable; native NOT RUN | fe6c15d2296a122f1732c6e5d3ab26ee379e96d0 |
+
+
+## S16 artifact hashes
+| Record | SHA-256 | Classification |
+|---|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_Report.md | 1c8bd3cc3c32f129e6388af5e178a7001079e60585b070049425355777cdf4fc | PUBLIC_SAFE |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_Summary.md | 906b5bce802e4b3f8eb456a7618a4eec254f0d987c7d9e28176f0b9c83a851ba | PUBLIC_SAFE |

@@ -1,3 +1,9 @@
+## S16 current native execution checkpoint
+- [[2026-11-28_TKS-IMP-001_S16_Report]] / [[2026-11-28_TKS-IMP-001_S16_Summary]] — absent Chrome target; no new native PASS.
+- [[P1a_S7_Owner_Native_Verification]] — retained results and S16 availability distinction.
+- [[P1a_S15_Chrome_Owner_Walkthrough_TH]] — existing exact remaining actions; no duplicate campaign.
+
+
 # S15 effective entry points
 
 - [[TKS-IMP-001_Extension_Foundation]] — current IMP-001 acceptance state after approved main integration.

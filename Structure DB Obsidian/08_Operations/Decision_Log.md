@@ -138,3 +138,5 @@ precedes separately authorized history-preserving IMP-001 integration, Chrome ac
 Owner IMP-001 merge; IMP-002 requires separate authorization. See [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]].
 
 2026-11-28 / TKS-IMP-001 S15: Owner separately authorizes local normal merge only; prior planning publishing exception expired. PR3 now effective; Brave OUT OF SCOPE, four Chrome mouse successes retained without repeating/inferring advanced results. Runtime edits/push/PR/remote merge/source grants forbidden. Owner explicitly says current Chrome profile not confirmed isolated; no personal-profile interaction; authorizes temporary test profile. Setup requires Owner due Computer Use API/security limits. No acceptance receipt or002 start.
+
+2026-11-28 / TKS-IMP-001 S16: Do not target guessed/default/personal Chrome when prepared profile is not exposed. Ask Owner only to foreground/identify existing test window; do not repeat setup/install or infer native results from disk metadata. Keep acceptance pending/no receipt.

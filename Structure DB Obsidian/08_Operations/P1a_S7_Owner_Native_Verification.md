@@ -6,6 +6,23 @@ status: acceptance-pending
 updated: 2026-11-28
 ---
 
+## S16 current execution availability —2026-11-28
+
+Owner reports separate unsigned-in TKS-S15-Test with existing apps/extension/dist loaded.
+This is Owner attestation, not actual UI verification: Computer Use exposes no Chrome window
+in list_apps, list_windows or refreshed inventory. No browser input/capture performed.
+Native profile/ID/version/loaded-build/permissions verification and all new assertions NOT RUN;
+mandatory acceptance remains PENDING. Disk manifest/build verification passes separately.
+No new PASS/FAIL or screenshot; older four mouse workflows/N02 Owner PASS remain specific
+historical observations, not silently bound to this new profile. Remaining N statuses unchanged.
+Server restarted from existing script; nine fixture routes200 and denied route404 (not native
+policy evidence). No personal/default Chrome launch, Brave, mock or permission bypass.
+Owner recovery: bring already-prepared Chrome test window to exposed desktop, open catalogue
+and identify window/ID; no reinstallation needed. Then execute supported checks directly.
+See [[2026-11-28_TKS-IMP-001_S16_Report]], [[2026-11-28_TKS-IMP-001_S16_Summary]] and [[P1a_S15_Chrome_Owner_Walkthrough_TH]].
+
+
+
 ## Effective S15 Chrome ledger — 2026-11-28
 
 PR #3 MERGED at `cde0623efd2288d768bd3c2c68841b22a8303705`. Chrome Windows is now the sole mandatory browser target.

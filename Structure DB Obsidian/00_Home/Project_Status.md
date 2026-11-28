@@ -1,3 +1,18 @@
+# Current truth — TKS-IMP-001 S16 /2026-11-28
+
+Local native execution availability checkpoint: Owner reports prepared TKS-S15-Test, but
+Computer Use currently exposes no Chrome target. No browser input or new native result.
+Fixture server restored/reachable; disk source/config/build integrity verified.001.01–08
+retain DONE source/automated scopes;001.09 PARTIAL, acceptance NOT READY. Preserve previous
+four mouse successes and D02/D03; unresolved native assertions NOT RUN/PENDING. Chrome Windows
+sole mandatory target, Brave OOS, approved75/91/210,28 new future cases NOT RUN. No receipt.
+Bring existing test window onto exposed desktop; no repeated install or default-profile fallback.
+[[2026-11-28_TKS-IMP-001_S16_Report]] / [[2026-11-28_TKS-IMP-001_S16_Summary]]. Approved main remains `cde0623efd2288d768bd3c2c68841b22a8303705`; source/grants/publishing unchanged.
+No push/PR/remote merge/production/parent/backup change or IMP-002. Planning exception expired.
+
+## Historical S15 status
+
+
 ## Current S15 scope and readiness — 2026-11-28
 
 [PR #3](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/3) MERGED by Owner at
