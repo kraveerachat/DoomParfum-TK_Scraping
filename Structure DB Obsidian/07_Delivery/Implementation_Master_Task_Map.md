@@ -53,10 +53,10 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 | 001.03 | Synthetic fixtures | Author fictional 20-card grid with sidebar distractors, table with headers, single item, nested repeated child and dynamic mutation pages. Define exact expected record IDs independently. | Fixture grant narrow and explicit; local server only; expected data checked in; no copied source HTML. |
 | 001.04 | Manifest and activation | Implement MV3 action, service worker and sidepanel shell, activeTab permission model and owned fixture grant; handle unsupported pages and denied origin before injection. | Manifest review; toolbar opens panel; no all_urls or cookie permission. |
 | 001.05 | Message/lifecycle broker | Typed command and response envelopes, tab/document/generation identity, worker rehydration, timeout and invalidation on navigation. | Tests for stale message, wrong tab, reload and worker restart; no invisible selection. |
-| 001.06 | Overlay and hover | Isolated content script, non-layout overlay, bounded geometry, throttled hover, visible instructions, Esc/close cleanup. | Visual test scroll/resize/zoom and no host click interception outside selection. |
+| 001.06 | Overlay and hover | Isolated content script, non-layout overlay, bounded geometry, throttled hover, visible instructions, Esc/close cleanup. | Visual test scroll/resize and no host click interception outside selection; zoom follows the P1a acceptance-timing clause below. |
 | 001.07 | Repeating group detection | Implement candidate ancestor analysis, structural signatures, bounded scoring, parent/child choice, confidence, scope and exact count. | Gold 20 cards selected, distractor excluded; single item does not fake group. |
-| 001.08 | Selection lifecycle | Lock/reselect, include/exclude if reproducible, manual fallback, tab switch/permission revoke, listener removal. | Keyboard-only select/cancel; repeated start/stop not duplicate handlers. |
-| 001.09 | Browser verification and handoff | Load unpacked Google Chrome on Windows; collect actual versions, screenshots only of fixture, exact expected group result; document fallback if needed. | P1a acceptance before P1b; independent reviewer verifies exact SHA. |
+| 001.08 | Selection lifecycle | Lock/reselect, include/exclude if reproducible, manual fallback, tab switch/permission revoke, listener removal. | Keyboard implementation retained; evidence timing follows the P1a clause below; Cancel/Escape safety and repeated start/stop remain P1a gates. |
+| 001.09 | Browser verification and handoff | Load unpacked Google Chrome on Windows; collect actual versions, screenshots only of fixture, exact expected group result; document fallback if needed. | P1a security/integrity acceptance before P1b; only named non-security subcases carry to002.08 under the timing clause below; independent reviewer verifies exact SHA. |
 
 ### Task-specific acceptance
 - [ ] Build/test evidence, actual Chrome Windows smoke under effective scope, exact fixture group match, no unauthorized DOM, overlay cleanup.
@@ -86,7 +86,7 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 | 002.05 | Local dataset and recipe storage | IndexedDB versioned stores and transactions, draft recipe revision, quota/error handling, reopen data after source tab closes. | Persistence, duplicate key and restart tests; no silent overwrite. |
 | 002.06 | Standalone data view | Open extension tab/window, dataset header, table/search/sort/filter, row drawer and warnings; safe text rendering. | Unicode, empty/partial/invalid data and XSS negative test. |
 | 002.07 | Export and deletion | JSON canonical, CSV quoting/formula neutralization, selected/all data, local download and confirmed deletion. | Round-trip fixtures with commas, quotes, newline, Thai, malicious formula; no remote upload. |
-| 002.08 | Manual installation and walkthrough | Document current P1 install/build, reproduce offline extraction in Google Chrome on Windows and demonstrate no backend/AI. | Owner can complete workflow from clean profile; record evidence and limitations. |
+| 002.08 | Manual installation and walkthrough | Document current P1 install/build, reproduce offline extraction in Google Chrome on Windows and demonstrate no backend/AI. | Owner can complete workflow from clean profile; record evidence and limitations; close carried P1a non-security EXT-12 subcases before002 acceptance/affected002.13 pilot. |
 | 002.09 | Reviewed protected Fixture Grant v2 and operation predicates; non-fixture Sources request/Owner-controlled authority boundary, protected seed cannot be edited/replaced/shadowed | After001 merged + amendment approval; before002.04–07 fixture capabilities and any non-fixture access; no daemon/MCP/AI prerequisite; requirements R13.06/07/08 | AUTH-01–06,AUTH-10 denial carry-forward,UX-03; v1 remains inspect-only; exact v2 reviewed separately |
 | 002.10 | Generic membership/live identity and versioned locator; separate validated SelectionRef handed to extraction engine | After002.09; precedes dependent002.01/02 field/row contracts; requirements R02.06/07,R03.05,R06.04,R13.08 | COMP-01–08,COMP-10/11,AUTH-05/07/08; picker membership versus R03.01 extraction distinction |
 | 002.11 | Exclusion/Undo snapshot integrity and opt-in durable exclusion preview, no positional replay | After002.10; integrates existing002.03/05, before final extraction approval; requirements R02.08,R06.04 | COMP-04/06,AUTH-07/08,UX-04; stale/identical/replacement cases reject safely |
@@ -361,3 +361,10 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## P1a native evidence carry-forward to existing002.08
+Only the non-security subcases explicitly named in the acceptance-timing clause move to
+002.08 UI hardening, closing before002 acceptance/affected002.13 pilot. All other P1a
+security/integrity evidence and001 Owner acceptance/merge still precede P1b implementation.
+No new task/subtask/case, no keyboard removal, no automatic forward deferral. See
+[[Verification_and_Acceptance_Matrix#P1a acceptance timing — mouse-first milestone; limited evidence carry-forward]].
