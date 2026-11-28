@@ -1,3 +1,16 @@
+# Current truth — S17 Owner scope simplification / Class C candidate pending
+2026-11-28 / intake175a156 / feat/tks-imp-001. Owner-reported Parent20/Child3 panel and Alt+Up/Down
+PASS after correct focus; do not repeat.001.01–08 DONE original scopes,001.09 PARTIAL/no receipt.
+One local three-normative-target timing patch from verified main `cde0623efd2288d768bd3c2c68841b22a8303705`, no effective
+baseline modification. Six non-security evidence deferrals proposed to002.08 before002
+acceptance/affected pilot, subject to separate Class C targeted review/Owner merge/integration.
+Three safety/integrity groups plus Errors/fallback fields remain; no security waiver.
+[[P1a_Acceptance_Timing_Decision_Package]], [[2026-11-28_TKS-IMP-001_S17_Report]].
+Source32/build7/frozen77 unchanged. No Computer Use retry, source grant, runtime/original/backup
+change, push/PR/merge or002 start. Fresh GitHub main matches/protected=true/auto-merge=false;
+PR3 merged and open PRs0. Publication unauthorized; future identity/protection preflight required.
+## Historical S16_r2 status
+
 # Current truth — S16_r2 native evidence reconciled /2026-11-28
 Local start `b04271adaabc1dcf8222312743a043499283f370`, approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Owner-authorized kra native metadata
 and actual13 JPEGs/42 journal records retained:33 PASS assertions, not33 acceptance cases.

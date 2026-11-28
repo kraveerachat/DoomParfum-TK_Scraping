@@ -10,6 +10,21 @@ approved_amendment_pr: 3
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
+## Current Task — S17 Owner simplification / Class C candidate pending
+2026-11-28 / LOCAL_ONLY / intake `175a1565ab148ce34a671496da53fb2f0a15e5bb`. Owner reports Parent20/Child3 by panel and
+Alt+Up/Down after correcting focus: PASS Owner-reported only; do not repeat. Existing keyboard
+implementation retained. One bounded proposed acceptance-timing patch (three normative targets,
+based on verified main `cde0623efd2288d768bd3c2c68841b22a8303705`) prepared, not applied to effective specs/approved baseline.
+[[P1a_Acceptance_Timing_Decision_Package]] is the single decision package. Six non-security
+evidence subcases proposed to existing002.08 UI hardening before002 acceptance/affected pilot;
+NOT RUN/PENDING, no effective waiver until separate Class C Owner merge and authorized integration.
+Three remaining safety/integrity groups: R01/R02/R04/R05/R06 scope/history, R07 Ctrl+click,
+R08/R09 SPA/worker. R15 Errors and R16 fallback disposition remain short fields. Prior verified
+workflows not reopened.001.01–08 DONE original scopes;001.09 PARTIAL; no receipt or002 start.
+Runtime32/build7 and77 frozen files retained. No Computer Use retry, source grant or remote write.
+Main readback matches/protected=true; PR3 merged/openPRs0, publication not authorized.
+[[2026-11-28_TKS-IMP-001_S17_Report]] / [[2026-11-28_TKS-IMP-001_S17_Summary]].
+## Historical S16_r2 reconciliation checkpoint
 ## Current Task — S16_r2 reconciled native evidence / acceptance pending
 2026-11-28 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Starting `b04271adaabc1dcf8222312743a043499283f370`; approved main
 `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor; reviewed runtime `1496b73cf063806c4d728bac1fa696f9feb46c53` unchanged. Authorized dedicated kra native
@@ -286,7 +301,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | Independent source review PASS; S16_r2 native journal33 PASS assertion entries/13 images, current N rows:10 PASS/9 PARTIAL/1 NOT RUN; remaining16 R-items. Chrome-only; Errors/fallback and mandatory native gaps remain; no receipt. |
+| 001.09 | PARTIAL | S16 native evidence retained; S17 Owner reports panel/Alt Parent20/Child3 PASS. Remaining safety/integrity groups and evidence fields; non-security acceptance timing only PROPOSED for Class C, no effective waiver/receipt. |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -615,3 +630,21 @@ Local checkpoint is the commit containing this report after starting b04271a; ow
 reported in final chat/Git, never inserted by amending immutable bytes. Next exact action:
 Owner provides R01–R16 evidence/dispositions, preserve all prior confirmed subcases. Future
 publication requires separate authorization/fresh protections check; no002 before001 acceptance/merge.
+
+## S17 session register and hashes
+
+| Session | Scope | State | Starting checkpoint |
+|---|---|---|---|
+| S17 | Owner observation reconciliation; one bounded Class C timing candidate | ACCEPTANCE PENDING / proposal not effective | 175a1565ab148ce34a671496da53fb2f0a15e5bb |
+
+| Record | SHA-256 |
+|---|---|
+| 07_Delivery/Planning_PRs/Proposals/P1a_Acceptance_Timing_Decision_Package.md | 723f9b1bfe51443bf1da78641bb86962891829ef864596bc6308ed3fa727996d |
+| 07_Delivery/Planning_PRs/Proposals/P1a_Acceptance_Timing.patch | 233359fcdee12249fd71d5e3661c4affea99f61d691aed2177fbb68429e31b01 |
+| 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S17_Report.md | 833830b58b63265e5eda693b819c64049c69671b09f5989c5cb1e28183e54396 |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S17_Summary.md | bc2b0a75d4cd297c749fc80aaa5545c423c0971a8a09f86f47690f12bddc3212 |
+
+Local checkpoint follows175a156 with this report; own SHA in final chat/Git, no immutable amend.
+Next: targeted Class C timing/security-exclusion review, Owner approval/publication authorization,
+separate Owner merge and authorized integration, remaining safety checks,001 acceptance/Owner
+merge, then separately authorized002. Do not start002 or issue grants from this proposal.

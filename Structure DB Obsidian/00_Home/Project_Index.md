@@ -1,3 +1,9 @@
+## S17 single current decision package
+- [[P1a_Acceptance_Timing_Decision_Package]] — minimum3-target timing patch, retained safety gates, proposed002.08 carry-forward and exact closure sequence.
+- [[2026-11-28_TKS-IMP-001_S17_Report]] / [[2026-11-28_TKS-IMP-001_S17_Summary]].
+- [[P1a_S7_Owner_Native_Verification]] — Owner panel/Alt observation recorded; no whole-case PASS or effective deferral invented.
+## Historical S16_r2 navigation
+
 ## S16_r2 current evidence and remaining-only handoff
 - [[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
 - [Native evidence register](../08_Operations/Evidence/TKS-IMP-001/S16_r2/Evidence_Register.md) —13 JPEGs, exact42-record journal and all hashes.

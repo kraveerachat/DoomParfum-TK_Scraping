@@ -146,3 +146,14 @@ Thai guide, Errors/fallback disposition included.32 runtime/config,7 build,59 pr
 artifacts preserved; old Owner/D02/D03 evidence unchanged. No runtime/parent/backup mutation,
 external access/grant, publication/remote merge, receipt or IMP-002. See
 [[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+
+## 2026-11-28 — TKS-IMP-001 S17 / local evidence reconciliation and Class C candidate
+Intake `175a1565ab148ce34a671496da53fb2f0a15e5bb`. Owner-reported panel and Alt Parent20/Child3 PASS after corrected focus;
+no repeated native test. One three-target verified-main timing patch SHA256
+`233359fcdee12249fd71d5e3661c4affea99f61d691aed2177fbb68429e31b01`; isolated apply/whitespace PASS, approved normative paths untouched.
+Proposed six non-security subcase carry-forwards to002.08 before002 acceptance/affected pilot;
+not effective until separate Class C Owner merge/integration. Three retained safety/integrity
+groups plus Errors/fallback fields;001.09 PARTIAL/no receipt. Source32/build7/frozen77 preserved.
+No Computer Use/runtime/architecture-review retry, grant, backup/parent change, push/PR/merge
+or002. Fresh GitHub reads main match/protected=true/auto-merge=false, PR3 merged/openPRs0;
+publication unauthorized. [[2026-11-28_TKS-IMP-001_S17_Report]] / [[2026-11-28_TKS-IMP-001_S17_Summary]].

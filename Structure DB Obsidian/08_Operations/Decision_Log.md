@@ -154,3 +154,18 @@ Mandatory prior URL-confidence stop preserved; Owner explicitly forbids retry. N
 metadata/profile authorization accepted from genuine earlier observations and Owner confirmation,
 not repeated. No fallback N/A or UI wording acceptance invented. Old normative scope unchanged;
 remaining manual results/Owner dispositions required before receipt. No waiver added.
+
+## 2026-11-28 — TKS-IMP-001 S17 / local evidence reconciliation and Class C candidate
+Intake `175a1565ab148ce34a671496da53fb2f0a15e5bb`. Owner-reported panel and Alt Parent20/Child3 PASS after corrected focus;
+no repeated native test. One three-target verified-main timing patch SHA256
+`233359fcdee12249fd71d5e3661c4affea99f61d691aed2177fbb68429e31b01`; isolated apply/whitespace PASS, approved normative paths untouched.
+Proposed six non-security subcase carry-forwards to002.08 before002 acceptance/affected pilot;
+not effective until separate Class C Owner merge/integration. Three retained safety/integrity
+groups plus Errors/fallback fields;001.09 PARTIAL/no receipt. Source32/build7/frozen77 preserved.
+No Computer Use/runtime/architecture-review retry, grant, backup/parent change, push/PR/merge
+or002. Fresh GitHub reads main match/protected=true/auto-merge=false, PR3 merged/openPRs0;
+publication unauthorized. [[2026-11-28_TKS-IMP-001_S17_Report]] / [[2026-11-28_TKS-IMP-001_S17_Summary]].
+Owner intent approved, exact002.08 evidence timing PROPOSED pending effective Class C gate.
+Keyboard implementation and negative safety tests cannot be removed. R04 outside-scope Enter
+and R07 Ctrl+click remain even though they use keys; they protect scope/navigation. No unexecuted
+result labelled PASS. No final approval/source/architecture re-review manufactured.

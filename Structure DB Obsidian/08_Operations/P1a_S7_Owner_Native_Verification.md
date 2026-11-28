@@ -1,3 +1,29 @@
+## S17 current reconciliation — Owner scope simplification, not yet effective
+2026-11-28 / intake `175a1565ab148ce34a671496da53fb2f0a15e5bb`. New **PASS—Owner-reported** subcases: Parent20/Child3 panel
+controls and Alt+Up/Down after correcting keyboard focus. No screenshot or agent rerun claimed;
+current Chrome context retained without inventing new version metadata. Do not repeat these.
+N07/N20 and C06/C16 remain PARTIAL for their other assertions; no whole-case promotion.
+S16 journal33 PASS records/13 images unchanged; this is a separate Owner observation.
+
+Owner-approved intent: mouse-first, keyboard implementation retained, non-security keyboard/
+reader/zoom/width/contrast evidence deferred subject to effective governance. Proposed only:
+R03, remaining R10 reachability (Alt now passed), R11–R14 to existing002.08 before002 acceptance/
+affected pilot. Current approved P1a baseline still controls until separate Class C merge.
+No DEFERRED→PASS conversion, no automatic C16/C17/N20/EXT-12 PASS. Full current N/C counts stay
+10 PASS/9 PARTIAL/1 NOT RUN and7 PASS/9 PARTIAL/1 NOT RUN respectively pending applicable gates.
+
+Only retained pending safety/integrity work after that amendment: groupA R01/R02/R04/R05/R06
+scope/travel/exclusion/history/outside-Enter; groupB R07 Ctrl+click; groupC R08/R09 same-document/
+worker. R15 Errors record/R16 fallback conditional N/A decision also open. Known source denial,
+revocation/isolation, IDs, mutation, normal/middle suppression, Cancel/Escape, full navigation/
+reload and panel cleanup/reopen not repeated. All source/security assertions remain mandatory.
+See the single [[P1a_Acceptance_Timing_Decision_Package]] for exact candidate, deadline, URLs,
+remaining gates and sequencing. Existing S16 guide remains action detail, with Alt/R10 repetition
+superseded by this observation and proposed deferral clearly separated from current scope.
+No Computer Use, source/runtime change, external scraping/grant, publication or receipt.
+
+## Historical S16_r2 full evidence reconciliation
+
 ## S16_r2 effective Chrome acceptance —2026-11-28
 Reconciled from checkpoint `b04271adaabc1dcf8222312743a043499283f370` after genuine native execution in Owner-authorized
 dedicated kra. Computer Use ended on URL-confidence enforcement; **NO RETRY**. No further native

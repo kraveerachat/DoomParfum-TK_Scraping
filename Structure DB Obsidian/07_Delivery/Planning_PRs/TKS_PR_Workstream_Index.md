@@ -1,3 +1,15 @@
+# Current workstream — S17 bounded acceptance-timing candidate
+2026-11-28 / Class A reconciliation plus proposed separate Class C unit / LOCAL_ONLY.
+Fresh GitHub main `cde0623efd2288d768bd3c2c68841b22a8303705`, protected=true, auto-merge=false; PR3 merged, openPR collection0.
+No current amendment/IMP-001 PR. [[P1a_Acceptance_Timing_Decision_Package]] and exact3-target
+patch are local, no new planning branch/publication. Separate targeted timing review/Owner
+approval+merge and authorized history-preserving001 integration precede narrowed001 acceptance.
+No circular dependency;001 Owner acceptance/merge still precedes separately authorized002.
+No identity/protection changes or reuse of expired PLAN-002 publication exception. Future
+publication needs explicit task-scoped authorization and fresh effective identity/ruleset readback.
+Existing architecture/source reviews retained, not reopened. No push/PR/update/merge/grant/receipt.
+## Historical S16_r2 workstream
+
 # Current workstream — S16_r2 local native evidence reconciliation
 2026-11-28 / feat/tks-imp-001 / intake `b04271adaabc1dcf8222312743a043499283f370`. PLAN-002/PR3 Owner merge at `cde0623efd2288d768bd3c2c68841b22a8303705` remains
 integrated. No remote state refresh this session. IMP-001 PR NOT CREATED/UPDATED by this
