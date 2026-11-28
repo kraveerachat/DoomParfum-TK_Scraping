@@ -1,3 +1,11 @@
+## Current S16_r2 closure reconciliation —2026-11-28
+The C01–C17 rows below are historical action definitions, not current execution status.
+Effective Chrome-only statuses are reconciled individually at the top of
+[[P1a_S7_Owner_Native_Verification]]; remaining-only Owner actions are R01–R16 in
+[[P1a_S16_Remaining_Owner_Walkthrough_TH]]. Seven C cases PASS, nine PARTIAL, one NOT RUN.
+Source/profile metadata and genuine33 PASS assertion records do not imply full acceptance.
+Brave OUT OF SCOPE, D02/D03 accepted deferrals unchanged. No receipt; no Computer Use retry.
+
 ---
 id: TKS-IMP-001-S10-CLOSURE
 project: DoomParfum-TK_Scraping

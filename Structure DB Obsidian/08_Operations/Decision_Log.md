@@ -140,3 +140,17 @@ Owner IMP-001 merge; IMP-002 requires separate authorization. See [[TKS-PLAN-002
 2026-11-28 / TKS-IMP-001 S15: Owner separately authorizes local normal merge only; prior planning publishing exception expired. PR3 now effective; Brave OUT OF SCOPE, four Chrome mouse successes retained without repeating/inferring advanced results. Runtime edits/push/PR/remote merge/source grants forbidden. Owner explicitly says current Chrome profile not confirmed isolated; no personal-profile interaction; authorizes temporary test profile. Setup requires Owner due Computer Use API/security limits. No acceptance receipt or002 start.
 
 2026-11-28 / TKS-IMP-001 S16: Do not target guessed/default/personal Chrome when prepared profile is not exposed. Ask Owner only to foreground/identify existing test window; do not repeat setup/install or infer native results from disk metadata. Keep acceptance pending/no receipt.
+
+## 2026-11-28 — TKS-IMP-001 S16_r2 / Class A / LOCAL_ONLY
+Starting `b04271adaabc1dcf8222312743a043499283f370`; approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Reconciled13 native JPEGs(1877126bytes)
+and original42-record journal(33 PASS assertions/4 EVIDENCE/3 NOT RUN/1 OBSERVATION/1 EXCLUDED),
+four separate metadata attestations; no new native test/capture/Computer Use retry. N rows:10 PASS/
+9 PARTIAL/1 NOT RUN; C rows:7 PASS/9 PARTIAL/1 NOT RUN;001.09 PARTIAL.16 remaining R-items in one
+Thai guide, Errors/fallback disposition included.32 runtime/config,7 build,59 prior immutable
+artifacts preserved; old Owner/D02/D03 evidence unchanged. No runtime/parent/backup mutation,
+external access/grant, publication/remote merge, receipt or IMP-002. See
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+Mandatory prior URL-confidence stop preserved; Owner explicitly forbids retry. Native
+metadata/profile authorization accepted from genuine earlier observations and Owner confirmation,
+not repeated. No fallback N/A or UI wording acceptance invented. Old normative scope unchanged;
+remaining manual results/Owner dispositions required before receipt. No waiver added.

@@ -1,3 +1,53 @@
+## S16_r2 effective Chrome acceptance —2026-11-28
+Reconciled from checkpoint `b04271adaabc1dcf8222312743a043499283f370` after genuine native execution in Owner-authorized
+dedicated kra. Computer Use ended on URL-confidence enforcement; **NO RETRY**. No further native
+tests were run during reconciliation. Earlier S16 unavailable statements below are historical.
+13 genuine JPEGs (1,877,126 bytes),42 original journal entries:33 PASS,4 EVIDENCE,
+3 NOT RUN,1 OBSERVATION,1 EXCLUDED. Four metadata attestations are separate. Counts are assertions,
+not acceptance cases. Individual N aggregations below:10 PASS,9 PARTIAL,1 NOT RUN. No native FAIL
+is demonstrated in the retained execution; this is not complete acceptance or a UI-defect waiver.
+Owner-reported basic workflows and accepted D02/D03 remain; Brave/EXT-02 OUT OF SCOPE, not PASS.
+
+[Full evidence register and hashes](Evidence/TKS-IMP-001/S16_r2/Evidence_Register.md),
+[unaltered journal](Evidence/TKS-IMP-001/S16_r2/Native_Assertions.jsonl),
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]], [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+Only remaining Owner actions: [[P1a_S16_Remaining_Owner_Walkthrough_TH]] R01–R16; no duplicate campaign.
+
+| Native ID | C mapping | Effective Chrome status | Actual evidence | Remaining assertion / limit |
+|---|---|---|---|---|
+| N01 | C01 | PARTIAL | META-01–04 verified dedicated kra/About158.0.8127.89/0.1.0/ID/loaded folder/four permissions/no host_permissions; seven disk hashes match | Errors badge not separately recorded: R15 |
+| N02 | C02 | PASS | Owner activation retained; native N02-toolbar-before-Start changed authority error to Idle/Fixture authorized before Start | None; no repeated basic workflow |
+| N03 | C02 | PARTIAL | Native panel opens and works; N17 reopen Idle0; profile/build binding verified | Conditional fallback applicability decision R16; fallback NOT RUN, never PASS |
+| N04 | C03 | PASS | Unactivated tab denied; real toolbar grant, about:blank revocation, return denied and new gesture recovery | Visible native grant boundary; no persistent host permission added |
+| N05 | C04 | PASS | Exact p01–p20/no aside IDs; locked20 retained with pointer in outside margin during wheel scroll, resized and confirmed; cleanup observed | No claim of stepped nested physical travel from this result |
+| N06 | C05 | PASS | Retained mouse4 plus native F6/9Tabs/Enter row lock, row-a–row-d exact IDs, Confirm4/tbody > tr | Table screenshot plus journal input/ID observations |
+| N07 | C06 | PARTIAL | Explicit Child3/Parent20/Child3/Parent20; exact note-a/b/c; Parent confirmed20; earlier Owner Child3 confirmed retained | Natural approaches/sibling travel R01/R02 (N08) |
+| N08 | C06 | NOT RUN | No pointer-move API; click/drag/teleport not substituted | R01 three approaches, R02 retained physical sibling travel |
+| N09 | C07 | PARTIAL | Owner Child3 click/Confirm retained; native Parent20 Confirm, post-lock alternatives; table/article Enter passed | Fresh nested inside Enter/Confirm and outside retained UL rejection R03/R04 |
+| N10 | C08 | PASS | Retained heading Manual1; native outer article Enter/Manual1/only-record/section > article/Confirm with no false repetition | No duplicate heading test required |
+| N11 | C09 | PARTIAL | note-a Exclude2/Include3/Undo2/Undo3; Reselect-new-target reset and Undo-to-new-Parent20 passed | Filtered travel R05 and natural changed-target/Parent history variant R06 |
+| N12 | C10 | PARTIAL | Normal and middle link clicks suppressed; stayed catalogue, no new tab | Genuine Ctrl+click R07 NOT RUN; no held-modifier API |
+| N13 | C10 | PASS | Cancel/Escape Idle0/no HUD/outlines; normal link restored to single; repeated sessions exercised | Visible/native behavior, not internal listener enumeration |
+| N14 | C11 | PASS | Replace first card invalidates locked20, message DOM changed,0/Confirm disabled; explicit new-node recovery20 | No stale success; screenshot/journal |
+| N15 | C12 | PASS | Tab switch resets; two actual windows retain A catalogue20/B table4; B Confirm4 leaves A20 unconfirmed | Window-local state can remain valid; no false claim that every focus switch must revoke |
+| N16 | C13 | PARTIAL | Full address-bar navigation and real Ctrl+R revoke stale context,0/Confirm disabled, fresh toolbar required | Same-document pushState R08 NOT RUN; exact navigation-fixture buttons not newly run |
+| N17 | C14 | PARTIAL | Panel X settled cleanup; toolbar reopen Idle0/no old approval | Targeted worker Stop/restart R09 NOT RUN; URL-policy stop before target control |
+| N18 | C10 | PASS | Wheel/resize aligned outlines; Cancel/Escape/navigation/repeated-session settled cleanup; panel-close cleanup also seen | Panel-divider width and zoom remain N20; no instantaneous-cleanup latency claim |
+| N19 | C15 | PASS | Toolbar and Start on /not-authorized Source denied0; about:blank Unsupported page0; no visible overlay/stale confirmation | Native visible denial; zero internal DOM reads rely on existing reviewed controls/automated negatives, not screenshots alone |
+| N20 | C16/C17 | PARTIAL | Table/article Enter, keyboard Start/Escape and Cancel focus/Tab/ShiftTab visibly passed | AltUp/Down and remaining reachability R10; reader R11, zoom R12,width R13,contrast R14 NOT RUN |
+
+Current C01–C17 reconciliation: C01 PARTIAL(R15), C02 PARTIAL(R16); C03 PASS; C04 PASS;
+C05 PASS; C06 PARTIAL(R01/R02); C07 PARTIAL(R03/R04); C08 PASS; C09 PARTIAL(R05/R06);
+C10 PARTIAL(R07); C11 PASS; C12 PASS; C13 PARTIAL(R08); C14 PARTIAL(R09); C15 PASS;
+C16 PARTIAL(R10); C17 NOT RUN(R11–R14).7 PASS,9 PARTIAL,1 NOT RUN. Do not convert a
+passed functional subcase or an Owner N/A decision into a passed unexecuted browser path.
+N01 errors and N03 applicability are additional evidence/disposition gaps found during audit.
+Wording observations (retained confirmation notice after scope change; unactivated tab labelled
+Unsupported page) stay open for Owner disposition, not runtime changes or new security PASS.
+001.01–08 DONE in original reviewed/source/automated scopes;001.09 PARTIAL; receipt NOT CREATED.
+
+## Historical S16 initial availability ledger
+
 ---
 id: TKS-IMP-001-S7-NATIVE
 project: DoomParfum-TK_Scraping

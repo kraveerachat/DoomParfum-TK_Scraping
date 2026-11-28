@@ -1,3 +1,18 @@
+# Current truth — S16_r2 native evidence reconciled /2026-11-28
+Local start `b04271adaabc1dcf8222312743a043499283f370`, approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Owner-authorized kra native metadata
+and actual13 JPEGs/42 journal records retained:33 PASS assertions, not33 acceptance cases.
+Native exact IDs/keyboard, filters, mutation, grant/revoke, tab/two-window20vs4 independent
+confirmation, reload, source denial, panel settled cleanup/Idle0 reopen now evidenced.
+001.01–08 DONE original scopes;001.09 PARTIAL. N rows:10 PASS/9 PARTIAL/1 NOT RUN; C rows:7 PASS/9 PARTIAL/
+1 NOT RUN.16 remaining R-items in [[P1a_S16_Remaining_Owner_Walkthrough_TH]], including additional
+Errors record/fallback N/A decision. No receipt; Computer Use stopped on URL policy, no retry.
+32 runtime/config,7 build,59 prior immutable artifacts intact; prior Owner evidence/D02/D03
+preserved. Chrome-only, Brave OOS, approved75/91/210 and28 future NOT RUN unchanged.
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+No external access, grants, runtime/parent/backup changes, push/PR/remote merge or002.
+Remote protection/PR state not refreshed; publication remains separately unauthorized.
+## Historical S16 initial availability snapshot
+
 # Current truth — TKS-IMP-001 S16 /2026-11-28
 
 Local native execution availability checkpoint: Owner reports prepared TKS-S15-Test, but

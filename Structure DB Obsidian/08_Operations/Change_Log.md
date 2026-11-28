@@ -136,3 +136,13 @@ See [[2026-11-28_TKS-PLAN-002_S1_Report]].
 2026-11-28 / TKS-IMP-001 S15: Integrated approved PR3 Chrome-only/generic compatibility scope;24 normative files exact and README approved payload retained beneath factual status banner. Moved pre-existing implementation context to supporting note; preserved both log streams. Updated living tasks/native ledger/status/index/handoff; added S15 report/summary/Thai guide/publication inventory. No runtime/source grant/remote mutation.
 
 2026-11-28 / TKS-IMP-001 S16: Recorded S16 target-availability attempt and Owner setup attestation separately; updated living native/task/status/navigation/logs and new report/summary. No source/config/build/normative/immutable report changes.
+
+## 2026-11-28 — TKS-IMP-001 S16_r2 / Class A / LOCAL_ONLY
+Starting `b04271adaabc1dcf8222312743a043499283f370`; approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Reconciled13 native JPEGs(1877126bytes)
+and original42-record journal(33 PASS assertions/4 EVIDENCE/3 NOT RUN/1 OBSERVATION/1 EXCLUDED),
+four separate metadata attestations; no new native test/capture/Computer Use retry. N rows:10 PASS/
+9 PARTIAL/1 NOT RUN; C rows:7 PASS/9 PARTIAL/1 NOT RUN;001.09 PARTIAL.16 remaining R-items in one
+Thai guide, Errors/fallback disposition included.32 runtime/config,7 build,59 prior immutable
+artifacts preserved; old Owner/D02/D03 evidence unchanged. No runtime/parent/backup mutation,
+external access/grant, publication/remote merge, receipt or IMP-002. See
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].

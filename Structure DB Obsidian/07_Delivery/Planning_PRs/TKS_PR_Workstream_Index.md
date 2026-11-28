@@ -1,3 +1,16 @@
+# Current workstream — S16_r2 local native evidence reconciliation
+2026-11-28 / feat/tks-imp-001 / intake `b04271adaabc1dcf8222312743a043499283f370`. PLAN-002/PR3 Owner merge at `cde0623efd2288d768bd3c2c68841b22a8303705` remains
+integrated. No remote state refresh this session. IMP-001 PR NOT CREATED/UPDATED by this
+session; publication unauthorized, prior workstream status retained without inventing a live query.
+Native evidence advanced to13 genuine JPEGs and33 PASS assertion records; acceptance incomplete,
+001.09 PARTIAL,16 remaining Owner R-items, no receipt or review/merge request yet. Passed
+independent source/planning reviews retained, not repeated. No new pilot/source grant or002.
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]], [[P1a_S16_Remaining_Owner_Walkthrough_TH]].
+Future publication needs separate identity/scope authorization and actual protection/remote
+readback; expired PLAN-002 exception cannot be reused. Owner alone accepts/merges001, then
+separately authorizes002 after prerequisites. No push/PR/remote merge or protection change.
+## Historical workstream snapshots
+
 # TKS PR workstream index — S14 current state
 S14 /2026-11-28 Asia/Bangkok /Codex /Class A /LOCAL_ONLY /targeted proposal correction.
 Clean intake10902338663173a39a85832c2434a9a1c3dac9a0, existing feat/tks-imp-001; runtime1496b73 unchanged.

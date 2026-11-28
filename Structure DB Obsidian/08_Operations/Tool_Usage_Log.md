@@ -141,3 +141,18 @@ privacy limits: [[TKS_PLAN_002_S1_Review_Provenance]]. Exact actions/results: [[
 2026-11-28 / TKS-IMP-001 S15: Existing Git2.53.0.windows.2/Python3.11.9/Node24.22.3 and Context Mode used for local docs, Git fetch/merge, integrity/count/link/privacy checks. GitHub connector read-only PR/main/timeline/files/rulesets/open PRs. Computer Use skill/sky API initialized and list_apps only; no app input, no installation or profile mutation. Existing loopback fixture server started hidden after connection refusal; nine routes200/negative404. No dependency/global/security/credential changes; no new review or behavioral suite. [[P1a_S15_Chrome_Owner_Walkthrough_TH]].
 
 2026-11-28 / TKS-IMP-001 S16: Existing Computer Use skill/sky via node_repl: Initialize, list_apps, list_windows and refresh only; no Chrome exposed, no get_window/input/screenshot. Context Mode/Python and Git for preflight/preservation/reporting; existing Node script for fixture server/health. No installs, global/browser-security changes, credentials or external source access. [[2026-11-28_TKS-IMP-001_S16_Report]].
+
+## 2026-11-28 — TKS-IMP-001 S16_r2 / Class A / LOCAL_ONLY
+Starting `b04271adaabc1dcf8222312743a043499283f370`; approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Reconciled13 native JPEGs(1877126bytes)
+and original42-record journal(33 PASS assertions/4 EVIDENCE/3 NOT RUN/1 OBSERVATION/1 EXCLUDED),
+four separate metadata attestations; no new native test/capture/Computer Use retry. N rows:10 PASS/
+9 PARTIAL/1 NOT RUN; C rows:7 PASS/9 PARTIAL/1 NOT RUN;001.09 PARTIAL.16 remaining R-items in one
+Thai guide, Errors/fallback disposition included.32 runtime/config,7 build,59 prior immutable
+artifacts preserved; old Owner/D02/D03 evidence unchanged. No runtime/parent/backup mutation,
+external access/grant, publication/remote merge, receipt or IMP-002. See
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+Actual reconciliation tools: existing Context Mode(ctx_execute/Python), exec_command/Git,
+apply_patch for local record helpers/docs, view_image for13 existing JPEGs, app running summary.
+No Computer Use calls, automation alternative, web/connector operation, tool/global/dependency
+installation or browser setting change. Initial preservation helper count corrected to include
+two TXT immutable review artifacts before PASS; no product test failure/new source review.

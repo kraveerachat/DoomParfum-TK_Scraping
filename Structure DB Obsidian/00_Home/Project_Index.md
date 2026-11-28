@@ -1,3 +1,10 @@
+## S16_r2 current evidence and remaining-only handoff
+- [[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+- [Native evidence register](../08_Operations/Evidence/TKS-IMP-001/S16_r2/Evidence_Register.md) —13 JPEGs, exact42-record journal and all hashes.
+- [[P1a_S7_Owner_Native_Verification]] — current individual N/C acceptance statuses.
+- [[P1a_S16_Remaining_Owner_Walkthrough_TH]] — only unresolved R01–R16, five groups; no Computer Use retry.
+## Historical S16 initial navigation
+
 ## S16 current native execution checkpoint
 - [[2026-11-28_TKS-IMP-001_S16_Report]] / [[2026-11-28_TKS-IMP-001_S16_Summary]] — absent Chrome target; no new native PASS.
 - [[P1a_S7_Owner_Native_Verification]] — retained results and S16 availability distinction.

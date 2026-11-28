@@ -10,6 +10,23 @@ approved_amendment_pr: 3
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
+## Current Task — S16_r2 reconciled native evidence / acceptance pending
+2026-11-28 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Starting `b04271adaabc1dcf8222312743a043499283f370`; approved main
+`cde0623efd2288d768bd3c2c68841b22a8303705` ancestor; reviewed runtime `1496b73cf063806c4d728bac1fa696f9feb46c53` unchanged. Authorized dedicated kra native
+metadata retained: Chrome158.0.8127.89/official64-bit,0.1.0, correct extension ID/loaded dist,
+four manifest permissions/no host_permissions. No repeated metadata checks or Computer Use
+after the enforced URL-confidence stop.13 genuine JPEGs and42 original journal entries
+(33 PASS assertion records,4 EVIDENCE,3 NOT RUN,1 OBSERVATION,1 EXCLUDED) reconciled.
+N rows:10 PASS/9 PARTIAL/1 NOT RUN; C rows:7 PASS/9 PARTIAL/1 NOT RUN. These are aggregate rows, not33
+full acceptance passes.001.01–08 DONE original reviewed scopes;001.09 PARTIAL; no receipt.
+Only remaining Owner actions:16 R-items (14 test assertions plus Errors/fallback disposition)
+in [[P1a_S16_Remaining_Owner_Walkthrough_TH]]. See [[P1a_S7_Owner_Native_Verification]] and
+[evidence register](../../08_Operations/Evidence/TKS-IMP-001/S16_r2/Evidence_Register.md).
+32 runtime/config,7 build,59 prior immutable artifacts preserved. Two wording observations
+retained for Owner disposition, no runtime change. D02/D03 accepted; Brave OOS;28 new cases
+NOT RUN. No external access/grants/publication/parent/backup change or IMP-002.
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
+## Historical S16 initial availability checkpoint
 ## Current Task — S16 native target unavailable / acceptance pending
 2026-11-28 Asia/Bangkok / Codex / Class A / LOCAL_ONLY. Clean intake `fe6c15d2296a122f1732c6e5d3ab26ee379e96d0`;
 approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Owner reports unsigned-in TKS-S15-Test and existing dist.
@@ -269,7 +286,7 @@ gates merged; future tasks remain unstarted. Historical reports and unrelated wo
 | 001.06 | DONE (author automated) | Closed overlay relocation/CSSOM/gutter, immediate tamper, relevant mutation, geometry/cleanup |
 | 001.07 | DONE (author automated) | Exact scoped identity and added-member regression, optional-child and independent gold cases |
 | 001.08 | DONE (independent source/automated scope) | Fourth exact-source review PASS; D01 closed; native remains in001.09 |
-| 001.09 | PARTIAL | Source review PASS; four Chrome mouse successes are retained Owner-relayed observations. Chrome-only scope now effective; exact IDs/profile/build/permissions, advanced/keyboard/accessibility remain PENDING or NOT RUN; Brave OUT OF SCOPE. S15 guide/ledger applies. |
+| 001.09 | PARTIAL | Independent source review PASS; S16_r2 native journal33 PASS assertion entries/13 images, current N rows:10 PASS/9 PARTIAL/1 NOT RUN; remaining16 R-items. Chrome-only; Errors/fallback and mandatory native gaps remain; no receipt. |
 
 ## Session register
 S4 completed available local remediation: Class A / LOCAL_ONLY, starting 692bfda92085a2850481d4ee4b49f4fc0297de18.
@@ -580,3 +597,21 @@ in Git/final handoff rather than self-referenced inside immutable report bytes.
 |---|---|---|
 | 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_Report.md | 1c8bd3cc3c32f129e6388af5e178a7001079e60585b070049425355777cdf4fc | PUBLIC_SAFE |
 | 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_Summary.md | 906b5bce802e4b3f8eb456a7618a4eec254f0d987c7d9e28176f0b9c83a851ba | PUBLIC_SAFE |
+
+## S16_r2 session register and artifact hashes
+| Session | Scope | State | Starting checkpoint |
+|---|---|---|---|
+| S16_r2 | Genuine native evidence reconciliation and final manual handoff; no Computer Use retry | PARTIAL / ACCEPTANCE PENDING | b04271adaabc1dcf8222312743a043499283f370 |
+
+| Record | SHA-256 | Classification |
+|---|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_r2_Report.md | cc0581a9f18c33ba966a9928837f170b5b40f34f02f28dc188cc81176c5d229f | PUBLIC_SAFE |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_r2_Summary.md | bbc91fe73b3be97ae0539bf9d8f1ae9624ad27ce866705ed7bc19077e6d3cfae | PUBLIC_SAFE |
+| 08_Operations/Evidence/TKS-IMP-001/S16_r2/Evidence_Register.md | c3231b12ae56fc13d725cf09f7f5d8c54d5524d452e4cacc2e78b88e4dec3cff | PUBLIC_SAFE |
+| 08_Operations/P1a_S16_Remaining_Owner_Walkthrough_TH.md | 18cfa87dd77a205065e9a8a2309e6b5d6548d05ec33b3eb87b34c2484c2378d9 | PUBLIC_SAFE |
+| 08_Operations/Evidence/TKS-IMP-001/S16_r2/Native_Assertions.jsonl | 87bda08213f5e3baab3a88572486e966a2b53a6809afbc1d34f26070b9d82746 | PUBLIC_SAFE structured original journal |
+
+Local checkpoint is the commit containing this report after starting b04271a; own SHA is
+reported in final chat/Git, never inserted by amending immutable bytes. Next exact action:
+Owner provides R01–R16 evidence/dispositions, preserve all prior confirmed subcases. Future
+publication requires separate authorization/fresh protections check; no002 before001 acceptance/merge.

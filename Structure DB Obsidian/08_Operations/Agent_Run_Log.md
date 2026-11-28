@@ -216,3 +216,13 @@ BLOCKED. See [[2026-11-28_TKS-PLAN-002_S1_Report]] and [[2026-11-28_TKS-PLAN-002
 2026-11-28 / TKS-IMP-001 S15: Codex / Class A / LOCAL_ONLY. Fetched approved main, resolved seven documentation conflicts in a history-preserving local merge; no runtime conflict/edit. Preserved source/config/build/evidence; reconciled PLAN-002 publication/merge and expired exception. Computer Use inventory only, personal Chrome not used; Owner isolated-profile bootstrap pending. No new native PASS. [[2026-11-28_TKS-IMP-001_S15_Report]] / [[2026-11-28_TKS-IMP-001_S15_Summary]].
 
 2026-11-28 / TKS-IMP-001 S16: Class A / LOCAL_ONLY / Codex. Owner reports prepared test profile; actual sky inventory has no Chrome target. No input/capture/native PASS. Verified disk32/7, restarted approved loopback fixtures after ECONNREFUSED. Preserved source/history/evidence. [[2026-11-28_TKS-IMP-001_S16_Report]] / [[2026-11-28_TKS-IMP-001_S16_Summary]].
+
+## 2026-11-28 — TKS-IMP-001 S16_r2 / Class A / LOCAL_ONLY
+Starting `b04271adaabc1dcf8222312743a043499283f370`; approved main `cde0623efd2288d768bd3c2c68841b22a8303705` ancestor. Reconciled13 native JPEGs(1877126bytes)
+and original42-record journal(33 PASS assertions/4 EVIDENCE/3 NOT RUN/1 OBSERVATION/1 EXCLUDED),
+four separate metadata attestations; no new native test/capture/Computer Use retry. N rows:10 PASS/
+9 PARTIAL/1 NOT RUN; C rows:7 PASS/9 PARTIAL/1 NOT RUN;001.09 PARTIAL.16 remaining R-items in one
+Thai guide, Errors/fallback disposition included.32 runtime/config,7 build,59 prior immutable
+artifacts preserved; old Owner/D02/D03 evidence unchanged. No runtime/parent/backup mutation,
+external access/grant, publication/remote merge, receipt or IMP-002. See
+[[2026-11-28_TKS-IMP-001_S16_r2_Report]] / [[2026-11-28_TKS-IMP-001_S16_r2_Summary]].
