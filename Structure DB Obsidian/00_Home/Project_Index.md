@@ -1,3 +1,9 @@
+## TKS-PLAN-003 current planning entry
+- [[TKS-PLAN-003_P1a_Acceptance_Timing]] —3 exact normative targets; pending Owner approval/merge.
+- [[2026-11-28_TKS-PLAN-003_S1_Report]] / [[2026-11-28_TKS-PLAN-003_S1_Summary]].
+- [[TKS_PLAN_003_Review_Provenance]] — recovered Claude PASS and six LF hashes.
+## Historical planning navigation
+
 # Current amendment navigation — 2026-11-28
 
 - [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]] — Class C local preparation; approval/publication pending.

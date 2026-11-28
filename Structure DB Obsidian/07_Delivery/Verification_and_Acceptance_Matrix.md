@@ -317,3 +317,28 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## P1a acceptance timing — mouse-first milestone; limited evidence carry-forward
+This clause becomes effective only through Owner merge of its separate Class C amendment.
+It retimes only the named non-security native acceptance subcases, not implementation or
+requirements. Existing keyboard functionality, all source-policy/permission boundaries and
+all existing automated security tests remain mandatory and must not be removed or weakened.
+Mouse-first is the primary P1a workflow. Reuse genuine completed Owner/native observations;
+do not require duplicate mouse workflows or repeated passed Alt+Up/Down after correct focus.
+Outstanding positive nested Enter-path coverage, remaining non-security keyboard-only control
+reachability, screen-reader announcements,80/100/125% zoom, measured panel-width usability,
+and light/dark contrast move to P1b UI hardening within existing002.08, closing before002
+acceptance and before any002.13 pilot that depends on the affected UI. They remain NOT RUN
+or PENDING (DEFERRED under this timing clause), never PASS without actual evidence. No new
+task/subtask/test IDs are added. EXT-12 full coverage remains PARTIAL until its carry-forward
+closes; future UX-04 and all28 added cases remain independently required, NOT RUN until executed.
+Never carry forward or waive source authorization, untrusted-input denial, exact reviewed
+scope/record identity, incompatible exclusion/Undo history, outside-retained-scope Enter
+rejection, normal/Ctrl/middle link suppression, Cancel/Escape cleanup, DOM/stale selection
+rejection, tab/window isolation, full/same-document navigation, or security-critical panel/
+worker recovery. P1a retains evidence and Owner acceptance/merge of these applicable gates
+before P1b implementation. No external grant, pilot or implementation authorization follows.
+The carry-forward ledger must identify each open subcase, existing evidence, owning002.08
+checkpoint and its before002-acceptance/pilot deadline. Failure to close blocks that later
+gate; it cannot roll automatically to a later milestone. No replacement for IMP-006 security
+review, no weakening of earlier Chrome-only/security provisions, and no historical result edits.

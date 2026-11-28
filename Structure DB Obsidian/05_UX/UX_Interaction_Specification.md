@@ -118,3 +118,10 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## P1a mouse-first acceptance timing
+Mouse-first is the primary P1a acceptance workflow. Existing keyboard functionality must
+remain implemented; accessibility requirements remain required. Only named non-security native
+evidence moves to P1b UI hardening; no PASS is inferred from deferral. Follow the exact
+scope, before002-acceptance/affected002.13-pilot deadline and unchanged safety gates in
+[[Verification_and_Acceptance_Matrix#P1a acceptance timing — mouse-first milestone; limited evidence carry-forward]].
