@@ -10,3 +10,14 @@ S14 patch; 25 normative hashes match, 75/91/210 registry and 28 NOT RUN preserve
 support records and seven existing governance records; original IMP-001 `901463aa11f2ac33f0339547927e85f672006845` unchanged.
 No source edit/new review/source grant/production/parent write. Local checkpoint only; publication
 BLOCKED. See [[2026-11-28_TKS-PLAN-002_S1_Report]] and [[2026-11-28_TKS-PLAN-002_S1_Summary]].
+
+## TKS-PLAN-003 S1 /2026-11-28 — exact reviewed timing amendment
+Class C separate branch `plan/tks-plan-003-p1a-acceptance-timing` from verified main `cde0623efd2288d768bd3c2c68841b22a8303705`. Exact3 normative +11 supporting
+records; independent review PASS/mandatory0/security preserved. Six non-security evidence
+subcases to002.08, NOT RUN/PENDING; EXT-12 PARTIAL, safety/rights unchanged. Owner task-only
+kraveerachat exception authorizes normal branch push and Draft PR, expires at task boundary.
+X01 active/no bypass, Owner-only active/admin PR-only, auto-merge off; preflight verified.
+Publication not yet performed in this preparation snapshot. Original001 remains `cf22c35face479da98bb754bd662dd952c1450b4` clean,
+native evidence pending there; no integration/merge/Computer Use/runtime/source grant/002.
+[[TKS-PLAN-003_P1a_Acceptance_Timing]], [[2026-11-28_TKS-PLAN-003_S1_Report]],
+[[2026-11-28_TKS-PLAN-003_S1_Summary]], [[TKS_PLAN_003_Review_Provenance]].
