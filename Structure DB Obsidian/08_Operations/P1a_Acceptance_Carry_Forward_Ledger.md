@@ -4,8 +4,17 @@ project: DoomParfum-TK_Scraping
 type: acceptance-carry-forward-ledger
 status: effective-open-before-002-acceptance
 classification: PUBLIC_SAFE
-updated: 2026-11-29
+updated: 2026-11-30
 ---
+## S19 current retained gates — 2026-11-30
+All six approved table rows/deadlines below remain byte-for-byte unchanged.
+R01/R02/R04/R05/R06/R08/R09 still have mandatory native subcases. Targeted automated PASS supports
+them but does not replace native evidence. R08 now has a visible owned-fixture button.
+[[P1a_S19_Targeted_Owner_Handoff_TH]] replaces only the old action instructions; no R01-route/
+R09-Stop repetition requested. R07/R15 Owner PASS/R16 conditional N/A unchanged. No new deferral,
+scope amendment or native PASS. Full EXT-12 remains PARTIAL; no automatic further deferral.
+[[2026-11-30_TKS-IMP-001_S19_Report]].
+
 # P1a carry-forward ledger — effective approved timing
 
 Owner merged TKS-PLAN-003/PR4 at `070897caf11adac378d9b74434bcd1e085634136` on2026-11-28T16:35:23Z; published reviewed head

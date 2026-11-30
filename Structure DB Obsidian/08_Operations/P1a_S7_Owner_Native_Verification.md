@@ -1,3 +1,25 @@
+## S19 current targeted evidence — 2026-11-30
+No new Owner-native result this session; automated testability improved without waiving gates.
+Visible same-document fixture button now available; old Console procedure superseded.
+
+| ID / mapping | Actual evidence | Current result | Applicable mandatory native gate | Exact remainder |
+|---|---|---|---|---|
+| R01; N07/N08,C06 | Owner Selecting nested hover/Parent20→Child3/panel+Alt; S16 native exact IDs/transitions; S18 three-origin automated PASS retained, nested fixture/extension unchanged | PARTIAL | N07 functional subcases satisfied; N08 full route coverage NO | No individual native attestation of all article/heading/page fresh routes. Do not repeat routes merely to recreate evidence; an existing recording/observation covering missing routes would close them. No automated→native promotion. |
+| R02; N08,C06 | Existing native Child3; new Selecting trace visits all three sibling LI, retains3/ul > li/exact note-a/b/c | PARTIAL; automated PASS | NO for pre-lock sibling-travel subcase | One native Selecting sibling-travel observation, not another Lock/Confirm workflow. |
+| R04; N09,C07 | Prior Owner final Locked3 inconclusive; new focused trusted Enter on outside heading remains Selecting2/ul > li/Confirm disabled; explicit rejection message, no navigation | PARTIAL; automated PASS | NO for outside-retained-scope negative | Native Selecting-before-Enter, focus in document, outside heading, unchanged scope/unlocked/Confirm disabled. Non-security positive Enter remains separately DEFERRED. |
+| R05; N11,C09 | Prior native/Owner exclusion2, same-scope Include/Undo PASS; new pre-lock pointer travel preserves exact excluded note-a and note-b/c | PARTIAL; automated PASS | NO for pre-lock retained-exclusion travel | Native travel after exclusion while Selecting, Count2/same scope/excluded ID retained. Do not repeat passed static Include/Undo. |
+| R06; N11,C09 | Locked AmberChild2 result consistent with lifecycle; new Selecting Parent→Quiet Orbit hover→Undo retainsParent20→new Child3, no Amber exclusion; new-root geometry verified; stale revision Confirm denied | PARTIAL; automated PASS | NO for natural changed-target history native subcase | Native Selecting equivalent only; Locked retarget expectation withdrawn, existing Reselect PASS not substituted. |
+| R08; N16,C13; EXT-09 | New visible button moves catalogue→authorized alternate with history+1/same timeOrigin/same document marker/zero document requests; Locked20 unconfirmed lease removed, overlay gone, exact old Confirm DENIED, panel0/Confirm disabled | PARTIAL; automated PASS; native NOT RUN | NO | One native click from Locked20 unconfirmed, actual alternate URL with catalogue DOM surviving, old authority visibly reset before any new toolbar/Start. No DevTools. |
+| R09; N17,C14; EXT-10 | Owner exact worker STOPPED/RUNNING+Catalogue20 recovery PASS; inspector tab confounded stale reset; enhanced isolated worker trace has liveLocked20/unconfirmed lease before stop, source active/same URL throughout, old Confirm DENIED/lease gone/panel0 | PARTIAL; automated PASS | Recovery subcases satisfied; worker-specific old-authority native proof NO | Existing genuine observation/recording showing live pre-stop authority and denial/reset before a fresh gesture on the unchanged source. No repeated Owner Stop request. |
+
+R07/R15 Owner PASS, R16 conditional fallback N/A preserved; no native tests silently promoted.
+Existing static Include/Undo, explicit Reselect, Parent/Child, exact IDs and other native PASS
+not repeated. Approved six DEFERRED rows unchanged; full EXT-12 PARTIAL;001.09 PARTIAL.
+Current minimal handoff [[P1a_S19_Targeted_Owner_Handoff_TH]]; actual run/failure/hash evidence
+[[2026-11-30_TKS-IMP-001_S19_Report]]. No receipt, source edits or IMP-002 start.
+
+## Historical S18 reconciliation (no new native result implied)
+
 ## S18 current evidence reconciliation — 2026-11-30
 This section supersedes only stale pending lists below, not their historical evidence.
 Owner reports and source/test diagnosis are separate. No Computer Use or new native screenshots.

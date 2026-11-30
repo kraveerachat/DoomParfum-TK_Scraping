@@ -1,3 +1,18 @@
+## 2026-11-30 — S19 actual isolated test execution
+S19 /2026-11-30 / Class A LOCAL_ONLY: authorized2 fixture/harness files changed; visible
+same-document button and stronger Selecting/worker traces.8 distinct browser cases ultimately
+PASS, broker5/security4/lint/syntax PASS. Expected missing-button RED and stale-server first-run
+failure retained; controlled server restart then2/2 affected tests PASS. No production defect.
+Seven manual IDs retain mandatory native subcases; no automated→native promotion or repeated
+R01 routes/R09 Stop. Owner handoff only one Selecting trace and new page button. Original32
+inventory30 unchanged+2 approved fixture/harness changes; production build7/immutable69/evidence15
+preserved.001.01–08 DONE/001.09 PARTIAL/no receipt. Effective deferrals unchanged/EXT-12 PARTIAL.
+[[P1a_S19_Targeted_Owner_Handoff_TH]], [[2026-11-30_TKS-IMP-001_S19_Report]],
+[[2026-11-30_TKS-IMP-001_S19_Summary]]. No remote publication/production/IMP-002.
+Node24.22.3/Playwright1.65.1; Context Mode/PowerShell/Python/Git/gh(read-only). Exact commands and failure attribution in full report. No installs/new agents/Computer Use.
+
+## Historical records
+
 ## 2026-11-30 — S18 actual tool execution
 S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback
 conditional N/A. R01 nested Selecting detection and R09 Stop/Restart/recovery confirmed only

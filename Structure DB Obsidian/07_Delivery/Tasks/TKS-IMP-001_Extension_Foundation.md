@@ -3,13 +3,57 @@ id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
 status: acceptance-pending
-updated: 2026-11-28
+updated: 2026-11-30
 planning_pr: 4
 original_plan_pr: 1
 approved_amendment_pr: 4
 previous_amendment_pr: 3
 implementation_pr: null
 ---
+## Current Task — S19 targeted verification / acceptance pending
+S19 /2026-11-30 / Class A LOCAL_ONLY: authorized2 fixture/harness files changed; visible
+same-document button and stronger Selecting/worker traces.8 distinct browser cases ultimately
+PASS, broker5/security4/lint/syntax PASS. Expected missing-button RED and stale-server first-run
+failure retained; controlled server restart then2/2 affected tests PASS. No production defect.
+Seven manual IDs retain mandatory native subcases; no automated→native promotion or repeated
+R01 routes/R09 Stop. Owner handoff only one Selecting trace and new page button. Original32
+inventory30 unchanged+2 approved fixture/harness changes; production build7/immutable69/evidence15
+preserved.001.01–08 DONE/001.09 PARTIAL/no receipt. Effective deferrals unchanged/EXT-12 PARTIAL.
+[[P1a_S19_Targeted_Owner_Handoff_TH]], [[2026-11-30_TKS-IMP-001_S19_Report]],
+[[2026-11-30_TKS-IMP-001_S19_Summary]]. No remote publication/production/IMP-002.
+Intake `09a63098802c3da66bbf5b32264f7ebfe8a66243` clean; main `070897caf11adac378d9b74434bcd1e085634136` protected=true/PR query[] verified read-only.
+R01/R09 functional evidence reused; only missing mandatory subcases retained, no Owner repeats.
+No extension defect found; fixture/test edits separate from independently reviewed runtime.
+Local commit SHA read after commit, never self-inserted. No publication authorization or receipt.
+
+## S19 session register and exact artifact hashes
+| Vault artifact | SHA-256 exact bytes |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S19_Report.md | 13bdfea728c92b81b549fffc7ae5fd8efc7b27e158b6bc30c7dedd9c3df2ee65 |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S19_Summary.md | e87a46473785483c4f704b371071559eb645fd593ba59a4482d68e162c5d7157 |
+| 08_Operations/P1a_S19_Targeted_Owner_Handoff_TH.md | f4ee7b2f33717cb49e3b99609124680e342cfa4b6fa00636cdb335a609d052cf |
+| 08_Operations/Evidence/TKS-IMP-001/S19/Automated_Assertions.json | 9e66b023840ed001dad0812e27dcf6609493bc50b9ee83fbdb9866df65c4d8a0 |
+
+S19 changed files (fixture/harness separate from governance/evidence):
+- `tests/fixtures/site.mjs`
+- `tests/e2e/extension.spec.mjs`
+- `Structure DB Obsidian/00_Home/Project_Index.md`
+- `Structure DB Obsidian/00_Home/Project_Status.md`
+- `Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md`
+- `Structure DB Obsidian/08_Operations/Agent_Run_Log.md`
+- `Structure DB Obsidian/08_Operations/Change_Log.md`
+- `Structure DB Obsidian/08_Operations/Decision_Log.md`
+- `Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S19/Automated_Assertions.json`
+- `Structure DB Obsidian/08_Operations/P1a_Acceptance_Carry_Forward_Ledger.md`
+- `Structure DB Obsidian/08_Operations/P1a_S19_Targeted_Owner_Handoff_TH.md`
+- `Structure DB Obsidian/08_Operations/P1a_S7_Owner_Native_Verification.md`
+- `Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S19_Report.md`
+- `Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S19_Summary.md`
+- `Structure DB Obsidian/08_Operations/Tool_Usage_Log.md`
+- `Structure DB Obsidian/07_Delivery/Tasks/TKS-IMP-001_Extension_Foundation.md`
+
+## Historical S18 current-task snapshot
+
 # TKS-IMP-001 — Extension foundation
 ## Current Task — S18 evidence reconciled / acceptance pending
 S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback

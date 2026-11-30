@@ -233,6 +233,84 @@ test('S6 D01 absent explicit scope stays reviewed until deliberate Parent or Res
     await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');
     await w.panel.locator('#confirm').click(); await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
 });
+
+test('S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history', async ({ workbench: w }) => {
+    await steppedNested(w, 'article');
+    await w.panel.locator('#child').click();
+    await expect(w.panel.locator('#count')).toHaveText('3');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    const first = w.source.locator('#catalogue article').first();
+    const observations = [];
+    const snapshot = async id => {
+        const view = await syncPanel(w);
+        observations.push({ id, state: view.state, count: view.count, scope: view.scope, recordIds: view.recordIds,
+            excludedIds: view.excludedIds, revision: view.candidateRevision, confirmed: view.confirmed });
+        return view;
+    };
+    for (let i = 0; i < 3; i++) {
+        const li = await first.locator('li').nth(i).boundingBox();
+        await w.source.mouse.move(li.x + 14, li.y + 12, { steps: 12 });
+        await w.source.waitForTimeout(80); // deliver actual pointer frame before reading state
+        const view = await snapshot(`R02-sibling-${i}`);
+        expect(view.state).toBe('selecting'); expect(view.count).toBe(3); expect(view.scope).toBe('ul > li');
+        expect(view.recordIds).toEqual(['note-a', 'note-b', 'note-c']); expect(view.confirmed).toBe(false);
+    }
+    await w.panel.locator('summary').click();
+    await w.panel.locator('#record').selectOption('note-a');
+    await w.panel.locator('#exclude').click();
+    await expect(w.panel.locator('#count')).toHaveText('2');
+    const leaf = await first.locator('li').first().boundingBox();
+    await w.source.mouse.move(leaf.x + 14, leaf.y + 12, { steps: 12 });
+    await w.source.waitForTimeout(80);
+    const excluded = await snapshot('R05-excluded-travel');
+    expect(excluded.state).toBe('selecting'); expect(excluded.scope).toBe('ul > li');
+    expect(excluded.recordIds).toEqual(['note-b', 'note-c']); expect(excluded.excludedIds).toEqual(['note-a']);
+    await w.source.bringToFront();
+    expect(await w.source.evaluate(() => document.hasFocus() && !document.activeElement?.closest('button,input,textarea,select,form'))).toBe(true);
+    const heading = await first.locator('h2').boundingBox();
+    await w.source.mouse.move(heading.x + 10, heading.y + 8, { steps: 25 });
+    await w.source.waitForTimeout(80);
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    await w.source.evaluate(() => {
+        window.s19Enter = null;
+        window.addEventListener('keydown', event => {
+            if (event.key === 'Enter') window.s19Enter = { trusted: event.isTrusted, focused: document.hasFocus(), target: event.target.tagName };
+        }, { capture: true, once: true });
+    });
+    await w.source.keyboard.press('Enter');
+    expect(await w.source.evaluate(() => window.s19Enter)).toMatchObject({ trusted: true, focused: true });
+    const rejected = await snapshot('R04-outside-Enter');
+    expect(rejected.state).toBe('selecting'); expect(rejected.count).toBe(2); expect(rejected.scope).toBe('ul > li');
+    expect(rejected.confirmed).toBe(false); expect(rejected.message).toContain('Point inside the reviewed scope');
+    await expect(w.panel.locator('#confirm')).toBeDisabled();
+    await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/nested');
+    await w.panel.locator('#parent').click();
+    await expect(w.panel.locator('#count')).toHaveText('20');
+    const parent = await snapshot('R06-before-new-target');
+    expect(parent.state).toBe('selecting');
+    const next = w.source.locator('#catalogue article').nth(1);
+    const nextLi = await next.locator('li').first().boundingBox();
+    await w.source.mouse.move(nextLi.x + 14, nextLi.y + 12, { steps: 30 });
+    await w.source.waitForTimeout(80);
+    const refreshed = await snapshot('R06-new-target');
+    expect(refreshed.candidateRevision).toBeGreaterThan(parent.candidateRevision);
+    await w.panel.locator('#undo').click();
+    const undone = await snapshot('R06-after-Undo');
+    expect(undone.state).toBe('selecting'); expect(undone.count).toBe(20);
+    expect(undone.excludedIds).toEqual([]); expect(undone.confirmed).toBe(false);
+    await w.panel.locator('#child').click();
+    const child = await snapshot('R06-new-Child');
+    expect(child.state).toBe('selecting'); expect(child.count).toBe(3); expect(child.excludedIds).toEqual([]);
+    const expected = await next.locator('ul').boundingBox();
+    const actual = (await overlay(w.source, '.group')).rects[0];
+    expect(Math.abs(actual.x - expected.x)).toBeLessThan(2); expect(Math.abs(actual.y - expected.y)).toBeLessThan(2);
+    // A prior scope/revision must not approve this different root, even though its local note IDs coincide.
+    const stale = await live(w, 'CONFIRM', { candidateRevision: excluded.candidateRevision });
+    expect(stale.ok).toBe(false); expect(stale.error.code).toBe('STALE_DOCUMENT');
+    expect(stale.view.confirmed).toBe(false); expect(stale.view.state).toBe('selecting');
+    await expect(w.panel.locator('#confirm')).toBeDisabled();
+    console.log('S19_SELECTING_TRACE ' + JSON.stringify(observations));
+});
 test('S6 D01 discovery refresh rejects old revision instead of confirming another scope', async ({ workbench: w }) => {
     await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');
     await expect(w.panel.locator('#state')).toHaveText('selecting');
@@ -518,12 +596,38 @@ test('S4 L04 ALG-05 unrelated mutation preserves selection; selected subtree mut
     await w.action('cancel'); await select(w); await w.action('cancel');
     await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
 });
-test('S4 L05 same-document navigation revokes promptly in the host-permission harness', async ({ workbench: w }) => {
+test('S19 R08 visible same-document control revokes locked unconfirmed authority', async ({ workbench: w }) => {
     await select(w);
-    await w.source.evaluate(() => history.pushState({}, '', '/fixtures/table'));
+    await w.source.locator('#catalogue h2 a').first().click();
+    await expect(w.panel.locator('#state')).toHaveText('locked');
+    const before = await syncPanel(w);
+    expect(before.count).toBe(20); expect(before.confirmed).toBe(false);
+    await expect(w.panel.locator('#confirm')).toBeEnabled();
+    const documentMarker = await w.source.evaluate(() => {
+        window.s19DocumentMarker = crypto.randomUUID();
+        return { marker: window.s19DocumentMarker, timeOrigin: performance.timeOrigin, historyLength: history.length };
+    });
+    const documentRequests = [];
+    w.source.on('request', request => { if (request.resourceType() === 'document') documentRequests.push(request.url()); });
+    // Ordinary trusted click, with no Console, page-to-extension bridge or internal navigation command.
+    await w.source.getByRole('button', { name: 'Same-document navigation to alternate', exact: true }).click();
+    await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/alternate');
+    expect(await w.source.evaluate(() => ({ marker: window.s19DocumentMarker, timeOrigin: performance.timeOrigin, historyLength: history.length })))
+        .toEqual({ ...documentMarker, historyLength: documentMarker.historyLength + 1 });
+    expect(documentRequests).toEqual([]);
+    await expect(w.source.locator('#catalogue article')).toHaveCount(20); // original document survived
     await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0, { timeout: 1200 });
-    const lease = await w.worker.evaluate(async tabId => (await chrome.storage.session.get(`lease:${tabId}`))[`lease:${tabId}`], w.tabId);
-    expect(lease).toBeUndefined();
+    await expect.poll(() => w.worker.evaluate(async tabId => (await chrome.storage.session.get(`lease:${tabId}`))[`lease:${tabId}`], w.tabId)).toBeUndefined();
+    // A replay from the extension panel uses the exact pre-navigation identity, not a refreshed STATUS.
+    const stale = await w.panel.evaluate(({ tabId, before }) => chrome.runtime.sendMessage({
+        v: 1, requestId: crypto.randomUUID(), action: 'CONFIRM', tabId,
+        documentId: before.documentId, generation: before.generation, candidateRevision: before.candidateRevision
+    }), { tabId: w.tabId, before });
+    expect(stale.ok).toBe(false); expect(stale.error.code).toBe('DENIED');
+    await expect(w.panel.locator('#confirm')).toBeDisabled();
+    await expect(w.panel.locator('#count')).toHaveText('0');
+    await expect(w.panel.locator('#message')).toContainText('toolbar');
+    console.log('S19_R08 ' + JSON.stringify({ before: { state: before.state, count: before.count, confirmed: before.confirmed }, url: w.source.url(), documentReloaded: false, staleError: stale.error.code }));
 });
 test('S4 L02 two host windows keep independent panel targets across focus changes', async ({ workbench: w }) => {
     await w.panel.close(); // no fallback heartbeat can mask a redirected native-window panel
@@ -679,11 +783,28 @@ test('EXT-06 parent/child candidates and manual singleton', async ({ workbench: 
 });
 test('EXT-10 worker stop recovers by revoking old lease', async ({ workbench: w }) => {
     await select(w);
+    await w.source.locator('#catalogue h2 a').first().click();
+    const before = await syncPanel(w);
+    expect(before.state).toBe('locked'); expect(before.count).toBe(20); expect(before.confirmed).toBe(false);
+    expect(await w.panel.evaluate(async tabId => !!(await chrome.storage.session.get(`lease:${tabId}`))[`lease:${tabId}`], w.tabId)).toBe(true);
+    expect(await w.panel.evaluate(async tabId => (await chrome.tabs.get(tabId)).active, w.tabId)).toBe(true);
+    // Stop only the isolated test context's workers. Do not activate an inspector tab, which would revoke first.
     const cdp = await w.context.newCDPSession(w.source);
     await cdp.send('ServiceWorker.enable');
     await cdp.send('ServiceWorker.stopAllWorkers');
     await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0, { timeout: 8000 });
     await expect(w.panel.locator('#message')).toContainText('toolbar', { timeout: 10000 });
+    const stale = await w.panel.evaluate(({ tabId, before }) => chrome.runtime.sendMessage({
+        v: 1, requestId: crypto.randomUUID(), action: 'CONFIRM', tabId,
+        documentId: before.documentId, generation: before.generation, candidateRevision: before.candidateRevision
+    }), { tabId: w.tabId, before });
+    expect(stale.ok).toBe(false); expect(stale.error.code).toBe('DENIED');
+    expect(await w.panel.evaluate(async tabId => (await chrome.storage.session.get(`lease:${tabId}`))[`lease:${tabId}`], w.tabId)).toBeUndefined();
+    expect(await w.panel.evaluate(async tabId => (await chrome.tabs.get(tabId)).active, w.tabId)).toBe(true);
+    await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/catalogue');
+    await expect(w.panel.locator('#count')).toHaveText('0');
+    await expect(w.panel.locator('#confirm')).toBeDisabled();
+    console.log('S19_R09_AUTOMATED ' + JSON.stringify({ before: { state: before.state, count: before.count, confirmed: before.confirmed }, sourceStayedActive: true, sourceUrlUnchanged: true, staleError: stale.error.code }));
     await cdp.detach();
 });
 test('EXT-11/SEC-18 permission removal cancels; no automatic reactivation', async ({ workbench: w }) => {

@@ -1,0 +1,417 @@
+{
+  "classification": "PUBLIC_SAFE_SYNTHETIC_AUTOMATED_ONLY",
+  "task": "TKS-IMP-001",
+  "session": "S19",
+  "date": "2026-11-30",
+  "sourceCheckpoint": "09a63098802c3da66bbf5b32264f7ebfe8a66243",
+  "reviewedExtensionRuntime": "1496b73cf063806c4d728bac1fa696f9feb46c53",
+  "nativeAgentExecutions": 0,
+  "nativeMandatoryGatesPromoted": false,
+  "fixtureAndHarnessHashes": [
+    {
+      "path": "tests/fixtures/site.mjs",
+      "before": "b704dbdb76e949847e729f4e2e16630860bdceb71aab45667c42fbcb9d13b867",
+      "after": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+    },
+    {
+      "path": "tests/e2e/extension.spec.mjs",
+      "before": "6607175c0bc33a858b65ad823c6803d46c8702c0e7c2e93955f142868bd98e6e",
+      "after": "cd4d271aecf245a9fb4aa98572510e6f6ec88b24faa4073f4b2fa1e7fbdc272b"
+    }
+  ],
+  "runs": [
+    {
+      "run": "red-r08",
+      "command": "node node_modules/@playwright/test/cli.js test tests/e2e/extension.spec.mjs --config .runtime/s19/playwright-red.config.mjs --grep 'S19 R08'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T09:05:01.190Z",
+        "duration": 30670.661,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+          "status": "unexpected",
+          "attempts": [
+            "timedOut"
+          ]
+        }
+      ],
+      "resultSha256": "7ca7f6c6aacf6d259ba9c36fae1c121a51871eba3bbf724a158e7a5fb3eb8b2d",
+      "logSha256": "2cc426e6c8b2479d849706f9a414b3f4c1f91a7dc9ae06686adec5df9a0bcc1c"
+    },
+    {
+      "run": "green-1",
+      "command": "node node_modules/@playwright/test/cli.js test tests/e2e/extension.spec.mjs --config .runtime/s19/playwright.config.mjs --grep 'S19|EXT-10 worker stop|S6 D01 same-target|S6 D01 refresh preserves|S6 D01 changed alternative|S6 D01 absent explicit|S6 D01 discovery refresh'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T09:07:03.673Z",
+        "duration": 72523.68500000001,
+        "expected": 7,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 refresh preserves valid exclusions and clears positional Undo history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 discovery refresh rejects old revision instead of confirming another scope",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+          "status": "unexpected",
+          "attempts": [
+            "timedOut"
+          ]
+        },
+        {
+          "title": "EXT-10 worker stop recovers by revoking old lease",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "resultSha256": "daf6b0a9b2b65c4a5321153973fa3ddf604d34d24ecd664fd83d3d02dca48ab3",
+      "logSha256": "9ee500f97337b67da8718b937c5e21ecfc73889808f6ff5b76d9db497b3eb8f1"
+    },
+    {
+      "run": "green-2",
+      "command": "node node_modules/@playwright/test/cli.js test tests/e2e/extension.spec.mjs --config .runtime/s19/playwright-r08.config.mjs --grep 'S19 R08|EXT-10 worker stop'",
+      "exit": 0,
+      "stats": {
+        "startTime": "2026-11-30T09:09:02.953Z",
+        "duration": 10106.311,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-10 worker stop recovers by revoking old lease",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "resultSha256": "b973a2f220fa134f39f4b511f4a01f39ad4d529c31d690172f82cf66d692b01e",
+      "logSha256": "a68de5674a074997972229b637a931435414f323d9469beef2586c7bdcd1c950"
+    }
+  ],
+  "distinctBrowserCasesPassed": 8,
+  "selectingTrace": [
+    {
+      "id": "R02-sibling-0",
+      "state": "selecting",
+      "count": 3,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-a",
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [],
+      "revision": 16,
+      "confirmed": false
+    },
+    {
+      "id": "R02-sibling-1",
+      "state": "selecting",
+      "count": 3,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-a",
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [],
+      "revision": 17,
+      "confirmed": false
+    },
+    {
+      "id": "R02-sibling-2",
+      "state": "selecting",
+      "count": 3,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-a",
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [],
+      "revision": 18,
+      "confirmed": false
+    },
+    {
+      "id": "R05-excluded-travel",
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "revision": 21,
+      "confirmed": false
+    },
+    {
+      "id": "R04-outside-Enter",
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "revision": 25,
+      "confirmed": false
+    },
+    {
+      "id": "R06-before-new-target",
+      "state": "selecting",
+      "count": 20,
+      "scope": "section > article",
+      "recordIds": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20"
+      ],
+      "excludedIds": [],
+      "revision": 26,
+      "confirmed": false
+    },
+    {
+      "id": "R06-new-target",
+      "state": "selecting",
+      "count": 20,
+      "scope": "section > article",
+      "recordIds": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20"
+      ],
+      "excludedIds": [],
+      "revision": 33,
+      "confirmed": false
+    },
+    {
+      "id": "R06-after-Undo",
+      "state": "selecting",
+      "count": 20,
+      "scope": "section > article",
+      "recordIds": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20"
+      ],
+      "excludedIds": [],
+      "revision": 33,
+      "confirmed": false
+    },
+    {
+      "id": "R06-new-Child",
+      "state": "selecting",
+      "count": 3,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-a",
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [],
+      "revision": 34,
+      "confirmed": false
+    }
+  ],
+  "sameDocumentTrace": {
+    "before": {
+      "state": "locked",
+      "count": 20,
+      "confirmed": false
+    },
+    "url": "http://127.0.0.1:4173/fixtures/alternate",
+    "documentReloaded": false,
+    "staleError": "DENIED"
+  },
+  "workerTrace": {
+    "before": {
+      "state": "locked",
+      "count": 20,
+      "confirmed": false
+    },
+    "sourceStayedActive": true,
+    "sourceUrlUnchanged": true,
+    "staleError": "DENIED"
+  },
+  "broker": {
+    "command": "node --test --test-name-pattern='EXT-09|URL mismatch|absent lease' tests/integration/broker.test.mjs",
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0,
+    "logSha256": "fe56d1ecd717bd8078a0c37f7759804b6315bf2503d1bb1138c129c4b89ad035"
+  },
+  "buildSecurity": {
+    "command": "node --test tests/unit/build-security.test.mjs",
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0,
+    "logSha256": "737ac845083951d07e02f853c17fff7733acc6692025201ddbed9e32772eaf6e"
+  },
+  "lint": {
+    "command": "node node_modules/eslint/bin/eslint.js tests/fixtures/site.mjs tests/e2e/extension.spec.mjs",
+    "exit": 0,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "productionBuildHashesPreserved": {
+    "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+    "apps/extension/dist/content.js": "0a0413fc5ca781c806512183dfd38ab73dac0b4bd835f1d50c25eccccb89b77c",
+    "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+    "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+  },
+  "limitations": [
+    "Headless bundled Chromium with isolated test copy, loopback host permission and simulated gesture lease.",
+    "Popup models panel; not native Side Panel or real activeTab grant.",
+    "No control of authorized kra profile; no new native screenshots/observations.",
+    "Missing native evidence remains PARTIAL/NOT RUN; prior Owner reports preserved."
+  ],
+  "fixtureAvailability": {
+    "checkedAtUtc": "2026-11-30T09:15:46.693Z",
+    "fixtures": [
+      {
+        "url": "http://127.0.0.1:4173/fixtures/catalogue",
+        "status": 200,
+        "exactCurrentFixture": true,
+        "sha256": "aa77cd4f3239c83c13634fa9e22950ced1a0a5f6f035ec16a893fcd2b2945b99",
+        "cacheControl": "no-store"
+      },
+      {
+        "url": "http://127.0.0.1:4173/fixtures/nested",
+        "status": 200,
+        "exactCurrentFixture": true,
+        "sha256": "10d5b8b79c75136fa7b1f77e4f2ff88011c1312097400f8a1dcc534eb5548845",
+        "cacheControl": "no-store"
+      },
+      {
+        "url": "http://127.0.0.1:4173/fixtures/alternate",
+        "status": 200,
+        "exactCurrentFixture": true,
+        "sha256": "9a9d5bb58e79b9a98b1bc24f62c936bdf8e2afa48041d107c22a4b5e88d12dc1",
+        "cacheControl": "no-store"
+      }
+    ],
+    "exactCurrentScript": true
+  }
+}
