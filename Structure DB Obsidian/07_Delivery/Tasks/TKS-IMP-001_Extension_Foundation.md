@@ -11,6 +11,33 @@ previous_amendment_pr: 3
 implementation_pr: null
 ---
 # TKS-IMP-001 — Extension foundation
+## Current Task — S18 evidence reconciled / acceptance pending
+S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback
+conditional N/A. R01 nested Selecting detection and R09 Stop/Restart/recovery confirmed only
+for attested subcases. Seven IDs retain gaps; no R01-route or R09-Stop repeat at Owner request.
+R06 Locked-retarget procedure corrected, no demonstrated runtime defect. R08 native NOT RUN;
+fixture-only navigation aid proposed, not implemented.5 broker+11 isolated browser tests PASS,
+not native evidence. Runtime32/build7/immutable67/evidence15 preserved; approved deferrals unchanged.
+001.01–08 DONE/001.09 PARTIAL; no receipt or002. No remote publication authorized/performed.
+[[P1a_S18_Minimal_Closure_Plan]], [[2026-11-30_TKS-IMP-001_S18_Report]],
+[[2026-11-30_TKS-IMP-001_S18_Summary]].
+Intake `b69ac41a0c9267c2cc61713de798ca8f919625c8` clean; approved main `070897caf11adac378d9b74434bcd1e085634136` unchanged.
+Remote main protected=true/IMP-001 PR query[] read-only verified; no publication authorization.
+Remaining mandatory subcases R01/R02/R04/R05/R06/R08/R09; source diagnosis does not waive native gates.
+001.01–001.08 DONE in reviewed scope;001.09 PARTIAL. Existing independent PASS not repeated.
+All six effective DEFERRED rows retain NOT RUN/PENDING/deadline002.08; full EXT-12 PARTIAL.
+No acceptance receipt. IMP-002 requires predecessor acceptance/merge and separate authorization.
+
+## S18 session register and hashes
+Local docs checkpoint SHA read after commit; not self-inserted. No runtime/fixture/test source edits.
+
+| Vault artifact | SHA-256 exact bytes |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S18_Report.md | 931c6b34c7b0341dd25a25841bf118ceea1d73ebe9b142f304a03105e522f67e |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S18_Summary.md | 49074ee29d9f022253be5ae2eafcd09a103ba65bfa9435d0ec9d4a6012feb46e |
+| 08_Operations/P1a_S18_Minimal_Closure_Plan.md | 397fa8f8f8bf817ee9d56c2add1f05e30b324441105cc28e5681feb2cdb41fef |
+
+## Historical S17_r2 integrated acceptance preparation
 ## Current Task — S17_r2 approved amendment integrated / acceptance pending
 Class A / LOCAL_ONLY. Owner PR4 merged `070897caf11adac378d9b74434bcd1e085634136`, separately authorized local merge `45b89a957d41188cb44d015e86fe9925b9392604`
 parents `cf22c35face479da98bb754bd662dd952c1450b4` and`070897caf11adac378d9b74434bcd1e085634136`. TKS-PLAN-003 APPROVED/EFFECTIVE, exact3 normative targets unchanged

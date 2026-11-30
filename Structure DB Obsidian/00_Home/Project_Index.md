@@ -1,3 +1,16 @@
+## S18 current evidence and closure navigation
+S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback
+conditional N/A. R01 nested Selecting detection and R09 Stop/Restart/recovery confirmed only
+for attested subcases. Seven IDs retain gaps; no R01-route or R09-Stop repeat at Owner request.
+R06 Locked-retarget procedure corrected, no demonstrated runtime defect. R08 native NOT RUN;
+fixture-only navigation aid proposed, not implemented.5 broker+11 isolated browser tests PASS,
+not native evidence. Runtime32/build7/immutable67/evidence15 preserved; approved deferrals unchanged.
+001.01–08 DONE/001.09 PARTIAL; no receipt or002. No remote publication authorized/performed.
+[[P1a_S18_Minimal_Closure_Plan]], [[2026-11-30_TKS-IMP-001_S18_Report]],
+[[2026-11-30_TKS-IMP-001_S18_Summary]].
+
+## Historical records
+
 ## S17_r2 effective implementation acceptance navigation
 - [[TKS-IMP-001_Extension_Foundation]] — approved main integrated, mandatory safety evidence pending.
 - [[P1a_S17_Final_Safety_Walkthrough_TH]] — only ten remaining manual IDs, five practical groups.

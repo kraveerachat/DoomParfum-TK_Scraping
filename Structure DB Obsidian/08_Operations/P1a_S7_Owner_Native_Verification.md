@@ -1,3 +1,32 @@
+## S18 current evidence reconciliation — 2026-11-30
+This section supersedes only stale pending lists below, not their historical evidence.
+Owner reports and source/test diagnosis are separate. No Computer Use or new native screenshots.
+R07/R15 Owner PASS and R16 conditional N/A close three manual IDs; seven retain an unproven subcase.
+R09 restart/recovery and R01 Selecting detection/Parent/Child work; no whole-case promotion.
+
+| ID / acceptance mapping | Actual evidence and disposition | Mandatory native remainder |
+|---|---|---|
+| R01; N07/N08,C06 | PARTIAL, Owner report: genuine no-click travel to Amber Kite Imaginary leaf while Selecting; orange inner outline, Parent20/section > article; panel Parent20/Child3 and focused Alt+Up/Down work. Default Parent20 is expected. | All three fresh article/heading/page approach origins not individually attested. Owner explicitly requests no route repeat. |
+| R02; N07/N08,C06 | PARTIAL: Child3 selection works; some observations are Locked. | Pre-lock retained Child3 across sibling LI targets not established. |
+| R04; N09,C07 | PENDING native negative. Owner moved to heading and Enter did nothing; relayed final image was Locked Child3/ul > li/Confirm enabled. Image not locally supplied or inspected in S18. | Required Selecting-before-Enter outside retained UL rejection unproved. Locked Enter ignores relocking by design. |
+| R05; N11,C09 | PARTIAL, Owner-reported exclusion note-a leaves Locked Count2/ul > li. | Pre-lock pointer travel preserving exclusion and exact retained scope unproved. |
+| R06; N11,C09 | PARTIAL: Owner's Locked Parent/Undo/Child returned Amber Child2. This is consistent with frozen target discovery and same-context Undo, not a demonstrated defect. Prior explicit Reselect/new-target reset PASS preserved. | Natural changed-target history integrity in Selecting lacks native evidence. Old Locked-retarget procedure is withdrawn as unsuitable; neither PASS nor runtime FAIL. |
+| R07; N12,C10 | PASS — Owner-reported genuine Ctrl+click suppression. Prior normal/middle suppression evidence preserved. No fresh screenshot/agent execution claimed. | None for reported Ctrl assertion. |
+| R08; N16,C13 | NOT RUN native: Self-XSS warning, URL never transitioned, subsequent Confirm succeeded in unchanged document. Not evidence of unsafe navigation. | Actual allowed-path same-document URL transition and stale-authority rejection. Existing fixture has no History API UI control. |
+| R09; N17,C14; EXT-10 | PARTIAL. PASS — Owner-reported exact extension worker Stop/Restart and subsequent Catalogue20 selection/Confirm recovery. Inspector in another tab of the SAME window showed Count0/No group/Unsupported page/Confirm disabled. | Old selection immediately before Stop and Catalogue reset/rejection before new toolbar/Start unknown. Same-window tab switch itself revokes, so inspector reset cannot prove worker-specific old-authority rejection. No Stop repeat requested. |
+| R15; N01,C01 | PASS — Owner-reported no Extension Errors. No new local Errors screenshot inspected. | None for reported Errors observation; no claim of unlimited future error freedom. |
+| R16; N03,C02 | Conditional N/A — Owner disposition accepted for fallback on functioning native Chrome Side Panel. Existing native panel PASS retained. Fallback execution remains NOT RUN, never PASS. | None under the applicable conditional branch. |
+
+R06 old Locked-retarget expectation withdrawn; state must be Selecting for natural refresh.
+R01 three-origin and R09 worker stale proof are not repeated at Owner request, remain pending.
+Existing automated source boundary support5 broker+11 browser PASS is not native substitution.
+All previous genuine PASS and six approved002.08 carry-forwards remain. EXT-12 full PARTIAL;
+D02/D03 accepted; Brave OUT OF SCOPE.001.09 PARTIAL/no receipt/no IMP-002.
+Current minimal plan: [[P1a_S18_Minimal_Closure_Plan]]; full diagnosis/test provenance/hashes:
+[[2026-11-30_TKS-IMP-001_S18_Report]], [[2026-11-30_TKS-IMP-001_S18_Summary]].
+
+## Historical S17_r2 evidence snapshot (open IDs below superseded)
+
 ## S17_r2 effective P1a acceptance after approved PR4 integration
 Owner merge `070897caf11adac378d9b74434bcd1e085634136` (2026-11-28T16:35:23Z), local integration `45b89a957d41188cb44d015e86fe9925b9392604`. New timing EFFECTIVE.
 No native test executed; no new PASS. All previous individual/native/Owner observations

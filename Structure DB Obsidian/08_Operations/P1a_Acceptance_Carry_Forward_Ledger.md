@@ -38,7 +38,10 @@ Enter, Start/Escape, focus restoration and earlier native/Owner evidence are pre
 No security/integrity assertion moves: exact identity/scope, untrusted input, filter/Undo
 history, outside-scope Enter, normal/Ctrl/middle suppression, cancel/cleanup, DOM/stale state,
 authorization/revocation/isolation, full/same-document navigation and panel/worker recovery
-remain P1a gates. Current unresolved manual IDs R01/R02/R04/R05/R06/R07/R08/R09/R15/R16 are in
-[[P1a_S17_Final_Safety_Walkthrough_TH]]; no native PASS inferred from amendment approval.
+remain P1a gates. S18 unresolved subcases: R01/R02/R04/R05/R06/R08/R09;
+R07/R15 Owner-reported PASS, R16 conditional fallback N/A. R09 restart/recovery PASS subcases,
+worker-specific stale proof pending. R01/R09 no repeat at Owner request; no native substitution.
+See [[P1a_S18_Minimal_Closure_Plan]] and [[2026-11-30_TKS-IMP-001_S18_Report]].
+No native PASS inferred from amendment approval or automated support.
 D02/D03 prior accepted LOW deferrals are separate, unchanged. Brave OUT OF SCOPE, not PASS.
 Normative authority: [[Verification_and_Acceptance_Matrix#P1a acceptance timing — mouse-first milestone; limited evidence carry-forward]].

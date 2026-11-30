@@ -1,3 +1,17 @@
+## 2026-11-30 — S18 provenance and procedure disposition
+S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback
+conditional N/A. R01 nested Selecting detection and R09 Stop/Restart/recovery confirmed only
+for attested subcases. Seven IDs retain gaps; no R01-route or R09-Stop repeat at Owner request.
+R06 Locked-retarget procedure corrected, no demonstrated runtime defect. R08 native NOT RUN;
+fixture-only navigation aid proposed, not implemented.5 broker+11 isolated browser tests PASS,
+not native evidence. Runtime32/build7/immutable67/evidence15 preserved; approved deferrals unchanged.
+001.01–08 DONE/001.09 PARTIAL; no receipt or002. No remote publication authorized/performed.
+[[P1a_S18_Minimal_Closure_Plan]], [[2026-11-30_TKS-IMP-001_S18_Report]],
+[[2026-11-30_TKS-IMP-001_S18_Summary]].
+No new waiver/amendment. Owner explicitly declines repeat R01/R09; unproved assertions stay pending. R08 fixture/test aid requires separate authorization.
+
+## Historical records
+
 # Decision log
 2026-11-25 / S1: Owner confirmed independent companion, manual and agent modes, Brave/Chrome, LM Studio option and use of parent workflow. Proposed decisions (pending Gate P): TypeScript/npm MV3 + Node24/Fastify + SQLite; deterministic Playwright runner + separate MCP adapter; independent data table; generic recipe plus perfume contract; fixture-first; local model optional; no required cloud; P1–P8 split; original design. Source-policy hard gate: Fragrantica NO-GO absent written permission; no source-specific recipe or live test. Parent read-only; no direct import. Repo public, publish docs only; dependency versions deferred until implementation preflight.
 

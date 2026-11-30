@@ -6,6 +6,16 @@ status: pending-owner-evidence
 classification: PUBLIC_SAFE
 updated: 2026-11-29
 ---
+## S18 correction — ใช้เฉพาะ closure plan ล่าสุด
+ขั้นตอนเดิมด้านล่างเป็น historical procedure ไม่ใช่ current test request.
+R06 ถ้า Locked แล้ว pointer ไม่ refresh เป้าหมายใหม่; ความคาดหวังนั้นไม่เหมาะกับ lifecycle.
+R04 ต้องยืนยัน Selecting ก่อน Enter. R08 Consoleถูก Self-XSS บล็อก; ห้าม bypass.
+R07/R15 Owner PASS; R16 conditional N/A. ไม่ขอ R01สามเส้นทางหรือ R09 Stopซ้ำตามคำขอ Owner.
+ใช้ [[P1a_S18_Minimal_Closure_Plan]] เฉพาะ assertions ที่ยังไม่มีหลักฐาน; ไม่ทำ broad walkthroughซ้ำ.
+[[2026-11-30_TKS-IMP-001_S18_Report]] เก็บ diagnosis และ targeted tests แยกจาก native evidence.
+
+## Historical S17 procedure — retained for audit, superseded as above
+
 # S17 — ตรวจเฉพาะ safety/integrity ที่ยังขาด
 
 ใช้ Chrome โปรไฟล์ทดสอบ kra/buildเดิมเท่านั้น ก่อน fresh session คลิก toolbar ของ extension

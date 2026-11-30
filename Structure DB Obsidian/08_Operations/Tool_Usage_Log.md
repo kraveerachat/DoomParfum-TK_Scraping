@@ -1,3 +1,17 @@
+## 2026-11-30 — S18 actual tool execution
+S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback
+conditional N/A. R01 nested Selecting detection and R09 Stop/Restart/recovery confirmed only
+for attested subcases. Seven IDs retain gaps; no R01-route or R09-Stop repeat at Owner request.
+R06 Locked-retarget procedure corrected, no demonstrated runtime defect. R08 native NOT RUN;
+fixture-only navigation aid proposed, not implemented.5 broker+11 isolated browser tests PASS,
+not native evidence. Runtime32/build7/immutable67/evidence15 preserved; approved deferrals unchanged.
+001.01–08 DONE/001.09 PARTIAL; no receipt or002. No remote publication authorized/performed.
+[[P1a_S18_Minimal_Closure_Plan]], [[2026-11-30_TKS-IMP-001_S18_Report]],
+[[2026-11-30_TKS-IMP-001_S18_Summary]].
+Context Mode/Python/PowerShell/Git/installed Node24.22.3/Playwright1.65.1; exact5+11 commands and hashes in full report. gh read-only main070897/protectedtrue/IMP001 PR[]. No installs/Computer Use/remote writes.
+
+## Historical records
+
 # Tool usage log
 2026-11-25 / TKS-GOV-001 S1 / ChatGPT: GitHub connector used to read parent AGENTS, workflow and vault guide/status, target main and PR #1, create docs-only governance branch/checkpoint and Draft PR subject to verification. No local installation, config mutation, model invocation or source extraction. No credential material handled. See session report and live PR. Dedicated agent identity and main protection not verified.
 

@@ -1,3 +1,16 @@
+## 2026-11-30 — S18 evidence corrections
+S18 /2026-11-30 / Class A LOCAL_ONLY: R07 Ctrl+click/R15 Errors Owner PASS; R16 fallback
+conditional N/A. R01 nested Selecting detection and R09 Stop/Restart/recovery confirmed only
+for attested subcases. Seven IDs retain gaps; no R01-route or R09-Stop repeat at Owner request.
+R06 Locked-retarget procedure corrected, no demonstrated runtime defect. R08 native NOT RUN;
+fixture-only navigation aid proposed, not implemented.5 broker+11 isolated browser tests PASS,
+not native evidence. Runtime32/build7/immutable67/evidence15 preserved; approved deferrals unchanged.
+001.01–08 DONE/001.09 PARTIAL; no receipt or002. No remote publication authorized/performed.
+[[P1a_S18_Minimal_Closure_Plan]], [[2026-11-30_TKS-IMP-001_S18_Report]],
+[[2026-11-30_TKS-IMP-001_S18_Summary]].
+
+## Historical records
+
 # Change log
 2026-11-25 / TKS-PLAN-001 S1: initial docs-only blueprint and vault, adapted parent workflow. No runtime code, installation, data capture or parent change. See session report and PR for evidence.
 2026-11-25 / TKS-PLAN-001 S2: expanded same draft to master specification, detailed requirements, UX, algorithm, architecture, recipe/API/MCP/AI/data/security/dependency specifications, ADRs, detailed task map, verification/traceability, release plan and review checklist. Root entry points and canonical status updated. No runtime code, installation, live scraping or parent write. See [[2026-11-25_TKS-PLAN-001_S2_Report]] and live PR.
