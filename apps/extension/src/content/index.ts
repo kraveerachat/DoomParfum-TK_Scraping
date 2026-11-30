@@ -25,6 +25,9 @@ function install() {
     let frame = 0;
     let heartbeat = 0;
     let pointerFrame = 0;
+    let inputMode: 'pointer' | 'keyboard' | null = null;
+    let keyboardTarget: Element | null = null;
+    let selectionUrl = '';
     let keyboardFocusPending = false;
     let expectedFocus: Element | null = null;
     let keyboardTimer: ReturnType<typeof setTimeout> | undefined;
@@ -42,6 +45,11 @@ function install() {
     const current = () => selected;
     function save() { history.push({ index: view.candidateIndex, excluded: [...excluded] }); if (history.length > 30)
         history.shift(); }
+    function cancelPointerFrame() {
+        if (pointerFrame)
+            cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+    }
     function cleanup() {
         abort?.abort();
         abort = null;
@@ -50,10 +58,11 @@ function install() {
         if (frame)
             cancelAnimationFrame(frame);
         frame = 0;
-        if (pointerFrame)
-            cancelAnimationFrame(pointerFrame);
-        pointerFrame = 0;
+        cancelPointerFrame();
         lastPointer = null;
+        inputMode = null;
+        keyboardTarget = null;
+        selectionUrl = '';
         keyboardFocusPending = false;
         expectedFocus = null;
         clearTimeout(keyboardTimer);
@@ -194,6 +203,40 @@ function install() {
         refresh();
         schedule();
     }
+    function lockFromEnter(eventTarget: EventTarget | null) {
+        // A queued hover frame is preview work, never authority for a newer Enter.
+        cancelPointerFrame();
+        if (!view.documentId || !selectionUrl || location.href !== selectionUrl || !authorize(location.href).allowed) {
+            end('error', 'Document changed. Activate toolbar again.');
+            return;
+        }
+        if (selected && !intact(selected)) {
+            end('error', 'Selection no longer matches. Reselect.');
+            return;
+        }
+        const target = inputMode === 'keyboard'
+            ? keyboardTarget === document.activeElement && keyboardTarget === eventTarget ? keyboardTarget : null
+            : inputMode === 'pointer' && lastPointer && lastPointer.x >= 0 && lastPointer.y >= 0 && lastPointer.x < innerWidth && lastPointer.y < innerHeight
+                ? document.elementFromPoint(lastPointer.x, lastPointer.y) : null;
+        if (!target || target.ownerDocument !== document || !target.isConnected) {
+            hover = null;
+            view = { ...view, manualAvailable: false, message: 'Target unavailable. Hover or Tab to an item before locking.' };
+            schedule();
+            return;
+        }
+        // Apply the same bounded discovery/retention rules as the pending preview.
+        // Trusted Tab focus wins over old pointer coordinates; script focus cannot grant it.
+        choose(target);
+        if (view.state !== 'selecting')
+            return;
+        if (!manual(target)) {
+            hover = null;
+            view = { ...view, manualAvailable: false, message: 'This target is not selectable. Hover or Tab to a visible item.' };
+            schedule();
+            return;
+        }
+        lock(target);
+    }
     function cycle(direction: 1 | -1) {
         if (!selected)
             return;
@@ -248,6 +291,7 @@ function install() {
     }
     function begin() {
         cleanup();
+        selectionUrl = location.href;
         selected = null;
         explicitScope = false;
         candidates = [];
@@ -271,16 +315,31 @@ function install() {
             if (!event.isTrusted || view.state !== 'selecting')
                 return;
             lastPointer = { x: event.clientX, y: event.clientY };
+            inputMode = 'pointer';
+            keyboardTarget = null;
             if (pointerFrame)
                 return;
-            pointerFrame = requestAnimationFrame(() => { pointerFrame = 0; const target = view.state === 'selecting' && lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
+            pointerFrame = requestAnimationFrame(() => { pointerFrame = 0; const target = view.state === 'selecting' && inputMode === 'pointer' && lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
                 choose(target); });
+        }, { signal, passive: true });
+        document.addEventListener('pointerout', event => {
+            if (!event.isTrusted || event.relatedTarget !== null || view.state !== 'selecting')
+                return;
+            cancelPointerFrame();
+            lastPointer = null;
+            // Retain the reviewed preview/history for panel interaction. Only
+            // input authority expires; re-entering the same item is not a new scope.
+            if (inputMode === 'pointer')
+                inputMode = null;
         }, { signal, passive: true });
         document.addEventListener('focusin', event => {
             // Script focus() may be trusted; only a real Tab default action may
             // steer keyboard preview. A real Enter/click can still lock its target.
             if (event.isTrusted && keyboardFocusPending && view.state === 'selecting' && event.target instanceof Element && event.target === expectedFocus) {
                 keyboardFocusPending = false;
+                cancelPointerFrame();
+                inputMode = 'keyboard';
+                keyboardTarget = event.target;
                 choose(event.target);
             }
         }, { signal });
@@ -327,8 +386,8 @@ function install() {
             else if (event.key === 'Enter' && !(event.target instanceof Element && event.target.closest('button,input,textarea,select,form'))) {
                 event.preventDefault();
                 event.stopImmediatePropagation();
-                if (view.state === 'selecting' && hover)
-                    lock(hover);
+                if (view.state === 'selecting')
+                    lockFromEnter(event.target);
             }
         }, { capture: true, signal });
         window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });

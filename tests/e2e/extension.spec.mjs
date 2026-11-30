@@ -311,6 +311,152 @@ test('S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible
     await expect(w.panel.locator('#confirm')).toBeDisabled();
     console.log('S19_SELECTING_TRACE ' + JSON.stringify(observations));
 });
+
+async function r04Setup(w, { focusable = false, control = false } = {}) {
+    await w.source.goto('http://127.0.0.1:4173/fixtures/nested');
+    if (focusable) await w.source.locator('#catalogue article li').evaluateAll(items => items.forEach(item => { item.tabIndex = 0; }));
+    if (control) await w.source.locator('header').evaluate(header => {
+        const button = document.createElement('button'); button.id = 'r04-control'; button.textContent = 'Synthetic page control'; header.append(button);
+    });
+    await w.grant(); await w.action('start');
+    await expect(w.panel.locator('#state')).toHaveText('selecting');
+    await w.source.locator('#catalogue article li').first().hover();
+    await expect(w.panel.locator('#count')).toHaveText('20');
+    await w.panel.locator('#child').click();
+    if (!await w.panel.locator('details').evaluate(el => el.open)) await w.panel.locator('summary').click();
+    await w.panel.locator('#record').selectOption('note-a'); await w.panel.locator('#exclude').click();
+    await expect(w.panel.locator('#count')).toHaveText('2');
+    await w.source.bringToFront(); await w.source.locator('#catalogue article li').first().hover();
+    const view = await syncPanel(w); // settle setup, never insert a wait between the race inputs
+    expect(view.state).toBe('selecting'); expect(view.excludedIds).toEqual(['note-a']);
+    await w.source.evaluate(() => {
+        window.r04Input = [];
+        for (const type of ['pointermove', 'pointerout', 'keydown']) window.addEventListener(type, event => {
+            window.r04Input.push({ type, key: event.key || null, trusted: event.isTrusted,
+                tag: event.target?.tagName || null, record: event.target instanceof Element ? event.target.closest('[data-record-id]')?.getAttribute('data-record-id') || null : null,
+                outsideDocument: type === 'pointerout' && event.relatedTarget === null });
+        }, { capture: true });
+    });
+    return view;
+}
+async function r04RapidKey(w, point, key = 'Enter') {
+    const cdp = await w.context.newCDPSession(w.source);
+    try {
+        // Ordered packets, no intervening inspection/frame wait, virtual-time control or runtime patch.
+        await Promise.all([
+            cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point }),
+            cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code: key, windowsVirtualKeyCode: key === 'Enter' ? 13 : 27 })
+        ]);
+        await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code: key, windowsVirtualKeyCode: key === 'Enter' ? 13 : 27 });
+    } finally { await cdp.detach(); }
+}
+for (const destination of ['heading', 'other-group']) test(`S21 R04 rapid ${destination} Enter rejects stale Child authority`, async ({ workbench: w }) => {
+    const observations = [];
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const before = await r04Setup(w);
+        const target = destination === 'heading' ? w.source.locator('#catalogue h2').first() : w.source.locator('#catalogue article').nth(1).locator('li').first();
+        const box = await target.boundingBox();
+        await r04RapidKey(w, { x: box.x + 10, y: box.y + 8 });
+        const after = (await live(w)).view;
+        const events = await w.source.evaluate(() => window.r04Input);
+        observations.push({ attempt, before: { state: before.state, revision: before.candidateRevision }, after, events });
+        console.log('S21_R04_RACE ' + JSON.stringify({ destination, ...observations.at(-1) }));
+    }
+    // Preserve the original negative assertion; never accept Locked as a diagnostic "PASS".
+    for (const { after, events } of observations) {
+        expect(events.some(event => event.type === 'pointermove' && event.trusted)).toBe(true);
+        expect(events.some(event => event.key === 'Enter' && event.trusted)).toBe(true);
+        expect(after.state).toBe('selecting'); expect(after.count).toBe(2); expect(after.scope).toBe('ul > li');
+        expect(after.excludedIds).toEqual(['note-a']); expect(after.recordIds).toEqual(['note-b', 'note-c']); expect(after.confirmed).toBe(false);
+    }
+    await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeDisabled();
+    // Local note IDs repeat in every card: verify the actual retained root, not counts/IDs alone.
+    const retained = await w.source.locator('#catalogue article').first().locator('ul').boundingBox();
+    await expect.poll(async () => {
+        const actual = (await overlay(w.source, '.group')).rects[0];
+        return !!actual && Math.abs(actual.x - retained.x) < 2 && Math.abs(actual.y - retained.y) < 2;
+    }).toBe(true);
+    await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/nested');
+});
+for (const destination of ['document-exit', 'page-control']) test(`S21 R04 ${destination} Enter has no stale target`, async ({ workbench: w }) => {
+    await r04Setup(w, { control: destination === 'page-control' });
+    const box = await w.source.locator(destination === 'page-control' ? '#r04-control' : '#catalogue h2').first().boundingBox();
+    await r04RapidKey(w, { x: destination === 'document-exit' ? -10 : box.x + 10, y: box.y + 8 });
+    const after = (await live(w)).view;
+    const events = await w.source.evaluate(() => window.r04Input);
+    console.log('S21_R04_INVALID ' + JSON.stringify({ destination, after, events }));
+    if (destination === 'document-exit') expect(events.some(event => event.outsideDocument && event.trusted)).toBe(true);
+    expect(after.state).toBe('selecting'); expect(after.count).toBe(2); expect(after.confirmed).toBe(false);
+    await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeDisabled();
+});
+test('S21 R04 rapid inside-scope Enter and mouse lock retain exact Child filters', async ({ workbench: w }) => {
+    await r04Setup(w);
+    const box = await w.source.locator('#catalogue article li').nth(1).boundingBox();
+    await r04RapidKey(w, { x: box.x + 10, y: box.y + 8 });
+    let view = (await live(w)).view;
+    expect(view.state).toBe('locked'); expect(view.count).toBe(2); expect(view.recordIds).toEqual(['note-b', 'note-c']);
+    await w.action('reselect'); await w.source.locator('#catalogue article li').first().hover();
+    await w.panel.locator('#child').click();
+    await w.source.locator('#catalogue article li').nth(1).click();
+    view = (await live(w)).view;
+    expect(view.state).toBe('locked'); expect(view.count).toBe(3); expect(view.scope).toBe('ul > li');
+});
+for (const redirect of [false, true]) test(`S21 R04 trusted keyboard scope ${redirect ? 'rejects redirected focus' : 'wins over outside pointer'}`, async ({ workbench: w }) => {
+    await r04Setup(w, { focusable: true });
+    await w.source.locator('#catalogue h2 a').first().hover();
+    const selector = '#catalogue article:first-child li:nth-child(2)';
+    let reached = false;
+    for (let step = 0; step < 20; step++) {
+        await w.source.keyboard.press('Tab');
+        if (await w.source.evaluate(selector => document.activeElement.matches(selector), selector)) { reached = true; break; }
+    }
+    expect(reached).toBe(true);
+    if (redirect) await w.source.locator('#catalogue h2 a').first().focus(); // page focus alone cannot grant a new target
+    await w.source.keyboard.press('Enter');
+    const view = (await live(w)).view;
+    expect(view.state).toBe(redirect ? 'selecting' : 'locked'); expect(view.count).toBe(2);
+    expect(view.excludedIds).toEqual(['note-a']); expect(view.confirmed).toBe(false);
+    console.log('S21_R04_KEYBOARD ' + JSON.stringify({ redirect, view }));
+});
+for (const mutation of ['remove', 'hide']) test(`S21 R04 ${mutation} during pending input invalidates without stale lock`, async ({ workbench: w }) => {
+    await r04Setup(w);
+    const box = await w.source.locator('#catalogue article li').nth(1).boundingBox();
+    await w.source.evaluate(mutation => document.addEventListener('pointermove', event => {
+        const item = event.target.closest('li');
+        if (event.isTrusted && item) { if (mutation === 'remove') item.remove(); else item.hidden = true; }
+    }, { capture: true, once: true }), mutation);
+    await r04RapidKey(w, { x: box.x + 10, y: box.y + 8 });
+    const view = (await live(w)).view;
+    expect(view.state).toBe('error'); expect(view.count).toBe(0); expect(view.confirmed).toBe(false);
+    await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+    await w.source.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    expect((await live(w)).view.state).toBe('error');
+});
+test('S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it', async ({ workbench: w }) => {
+    await r04Setup(w);
+    const box = await w.source.locator('#catalogue h2').first().boundingBox();
+    await r04RapidKey(w, { x: box.x + 10, y: box.y + 8 }, 'Escape');
+    await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+    await w.source.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    let view = (await live(w)).view;
+    expect(view.state).toBe('idle'); expect(view.count).toBe(0);
+    await w.action('start'); await w.source.bringToFront(); await w.source.keyboard.press('Enter');
+    view = (await live(w)).view;
+    expect(view.state).toBe('selecting'); expect(view.count).toBe(0); expect(view.confirmed).toBe(false);
+});
+test('S21 R04 document exit preserves same-target Undo history', async ({ workbench: w }) => {
+    await r04Setup(w);
+    await live(w, 'INCLUDE', { recordId: 'note-a' });
+    await live(w, 'EXCLUDE', { recordId: 'note-a' });
+    const box = await w.source.locator('#catalogue article li').first().boundingBox();
+    await w.source.mouse.move(-10, box.y + 8);
+    await w.source.mouse.move(box.x + 10, box.y + 8);
+    await w.source.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await live(w, 'UNDO');
+    const view = (await live(w)).view;
+    expect(view.state).toBe('selecting'); expect(view.count).toBe(3); expect(view.excludedIds).toEqual([]);
+    expect(view.scope).toBe('ul > li'); expect(view.confirmed).toBe(false);
+});
 test('S6 D01 discovery refresh rejects old revision instead of confirming another scope', async ({ workbench: w }) => {
     await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');
     await expect(w.panel.locator('#state')).toHaveText('selecting');
