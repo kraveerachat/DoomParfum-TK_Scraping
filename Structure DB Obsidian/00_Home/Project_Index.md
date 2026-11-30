@@ -1,3 +1,17 @@
+## S20 defect triage and native closure navigation
+S20 /2026-11-30 / Class A LOCAL_ONLY: R02/R05 native PASS; R08 Owner-reported PASS.
+R04 FAIL, confirmed HIGH S20-F01: pending pointer frame + trusted Enter locks cached inside
+hover despite latest outside pointer3/3. Ordered input rejects5/5; existing controls2/2PASS.
+No runtime edit; final negative regression fails. R06 PARTIAL: Locked carry-over/ephemeral
+Child alternative explain procedure/UX limitations without confirmed history leak. R01/R09
+native limits retained, no repeat requests. One recommended scoped R04 remediation+independent
+review, no broad Owner walkthrough.001.09 PARTIAL/ACCEPTANCE BLOCKED/no receipt. Current32/
+build7/immutable71/prior evidence16 preserved; normative/deferred rows unchanged/EXT-12 PARTIAL.
+[[2026-11-30_TKS-IMP-001_S20_Report]], [[2026-11-30_TKS-IMP-001_S20_Summary]].
+No publication, grants, production or IMP-002 authorization.
+
+## Historical records
+
 ## S19 targeted evidence navigation
 S19 /2026-11-30 / Class A LOCAL_ONLY: authorized2 fixture/harness files changed; visible
 same-document button and stronger Selecting/worker traces.8 distinct browser cases ultimately

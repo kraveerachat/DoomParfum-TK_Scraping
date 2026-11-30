@@ -6,6 +6,14 @@ status: effective-open-before-002-acceptance
 classification: PUBLIC_SAFE
 updated: 2026-11-30
 ---
+## S20 retained safety gate status — 2026-11-30
+R02/R05 native PASS and R08 Owner PASS now close their subcases. R04 outside-scope Enter is
+FAIL, HIGH S20-F01 reproduced and unfixed; never transferred into non-security DEFERRED work.
+R06/R01/R09 remain PARTIAL; no repeated walkthrough/routes/worker Stop. Source fix proposal
+requires separate authorization and targeted independent review; no new waiver/amendment.
+All six approved table rows/deadlines exactly unchanged. Full EXT-12 remains PARTIAL.
+[[2026-11-30_TKS-IMP-001_S20_Report]].
+
 ## S19 current retained gates — 2026-11-30
 All six approved table rows/deadlines below remain byte-for-byte unchanged.
 R01/R02/R04/R05/R06/R08/R09 still have mandatory native subcases. Targeted automated PASS supports

@@ -1,0 +1,2313 @@
+{
+  "classification": "PUBLIC_SAFE_SYNTHETIC_AUTOMATED_AND_OWNER_REPORTED",
+  "date": "2026-11-30",
+  "task": "TKS-IMP-001",
+  "session": "S20",
+  "sourceCheckpoint": "7d8ca7e3359750b622d11368b6a8a69b03c34771",
+  "reviewedRuntime": "1496b73cf063806c4d728bac1fa696f9feb46c53",
+  "nativeAgentTests": 0,
+  "localOwnerScreenshotsInspected": 0,
+  "nativeEvidenceProvenance": "Owner chat; screenshot observations inspected by ChatGPT and relayed by Owner, no new local screenshot files supplied. Execution time/version not re-attested.",
+  "nativeResults": {
+    "R01": {
+      "status": "PARTIAL",
+      "gateSatisfied": false,
+      "actual": "Prior Owner Selecting nested detection/Parent20-Child3/panel-Alt and automated three-route evidence retained; individual three-route native attestation incomplete. No repeat requested."
+    },
+    "R02": {
+      "status": "PASS",
+      "gateSatisfied": true,
+      "actual": "Owner completed sibling pointer sequence. ChatGPT-relayed screenshot shows Selecting3/ul > li/Amber Kite/Confirm disabled; no premature lock."
+    },
+    "R04": {
+      "status": "FAIL",
+      "gateSatisfied": false,
+      "actual": "Owner began Selecting Child2/note-a excluded; F6/pointer heading/Enter ended Locked2/Confirm enabled. Original native event ordering unknown. S20 independently reproduces matching rapid-input stale-hover lock3/3."
+    },
+    "R05": {
+      "status": "PASS",
+      "gateSatisfied": true,
+      "actual": "Owner exclusion note-a while Selecting; relayed wood/cloud screenshots retain2/ul > li/note-a excluded/Confirm disabled."
+    },
+    "R06": {
+      "status": "PARTIAL",
+      "gateSatisfied": false,
+      "actual": "Owner final Locked Parent20/p01/Confirm enabled; intended pointer difficult to retain. Selecting edge travel loses Child alternative in isolated trace; Locked carry-over explains final state without proving incompatible history reuse."
+    },
+    "R08": {
+      "status": "PASS",
+      "gateSatisfied": true,
+      "actual": "Owner explicitly reports visible fixture button produced alternate URL without reload, cards retained, overlay gone/Count0/Confirm disabled. No Console. Owner-reported PASS, no direct local image inspection."
+    },
+    "R09": {
+      "status": "PARTIAL",
+      "gateSatisfied": false,
+      "actual": "Prior native Stop/Restart/recovery retained; same-window inspector confounds worker-specific stale reset. Existing source/broker/browser evidence retained, no repeat Stop requested."
+    }
+  },
+  "runs": [
+    {
+      "run": "diagnostic-run-1",
+      "command": "node node_modules/@playwright/test/cli.js test focus-traces.spec.mjs --config .runtime/s20/playwright.config.mjs --grep 'S20'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T10:19:12.239Z",
+        "duration": 54299.954000000005,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S20 settled F6 sequence and focused-target discrepancy",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S20 pending pointer frame Enter locks stale hover",
+          "status": "unexpected",
+          "attempts": [
+            "failed"
+          ]
+        },
+        {
+          "title": "S20 R06 page-edge travel and Locked carry-over",
+          "status": "unexpected",
+          "attempts": [
+            "timedOut"
+          ]
+        }
+      ],
+      "logSha256": "802fd99afe227f45b81e80766924cb347cc3489ee0cc4dd6d7f64a9e37f08148",
+      "resultsSha256": "0d74c948aab4473b347c14dffae9de082fd5999fa30570d3f03246b0acf4e62a"
+    },
+    {
+      "run": "diagnostic-run-2",
+      "command": "node node_modules/@playwright/test/cli.js test focus-traces.spec.mjs --config .runtime/s20/playwright-run2.config.mjs --grep 'S20 rapid|S20 R06'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T10:21:49.851Z",
+        "duration": 52683.642,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S20 rapid pointer-key ordering probe",
+          "status": "unexpected",
+          "attempts": [
+            "timedOut"
+          ]
+        },
+        {
+          "title": "S20 R06 page-edge travel and Locked carry-over",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "logSha256": "d2a1555bb88f740258a2bf6cd810a7c91a6a14ccbbe2ebf6514d22cf06425159",
+      "resultsSha256": "bd669768fdbfa5a6210db19e5a7d837bce0c0e19ea8a49a361955043781e8280"
+    },
+    {
+      "run": "diagnostic-run-3",
+      "command": "node node_modules/@playwright/test/cli.js test ordered-probe.spec.mjs --config .runtime/s20/playwright-run3.config.mjs --grep 'S20 ordered pointer'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T10:23:56.459Z",
+        "duration": 45760.899,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S20 ordered pointer then Enter negative probe",
+          "status": "unexpected",
+          "attempts": [
+            "timedOut"
+          ]
+        }
+      ],
+      "logSha256": "652370ccd1cfd9a8bf52a15ae914453dbfc91c5dd21ae7637e599a83b01ba3df",
+      "resultsSha256": "a1caa1c0cac1f9b914e2031cfcb1b96b4efe16664f010f67a34c5fca84d7800d"
+    },
+    {
+      "run": "diagnostic-run-4",
+      "command": "node node_modules/@playwright/test/cli.js test final-probes.spec.mjs --config .runtime/s20/playwright-run4.config.mjs --grep 'S20 rapid|S20 ordered'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T10:25:26.906Z",
+        "duration": 26740.751999999997,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S20 rapid pointer-key ordering probe",
+          "status": "unexpected",
+          "attempts": [
+            "failed"
+          ]
+        },
+        {
+          "title": "S20 ordered pointer then Enter negative probe",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "logSha256": "a6e09108ac362982506b6e2c8af607e633d68b04b527ea684f8eaa54df228d9f",
+      "resultsSha256": "714c2a2e0aec4ac316a757812855578dde68faccf443b38b835555bbaf025cf4"
+    },
+    {
+      "run": "control-run",
+      "command": "node node_modules/@playwright/test/cli.js test tests/e2e/extension.spec.mjs --config .runtime/s20/playwright-controls.config.mjs --grep 'S6 D01 absent explicit|S6 D01 changed alternative'",
+      "exit": 0,
+      "stats": {
+        "startTime": "2026-11-30T10:27:19.435Z",
+        "duration": 11978.536,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+          "status": "expected"
+        },
+        {
+          "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+          "status": "expected"
+        }
+      ],
+      "logSha256": "abd9155bf0a2c321dd44be378958944cc97bb3bbe56fbcd22d3d39ce17687519",
+      "resultsSha256": "1ebb7411a58777a3098a728e22669d1a18cf723cdb16d1d23d7223731f78de2c"
+    }
+  ],
+  "observations": {
+    "S20_SETTLED": [
+      {
+        "run": "diagnostic-run-1",
+        "actual": {
+          "beforeF6": {
+            "focused": true,
+            "active": "BODY"
+          },
+          "afterF6": {
+            "focused": true,
+            "active": "BODY"
+          },
+          "beforeEnter": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 21,
+            "total": 2,
+            "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect."
+          },
+          "afterEnter": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 21,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "keydown",
+              "key": "F6",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "LI",
+                "id": "",
+                "record": "note-a",
+                "text": "Imaginary leaf"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 103.23999786376953,
+                "y": 359.8243713378906,
+                "hit": {
+                  "tag": "LI",
+                  "id": "",
+                  "record": "note-a",
+                  "text": "Imaginary leaf"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "LI",
+                "id": "",
+                "record": "note-a",
+                "text": "Imaginary leaf"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 101.4800033569336,
+                "y": 356.66436767578125,
+                "hit": {
+                  "tag": "LI",
+                  "id": "",
+                  "record": "note-a",
+                  "text": "Imaginary leaf"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "LI",
+                "id": "",
+                "record": "note-a",
+                "text": "Imaginary leaf"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 99.72000122070312,
+                "y": 353.5043640136719,
+                "hit": {
+                  "tag": "LI",
+                  "id": "",
+                  "record": "note-a",
+                  "text": "Imaginary leaf"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "LI",
+                "id": "",
+                "record": "note-a",
+                "text": "Imaginary leaf"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 97.95999908447266,
+                "y": 350.3443603515625,
+                "hit": {
+                  "tag": "LI",
+                  "id": "",
+                  "record": "note-a",
+                  "text": "Imaginary leaf"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 96.19999694824219,
+                "y": 347.18438720703125,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 94.44000244140625,
+                "y": 344.0243835449219,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 92.68000030517578,
+                "y": 340.8643798828125,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 90.91999816894531,
+                "y": 337.7043762207031,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 89.16000366210938,
+                "y": 334.54437255859375,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 87.4000015258789,
+                "y": 331.3843688964844,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 85.63999938964844,
+                "y": 328.224365234375,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 83.87999725341797,
+                "y": 325.0643615722656,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 82.12000274658203,
+                "y": 321.9043884277344,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 80.36000061035156,
+                "y": 318.744384765625,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "P",
+                "id": "",
+                "record": "p01",
+                "text": "Fictional study 1"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 78.5999984741211,
+                "y": 315.5843811035156,
+                "hit": {
+                  "tag": "P",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Fictional study 1"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 76.83999633789062,
+                "y": 312.42437744140625,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 75.08000183105469,
+                "y": 309.2643737792969,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 73.31999969482422,
+                "y": 306.1043701171875,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 71.55999755859375,
+                "y": 302.9443664550781,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "ARTICLE",
+                "id": "",
+                "record": "p01",
+                "text": "Amber KiteFictional study 1Imaginary lea"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 69.80000305175781,
+                "y": 299.78436279296875,
+                "hit": {
+                  "tag": "ARTICLE",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber KiteFictional study 1Imaginary lea"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 68.04000091552734,
+                "y": 296.6243896484375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 66.27999877929688,
+                "y": 293.4643859863281,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 64.5199966430664,
+                "y": 290.30438232421875,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 62.7599983215332,
+                "y": 287.1443786621094,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ]
+        }
+      }
+    ],
+    "S20_FOCUS_AUTHORITY": [
+      {
+        "run": "diagnostic-run-1",
+        "actual": {
+          "focusedOutside": {
+            "tag": "A",
+            "text": "Amber Kite",
+            "focused": true
+          },
+          "focusResult": {
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 23,
+            "total": 2,
+            "message": "Group locked. Review scope and Confirm Selection."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 66.27999877929688,
+                "y": 293.4643859863281,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 64.5199966430664,
+                "y": 290.30438232421875,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 62.7599983215332,
+                "y": 287.1443786621094,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "LI",
+                "id": "",
+                "record": "note-a",
+                "text": "Imaginary leaf"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 163.25,
+                "y": 369.4800109863281,
+                "hit": {
+                  "tag": "LI",
+                  "id": "",
+                  "record": "note-a",
+                  "text": "Imaginary leaf"
+                }
+              }
+            },
+            {
+              "type": "focusin",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "documentFocused": true,
+              "pointer": null
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "nativeOwnerCauseEstablished": false
+        }
+      }
+    ],
+    "S20_PENDING_FRAME": [
+      {
+        "run": "diagnostic-run-1",
+        "actual": {
+          "before": {
+            "state": "selecting",
+            "count": 2
+          },
+          "pointerAtHeading": {
+            "tag": "A",
+            "text": "Amber Kite",
+            "focused": true
+          },
+          "beforeEnter": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 18,
+            "total": 2,
+            "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect."
+          },
+          "afterEnter": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 18,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "timingControlled": true,
+          "requirementPassed": true
+        }
+      }
+    ],
+    "S20_R06_EDGE": [
+      {
+        "run": "diagnostic-run-2",
+        "actual": {
+          "atTarget": {
+            "state": "selecting",
+            "count": 20,
+            "scope": "section > article",
+            "excluded": [],
+            "confirmed": false,
+            "revision": 25,
+            "total": 2,
+            "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect."
+          },
+          "atEdge": {
+            "state": "selecting",
+            "count": 20,
+            "scope": "section > article",
+            "excluded": [],
+            "confirmed": false,
+            "revision": 39,
+            "total": 1,
+            "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect."
+          },
+          "childEnabled": false,
+          "afterPanel": {
+            "state": "selecting",
+            "count": 20,
+            "scope": "section > article",
+            "excluded": [],
+            "confirmed": false,
+            "revision": 39,
+            "total": 1,
+            "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect."
+          },
+          "actualNativePanelTravel": false
+        }
+      }
+    ],
+    "S20_R06_LOCKED": [
+      {
+        "run": "diagnostic-run-2",
+        "actual": {
+          "lockedChild": {
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 4,
+            "total": 2,
+            "message": "Filter uses a unique stable record ID within this scope. Review and confirm."
+          },
+          "lockedParent": {
+            "state": "locked",
+            "count": 20,
+            "scope": "section > article",
+            "excluded": [],
+            "confirmed": false,
+            "revision": 5,
+            "total": 2,
+            "message": "Filter uses a unique stable record ID within this scope. Review and confirm."
+          },
+          "lockedAfterHistory": {
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 6,
+            "total": 2,
+            "message": "Filter uses a unique stable record ID within this scope. Review and confirm."
+          }
+        }
+      }
+    ],
+    "S20_ORDERED_INPUT": [
+      {
+        "run": "diagnostic-run-3",
+        "actual": {
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 17
+          },
+          "after": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 18,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "requirementPassed": true
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 17
+          },
+          "after": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 18,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "requirementPassed": true
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 18
+          },
+          "after": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 19,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "requirementPassed": true
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 18
+          },
+          "after": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 19,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "requirementPassed": true
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 3,
+          "before": {
+            "state": "selecting",
+            "revision": 18
+          },
+          "after": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 19,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "requirementPassed": true
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 4,
+          "before": {
+            "state": "selecting",
+            "revision": 18
+          },
+          "after": {
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 19,
+            "total": 2,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ],
+          "requirementPassed": true
+        }
+      }
+    ],
+    "S20_RAPID_ATTEMPT": [
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "count": 2,
+            "revision": 17
+          },
+          "after": {
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 18,
+            "total": 2,
+            "message": "Group locked. Review scope and Confirm Selection."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ]
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "count": 2,
+            "revision": 21
+          },
+          "after": {
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 22,
+            "total": 2,
+            "message": "Group locked. Review scope and Confirm Selection."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ]
+        }
+      },
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "count": 2,
+            "revision": 21
+          },
+          "after": {
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "excluded": [
+              "note-a"
+            ],
+            "confirmed": false,
+            "revision": 22,
+            "total": 2,
+            "message": "Group locked. Review scope and Confirm Selection."
+          },
+          "events": [
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "target": {
+                "tag": "A",
+                "id": "",
+                "record": "p01",
+                "text": "Amber Kite"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": {
+                "x": 61,
+                "y": 283.984375,
+                "hit": {
+                  "tag": "A",
+                  "id": "",
+                  "record": "p01",
+                  "text": "Amber Kite"
+                }
+              }
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "target": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "active": {
+                "tag": "BODY",
+                "id": "",
+                "record": null,
+                "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+              },
+              "documentFocused": true,
+              "pointer": null
+            }
+          ]
+        }
+      }
+    ],
+    "S20_RAPID_INPUT": [
+      {
+        "run": "diagnostic-run-4",
+        "actual": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "before": {
+                "state": "selecting",
+                "count": 2,
+                "revision": 17
+              },
+              "after": {
+                "state": "locked",
+                "count": 2,
+                "scope": "ul > li",
+                "excluded": [
+                  "note-a"
+                ],
+                "confirmed": false,
+                "revision": 18,
+                "total": 2,
+                "message": "Group locked. Review scope and Confirm Selection."
+              },
+              "events": [
+                {
+                  "type": "pointermove",
+                  "key": null,
+                  "trusted": true,
+                  "target": {
+                    "tag": "A",
+                    "id": "",
+                    "record": "p01",
+                    "text": "Amber Kite"
+                  },
+                  "active": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "documentFocused": true,
+                  "pointer": {
+                    "x": 61,
+                    "y": 283.984375,
+                    "hit": {
+                      "tag": "A",
+                      "id": "",
+                      "record": "p01",
+                      "text": "Amber Kite"
+                    }
+                  }
+                },
+                {
+                  "type": "keydown",
+                  "key": "Enter",
+                  "trusted": true,
+                  "target": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "active": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "documentFocused": true,
+                  "pointer": null
+                }
+              ]
+            },
+            {
+              "attempt": 1,
+              "before": {
+                "state": "selecting",
+                "count": 2,
+                "revision": 21
+              },
+              "after": {
+                "state": "locked",
+                "count": 2,
+                "scope": "ul > li",
+                "excluded": [
+                  "note-a"
+                ],
+                "confirmed": false,
+                "revision": 22,
+                "total": 2,
+                "message": "Group locked. Review scope and Confirm Selection."
+              },
+              "events": [
+                {
+                  "type": "pointermove",
+                  "key": null,
+                  "trusted": true,
+                  "target": {
+                    "tag": "A",
+                    "id": "",
+                    "record": "p01",
+                    "text": "Amber Kite"
+                  },
+                  "active": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "documentFocused": true,
+                  "pointer": {
+                    "x": 61,
+                    "y": 283.984375,
+                    "hit": {
+                      "tag": "A",
+                      "id": "",
+                      "record": "p01",
+                      "text": "Amber Kite"
+                    }
+                  }
+                },
+                {
+                  "type": "keydown",
+                  "key": "Enter",
+                  "trusted": true,
+                  "target": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "active": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "documentFocused": true,
+                  "pointer": null
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "before": {
+                "state": "selecting",
+                "count": 2,
+                "revision": 21
+              },
+              "after": {
+                "state": "locked",
+                "count": 2,
+                "scope": "ul > li",
+                "excluded": [
+                  "note-a"
+                ],
+                "confirmed": false,
+                "revision": 22,
+                "total": 2,
+                "message": "Group locked. Review scope and Confirm Selection."
+              },
+              "events": [
+                {
+                  "type": "pointermove",
+                  "key": null,
+                  "trusted": true,
+                  "target": {
+                    "tag": "A",
+                    "id": "",
+                    "record": "p01",
+                    "text": "Amber Kite"
+                  },
+                  "active": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "documentFocused": true,
+                  "pointer": {
+                    "x": 61,
+                    "y": 283.984375,
+                    "hit": {
+                      "tag": "A",
+                      "id": "",
+                      "record": "p01",
+                      "text": "Amber Kite"
+                    }
+                  }
+                },
+                {
+                  "type": "keydown",
+                  "key": "Enter",
+                  "trusted": true,
+                  "target": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "active": {
+                    "tag": "BODY",
+                    "id": "",
+                    "record": null,
+                    "text": "TK LAB / OWNED SYNTHETIC FIXTUREnestedca"
+                  },
+                  "documentFocused": true,
+                  "pointer": null
+                }
+              ]
+            }
+          ],
+          "unexpectedLocks": 3,
+          "requirementPassed": false
+        }
+      }
+    ]
+  },
+  "finding": {
+    "id": "S20-F01",
+    "severity": "HIGH",
+    "status": "CONFIRMED_RUNTIME_DEFECT_UNFIXED",
+    "requirement": "R04/N09/C07, EXT-06/09; effective PR4 retained outside-scope Enter gate",
+    "rootCause": "Content pointermove defers hover update to requestAnimationFrame; Enter immediately calls lock(hover). A trusted outside pointer event followed by Enter before that frame locks the cached inner LI. Locked state then prevents queued callback from refreshing target.",
+    "paths": [
+      "apps/extension/src/content/index.ts:270-277",
+      "apps/extension/src/content/index.ts:327-331",
+      "apps/extension/src/content/index.ts:169-194"
+    ],
+    "rapidUnexpectedLocks": 3,
+    "rapidAttempts": 3,
+    "orderedCorrectRejections": 5,
+    "orderedAttempts": 5,
+    "originalOwnerEventOrderingEstablished": false,
+    "sourceEdited": false
+  },
+  "current32HashesPreserved": {
+    ".gitattributes": "66dbcd6867437bb88128ee8a9553ab8c08a02b11741fe8fe581a61bc57a3251d",
+    ".gitignore": "07a3b7842f0408a215a07bc480c8ec90bbadecf499b8fdcf81964b69b1038c91",
+    ".npmrc": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108",
+    "apps/extension/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "apps/extension/package.json": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496",
+    "apps/extension/src/background/guards.ts": "61ce6663c838eb9e95efb4b6a2c1e52f855f6bc39d104c2d4587ec56de4f53dc",
+    "apps/extension/src/background/index.ts": "77b139a26c198aba8071f132a125573539db48126929d82cb7e76f54eba0eb79",
+    "apps/extension/src/content/index.ts": "f20fb176bc0af757c9f58526d03659f525945d6007d045411a1a2f7b559ef61e",
+    "apps/extension/src/sidepanel/index.ts": "4e484ca0fec82d95eb07152882565bf75da6d7a6b3ae9e1d6636bc66507f50d4",
+    "apps/extension/src/sidepanel/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "apps/extension/src/sidepanel/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "eslint.config.mjs": "e15b9e3471478cd4b9af1b20495e8a4424975f147e5868d5314a91866ec782cb",
+    "package-lock.json": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3",
+    "package.json": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd",
+    "packages/contracts/package.json": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2",
+    "packages/contracts/src/index.ts": "bf9baacf64f22e64ea9c83a1a6aaf791e3324255f1364cbede26a392f5a9b0d4",
+    "packages/picker/package.json": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8",
+    "packages/picker/src/index.ts": "4c2db3d7963556868a26a257486ae6fdedaa7f50176c27dec157c4e10e4754ab",
+    "packages/source-policy/package.json": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31",
+    "packages/source-policy/src/index.ts": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9",
+    "playwright.config.mjs": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5",
+    "scripts/build.mjs": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8",
+    "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+    "scripts/verify-targeted-mutations.mjs": "6ffa271a831e04cce1b31989ac432042fb70af5b93892976c0725f58409e54d6",
+    "tests/e2e/extension.spec.mjs": "cd4d271aecf245a9fb4aa98572510e6f6ec88b24faa4073f4b2fa1e7fbdc272b",
+    "tests/e2e/picker.spec.mjs": "238840197ffab3921f65b67773ef19ab6ff8947c0dd88bc17eacd0c7b82526a7",
+    "tests/fixtures/expected.mjs": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272",
+    "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32",
+    "tests/integration/broker.test.mjs": "c8d2b93305c0d4ac6a8cc7f53b86c17f9f317835a8576faeff96e8b70f00b63f",
+    "tests/unit/build-security.test.mjs": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840",
+    "tests/unit/security.test.mjs": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0",
+    "tsconfig.json": "bde1e6ec162632b3b558817d6d7d6b0696f529af5624c1b6a9f885ceb333d408"
+  },
+  "productionBuild7Preserved": {
+    "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+    "apps/extension/dist/content.js": "0a0413fc5ca781c806512183dfd38ab73dac0b4bd835f1d50c25eccccb89b77c",
+    "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+    "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+  },
+  "noRemoteWrites": true,
+  "finalReproductionBindings": {
+    "final-probes.spec.mjs": "d1e2da4ee9b6bcab13985474e1db2abb17072e0c7ec8f51d3936328a2da08502",
+    "diagnostic-append.mjs": "41e06c1eac8b9328934a82a7b4612ea653d6958924ac162e3db7ed8cb67cfa00",
+    "ordered-probe-append.mjs": "015bda247260eea016dd8958d068db418fbbf5c9ed28551819d4fdc1d99e1c68",
+    "playwright-run4.config.mjs": "e43c485cf498bae76c8b2c4673253690d9101de0ba4a000626306a58bcc30f2a"
+  }
+}

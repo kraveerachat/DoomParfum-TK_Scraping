@@ -1,3 +1,25 @@
+## S20 current native evidence and mandatory defect — 2026-11-30
+Owner completed S19 handoff; no repetition requested. Specific written observations and
+ChatGPT-relayed screenshot observations accepted, zero new local screenshot inspections.
+
+| ID / mapping | Actual evidence and final disposition | Mandatory gate |
+|---|---|---|
+| R01;N07/N08,C06 | PARTIAL: retained native nested Selecting/Parent-Child/Alt observations and automated3-route passes. Native3 origins not individually attested. No duplicate routes requested. | Specific three-origin subcase remains pending; functional transitions already passed. |
+| R02;N08,C06 | PASS — Owner completed sibling sequence; ChatGPT-relayed Selecting3/ul > li/Amber scope/Confirm disabled screenshot; no premature lock. | Retained-child sibling-travel subcase satisfied. Full N08 still has R01. |
+| R04;N09,C07 | FAIL — unexpected Owner native Locked2 after Selecting2/outside heading Enter. S20-F01 reproduces stale-hover lock3/3 under rapid trusted input. | NOT satisfied; mandatory HIGH defect, no PASS/deferral. |
+| R05;N11,C09 | PASS — Owner Selecting exclusion note-a retained Count2 at wood AND cloud; relayed screenshots show ul > li/excluded label/Confirm disabled. | Exclusion-travel subcase satisfied; same-scope Include/Undo prior PASS retained. |
+| R06;N11,C09 | PARTIAL — Owner Locked Parent20/p01; pre-lock natural history still unproved. Isolated edge travel removes Child alternative; existing history regression passes. | Native changed-target history subcase unresolved; no confirmed incompatible-history defect. |
+| R08;N16,C13 | PASS — Owner explicitly confirms ordinary button/alternate URL/same cards/no overlay/Count0/Confirm disabled, no Console; automated same-document proof retained. | Same-document subcase satisfied; earlier full navigation/reload PASS retained. |
+| R09;N17,C14 | PARTIAL — genuine Owner worker Stop/Restart/recovery PASS retained, source/automated rejection supports. Native worker-specific old-authority rejection still not attested. | Missing evidence, no duplicate worker Stop requested; no automatic automation substitution. |
+
+R07/R15 Owner PASS, R16 conditional N/A; existing independent/source/native evidence preserved.
+R04 is not deferred accessibility: effective PR4 outside-scope integrity clause still mandatory.
+S20-F01 HIGH remains unfixed; R06/R01/R09 gaps also open. No receipt/acceptance/IMP-002.
+Stop old walkthroughs; current next action is scoped remediation/review, not another campaign.
+[[2026-11-30_TKS-IMP-001_S20_Report]], [[2026-11-30_TKS-IMP-001_S20_Summary]].
+
+## Historical S19 evidence snapshot — pending list superseded above
+
 ## S19 current targeted evidence — 2026-11-30
 No new Owner-native result this session; automated testability improved without waiving gates.
 Visible same-document fixture button now available; old Console procedure superseded.

@@ -2,7 +2,7 @@
 id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
-status: acceptance-pending
+status: blocked
 updated: 2026-11-30
 planning_pr: 4
 original_plan_pr: 1
@@ -10,6 +10,50 @@ approved_amendment_pr: 4
 previous_amendment_pr: 3
 implementation_pr: null
 ---
+## Current Task — S20 acceptance BLOCKED / runtime defect unfixed
+S20 /2026-11-30 / Class A LOCAL_ONLY: R02/R05 native PASS; R08 Owner-reported PASS.
+R04 FAIL, confirmed HIGH S20-F01: pending pointer frame + trusted Enter locks cached inside
+hover despite latest outside pointer3/3. Ordered input rejects5/5; existing controls2/2PASS.
+No runtime edit; final negative regression fails. R06 PARTIAL: Locked carry-over/ephemeral
+Child alternative explain procedure/UX limitations without confirmed history leak. R01/R09
+native limits retained, no repeat requests. One recommended scoped R04 remediation+independent
+review, no broad Owner walkthrough.001.09 PARTIAL/ACCEPTANCE BLOCKED/no receipt. Current32/
+build7/immutable71/prior evidence16 preserved; normative/deferred rows unchanged/EXT-12 PARTIAL.
+[[2026-11-30_TKS-IMP-001_S20_Report]], [[2026-11-30_TKS-IMP-001_S20_Summary]].
+No publication, grants, production or IMP-002 authorization.
+Intake `7d8ca7e3359750b622d11368b6a8a69b03c34771` clean; approved main `070897caf11adac378d9b74434bcd1e085634136` unchanged.
+001.01–08 historical reviewed implementation scopes retained;001.09 PARTIAL with mandatory
+R04 failure. R02/R05/R08 subcases closed, R06/R01/R09 pending. No native evidence fabricated.
+One next action: separately authorize scoped input-target remediation + targeted independent
+review; no further broad manual Owner walkthrough. No runtime/source edit or receipt in S20.
+
+## S20 session register and hashes
+Local documentation checkpoint SHA read after commit, not self-inserted.
+| Vault artifact | SHA-256 exact bytes |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S20_Report.md | 515f21a5c40c7f9482291e8e6cd87f125dc59a5e33a8d3a1ae475381e3375e12 |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S20_Summary.md | f20f47f451aa23fc2b71ea32c4127765230c909f0e1fd273d53dbf453ebf1d60 |
+| 08_Operations/Evidence/TKS-IMP-001/S20/Diagnostic_Source.md | 7980f54a499e094075ae308c11064c464cc1143db67a346602562a513cd96472 |
+| 08_Operations/Evidence/TKS-IMP-001/S20/Assertions_and_Triage.json | f14933bca4b558df757d35567e1f25b358762bbf83e3a7eaeb71c4df81f6c0ff |
+
+Changed documentation/evidence paths:
+- `Structure DB Obsidian/00_Home/Project_Index.md`
+- `Structure DB Obsidian/00_Home/Project_Status.md`
+- `Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md`
+- `Structure DB Obsidian/08_Operations/Agent_Run_Log.md`
+- `Structure DB Obsidian/08_Operations/Change_Log.md`
+- `Structure DB Obsidian/08_Operations/Decision_Log.md`
+- `Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S20/Assertions_and_Triage.json`
+- `Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S20/Diagnostic_Source.md`
+- `Structure DB Obsidian/08_Operations/P1a_Acceptance_Carry_Forward_Ledger.md`
+- `Structure DB Obsidian/08_Operations/P1a_S7_Owner_Native_Verification.md`
+- `Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S20_Report.md`
+- `Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S20_Summary.md`
+- `Structure DB Obsidian/08_Operations/Tool_Usage_Log.md`
+- `Structure DB Obsidian/07_Delivery/Tasks/TKS-IMP-001_Extension_Foundation.md`
+
+## Historical S19 current-task snapshot
+
 ## Current Task — S19 targeted verification / acceptance pending
 S19 /2026-11-30 / Class A LOCAL_ONLY: authorized2 fixture/harness files changed; visible
 same-document button and stronger Selecting/worker traces.8 distinct browser cases ultimately
