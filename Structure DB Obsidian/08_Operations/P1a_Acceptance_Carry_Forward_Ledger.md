@@ -6,6 +6,13 @@ status: effective-open-before-002-acceptance
 classification: PUBLIC_SAFE
 updated: 2026-11-30
 ---
+## S21 retained gate — independent review pending
+R04 code remediated/automated GREEN in separately authorized scope; independent review and
+applicable post-fix native evidence still required. Historical native FAIL preserved.
+No security assertion moved to DEFERRED. R01/R06/R09 PARTIAL retained; no repeat campaign.
+Six existing table rows/deadlines exactly unchanged, full EXT-12 PARTIAL.
+[[P1a_S21_R04_Independent_Review_Handoff]], [[2026-11-30_TKS-IMP-001_S21_Report]].
+
 ## S20 retained safety gate status — 2026-11-30
 R02/R05 native PASS and R08 Owner PASS now close their subcases. R04 outside-scope Enter is
 FAIL, HIGH S20-F01 reproduced and unfixed; never transferred into non-security DEFERRED work.

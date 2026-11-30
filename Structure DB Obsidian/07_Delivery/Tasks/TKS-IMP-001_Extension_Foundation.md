@@ -10,6 +10,51 @@ approved_amendment_pr: 4
 previous_amendment_pr: 3
 implementation_pr: null
 ---
+## Current Task — S21 local verified / independent review ready / acceptance pending
+S21 /2026-11-30 / Class A LOCAL_ONLY: R04 scoped remediation LOCAL VERIFIED; exact runtime
+review target `ba89970e5fe49ae3deb0eb784487cc7a5907b504`. Pointer hit-test and trusted-Tab keyboard authority validated at Enter,
+pending frames cancelled, current document/scope checked fail closed. Original RED3/3 retained;
+final78 browser/13 unit-integration/9 overlapping security subset/lint/type/build PASS.11 new
+regressions include exit/invalid target/mutation/keyboard/mouse/cancel/Undo preservation.
+Content.js changed, other6 hashes stable; no R06 redesign. Independent review/native post-fix
+PENDING,001.09 PARTIAL/no receipt. R01/R09 limits/R06 PARTIAL and approved deferrals unchanged.
+Prior immutable73/evidence18 preserved. No publication/grant/production/IMP-002.
+[[2026-11-30_TKS-IMP-001_S21_Report]], [[2026-11-30_TKS-IMP-001_S21_Summary]],
+[[P1a_S21_R04_Independent_Review_Handoff]].
+Owner-authorized runtime/test commit `ba89970e5fe49ae3deb0eb784487cc7a5907b504` follows clean intake `cab14a88cfddd53bcf9b9b59b4e868a106e93ce2`.
+Final docs checkpoint adds no runtime.001.01–08 historical implementation scopes retained;
+001.09 PARTIAL. S20-F01 proposed closure needs independent reviewer verdict, not author approval.
+No receipt or new Owner walkthrough. Current32 inventory has2 code/test changes, new content
+bundle hash replaces historical value. Review package binds exact source/test/build evidence.
+
+## S21 session register and exact artifact hashes
+| Vault artifact | SHA-256 exact bytes |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S21_Report.md | 8cfd4093adbef3ccce72273f4753eedbe17d995339a9b46eccb9b973365e1c1b |
+| 08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S21_Summary.md | ed96c4e04731fb680098aeba2d79fa31fe85ec6af9f04b141a961715d5a43010 |
+| 08_Operations/P1a_S21_R04_Independent_Review_Handoff.md | 386d4b43bdc64e7b7c72d4292ad0c4aa3ceec390cd2c45485c64326a71de1b5b |
+| 08_Operations/Evidence/TKS-IMP-001/S21/Remediation_Verification.json | 8d207d3a8d2027fe1e42a4bcdb83e432d1149656f1c448a4abb8e34869f11772 |
+
+Changed files across S21 runtime and documentation checkpoints:
+- `apps/extension/src/content/index.ts`
+- `tests/e2e/extension.spec.mjs`
+- `Structure DB Obsidian/00_Home/Project_Index.md`
+- `Structure DB Obsidian/00_Home/Project_Status.md`
+- `Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md`
+- `Structure DB Obsidian/08_Operations/Agent_Run_Log.md`
+- `Structure DB Obsidian/08_Operations/Change_Log.md`
+- `Structure DB Obsidian/08_Operations/Decision_Log.md`
+- `Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S21/Remediation_Verification.json`
+- `Structure DB Obsidian/08_Operations/P1a_Acceptance_Carry_Forward_Ledger.md`
+- `Structure DB Obsidian/08_Operations/P1a_S21_R04_Independent_Review_Handoff.md`
+- `Structure DB Obsidian/08_Operations/P1a_S7_Owner_Native_Verification.md`
+- `Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S21_Report.md`
+- `Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S21_Summary.md`
+- `Structure DB Obsidian/08_Operations/Tool_Usage_Log.md`
+- `Structure DB Obsidian/07_Delivery/Tasks/TKS-IMP-001_Extension_Foundation.md`
+
+## Historical S20 task snapshot
+
 ## Current Task — S20 acceptance BLOCKED / runtime defect unfixed
 S20 /2026-11-30 / Class A LOCAL_ONLY: R02/R05 native PASS; R08 Owner-reported PASS.
 R04 FAIL, confirmed HIGH S20-F01: pending pointer frame + trusted Enter locks cached inside

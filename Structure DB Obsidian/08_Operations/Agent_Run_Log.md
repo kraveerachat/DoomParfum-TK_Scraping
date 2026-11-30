@@ -1,3 +1,17 @@
+## 2026-11-30 — TKS-IMP-001 S21
+S21 /2026-11-30 / Class A LOCAL_ONLY: R04 scoped remediation LOCAL VERIFIED; exact runtime
+review target `ba89970e5fe49ae3deb0eb784487cc7a5907b504`. Pointer hit-test and trusted-Tab keyboard authority validated at Enter,
+pending frames cancelled, current document/scope checked fail closed. Original RED3/3 retained;
+final78 browser/13 unit-integration/9 overlapping security subset/lint/type/build PASS.11 new
+regressions include exit/invalid target/mutation/keyboard/mouse/cancel/Undo preservation.
+Content.js changed, other6 hashes stable; no R06 redesign. Independent review/native post-fix
+PENDING,001.09 PARTIAL/no receipt. R01/R09 limits/R06 PARTIAL and approved deferrals unchanged.
+Prior immutable73/evidence18 preserved. No publication/grant/production/IMP-002.
+[[2026-11-30_TKS-IMP-001_S21_Report]], [[2026-11-30_TKS-IMP-001_S21_Summary]],
+[[P1a_S21_R04_Independent_Review_Handoff]].
+
+## Historical records
+
 ## 2026-11-30 — TKS-IMP-001 S20
 S20 /2026-11-30 / Class A LOCAL_ONLY: R02/R05 native PASS; R08 Owner-reported PASS.
 R04 FAIL, confirmed HIGH S20-F01: pending pointer frame + trusted Enter locks cached inside

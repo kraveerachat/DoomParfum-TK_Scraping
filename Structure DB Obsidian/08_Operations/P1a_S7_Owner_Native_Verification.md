@@ -1,3 +1,32 @@
+## S21 current candidate — R04 local remediation, independent review PENDING
+Original native R04 FAIL and S20 HIGH finding remain immutable evidence. New runtime target
+below is not covered by historical1496 approval and has NOT RUN post-fix native verification.
+
+S21 /2026-11-30 / Class A LOCAL_ONLY: R04 scoped remediation LOCAL VERIFIED; exact runtime
+review target `ba89970e5fe49ae3deb0eb784487cc7a5907b504`. Pointer hit-test and trusted-Tab keyboard authority validated at Enter,
+pending frames cancelled, current document/scope checked fail closed. Original RED3/3 retained;
+final78 browser/13 unit-integration/9 overlapping security subset/lint/type/build PASS.11 new
+regressions include exit/invalid target/mutation/keyboard/mouse/cancel/Undo preservation.
+Content.js changed, other6 hashes stable; no R06 redesign. Independent review/native post-fix
+PENDING,001.09 PARTIAL/no receipt. R01/R09 limits/R06 PARTIAL and approved deferrals unchanged.
+Prior immutable73/evidence18 preserved. No publication/grant/production/IMP-002.
+[[2026-11-30_TKS-IMP-001_S21_Report]], [[2026-11-30_TKS-IMP-001_S21_Summary]],
+[[P1a_S21_R04_Independent_Review_Handoff]].
+
+| ID | Current evidence/gate |
+|---|---|
+| R01 | PARTIAL, prior observations/automated routes retained; native3 origins not attested, no repeat requested. |
+| R02/R05/R08 | Prior native/Owner PASS retained at original build; no new native execution/duplicate workflow. |
+| R04 | REMEDIATED/LOCAL VERIFIED automated GREEN; independent closure and applicable native post-fix gate PENDING. Historical FAIL not overwritten. |
+| R06 | PARTIAL, no UX/history redesign; full history regressions and same-target exit Undo preservation PASS automated, native natural variant still insufficient. |
+| R09 | PARTIAL, native Stop/Restart/recovery retained, worker-specific stale proof missing; no Stop repeat. |
+| R07/R15/R16 | Owner PASS/PASS/conditional N/A retained, fallback never marked executed PASS. |
+
+Full EXT-12 PARTIAL; six approved002.08 carry-forwards unchanged. No receipt/acceptance/IMP-002.
+Next is targeted independent review, no broad Owner walkthrough.
+
+## Historical S20 defect snapshot
+
 ## S20 current native evidence and mandatory defect — 2026-11-30
 Owner completed S19 handoff; no repetition requested. Specific written observations and
 ChatGPT-relayed screenshot observations accepted, zero new local screenshot inspections.
