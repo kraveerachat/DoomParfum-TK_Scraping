@@ -30,15 +30,15 @@ Unit pure contracts/picker/normalization, integration stores/API/MCP, browser E2
 | EXT-01 | R01.01 | Load unpacked in clean Chrome Windows profile | Toolbar/side panel opens; version recorded |
 | EXT-02 | R01.01 | PROPOSED OUT OF SCOPE — historical Brave-only native execution; retain ID | Effective only after Class C Owner merge; not PASS, not replaced or removed |
 | EXT-03 | R01.02 | Daemon/model not running | Home, manual tool usable; connection marked offline |
-| EXT-04 | R02.01 | Hover fixture card; scroll and resize | Box tracks geometry; host layout unchanged |
+| EXT-04 | R02.01 | Hover fixture card; scroll and resize; Enter in pointer mode | Box tracks geometry; host layout unchanged; preview/hover never locks on Enter |
 | EXT-05 | R02.02 | 20-card grid plus unrelated sidebar | Exactly 20 gold keys; unrelated group excluded |
-| EXT-06 | R02.03 | Nested child and ancestor candidates | Candidate count/confidence shown; explicit choice |
+| EXT-06 | R02.03 | Nested child/ancestor candidates; current-target click and verified keyboard-focus Enter | Candidate count/confidence and exact retained identity; only validated explicit lock authority, separate Confirm |
 | EXT-07 | R02.04 | Esc/cancel after start | Overlay and listeners removed; normal click restored |
 | EXT-08 | R02.04 | Repeat start/stop and reselect | No duplicate listener or stale overlay |
 | EXT-09 | R02.05 | Navigate/tab switch during selection | Stale proposal denied; no next-tab injection |
 | EXT-10 | R01.04 | Suspend/restart service worker, reopen panel | Restored safe state or explicit reset |
 | EXT-11 | R13.01 | Denied origin/revoked permission | No DOM access; user sees reason |
-| EXT-12 | R02.04 | Keyboard selection, focus, dark/light and zoom | Reachable controls, Esc and focus restore, readable labels |
+| EXT-12 | R02.04 | Verified keyboard-focus selection/Enter; invalid/redirected focus; dark/light and zoom | Current focus/event target/document/scope agree before lock; no pointer fallback; reachable controls, Esc, focus restore and readable labels; limited timing carry-forward retained |
 | EXT-13 | R04.01 | Open data view then close source tab | Persisted data still available |
 | EXT-14 | R04.02 | Search/sort/filter and drilldown | Correct display, original evidence unchanged |
 | EXT-15 | R04.05 | Delete dataset confirmation/abort | No deletion until confirmation; local only |
@@ -280,7 +280,7 @@ This exact documentation payload is PROPOSED, not implementation or source autho
 | COMP-01 | R02.06, R16.04 | 002.10/13 | COMP-P01 Grid: Independently authored div-grid variants without fixture classes/IDs resolve exact gold members and exclude nearby distractors | NOT RUN |
 | COMP-02 | R02.06, R16.04 | 002.10/13 | COMP-P02 Flex: Article Flexbox variants and CSS visual reorder preserve correct scoped membership, disclosed DOM order and usable overlays | NOT RUN |
 | COMP-03 | R02.06, R16.04 | 002.10/13 and existing002.01/02/04 | COMP-P03 table: Picker checks exact tbody membership only; separately authorized extractor under R03.01/002.01/02/04 checks output rows/fields; optional merged/direct-tr cases are declared variants | NOT RUN |
-| COMP-04 | R02.06, R02.08, R16.04 | 002.10/11/13;003.09 | COMP-P04 nested: Repeated section/list roots, Parent5/Child3, physical stepped travel, click/Enter and post-lock alternatives retain exact reviewed identity | NOT RUN |
+| COMP-04 | R02.06, R02.08, R16.04 | 002.10/11/13;003.09 | COMP-P04 nested: Repeated section/list roots, Parent5/Child3, physical stepped travel, validated click/verified keyboard-focus Enter and post-lock alternatives retain exact reviewed identity | NOT RUN |
 | COMP-05 | R02.06, R16.04 | 002.10/13; existing002.01/02;003.09 | COMP-P05 optional: Picker verifies expected optional/inconsistent membership or visible ambiguity; extractor independently validates field coverage/values, never inferred from picker PASS | NOT RUN |
 | COMP-06 | R02.06, R02.07, R02.08, R06.04, R16.04 | 002.10/11/13;003.10 | COMP-P06 IDs: No HTML/data-record-id or generated classes still supports live token filtering; unique durable keys replay only after fresh review; duplicate/identical keys cannot receive fake stable ordinals | NOT RUN |
 | COMP-07 | R02.07, R03.05, R16.04 | 002.10/13;003.09 | COMP-P07 dynamic: Delayed mount, insert/remove/reorder/text replacement invalidate incompatible lock/history; explicit reselection uses current gold DOM | NOT RUN |
@@ -325,7 +325,7 @@ requirements. Existing keyboard functionality, all source-policy/permission boun
 all existing automated security tests remain mandatory and must not be removed or weakened.
 Mouse-first is the primary P1a workflow. Reuse genuine completed Owner/native observations;
 do not require duplicate mouse workflows or repeated passed Alt+Up/Down after correct focus.
-Outstanding positive nested Enter-path coverage, remaining non-security keyboard-only control
+Outstanding positive nested verified-keyboard-focus Enter-path coverage, remaining non-security keyboard-only control
 reachability, screen-reader announcements,80/100/125% zoom, measured panel-width usability,
 and light/dark contrast move to P1b UI hardening within existing002.08, closing before002
 acceptance and before any002.13 pilot that depends on the affected UI. They remain NOT RUN
@@ -342,3 +342,33 @@ The carry-forward ledger must identify each open subcase, existing evidence, own
 checkpoint and its before002-acceptance/pilot deadline. Failure to close blocks that later
 gate; it cannot roll automatically to a later milestone. No replacement for IMP-006 security
 review, no weakening of earlier Chrome-only/security provisions, and no historical result edits.
+
+## Explicit lock authority — mandatory existing-ID subcases
+Effective only on Owner merge of TKS-PLAN-004; no new registry IDs or native-evidence waiver.
+Map to R02.01/03/04 and existing EXT-04/06/07/08/09/10/11/12, ALG-04/05, plus future COMP-04
+as applicable. R04/N09/C07 remains a P1a negative security gate. Pointer-hover Enter must
+reject both inside and outside retained scope, including cached inside coordinates when
+the physical pointer enters same-origin frames, open/closed shadow-hosted frames, loaded
+iframe/object/embed surfaces, or synthetic cross-origin/OOPIF with no parent boundary event.
+Assert Selecting, exact retained membership/scope/exclusion, Confirm disabled and unchanged
+URL; no stale approval/history restoration. In the filtered Amber fixture this is Count2,
+ul > li, note-a excluded, exactly note-b/note-c and the Amber root retained.
+
+Positive controls: explicit valid target click locks, and separately verified trusted
+keyboard-focused Enter locks; both still require separate Confirm. Enter alone, untrusted
+input, script/redirected/stale focus, outside-scope or disconnected targets, wrong document,
+revoked authorization, cancellation/restart and delayed preview work cannot confer authority.
+Verify pointer-to-keyboard and keyboard-to-pointer transitions, valid return from embedded
+surfaces, exact identities, exclusion/Undo integrity and lifecycle cleanup. Safety controls
+remain P1a obligations; the additional positive nested path and other five approved carried
+assertions retain002.08 ownership/deadlines and NOT RUN/PENDING, never PASS by amendment.
+Existing keyboard positive controls and regression safety are not deferred or removed.
+
+Use owned synthetic fixtures. Headless fulfilled-response OOPIF probes must have zero external
+egress and must be identified as synthetic; any test-only parent-response CSP change is
+confined to isolated scratch probes, never production CSP/source permissions. Record actual
+frame loading/event traces; a blocked/unloaded frame is not loaded-frame coverage. Native
+Chrome remains separate, required under the effective baseline; automation never silently
+replaces mandatory native evidence. Preserve historical PASS/failure evidence as historical;
+record revised-contract results separately at the final reviewed SHA/build. No automatic
+further deferral or blanket native waiver; unresolved mandatory evidence remains pending.

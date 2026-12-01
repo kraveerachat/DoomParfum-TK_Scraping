@@ -1,0 +1,1211 @@
+{
+  "task": "TKS-PLAN-004",
+  "session": "S1",
+  "status": "PROPOSED_NOT_EFFECTIVE",
+  "base": "070897caf11adac378d9b74434bcd1e085634136",
+  "branch": "plan/tks-plan-004-explicit-selection-lock-authority",
+  "implementationHeadPreserved": "096d35a4629a58e0c0a5334162bdd58ad2ac4ec6",
+  "latestRuntimeReviewSHA": "b4f3e5d9c057dcfd0436db22537a91ba8d8446c7",
+  "ownerAuthorization": "Local Class C preparation/docs/local commits only; no runtime, publication or grants",
+  "normativeTargets": [
+    {
+      "path": "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+      "beforeSha256": "932ae59672f82a4cac2941cccf8db79b1cb4fccb3b6c9eae7cf5dfa734e6d240",
+      "afterSha256": "bbca82b87b9cd32c51e0d2ca1b72f345d59eda42ed3b45e8822bf0810077016e"
+    },
+    {
+      "path": "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "beforeSha256": "9afeb6b2aadefd33d7efe01625c54f9888319587943e0f39d3eeecd3489afaee",
+      "afterSha256": "ba77e4d495722f9d5e8aae37b69807f7e02f0cac5094e6ef180771ebdf7af404"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+      "beforeSha256": "152005c697995012725f9c0d2d5f90c01e99d77380ef182fb69d98c87122b518",
+      "afterSha256": "5ead3621f0bd5d0ae675c184881ff94b6fd701148daab02fc160014a22070c47"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "beforeSha256": "319e180bcdc069385d02caa1ac057aad1b3cf8137c3d0f0aecee6c8aac6f1f25",
+      "afterSha256": "8d4e93c0ebecb825b9cab37640c179ce594b7c6e02d5830158b35743e0dbbc31"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+      "beforeSha256": "b1e30e6542e94112e4ac049dd38d6273f4203d46dd01e175a9bb35e0d5ff1aa2",
+      "afterSha256": "c19de367d26dcaace89b142da740f5c97428aab1f8d6c6e4a12632606cc088ae"
+    }
+  ],
+  "patch": {
+    "path": "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "sha256": "db83ff64296e3ef4cf9c19c232f8055eb1d939642289b2add11c5402973b24e7",
+    "format": "UTF-8 LF unified diff from raw LF Git blobs; deterministic difflib n=3; empty context lines omit the optional space prefix"
+  },
+  "counts": {
+    "majorTasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "registryCases": 210,
+    "IMP002": 13,
+    "IMP003": 11,
+    "addedNOTRUN": 28
+  },
+  "affectedMappings": [
+    {
+      "id": "R02.01 / EXT-04",
+      "contract": "Preview versus pointer authority; pointer Enter rejection"
+    },
+    {
+      "id": "R02.03 / EXT-06, ALG-02/04",
+      "contract": "Validated explicit click and verified-focus Enter; exact retained scope"
+    },
+    {
+      "id": "R02.04 / EXT-07/08/12",
+      "contract": "Keyboard provenance, no fallback, cancellation/history preservation"
+    },
+    {
+      "id": "R02.05 / EXT-09, ALG-05",
+      "contract": "Unchanged document/mutation invalidation; regression obligation only"
+    },
+    {
+      "id": "R01.04 / EXT-10; R13.01 / EXT-11",
+      "contract": "Unchanged worker/source authority; regression obligation only"
+    },
+    {
+      "id": "001.08/09; 002.08; future COMP-04",
+      "contract": "Implementation/handoff, same six carries/deadline, future click/focus semantics"
+    },
+    {
+      "id": "R04 / N09/C07",
+      "contract": "Mandatory native negative; pointer Enter never locks, keyboard outside-scope rejects"
+    },
+    {
+      "id": "R03 / N09/C07; R10–14 / N20/C16–17",
+      "contract": "Six carries remain NOT RUN/PENDING; only R03 keyboard-focus wording clarified"
+    }
+  ],
+  "independentS22Review": {
+    "sessionId": "9e90788c-05b4-4b92-8f3f-5fa5c8183dfa",
+    "messageUUID": "35365de8-87a0-4783-a2b1-32b71c022b17",
+    "parentUUID": "0c14129e-75fb-45dc-8fd6-31b287062035",
+    "timestampUTC": "2026-12-01T13:57:48.965Z",
+    "model": "claude-opus-5-5",
+    "journalLine": 392,
+    "observedJournalSha256": "edf8c0d4ae8eeb331a48e369d66e77987f4fa1045e8273a21f90b65dd9142664",
+    "originalTextSha256": "21b364f162fe40be13fa303d53836626b7da8087e00d88bb5ccc5eaf8c9465c7",
+    "originalTextBytes": 8069,
+    "publicOriginalPath": "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt",
+    "publicOriginalSha256": "21b364f162fe40be13fa303d53836626b7da8087e00d88bb5ccc5eaf8c9465c7",
+    "redactions": 0,
+    "reviewedRuntime": "b4f3e5d9c057dcfd0436db22537a91ba8d8446c7",
+    "verifiedImplementationCheckpoint": "096d35a4629a58e0c0a5334162bdd58ad2ac4ec6",
+    "custody": "Exact decoded assistant text recovered read-only; original journal untouched; hash identity does not establish independent custody. PRIVATE_RETENTION_NOT_CONFIGURED; no private journal copied."
+  },
+  "independentS22Verdict": {
+    "F1ReReview": "FAIL",
+    "mandatoryFindings": 2,
+    "F1": "MEDIUM shadow-root-hosted iframe stale pointer authority",
+    "F2": "MEDIUM synthetic cross-origin OOPIF absent parent boundary events",
+    "nativeChromeOOPIF": "NOT RUN"
+  },
+  "recoveredReviewerLogs": {
+    "green.log": {
+      "sha256": "7787a33ee0d905c8295ccb3aa35e6b2a3661755be879cea37555f68734c7387a",
+      "bytes": 34765,
+      "resultLines": [
+        "6 failed",
+        "24 passed (1.9m)"
+      ]
+    },
+    "hover.log": {
+      "sha256": "62676743ec637f9b4a00ffafb5608ee653df0a4a75087505edbfcbd5c4ac9678",
+      "bytes": 9110,
+      "resultLines": [
+        "4 failed",
+        "2 passed (22.2s)"
+      ]
+    },
+    "full.log": {
+      "sha256": "f3b3a64e59cf5f8771746e050a96bf34cbc530a8a172ef35597daf6403258d64",
+      "bytes": 28867,
+      "resultLines": [
+        "85 passed (4.6m)",
+        "full exit 0"
+      ]
+    }
+  },
+  "recoveredStructuredProbeRecords": [
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "plain",
+        "mode": "rapid",
+        "hit": "IFRAME#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "about:srcdoc"
+        ],
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "IFRAME"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "IFRAME",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "plain",
+        "mode": "rested",
+        "hit": "IFRAME#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "about:srcdoc"
+        ],
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "IFRAME"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "IFRAME",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "shadow-open",
+        "mode": "rapid",
+        "hit": "DIV#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "about:srcdoc"
+        ],
+        "state": "locked",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "DIV"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "DIV",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "shadow-open",
+        "mode": "rested",
+        "hit": "DIV#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "about:srcdoc"
+        ],
+        "state": "locked",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "DIV"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "DIV",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "shadow-closed",
+        "mode": "rapid",
+        "hit": "DIV#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "about:srcdoc"
+        ],
+        "state": "locked",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "DIV"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "DIV",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "shadow-closed",
+        "mode": "rested",
+        "hit": "DIV#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "about:srcdoc"
+        ],
+        "state": "locked",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "DIV"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "DIV",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "oopif",
+        "mode": "rapid",
+        "hit": "IFRAME#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "http://tks-oopif.test/frame"
+        ],
+        "state": "locked",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "oopif",
+        "mode": "rested",
+        "hit": "IFRAME#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "http://tks-oopif.test/frame"
+        ],
+        "state": "locked",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "embed",
+        "mode": "rapid",
+        "hit": "EMBED#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "http://127.0.0.1:4173/probe-frame"
+        ],
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "EMBED"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "EMBED",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "embed",
+        "mode": "rested",
+        "hit": "EMBED#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "http://127.0.0.1:4173/probe-frame"
+        ],
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "EMBED"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "EMBED",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "object",
+        "mode": "rapid",
+        "hit": "OBJECT#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "http://127.0.0.1:4173/probe-frame"
+        ],
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "OBJECT"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "OBJECT",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "green.log",
+      "label": "PROBE",
+      "data": {
+        "kind": "object",
+        "mode": "rested",
+        "hit": "OBJECT#r04-embedded",
+        "frames": [
+          "http://127.0.0.1:4173/fixtures/nested",
+          "http://127.0.0.1:4173/probe-frame"
+        ],
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "excluded": [
+          "note-a"
+        ],
+        "confirmed": false,
+        "boundary": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "OBJECT"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "OBJECT",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "hover.log",
+      "label": "HOVERPROBE",
+      "data": {
+        "kind": "oopif",
+        "mode": "stepped",
+        "hover": "HTML>BODY>MAIN>DIV>SECTION#catalogue>ARTICLE>UL>LI",
+        "state": "locked",
+        "count": 2,
+        "events": [
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "hover.log",
+      "label": "HOVERPROBE",
+      "data": {
+        "kind": "oopif",
+        "mode": "rested",
+        "hover": "HTML>BODY>MAIN>DIV>SECTION#catalogue>ARTICLE>UL>LI",
+        "state": "locked",
+        "count": 2,
+        "events": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "LI",
+            "related": "LI"
+          },
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "hover.log",
+      "label": "HOVERPROBE",
+      "data": {
+        "kind": "shadow-open",
+        "mode": "stepped",
+        "hover": "HTML>BODY>DIV#r04-embedded",
+        "state": "locked",
+        "count": 2,
+        "events": [
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "DIV"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "DIV",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "hover.log",
+      "label": "HOVERPROBE",
+      "data": {
+        "kind": "shadow-open",
+        "mode": "rested",
+        "hover": "HTML>BODY>DIV#r04-embedded",
+        "state": "locked",
+        "count": 2,
+        "events": [
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "DIV"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "DIV",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "hover.log",
+      "label": "HOVERPROBE",
+      "data": {
+        "kind": "plain",
+        "mode": "stepped",
+        "hover": "HTML>BODY>IFRAME#r04-embedded",
+        "state": "selecting",
+        "count": 2,
+        "events": [
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "IFRAME"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "IFRAME",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    },
+    {
+      "log": "hover.log",
+      "label": "HOVERPROBE",
+      "data": {
+        "kind": "plain",
+        "mode": "rested",
+        "hover": "HTML>BODY>IFRAME#r04-embedded",
+        "state": "selecting",
+        "count": 2,
+        "events": [
+          {
+            "type": "pointermove",
+            "trusted": true,
+            "tag": "LI",
+            "related": null
+          },
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "tag": "LI",
+            "related": "IFRAME"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "tag": "IFRAME",
+            "related": "LI"
+          },
+          {
+            "type": "keydown",
+            "trusted": true,
+            "tag": "BODY",
+            "related": "non-element"
+          }
+        ]
+      }
+    }
+  ],
+  "reviewerToolEvidence": [
+    {
+      "toolUseID": "toolu_01MTFvitiM4GxKW7vEvVaRyY",
+      "callLine": 84,
+      "description": "Show runtime diff and verify source hashes",
+      "commandSha256": "8c7f19c33131e327f5152eaef3bc13e1314d5269cd64d2e259e99d107dfa6f0a",
+      "resultLine": 85,
+      "resultMessageUUID": null,
+      "resultTextSha256": "76e0cb368a6530fad1619813eea103d712c2ec9a49f0e03b1efa21ff212c2d9d",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01AdkoQwkiGxikr9TezGLY6K",
+      "callLine": 139,
+      "description": "Extract exact target to scratch, build, hash outputs",
+      "commandSha256": "9fb0c24465cffe66f734ec0793761ffd0966e0a15219eb0cd7cef042139613f5",
+      "resultLine": 145,
+      "resultMessageUUID": "df77bec0-b53b-4428-8fcf-ed1b9b39df76",
+      "resultTextSha256": "e68d1d553578e32556d33db246fced19fd51c551da8f4774677744a7ed087416",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01VQGppk36tZUJteZDp3DNaU",
+      "callLine": 164,
+      "description": "Diagnose build hash mismatch",
+      "commandSha256": "53297597cebcf483885d535056a8e1f71d2fae6e7342f12db8b0805a8d50c2c6",
+      "resultLine": 165,
+      "resultMessageUUID": "94e7a6ca-a953-474f-9e5b-71ac2fd8f40c",
+      "resultTextSha256": "9b7ccb4ce1680b8e12b688e739b2656cf3b8c63182260cb383dcc65b3970e034",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01Uc1rYqBkAkXUuoxo29LJ4d",
+      "callLine": 227,
+      "description": "Install probes and configs in scratch copies",
+      "commandSha256": "d0df40fc92083fe0f87bda42e4cf1e89d32ae4d5797b5d92297ac3cb1a7461d7",
+      "resultLine": 228,
+      "resultMessageUUID": "36552a57-76d9-40ef-966a-1b609488d85d",
+      "resultTextSha256": "92e889caa3b02430e431109503b1c6803e37d3a12de1fd49201599a66b6ea2dd",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01CUWQwexQcoGQkduGULXqHk",
+      "callLine": 232,
+      "description": "Run S22 iframe tests and probes against pre-fix build",
+      "commandSha256": "d0ad1e4a9fc4ae82b8cc6ef5a0c656b0913c869c484d4b19c7cf17655556afe6",
+      "resultLine": 233,
+      "resultMessageUUID": "80c85936-0505-4992-8b52-e6ef53b83683",
+      "resultTextSha256": "200d3fc184ee4a112fc143480f11bc848ce4f3307fc81da6b693aac3e09e9ae6",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_011BUUWLfAKkNcpwkDmnbt8z",
+      "callLine": 252,
+      "description": "Fix rested probe to single jump; rerun red with diagnostics",
+      "commandSha256": "3059804f50c3e7cdf655141ffa4efbec07604c0c40a7218565e7c2ce75bb6d29",
+      "resultLine": 253,
+      "resultMessageUUID": "2e04d392-bfd7-42d1-9c43-7953e859d434",
+      "resultTextSha256": "33ec72f78ca77e4f01cba38ecf9b7878158a4e944f0f9bd706ed9c38621b0641",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01MXyUSBMYbzxgY42VmkjJUs",
+      "callLine": 269,
+      "description": "Run S22/S21 tests and probes against target build",
+      "commandSha256": "dee2650db6950943a278652630a6bfbf2a66e11c460621079460e395abbf5cef",
+      "resultLine": 275,
+      "resultMessageUUID": "65427984-880a-4f05-be0d-fdcded1f2c11",
+      "resultTextSha256": "adf9df3a6071a8465337f46e51949bd0c6f42b697572146c4cf7c4d7317287fc",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01D27SbXvW7MBoLqjAE5qyFa",
+      "callLine": 280,
+      "description": "Show boundary events for failing probes",
+      "commandSha256": "56aabb7ea10d9aee09e752160ea136e302052f01ec4539aadb60df68c264e12a",
+      "resultLine": 281,
+      "resultMessageUUID": "b0013b00-8fa5-4984-aa80-84dce0582346",
+      "resultTextSha256": "c3ddc2b29b1474c97438b85f3ee2b7544a3558e5c7f20ee35394d3a03a3aaf21",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01VWQgVYnDUy8DF8rmzhHzv3",
+      "callLine": 286,
+      "description": "Probe hover state and stepped approach into OOPIF/shadow",
+      "commandSha256": "2da0d7adee17d124e9985fd5170e2432dde4a6fca54cf2c8f65ef167c486a370",
+      "resultLine": 292,
+      "resultMessageUUID": "97658daf-69eb-405f-ba8d-935659e2ae7f",
+      "resultTextSha256": "3b46e11f912130b73a35a2232c23efac03682e3b5ea324acdcb6d9a244fe7ff4",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_01GN4ScP6HEGCJwWy9dhqQMP",
+      "callLine": 333,
+      "description": "Run full browser suite at target in scratch",
+      "commandSha256": "1f532e378f0c22b6cf3eacb8c149298411b87453b6d9e4dccead3e36f69e4b02",
+      "resultLine": 340,
+      "resultMessageUUID": "afaefb3d-afd9-467d-a5dc-3c8167950c7c",
+      "resultTextSha256": "6fe873f373a384b1538d06d4b34688c86e84bc91b96a2c6928110ae558ff30ef",
+      "isError": false
+    },
+    {
+      "toolUseID": "toolu_019eQ9xx5BTrJy15sApL4iTv",
+      "callLine": 355,
+      "description": "Confirm full suite log exists",
+      "commandSha256": "da049404190ec3457de096a429e968dc210218375c53497ce98a3c32160d7bdf",
+      "resultLine": 356,
+      "resultMessageUUID": "5be36ec4-d873-48c7-8b94-6afe9ce0f0e3",
+      "resultTextSha256": "e542a1cfeaeb2be9a1ba4394e4139ab4751027f92a997c3ca4e99c9792a17a31",
+      "isError": false
+    }
+  ],
+  "independentlyReproducedBuildHashes": {
+    "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+    "apps/extension/dist/content.js": "621fd812e760c09c62b678c7bc7077588412b42bfd5a340ca2578f9912f6bc7d",
+    "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+    "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+  },
+  "reviewerAttestedTests": {
+    "browser": 85,
+    "unitIntegration": 13,
+    "securitySubset": 9,
+    "fullBrowserExit": 0,
+    "reproducedBuildFiles": 7
+  },
+  "currentSessionRuntimeTests": "NOT RUN — documentation-only; no redundant review/probe execution",
+  "amendmentIndependentReview": "PENDING",
+  "nativeStatuses": {
+    "R01": "PARTIAL",
+    "R02": "PASS",
+    "R04": "NOT RUN post-final-fix; historical FAIL/F1/F2 preserved",
+    "R05": "PASS",
+    "R06": "PARTIAL",
+    "R07": "Owner PASS",
+    "R08": "Owner PASS",
+    "R09": "PARTIAL",
+    "R15": "Owner PASS",
+    "R16": "conditional N/A"
+  },
+  "carryForward": {
+    "owner": "002.08",
+    "deadline": "before002 acceptance/affected002.13 pilot",
+    "R03": "NOT RUN / DEFERRED; verified keyboard-focused positive nested Enter",
+    "remainingR10": "PENDING / DEFERRED",
+    "R11": "NOT RUN / DEFERRED",
+    "R12": "NOT RUN / DEFERRED",
+    "R13": "NOT RUN / DEFERRED",
+    "R14": "NOT RUN / DEFERRED",
+    "EXT12": "PARTIAL",
+    "additionalDeferrals": 0
+  },
+  "externalSourceApproval": false,
+  "runtimeImplementationAuthorized": false,
+  "evidencePolicyChange": false,
+  "receiptCreated": false,
+  "remoteWrites": false,
+  "supportingPaths": [
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S22_ReReview_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Summary.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "changedFileInventory": [
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S22_ReReview_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Summary.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "authorDocumentationValidation": {
+    "status": "PASS",
+    "patchSHA256": "db83ff64296e3ef4cf9c19c232f8055eb1d939642289b2add11c5402973b24e7",
+    "patchApply": "PASS; exact five after blobs in isolated scratch",
+    "normative": 5,
+    "supporting": 16,
+    "paths": 21,
+    "counts": {
+      "majorTasks": 10,
+      "requirements": 75,
+      "subtasks": 91,
+      "registryCases": 210,
+      "IMP002": 13,
+      "IMP003": 11,
+      "addedNOTRUN": 28
+    },
+    "directTraceability": "PASS",
+    "dependencyGraph": "UNCHANGED",
+    "carryForwardRowsPreserved": 6,
+    "canonicalArtifactDigests": 8,
+    "originalImplementation": "HEAD/CLEAN/all tracked bytes unchanged",
+    "buildHashesPreserved": 7,
+    "independentOriginalReview": "FAIL2 preserved exact UTF8",
+    "recoveredProbeRecords": 18,
+    "newAmendmentReview": "PENDING",
+    "runtimeTests": "NOT RUN docs-only",
+    "markdownFiles": 76,
+    "resolvedLocalReferences": 265,
+    "baselineLinkIssues": 0,
+    "introducedLinkIssues": 0,
+    "privacySecretsWhitespace": "PASS",
+    "remoteWrites": false
+  },
+  "tools": {
+    "git": "2.53.0.windows.2",
+    "gh": "2.97.0 (2026-07-31)",
+    "ContextMode": "ctx_execute/ctx_search used; no install",
+    "Caveman": "installed local skill applied; durable docs uncompressed",
+    "independentDeltaReviewer": "NOT INVOKED; handoff only"
+  }
+}

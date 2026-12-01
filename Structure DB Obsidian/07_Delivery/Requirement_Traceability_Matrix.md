@@ -6,10 +6,10 @@ S2 planning-only. 75 detailed requirements, 210 planned verification cases inclu
 | R01.02 | 001 | EXT-03 | Manual mode usable with daemon absent; no broken loading spinner |
 | R01.03 | 004 | COV-01 | No green connected before authenticated handshake |
 | R01.04 | 001 | EXT-10 | No invisible selection after tab changes; recovery from worker restart |
-| R02.01 | 001 | EXT-04 | No layout shift; overlay non-intercepting except intentional selection click |
+| R02.01 | 001 | EXT-04 | Preview only, no hover/Enter lock authority; no layout shift or unintended interception |
 | R02.02 | 001 | EXT-05, ALG-01, ALG-03 | Exact count on fixture; excludes distractor outside scoped parent |
-| R02.03 | 001 | EXT-06, ALG-02, ALG-04 | Explicit confidence and count; manual fallback if ambiguous |
-| R02.04 | 001 | EXT-07, EXT-08, EXT-12 | No unintended navigation; cancel clears overlays/listeners |
+| R02.03 | 001 | EXT-06, ALG-02, ALG-04 | Explicit confidence/count/manual fallback; validated target click or verified keyboard-focus Enter locks; separate Confirm |
+| R02.04 | 001 | EXT-07, EXT-08, EXT-12 | No unintended navigation or hover fallback; valid focus/event/document/scope lock checks; Cancel cleanup and exclusion/Undo integrity; unchanged six-item002.08 timing |
 | R02.05 | 001 | EXT-09, ALG-05 | Stale selection flagged, new matches not silently accepted |
 | R03.01 | 002 | COV-02 | One record per selected repeating item; table header not data row |
 | R03.02 | 002 | ALG-06, ALG-07 | Show sample, coverage, inferred type, relative selector; user edits names/types |

@@ -1,3 +1,17 @@
+
+## TKS-PLAN-004 S1 —2026-12-01, local Class C proposal
+Owner chose mouse-first explicit click lock and verified keyboard-focus Enter; hover is
+preview only. Five normative targets, stable10/75/91/210 registry/00213/00311/all28 NOT RUN.
+Recovered actual S22 review FAIL,2 mandatory MEDIUM findings (shadow-hosted iframe/OOPIF);
+independent browser85/unit13/security9/seven build hashes retained. No runtime edits/tests,
+Computer Use/Brave/external scraping/grants/publication/production or IMP-002. Six002.08
+carries unchanged except positive nested Enter focus semantics; EXT-12 PARTIAL. R01/R06/R09
+PARTIAL,R04 native NOT RUN; no native waiver or repeated Owner campaign. New amendment
+review/Owner approval/merge and runtime/publication authorization PENDING. Base `070897caf11adac378d9b74434bcd1e085634136`;
+branch `plan/tks-plan-004-explicit-selection-lock-authority`. Original001 remains `096d35a4629a58e0c0a5334162bdd58ad2ac4ec6`. No PR created/receipt.
+[[TKS-PLAN-004_Explicit_Selection_Lock_Authority]], [[Explicit_Selection_Lock_Authority_Decision_Package]],
+[[2026-12-01_TKS-PLAN-004_S1_Report]], [[2026-12-01_TKS-PLAN-004_S1_Summary]].
+
 # Change log
 2026-11-25 / TKS-PLAN-001 S1: initial docs-only blueprint and vault, adapted parent workflow. No runtime code, installation, data capture or parent change. See session report and PR for evidence.
 2026-11-25 / TKS-PLAN-001 S2: expanded same draft to master specification, detailed requirements, UX, algorithm, architecture, recipe/API/MCP/AI/data/security/dependency specifications, ADRs, detailed task map, verification/traceability, release plan and review checklist. Root entry points and canonical status updated. No runtime code, installation, live scraping or parent write. See [[2026-11-25_TKS-PLAN-001_S2_Report]] and live PR.

@@ -1,3 +1,17 @@
+
+## TKS-PLAN-004 S1 —2026-12-01, local Class C proposal
+Owner chose mouse-first explicit click lock and verified keyboard-focus Enter; hover is
+preview only. Five normative targets, stable10/75/91/210 registry/00213/00311/all28 NOT RUN.
+Recovered actual S22 review FAIL,2 mandatory MEDIUM findings (shadow-hosted iframe/OOPIF);
+independent browser85/unit13/security9/seven build hashes retained. No runtime edits/tests,
+Computer Use/Brave/external scraping/grants/publication/production or IMP-002. Six002.08
+carries unchanged except positive nested Enter focus semantics; EXT-12 PARTIAL. R01/R06/R09
+PARTIAL,R04 native NOT RUN; no native waiver or repeated Owner campaign. New amendment
+review/Owner approval/merge and runtime/publication authorization PENDING. Base `070897caf11adac378d9b74434bcd1e085634136`;
+branch `plan/tks-plan-004-explicit-selection-lock-authority`. Original001 remains `096d35a4629a58e0c0a5334162bdd58ad2ac4ec6`. No PR created/receipt.
+[[TKS-PLAN-004_Explicit_Selection_Lock_Authority]], [[Explicit_Selection_Lock_Authority_Decision_Package]],
+[[2026-12-01_TKS-PLAN-004_S1_Report]], [[2026-12-01_TKS-PLAN-004_S1_Summary]].
+
 ## TKS-PLAN-003 S1 /2026-11-28 — exact reviewed timing amendment
 Class C separate branch `plan/tks-plan-003-p1a-acceptance-timing` from verified main `cde0623efd2288d768bd3c2c68841b22a8303705`. Exact3 normative +11 supporting
 records; independent review PASS/mandatory0/security preserved. Six non-security evidence

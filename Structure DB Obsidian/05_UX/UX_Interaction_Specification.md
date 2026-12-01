@@ -18,12 +18,43 @@ Original UI using reference screenshots for interaction concepts only. Design fo
 2. Start selection: show mode indicator and Esc instruction. Record tab ID, document identity, origin, selection generation; no background all-tabs scan.
 3. Pointer enters page: candidate geometry computed relative to viewport; display solid parent border, dashed record borders, count and confidence. Do not modify host layout; overlay root separated from page style. Limit overlay rendering for huge groups; count still calculated within budget.
 4. Candidate group list: user can move up/down ancestor with controls or keyboard, inspect counts, toggle singleton mode. Repeated group found only if matching scope passes threshold; otherwise propose manual selection.
-5. Click locks candidate, prevents normal link/navigation only while picker active. On unsupported frame or changed document, stop and explain.
+5. A trusted explicit click locks only a validated actual current target in the authorized document and retained scope; suppress normal/link navigation only while picker active. Hover preview is never lock authority. Enter locks only through verified current keyboard focus under the contract below. Unsupported embedded targets and changed documents fail closed; no frame injection or broader access. Confirm Selection remains a separate explicit action.
 6. User may exclude irrelevant candidate or choose narrower group; recipe stores a reproducible filter, not ephemeral ordinal exclusion. If not reproducible mark draft invalid.
 7. After selecting fields, show sample values and null/ambiguous warnings. Required fields and duplicate keys block approval; rename or change type without changing original acquisition evidence.
 8. Preview is bounded; show sample count versus total matched count, truncation and rule revision.
 9. Extract button enabled only for valid source grant, current document, valid recipe and explicit confirmation. Preview mismatch after navigation invalidates selection.
 10. On complete, dataset summary shows rows, warnings, source, time, open data button; cancel returns to safe idle; release listeners and overlays.
+
+## Explicit selection-lock authority
+This Class C delta becomes effective only on Owner merge of TKS-PLAN-004. It changes lock
+authority, not source rights, architecture, accessibility obligations or evidence timing.
+Pointer motion discovers/previews candidates. Only an explicit trusted click on an actually
+validated current selectable target can lock in pointer mode. At lock time verify the event
+target, current document/session identity, connectivity, retained scope and applicable source
+authorization. A preview, cached coordinates, inferred pointer hit or Enter alone grants no
+lock authority. Enter in pointer mode is rejected even if the cached hover appears in scope.
+
+Keyboard authority must be explicitly established by verified trusted keyboard navigation
+to a selectable target in the current document. At Enter, require current focus, consistency
+between the recorded keyboard target, actual focus and event target, target connectivity,
+retained scope, current document/session and applicable authorization. Script focus, focus
+redirection, stale or uncertain focus, and Enter alone cannot establish this authority. On
+pointer interaction, focus departure, cancellation or document/scope invalidation, invalidate
+incompatible authority. Never fall back to pointer preview when keyboard authority fails.
+Accessible instructions and visible focus must distinguish keyboard focus from pointer
+preview. Alt+Up/Down, Escape, Cancel and labelled accessible controls remain supported.
+
+Apply these rules regardless of whether parent pointer boundary events are observable:
+plain/shadow-hosted (open or closed) iframe, object and embed are unsupported selection
+surfaces. No child-document reads, cross-origin access, frame injection or permissions
+expansion. Generic boundary invalidation may protect preview integrity, but cannot substitute
+for explicit click/focus authority or rely on an OOPIF event the parent may never receive.
+Rejected input must not corrupt reviewed membership/exclusions or replay incompatible Undo
+history; no stale approval is restored. This adds no new Undo-availability requirement.
+Confirm is separately explicit after a valid lock.
+The six approved002.08 carry-forwards/deadlines remain; the carried positive nested Enter
+path means verified keyboard-focused Enter, never pointer-hover Enter. Historical observations
+retain their original semantics and are not relabelled as proof of the revised contract.
 
 ## Picker state machine
 | State | Event | Next | Behavior |
@@ -31,7 +62,8 @@ Original UI using reference screenshots for interaction concepts only. Design fo
 | idle | START with policy pass | selecting | inject once, register listeners |
 | idle | START denied | error | no injection / clear reason |
 | selecting | hover | selecting | update bounded candidates |
-| selecting | confirm group | locked | freeze candidate and document ID |
+| selecting | validated target click or verified keyboard-focus Enter | locked | freeze candidate and document ID; Confirm Selection remains separate |
+| selecting | Enter without valid keyboard-focus authority | selecting | reject lock; no cached-hover/pointer fallback and no restored stale approval |
 | selecting | Esc/close/tab switch | idle | cleanup |
 | locked | add field | field-select | scope to locked record or section |
 | field-select | confirm | locked | validate field and sample |
