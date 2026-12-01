@@ -1,3 +1,18 @@
+## 2026-12-01 — S22 bounded F1/LOW/native dispositions
+S22 /2026-12-01 / Class A LOCAL_ONLY: actual S21 Claude review recovered FAIL/mandatory1,
+F1 MEDIUM; original race fixed but iframe variant remained. New boundary fix LOCAL VERIFIED,
+source re-review target `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`. RED2 old-build iframe failures; final85 browser/13 unit/9
+overlapping security/lint/type/build PASS. All11 S21 preserved;7 S22 cases. Object surface tested;
+EMBED/cross-origin/OOPIF NOT RUN, no grants/injection. LOW Undo retained nonmandatory/no code expansion.
+R02/R05/R08 exact PASS preserved, not aggregate closure; R01/R06/R09 and R04-native gaps retained.
+Content hash changed/6 same/7 reproducible; immutable75/evidence19 preserved.001.09 PARTIAL,
+independent re-review PENDING/no receipt/no publication/IMP-002. No repetitive Owner walkthrough.
+[[2026-12-01_TKS-IMP-001_S22_Report]], [[2026-12-01_TKS-IMP-001_S22_Summary]],
+[[P1a_S22_F1_Independent_ReReview_Handoff]], [[P1a_S22_S21_Review_Provenance]].
+Owner authorizes mandatory F1 only, no LOW/R06 expansion or new rights. Independent reviewer verdict preserved; source re-review pending. Specific native PASS reconciled without whole-case promotion.
+
+## Historical records
+
 ## 2026-11-30 — S21 narrow R04 authorization and review gate
 S21 /2026-11-30 / Class A LOCAL_ONLY: R04 scoped remediation LOCAL VERIFIED; exact runtime
 review target `ba89970e5fe49ae3deb0eb784487cc7a5907b504`. Pointer hit-test and trusted-Tab keyboard authority validated at Enter,

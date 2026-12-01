@@ -3,13 +3,61 @@ id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
 status: blocked
-updated: 2026-11-30
+updated: 2026-12-01
 planning_pr: 4
 original_plan_pr: 1
 approved_amendment_pr: 4
 previous_amendment_pr: 3
 implementation_pr: null
 ---
+## Current Task — S22 local verified / re-review pending / acceptance incomplete
+S22 /2026-12-01 / Class A LOCAL_ONLY: actual S21 Claude review recovered FAIL/mandatory1,
+F1 MEDIUM; original race fixed but iframe variant remained. New boundary fix LOCAL VERIFIED,
+source re-review target `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`. RED2 old-build iframe failures; final85 browser/13 unit/9
+overlapping security/lint/type/build PASS. All11 S21 preserved;7 S22 cases. Object surface tested;
+EMBED/cross-origin/OOPIF NOT RUN, no grants/injection. LOW Undo retained nonmandatory/no code expansion.
+R02/R05/R08 exact PASS preserved, not aggregate closure; R01/R06/R09 and R04-native gaps retained.
+Content hash changed/6 same/7 reproducible; immutable75/evidence19 preserved.001.09 PARTIAL,
+independent re-review PENDING/no receipt/no publication/IMP-002. No repetitive Owner walkthrough.
+[[2026-12-01_TKS-IMP-001_S22_Report]], [[2026-12-01_TKS-IMP-001_S22_Summary]],
+[[P1a_S22_F1_Independent_ReReview_Handoff]], [[P1a_S22_S21_Review_Provenance]].
+Clean intake `eef4e252477d7abfb1a4bfdbf57635d767650d86`, prior reviewed runtime `ba89970e5fe49ae3deb0eb784487cc7a5907b504`.
+Independent original FAIL archived, new candidate not approved.001.01–08 implementation scopes
+retained;001.09 PARTIAL. No receipt, native result fabricated or new scope authorization.
+Two local checkpoints: runtime/tests `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`, following documentation only (SHA read after commit).
+
+## S22 session register and exact artifact hashes
+| Vault artifact | SHA-256 exact bytes |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-01_TKS-IMP-001_S22_Report.md | af7397a38107e3f361f92d05a1e766b1017ca755bdd25f7ff380a272557e07a1 |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-01_TKS-IMP-001_S22_Summary.md | df18468cafa31a19b1f97cf63e97973f3005eaee43efee37405f86a5f292f187 |
+| 08_Operations/P1a_S22_F1_Independent_ReReview_Handoff.md | a2c133216bc49121bd8f38c1de2d115ab903b35b15e2f194568a2da57b17a57b |
+| 08_Operations/Evidence/TKS-IMP-001/S22/Verification_and_Review_Provenance.json | cd3cd2fabf31ca7c259945f6d3a747b7b73369a97a2aaddb2c61ff518d9ada1e |
+| 06_Engineering/P1a_S22_S21_Review_Provenance.md | ec4b0914316cff5f1e52864e2789f9b67997fc4067e4b7cb3babd2db9e6c7a89 |
+| 08_Operations/Reports/TKS-IMP-001/2026-12-01_TKS-IMP-001_Claude_S21_Review_PublicSafe.txt | ced429401c6bf6757d5fe34b9f18cd1888767c8b94e51e4ff5e21086900995ce |
+
+Changed files across source/test and documentation checkpoints:
+- `apps/extension/src/content/index.ts`
+- `tests/e2e/extension.spec.mjs`
+- `Structure DB Obsidian/00_Home/Project_Index.md`
+- `Structure DB Obsidian/00_Home/Project_Status.md`
+- `Structure DB Obsidian/06_Engineering/P1a_S22_S21_Review_Provenance.md`
+- `Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md`
+- `Structure DB Obsidian/08_Operations/Agent_Run_Log.md`
+- `Structure DB Obsidian/08_Operations/Change_Log.md`
+- `Structure DB Obsidian/08_Operations/Decision_Log.md`
+- `Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S22/Verification_and_Review_Provenance.json`
+- `Structure DB Obsidian/08_Operations/P1a_Acceptance_Carry_Forward_Ledger.md`
+- `Structure DB Obsidian/08_Operations/P1a_S22_F1_Independent_ReReview_Handoff.md`
+- `Structure DB Obsidian/08_Operations/P1a_S7_Owner_Native_Verification.md`
+- `Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-12-01_TKS-IMP-001_Claude_S21_Review_PublicSafe.txt`
+- `Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-12-01_TKS-IMP-001_S22_Report.md`
+- `Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-12-01_TKS-IMP-001_S22_Summary.md`
+- `Structure DB Obsidian/08_Operations/Tool_Usage_Log.md`
+- `Structure DB Obsidian/07_Delivery/Tasks/TKS-IMP-001_Extension_Foundation.md`
+
+## Historical S21 task snapshot
+
 ## Current Task — S21 local verified / independent review ready / acceptance pending
 S21 /2026-11-30 / Class A LOCAL_ONLY: R04 scoped remediation LOCAL VERIFIED; exact runtime
 review target `ba89970e5fe49ae3deb0eb784487cc7a5907b504`. Pointer hit-test and trusted-Tab keyboard authority validated at Enter,

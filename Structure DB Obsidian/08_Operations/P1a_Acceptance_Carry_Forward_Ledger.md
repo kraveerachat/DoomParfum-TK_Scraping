@@ -4,8 +4,15 @@ project: DoomParfum-TK_Scraping
 type: acceptance-carry-forward-ledger
 status: effective-open-before-002-acceptance
 classification: PUBLIC_SAFE
-updated: 2026-11-30
+updated: 2026-12-01
 ---
+## S22 retained safety and timing gates
+Actual S21 review FAIL/F1 MEDIUM preserved. Current F1 correction locally verified, re-review
+and R04-native pending. No security assertion deferred or waived; LOW Undo unchanged/nonmandatory.
+R02/R05/R08 exact PASS retained, R01/R06/R09 PARTIAL and R04-native NOT RUN. All six approved
+rows/deadlines below exact, full EXT-12 PARTIAL. No extra carry-forward or Owner repeat campaign.
+[[P1a_S22_F1_Independent_ReReview_Handoff]], [[2026-12-01_TKS-IMP-001_S22_Report]].
+
 ## S21 retained gate — independent review pending
 R04 code remediated/automated GREEN in separately authorized scope; independent review and
 applicable post-fix native evidence still required. Historical native FAIL preserved.

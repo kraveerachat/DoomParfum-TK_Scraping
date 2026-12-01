@@ -1,3 +1,29 @@
+## S22 current candidate and actual S21 FAIL provenance
+S22 /2026-12-01 / Class A LOCAL_ONLY: actual S21 Claude review recovered FAIL/mandatory1,
+F1 MEDIUM; original race fixed but iframe variant remained. New boundary fix LOCAL VERIFIED,
+source re-review target `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`. RED2 old-build iframe failures; final85 browser/13 unit/9
+overlapping security/lint/type/build PASS. All11 S21 preserved;7 S22 cases. Object surface tested;
+EMBED/cross-origin/OOPIF NOT RUN, no grants/injection. LOW Undo retained nonmandatory/no code expansion.
+R02/R05/R08 exact PASS preserved, not aggregate closure; R01/R06/R09 and R04-native gaps retained.
+Content hash changed/6 same/7 reproducible; immutable75/evidence19 preserved.001.09 PARTIAL,
+independent re-review PENDING/no receipt/no publication/IMP-002. No repetitive Owner walkthrough.
+[[2026-12-01_TKS-IMP-001_S22_Report]], [[2026-12-01_TKS-IMP-001_S22_Summary]],
+[[P1a_S22_F1_Independent_ReReview_Handoff]], [[P1a_S22_S21_Review_Provenance]].
+
+| Existing ID | Exact disposition |
+|---|---|
+| R02/N08/C06 | S20 sibling travel Selecting3 PASS remains; R01 three-origin coverage still open, not whole N08 PASS. |
+| R05/N11/C09 | S20 Selecting exclusion2 travel PASS; S16 static Include/Undo PASS; R06 natural-history still PARTIAL. |
+| R08/N16/C13 | S20 Owner button/alternate URL/retained cards/no overlay/Count0/Confirm disabled PASS; no newly invented R08 condition. |
+| R04/F1 | Prior S21 review FAIL, mandatory1 F1; current code automated GREEN; independent re-review/native post-fix PENDING/NOT RUN. Historical native FAIL retained. |
+| R01/R06/R09 | Native limitations PARTIAL; no route/Stop repeat or informal waiver. |
+| R07/R15/R16 | Owner PASS/PASS/conditional N/A retained; fallback not executed PASS. |
+
+Reviewer generic other-subcase caution is not an automatic reopening of specific PASS nor a
+closure of all aggregate IDs. Six002.08 rows unchanged/full EXT-12 PARTIAL. No acceptance receipt.
+
+## Historical S21 candidate — independent verdict now recovered above
+
 ## S21 current candidate — R04 local remediation, independent review PENDING
 Original native R04 FAIL and S20 HIGH finding remain immutable evidence. New runtime target
 below is not covered by historical1496 approval and has NOT RUN post-fix native verification.
