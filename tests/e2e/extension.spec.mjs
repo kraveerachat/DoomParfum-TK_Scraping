@@ -312,12 +312,19 @@ test('S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible
     console.log('S19_SELECTING_TRACE ' + JSON.stringify(observations));
 });
 
-async function r04Setup(w, { focusable = false, control = false } = {}) {
+async function r04Setup(w, { focusable = false, control = false, embedded = null } = {}) {
     await w.source.goto('http://127.0.0.1:4173/fixtures/nested');
     if (focusable) await w.source.locator('#catalogue article li').evaluateAll(items => items.forEach(item => { item.tabIndex = 0; }));
     if (control) await w.source.locator('header').evaluate(header => {
         const button = document.createElement('button'); button.id = 'r04-control'; button.textContent = 'Synthetic page control'; header.append(button);
     });
+    if (embedded) await w.source.evaluate(async tag => {
+        const element = document.createElement(tag); element.id = 'r04-embedded';
+        element.style.cssText = 'position:fixed;right:0;top:0;width:300px;height:300px;border:0;z-index:10;background:#fdd';
+        const ready = tag === 'iframe' ? new Promise(resolve => element.addEventListener('load', resolve, { once: true })) : Promise.resolve();
+        if (tag === 'iframe') element.srcdoc = '<body style="margin:0;background:#fdd">Owned same-origin synthetic frame</body>';
+        document.body.append(element); await ready;
+    }, embedded);
     await w.grant(); await w.action('start');
     await expect(w.panel.locator('#state')).toHaveText('selecting');
     await w.source.locator('#catalogue article li').first().hover();
@@ -331,9 +338,10 @@ async function r04Setup(w, { focusable = false, control = false } = {}) {
     expect(view.state).toBe('selecting'); expect(view.excludedIds).toEqual(['note-a']);
     await w.source.evaluate(() => {
         window.r04Input = [];
-        for (const type of ['pointermove', 'pointerout', 'keydown']) window.addEventListener(type, event => {
+        for (const type of ['pointermove', 'pointerout', 'pointerover', 'keydown']) window.addEventListener(type, event => {
             window.r04Input.push({ type, key: event.key || null, trusted: event.isTrusted,
                 tag: event.target?.tagName || null, record: event.target instanceof Element ? event.target.closest('[data-record-id]')?.getAttribute('data-record-id') || null : null,
+                related: event.relatedTarget?.tagName || null, x: event.clientX ?? null, y: event.clientY ?? null,
                 outsideDocument: type === 'pointerout' && event.relatedTarget === null });
         }, { capture: true });
     });
@@ -456,6 +464,91 @@ test('S21 R04 document exit preserves same-target Undo history', async ({ workbe
     const view = (await live(w)).view;
     expect(view.state).toBe('selecting'); expect(view.count).toBe(3); expect(view.excludedIds).toEqual([]);
     expect(view.scope).toBe('ul > li'); expect(view.confirmed).toBe(false);
+});
+
+const r22Frames = page => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+async function r22FramePoint(w) {
+    const box = await w.source.locator('#r04-embedded').boundingBox();
+    expect(box, 'owned embedded fixture must expose a real hit-test surface').not.toBeNull();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}
+async function r22Retained(w, label) {
+    const view = (await live(w)).view;
+    const events = await w.source.evaluate(() => window.r04Input);
+    console.log('S22_F1 ' + JSON.stringify({ label, view, events }));
+    expect(view.state).toBe('selecting'); expect(view.count).toBe(2); expect(view.scope).toBe('ul > li');
+    expect(view.recordIds).toEqual(['note-b', 'note-c']); expect(view.excludedIds).toEqual(['note-a']); expect(view.confirmed).toBe(false);
+    await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeDisabled();
+    await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/nested');
+    const retained = await w.source.locator('#catalogue article').first().locator('ul').boundingBox();
+    await expect.poll(async () => {
+        const actual = (await overlay(w.source, '.group')).rects[0];
+        return !!actual && Math.abs(actual.x - retained.x) < 2 && Math.abs(actual.y - retained.y) < 2;
+    }).toBe(true);
+    return view;
+}
+for (const mode of ['rapid', 'rested']) test(`S22 F1 same-origin iframe ${mode} entry rejects stale Enter`, async ({ workbench: w }) => {
+    await r04Setup(w, { embedded: 'iframe' });
+    await w.source.locator('#catalogue article li').nth(1).hover(); await r22Frames(w.source);
+    const point = await r22FramePoint(w);
+    if (mode === 'rapid') await r04RapidKey(w, point);
+    else {
+        await w.source.mouse.move(point.x, point.y);
+        await w.source.waitForTimeout(300); await r22Frames(w.source); // explicit rested negative, not a runtime fix
+        await w.source.keyboard.press('Enter');
+    }
+    expect(await w.source.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id, point)).toBe('r04-embedded');
+    const events = await w.source.evaluate(() => window.r04Input);
+    expect(events.some(event => event.trusted && (event.tag === 'IFRAME' || event.related === 'IFRAME'))).toBe(true);
+    await r22Retained(w, `iframe-${mode}`);
+});
+test('S22 F1 return from iframe to valid LI permits a fresh legitimate lock', async ({ workbench: w }) => {
+    await r04Setup(w, { embedded: 'iframe' });
+    const point = await r22FramePoint(w);
+    await w.source.mouse.move(point.x, point.y); await r22Frames(w.source); await w.source.keyboard.press('Enter');
+    await r22Retained(w, 'before-return');
+    const item = await w.source.locator('#catalogue article li').nth(1).boundingBox();
+    await r04RapidKey(w, { x: item.x + 10, y: item.y + 8 });
+    const view = (await live(w)).view;
+    expect(view.state).toBe('locked'); expect(view.count).toBe(2); expect(view.scope).toBe('ul > li');
+    expect(view.excludedIds).toEqual(['note-a']); expect(view.confirmed).toBe(false);
+    await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeEnabled();
+});
+for (const order of ['keyboard-before-frame', 'keyboard-after-frame']) test(`S22 F1 ${order} respects latest trusted modality`, async ({ workbench: w }) => {
+    await r04Setup(w, { focusable: true, embedded: 'iframe' });
+    const point = await r22FramePoint(w);
+    if (order === 'keyboard-after-frame') { await w.source.mouse.move(point.x, point.y); await r22Frames(w.source); }
+    const selector = '#catalogue article:first-child li:nth-child(2)';
+    let reached = false;
+    for (let step = 0; step < 20; step++) {
+        await w.source.keyboard.press('Tab');
+        if (await w.source.evaluate(selector => document.activeElement.matches(selector), selector)) { reached = true; break; }
+    }
+    expect(reached).toBe(true);
+    if (order === 'keyboard-before-frame') {
+        await r04RapidKey(w, point);
+        await r22Retained(w, order);
+    } else {
+        await w.source.keyboard.press('Enter');
+        const view = (await live(w)).view;
+        expect(view.state).toBe('locked'); expect(view.count).toBe(2); expect(view.excludedIds).toEqual(['note-a']);
+    }
+});
+test('S22 F1 iframe boundary cleanup cannot restore old authority after Escape', async ({ workbench: w }) => {
+    await r04Setup(w, { embedded: 'iframe' });
+    await r04RapidKey(w, await r22FramePoint(w), 'Escape');
+    await r22Frames(w.source);
+    expect((await live(w)).view.state).toBe('idle'); await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0);
+    await w.action('start'); await w.source.bringToFront(); await w.source.keyboard.press('Enter');
+    const view = (await live(w)).view;
+    expect(view.state).toBe('selecting'); expect(view.count).toBe(0); expect(view.excludedIds).toEqual([]); expect(view.confirmed).toBe(false);
+});
+test('S22 F1 unloaded object surface fails closed without child access', async ({ workbench: w }) => {
+    await r04Setup(w, { embedded: 'object' }); // no data/src, loaded plug-in or external origin
+    const point = await r22FramePoint(w);
+    await r04RapidKey(w, point);
+    expect(await w.source.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('object')?.tagName, point)).toBe('OBJECT');
+    await r22Retained(w, 'object');
 });
 test('S6 D01 discovery refresh rejects old revision instead of confirming another scope', async ({ workbench: w }) => {
     await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');

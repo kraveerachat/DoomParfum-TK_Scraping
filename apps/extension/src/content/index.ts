@@ -322,16 +322,33 @@ function install() {
             pointerFrame = requestAnimationFrame(() => { pointerFrame = 0; const target = view.state === 'selecting' && inputMode === 'pointer' && lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
                 choose(target); });
         }, { signal, passive: true });
-        document.addEventListener('pointerout', event => {
-            if (!event.isTrusted || event.relatedTarget !== null || view.state !== 'selecting')
+        const pointerBoundary = (event: PointerEvent) => {
+            if (!event.isTrusted || view.state !== 'selecting')
+                return;
+            const embedded = (target: EventTarget | null) => target instanceof Element && target.ownerDocument === document && !!target.closest('iframe,object,embed');
+            const outside = event.type === 'pointerout' && event.relatedTarget === null;
+            const entering = embedded(event.type === 'pointerover' ? event.target : event.relatedTarget);
+            const returning = embedded(event.type === 'pointerover' ? event.relatedTarget : event.target);
+            if (!outside && !entering && !returning)
                 return;
             cancelPointerFrame();
-            lastPointer = null;
             // Retain the reviewed preview/history for panel interaction. Only
-            // input authority expires; re-entering the same item is not a new scope.
-            if (inputMode === 'pointer')
-                inputMode = null;
-        }, { signal, passive: true });
+            // authority changes: frames can emit boundaries without a parent move.
+            if (outside || entering) {
+                lastPointer = null;
+                if (entering || inputMode === 'pointer')
+                    inputMode = null;
+                if (entering)
+                    keyboardTarget = null;
+            }
+            else {
+                lastPointer = { x: event.clientX, y: event.clientY };
+                inputMode = 'pointer';
+                keyboardTarget = null;
+            }
+        };
+        document.addEventListener('pointerout', pointerBoundary, { signal, passive: true, capture: true });
+        document.addEventListener('pointerover', pointerBoundary, { signal, passive: true, capture: true });
         document.addEventListener('focusin', event => {
             // Script focus() may be trusted; only a real Tab default action may
             // steer keyboard preview. A real Enter/click can still lock its target.
