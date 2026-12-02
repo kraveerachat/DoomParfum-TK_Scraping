@@ -4,6 +4,85 @@ project: DoomParfum-TK_Scraping
 type: task
 status: acceptance-pending
 classification: PUBLIC_SAFE
+updated: 2026-12-02
+---
+# TKS-PLAN-004 — Explicit selection lock authority
+## Current Task — S2
+Codex Class C LOCAL_ONLY, same branch `plan/tks-plan-004-explicit-selection-lock-authority`, S1 start `fc87e8a2951f74adebf58f5b2afc417746a0c992`, approved main `070897caf11adac378d9b74434bcd1e085634136`.
+Owner authorizes local corrections/validation/commit only. PR NONE/NOT PUSHED; no runtime/
+publication/source grant. Original001 `096d35a4629a58e0c0a5334162bdd58ad2ac4ec6` clean/unchanged, runtime `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`/7 build hashes
+preserved. Same governance/main/prerequisites as historical S1 below. New targeted re-review
+PENDING; no acceptance receipt or new task/branch/architecture review. Date2026-12-02 Bangkok.
+
+## S2 correction and decisions
+Actual S1 independent amendment FAIL/mandatory1 A1 MEDIUM: keyboard-generated trusted click
+bypasses keyboard authority; F1/F2 design YES, accessibility YES, security PARTIAL. Exact
+original/provenance/reproduction/control preserved separately. S2 requires matching trusted
+mouse/pen/touch press-to-activation bindings and one-use lifecycle, not trust/detail/class
+alone. Without pointer proof generated activation passes independent current focus authority
+or rejects. N1 absent events cannot prove pointer authority; valid keyboard focus needs no
+impossible OOPIF entry detector. N2 observable incompatible pointer movement/press invalidates
+keyboard authority until fresh verified Tab; no timing/implicit restoration. Separate Confirm
+and all current authorization/stale checks retained. Screen-reader activation/announcements
+stay existing R11/002.08; six carries/deadline preserved, no new accessibility waiver.
+
+## S2 task map / progress
+| Work | State | Evidence |
+|---|---|---|
+| Actual independent A1 review/probe provenance | DONE | Exact text/hash plus captured two state records |
+| A1/N1/N2 normative correction and future regressions | PREPARED | Same five targets; revised full main patch |
+| Counts/traceability/dependencies/preservation/links/privacy | PASS / author checks only | Exact patch/15 hashes;79 Markdown/305 refs/0 issues;20 prior artifacts/245 original files/build7 preserved |
+| Targeted independent re-review / Owner approval/merge | PENDING | Author cannot independently close A1 |
+| Runtime remediation/native acceptance | NOT AUTHORIZED / NOT RUN | F1/F2 unchanged;001.09 PARTIAL |
+
+## Session register
+| Session | Scope | State | Checkpoint | Evidence |
+|---|---|---|---|---|
+| S1 | Explicit lock proposal | Independent FAIL/A1, exact proposal retained | fc87e8a2951f74adebf58f5b2afc417746a0c992 | [[2026-12-01_TKS-PLAN-004_S1_Report]] |
+| S2 | A1 correction/N1/N2 clarification | PREPARED, re-review PENDING | Final local SHA via readback | [[2026-12-02_TKS-PLAN-004_S2_Report]] |
+
+## Current evidence and acceptance ledger
+S2 no runtime/native executions. Reviewer A1 helper control Selecting0/with intercepted
+Enter Locked20, both URL catalogue; helper2 completed/exit0 not security PASS. Click arrays
+empty; no click metadata/Confirm state inferred. Original85/13/9/build7 and actual native
+history retained. R02/R05 PASS,R07/R08/R15 Owner PASS,R16 conditional N/A; R01/R06/R09 PARTIAL,
+R04 post-final-fix native NOT RUN. No repeated walkthrough or native waiver. Full EXT-12
+PARTIAL; six002.08 carries still NOT RUN/PENDING; R11 explicitly assesses assistive activation
+and announcements. All28 registry additions NOT RUN. LOW Undo/D02/D03 unchanged.
+
+## Current exact patch and inventory
+S2 normative5/supporting16/total21; cumulative main normative5/supporting22/total27.
+Revised patch SHA-256 `c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819`;15 raw LF hashes and exact inventories in S2 manifest.
+S1 patch `db83ff64296e3ef4cf9c19c232f8055eb1d939642289b2add11c5402973b24e7` unchanged;
+S1 report/summary/original review/provenance/manifest preserved. No effective baseline weakened.
+
+## S2 exact artifact hashes
+| Record | SHA-256 |
+|---|---|
+| 07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md | 1afc81ca13e29471fa0c04e7f2c281e3f74182426618bec018d8345134518120 |
+| 07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch | c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819 |
+| 06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md | 5d85b4f8a6ba60d7be24c116612dd06fe806211878af08e5b6b93665454c91fa |
+| 08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt | 77c8c2490da510b7211229e1b34ebeb02186167b024499267b90e17aaf673699 |
+| 08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json | ca277c14d173b38006eee5669722d74a03862e27d09c7b0b2e2f210a3b33b4b9 |
+| 08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md | 70073c6a23c441c4a5a60ef79673ca5b98b14b79444cd274b9e86f3671428ed9 |
+| 08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md | 8b5960fa76b51b828e87b94cd8c4c16bca56fba6bcc4375d4cfbbabd152c0a88 |
+| 08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md | 7681b8de1a3926f93bd580f024118572935ebb8b92f1531a1b0f3986c2c607c1 |
+
+## Next action / Owner gates
+Targeted independent re-review at new exact SHA, then Owner exact amendment approval and
+separate publication authority. Owner alone merges; separately authorize preserved-history001
+integration/runtime after merge. Final native gates and independent review remain; no receipt
+or IMP-002 before applicable001 acceptance/merge/prerequisites and separate authorization.
+
+## Historical S1 canonical snapshot — exact previous content below
+Historical statuses/hashes refer to S1, superseded only by the S2 current sections above.
+
+---
+id: TKS-PLAN-004
+project: DoomParfum-TK_Scraping
+type: task
+status: acceptance-pending
+classification: PUBLIC_SAFE
 updated: 2026-12-01
 ---
 # TKS-PLAN-004 — Explicit selection lock authority

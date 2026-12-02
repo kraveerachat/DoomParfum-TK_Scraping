@@ -2,30 +2,41 @@
 id: TKS-PLAN-004-TARGETED-REVIEW
 project: DoomParfum-TK_Scraping
 type: review-handoff
-status: independent-review-pending
+status: s2-independent-re-review-pending
 classification: PUBLIC_SAFE
-updated: 2026-12-01
+updated: 2026-12-02
 ---
-# Targeted independent Class C review handoff
-Read effective governance and [[Explicit_Selection_Lock_Authority_Decision_Package]].
-Route D read-only. Planning branch `plan/tks-plan-004-explicit-selection-lock-authority`, base `070897caf11adac378d9b74434bcd1e085634136`. Final exact commit is supplied
-with the local handoff; do not substitute the author validation for independent review.
-Patch SHA-256 `db83ff64296e3ef4cf9c19c232f8055eb1d939642289b2add11c5402973b24e7`; five raw LF before/after pairs and full inventory in
-[[08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json]]. Verify exact patch application against main and all hashes.
-Actual S22 independent review original/provenance is retained, FAIL with2 mandatory findings.
+# S2 targeted independent re-review — A1 correction
+Route D read-only; same planning branch `plan/tks-plan-004-explicit-selection-lock-authority`, base `070897caf11adac378d9b74434bcd1e085634136`, S1 reviewed `fc87e8a2951f74adebf58f5b2afc417746a0c992`.
+Final exact new SHA supplied by local commit readback. Five raw LF normative targets; complete
+revised main→S2 patch SHA-256 `c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819`. Before-main/before-S1/after-S2 hashes and exact
+S2/cumulative inventories in [[08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json]].
+Read [[Explicit_Selection_Lock_Authority_Decision_Package]] and actual independent FAIL/A1
+provenance [[TKS_PLAN_004_S1_Amendment_Review_Provenance]]. S1 exact original/patch/report/
+summary/manifest and earlier S22 failure evidence remain untouched. No self-attested closure.
 
-Review only: explicit lock authority, focus provenance and input transitions, pointer-preview
-separation, generic shadow/absent-OOPIF-event safety, actual-target click validation, separate
-Confirm, retained scope/document/source checks and history/approval integrity. Verify that
-Enter alone/script focus cannot mint keyboard authority and invalid keyboard authority never
-falls back to pointer hover. Confirm covered loaded frame/object/embed, open/closed shadow,
-synthetic no-event OOPIF, click/focus positive controls and focus-redirection negatives in the
-future test plan. No frame injection/permissions/CSP/source-policy expansion is proposed.
+Review only directly affected clauses: matched trusted mouse/pen/touch press-to-activation
+binding target identity/pointer/document/tab/session/generation/scope, state/connectivity/
+authorization, consume/invalidate/no stale or mismatched reuse; trust/detail/class alone no
+authority. Generated keyboard click without pointer proof must pass independent current
+keyboard focus or reject; script/redirected focus and Enter alone cannot mint authority.
+Check exact A1 negative (script focus, page intercepts Enter, actual trusted activation),
+no-listener control, valid pointer positive, verified Tab/Enter/generated-click positive,
+no duplicate incompatible lock, cancellation/session/document negatives. A1 helper's2 cases
+logged results and exited0; captured logger arrays empty, not two security PASS assertions.
+Validate proposed assertions, not invented new runtime evidence.
 
-Verify five-target minimum, stable IDs/counts10/75/91/210,00213/00311,28 NOT RUN; same six
-002.08 carries/deadline, full EXT-12 PARTIAL, no native waiver or premature F1/F2 closure.
-No new full architecture/source review; no implementation, writes or acceptance authorization.
-Report concrete mandatory findings only, severity/file/line/ID, expected correction and
-assertion. State planning delta verdict separately from runtime remediation and native gates.
-Do not repeat passed native workflows or ask Owner for the same routes/worker Stop again.
-Independent amendment review PENDING; F1/F2 source findings OPEN until remediation/re-review.
+N1: absent parent events do not establish POINTER authority; independently valid keyboard
+focus must not require impossible OOPIF entry detection. N2: observable incompatible pointer
+movement/press invalidates keyboard authority; mixed-input Enter rejects until fresh verified
+Tab/Shift+Tab, no timing/implicit restore. Supported input mechanism must be demonstrated by
+future runtime tests; no implementation claimed. Preserve all F1/F2 shadow/OOPIF regression
+plans, separate Confirm authorization/stale checks and history integrity. Existing R11/002.08
+owns screen-reader activation/announcements, not pointer contract; no new accessibility waiver.
+
+Counts10/75/91/210,00213/00311/28 NOT RUN and same six002.08 carries/deadline, EXT-12 PARTIAL.
+R01/R06/R09 PARTIAL, R04 native NOT RUN; no native waiver or repeated Owner walkthrough.
+No architecture/source review repetition, runtime, native test, Computer Use/Brave, grants,
+external access, installs, Git/Obsidian writes or publication. State A1 planning verdict
+separately from F1/F2 runtime remediation/native gates. This re-review PENDING, Owner approval
+PENDING, runtime implementation NOT AUTHORIZED. No acceptance receipt.

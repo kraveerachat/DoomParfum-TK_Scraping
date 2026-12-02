@@ -1,4 +1,18 @@
 
+## TKS-PLAN-004 S2 —2026-12-02, local A1 correction candidate
+Actual independent S1 amendment review FAIL/mandatory1 A1 MEDIUM recovered at `fc87e8a2951f74adebf58f5b2afc417746a0c992`.
+S2 proposal requires bound trusted mouse/pen/touch press-to-activation; trusted keyboard click
+must pass independent focus authority or reject. N1 absent events concern POINTER authority;
+N2 observable incompatible pointer interaction revokes keyboard authority until fresh Tab.
+R11 activation/announcements stay existing002.08; six carries/deadline/EXT-12 PARTIAL unchanged.
+Five normative targets/IDs10/75/91/210/28 NOT RUN retained. Local doc correction only;
+independent targeted re-review PENDING, no runtime/source/build/native changes or new waiver.
+Original001 `096d35a4629a58e0c0a5334162bdd58ad2ac4ec6` unchanged; runtime `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`, seven hashes preserved. No Computer Use/
+Brave/external scraping/grants/publication/merge/production/parent/IMP-002 or acceptance receipt.
+[[TKS-PLAN-004_Explicit_Selection_Lock_Authority]], [[Explicit_Selection_Lock_Authority_Decision_Package]],
+[[2026-12-02_TKS-PLAN-004_S2_Report]], [[2026-12-02_TKS-PLAN-004_S2_Summary]].
+
+
 ## TKS-PLAN-004 S1 —2026-12-01, local Class C proposal
 Owner chose mouse-first explicit click lock and verified keyboard-focus Enter; hover is
 preview only. Five normative targets, stable10/75/91/210 registry/00213/00311/all28 NOT RUN.

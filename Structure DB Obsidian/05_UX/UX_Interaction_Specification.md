@@ -18,7 +18,7 @@ Original UI using reference screenshots for interaction concepts only. Design fo
 2. Start selection: show mode indicator and Esc instruction. Record tab ID, document identity, origin, selection generation; no background all-tabs scan.
 3. Pointer enters page: candidate geometry computed relative to viewport; display solid parent border, dashed record borders, count and confidence. Do not modify host layout; overlay root separated from page style. Limit overlay rendering for huge groups; count still calculated within budget.
 4. Candidate group list: user can move up/down ancestor with controls or keyboard, inspect counts, toggle singleton mode. Repeated group found only if matching scope passes threshold; otherwise propose manual selection.
-5. A trusted explicit click locks only a validated actual current target in the authorized document and retained scope; suppress normal/link navigation only while picker active. Hover preview is never lock authority. Enter locks only through verified current keyboard focus under the contract below. Unsupported embedded targets and changed documents fail closed; no frame injection or broader access. Confirm Selection remains a separate explicit action.
+5. Pointer lock requires a valid matched trusted mouse/pen/touch press-to-activation sequence under the authority contract below, never a trusted click alone. Validate the actual current target, document/tab/selection session, retained scope, connectivity, authorization and current state at lock time. Keyboard-generated activation without pointer authority must pass verified keyboard-focus checks or be rejected. Hover is preview only; unsupported embedded targets and changed documents fail closed. Suppress normal/link navigation only while picker active; no frame injection/broader access. Confirm Selection remains separate and rechecks authorization/stale selection.
 6. User may exclude irrelevant candidate or choose narrower group; recipe stores a reproducible filter, not ephemeral ordinal exclusion. If not reproducible mark draft invalid.
 7. After selecting fields, show sample values and null/ambiguous warnings. Required fields and duplicate keys block approval; rename or change type without changing original acquisition evidence.
 8. Preview is bounded; show sample count versus total matched count, truncation and rule revision.
@@ -28,21 +28,49 @@ Original UI using reference screenshots for interaction concepts only. Design fo
 ## Explicit selection-lock authority
 This Class C delta becomes effective only on Owner merge of TKS-PLAN-004. It changes lock
 authority, not source rights, architecture, accessibility obligations or evidence timing.
-Pointer motion discovers/previews candidates. Only an explicit trusted click on an actually
-validated current selectable target can lock in pointer mode. At lock time verify the event
-target, current document/session identity, connectivity, retained scope and applicable source
-authorization. A preview, cached coordinates, inferred pointer hit or Enter alone grants no
-lock authority. Enter in pointer mode is rejected even if the cached hover appears in scope.
+Pointer motion discovers/previews candidates; a click's event.isTrusted, click.detail or event
+class alone proves no pointer-device authority. Pointer lock requires a matching trusted
+pointer-device interaction from mouse, pen or touch: a valid press-to-activation sequence
+bound to the same current selectable target identity, pointer interaction, document, tab,
+selection session/generation and retained scope. A press alone does not lock. At activation,
+recheck actual target identity/connectivity, authorization, current selection state and the
+whole binding; incompatible press/activation targets or stale presses must not authorize.
+Consume authority for its one matching activation or invalidate it; it cannot authorize a
+later unrelated event. Invalidate pending authority on cancellation, navigation, document
+replacement, selection reset, sequence termination without a matching activation or other
+incompatible interaction. Correlation uses verified interaction state, not timing heuristics.
 
-Keyboard authority must be explicitly established by verified trusted keyboard navigation
-to a selectable target in the current document. At Enter, require current focus, consistency
-between the recorded keyboard target, actual focus and event target, target connectivity,
-retained scope, current document/session and applicable authorization. Script focus, focus
-redirection, stale or uncertain focus, and Enter alone cannot establish this authority. On
-pointer interaction, focus departure, cancellation or document/scope invalidation, invalidate
-incompatible authority. Never fall back to pointer preview when keyboard authority fails.
-Accessible instructions and visible focus must distinguish keyboard focus from pointer
-preview. Alt+Up/Down, Escape, Cancel and labelled accessible controls remain supported.
+A browser-generated trusted click from keyboard activation must not enter the pointer path
+without that pointer-device authority. With no valid pointer sequence, route activation
+through independently established, currently valid keyboard authority where applicable;
+otherwise reject. Fail closed if input authority cannot be safely classified. Enter alone,
+script-driven/redirected focus and browser-generated trusted clicks cannot mint authority.
+Do not fall back to cached hover, cached pointer coordinates or an inferred pointer target.
+
+Keyboard authority is explicitly established by verified trusted Tab/Shift+Tab navigation
+to a selectable current-document target. At Enter or generated activation click, require
+recorded keyboard target, actual current focus and activation event-target consistency,
+connectivity, retained scope, current document/tab/session/generation and authorization.
+Preserve legitimate verified Tab then Enter activation, including when a page consumes the
+Enter event and a generated click reaches the picker. Direct Enter handling plus its generated
+click cannot produce an additional incompatible lock or restore approval: correlate/consume
+the one keyboard activation. Focus redirection/departure, cancellation, scope/document changes
+and observable incompatible pointer interaction invalidate that keyboard lock authority.
+
+For mixed input, any observable trusted pointer-device movement or press that switches the
+picker to pointer mode invalidates prior keyboard authority, including small trackpad motion.
+Enter after invalidation rejects; merely stopping motion or pressing Enter cannot restore
+authority. Fresh verified Tab/Shift+Tab navigation can re-establish keyboard authority.
+Do not infer continued pointer authority from absent parent-document events. This rule is
+about pointer authority only: independently valid current keyboard focus can authorize a
+keyboard activation even if OOPIF pointer entry is unobservable. Do not require detecting an
+event the parent cannot receive; still recheck all current focus/document/scope predicates.
+
+Accessible instructions/visible focus distinguish pointer preview from keyboard authority.
+Preserve Alt+Up/Down, Escape, Cancel and labelled controls. Screen-reader activation and
+announcements are explicitly assessed under existing R11/002.08 carry-forward; pointer
+classification does not prove assistive authority. No additional accessibility deferral or
+waiver; keyboard implementation and all P1a authority-safety checks remain required.
 
 Apply these rules regardless of whether parent pointer boundary events are observable:
 plain/shadow-hosted (open or closed) iframe, object and embed are unsupported selection
@@ -62,8 +90,8 @@ retain their original semantics and are not relabelled as proof of the revised c
 | idle | START with policy pass | selecting | inject once, register listeners |
 | idle | START denied | error | no injection / clear reason |
 | selecting | hover | selecting | update bounded candidates |
-| selecting | validated target click or verified keyboard-focus Enter | locked | freeze candidate and document ID; Confirm Selection remains separate |
-| selecting | Enter without valid keyboard-focus authority | selecting | reject lock; no cached-hover/pointer fallback and no restored stale approval |
+| selecting | matched pointer-device press-to-activation or verified keyboard-focus activation | locked | validate current target/document/tab/session/scope; consume one activation; Confirm remains separate |
+| selecting | activation without valid pointer-device or keyboard-focus authority | selecting | reject ambiguous/keyboard-generated/stale activation; no hover fallback or stale approval |
 | selecting | Esc/close/tab switch | idle | cleanup |
 | locked | add field | field-select | scope to locked record or section |
 | field-select | confirm | locked | validate field and sample |

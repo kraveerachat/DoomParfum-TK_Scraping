@@ -32,13 +32,13 @@ Unit pure contracts/picker/normalization, integration stores/API/MCP, browser E2
 | EXT-03 | R01.02 | Daemon/model not running | Home, manual tool usable; connection marked offline |
 | EXT-04 | R02.01 | Hover fixture card; scroll and resize; Enter in pointer mode | Box tracks geometry; host layout unchanged; preview/hover never locks on Enter |
 | EXT-05 | R02.02 | 20-card grid plus unrelated sidebar | Exactly 20 gold keys; unrelated group excluded |
-| EXT-06 | R02.03 | Nested child/ancestor candidates; current-target click and verified keyboard-focus Enter | Candidate count/confidence and exact retained identity; only validated explicit lock authority, separate Confirm |
+| EXT-06 | R02.03 | Nested candidates; mouse/pen/touch press-to-activation, verified Tab/Enter and generated clicks | Exact retained identity; matched pointer sequence or independently verified keyboard focus only; ambiguous/mismatched/stale activation rejected; separate Confirm |
 | EXT-07 | R02.04 | Esc/cancel after start | Overlay and listeners removed; normal click restored |
 | EXT-08 | R02.04 | Repeat start/stop and reselect | No duplicate listener or stale overlay |
 | EXT-09 | R02.05 | Navigate/tab switch during selection | Stale proposal denied; no next-tab injection |
 | EXT-10 | R01.04 | Suspend/restart service worker, reopen panel | Restored safe state or explicit reset |
 | EXT-11 | R13.01 | Denied origin/revoked permission | No DOM access; user sees reason |
-| EXT-12 | R02.04 | Verified keyboard-focus selection/Enter; invalid/redirected focus; dark/light and zoom | Current focus/event target/document/scope agree before lock; no pointer fallback; reachable controls, Esc, focus restore and readable labels; limited timing carry-forward retained |
+| EXT-12 | R02.04 | Verified Tab/Enter including keyboard-generated click; script/redirected focus, page-intercepted Enter, mixed input; dark/light/zoom | Current keyboard focus/event/document/session/scope authority required even for trusted click; no pointer bypass/fallback or duplicate lock; reject invalidation until fresh verified navigation; six-item timing retained |
 | EXT-13 | R04.01 | Open data view then close source tab | Persisted data still available |
 | EXT-14 | R04.02 | Search/sort/filter and drilldown | Correct display, original evidence unchanged |
 | EXT-15 | R04.05 | Delete dataset confirmation/abort | No deletion until confirmation; local only |
@@ -280,7 +280,7 @@ This exact documentation payload is PROPOSED, not implementation or source autho
 | COMP-01 | R02.06, R16.04 | 002.10/13 | COMP-P01 Grid: Independently authored div-grid variants without fixture classes/IDs resolve exact gold members and exclude nearby distractors | NOT RUN |
 | COMP-02 | R02.06, R16.04 | 002.10/13 | COMP-P02 Flex: Article Flexbox variants and CSS visual reorder preserve correct scoped membership, disclosed DOM order and usable overlays | NOT RUN |
 | COMP-03 | R02.06, R16.04 | 002.10/13 and existing002.01/02/04 | COMP-P03 table: Picker checks exact tbody membership only; separately authorized extractor under R03.01/002.01/02/04 checks output rows/fields; optional merged/direct-tr cases are declared variants | NOT RUN |
-| COMP-04 | R02.06, R02.08, R16.04 | 002.10/11/13;003.09 | COMP-P04 nested: Repeated section/list roots, Parent5/Child3, physical stepped travel, validated click/verified keyboard-focus Enter and post-lock alternatives retain exact reviewed identity | NOT RUN |
+| COMP-04 | R02.06, R02.08, R16.04 | 002.10/11/13;003.09 | COMP-P04 nested: Repeated section/list roots, Parent5/Child3, physical stepped travel, matched pointer-device activation/verified keyboard-focus activation and post-lock alternatives retain exact reviewed identity | NOT RUN |
 | COMP-05 | R02.06, R16.04 | 002.10/13; existing002.01/02;003.09 | COMP-P05 optional: Picker verifies expected optional/inconsistent membership or visible ambiguity; extractor independently validates field coverage/values, never inferred from picker PASS | NOT RUN |
 | COMP-06 | R02.06, R02.07, R02.08, R06.04, R16.04 | 002.10/11/13;003.10 | COMP-P06 IDs: No HTML/data-record-id or generated classes still supports live token filtering; unique durable keys replay only after fresh review; duplicate/identical keys cannot receive fake stable ordinals | NOT RUN |
 | COMP-07 | R02.07, R03.05, R16.04 | 002.10/13;003.09 | COMP-P07 dynamic: Delayed mount, insert/remove/reorder/text replacement invalidate incompatible lock/history; explicit reselection uses current gold DOM | NOT RUN |
@@ -326,7 +326,7 @@ all existing automated security tests remain mandatory and must not be removed o
 Mouse-first is the primary P1a workflow. Reuse genuine completed Owner/native observations;
 do not require duplicate mouse workflows or repeated passed Alt+Up/Down after correct focus.
 Outstanding positive nested verified-keyboard-focus Enter-path coverage, remaining non-security keyboard-only control
-reachability, screen-reader announcements,80/100/125% zoom, measured panel-width usability,
+reachability, screen-reader activation/announcements (existing R11),80/100/125% zoom, measured panel-width usability,
 and light/dark contrast move to P1b UI hardening within existing002.08, closing before002
 acceptance and before any002.13 pilot that depends on the affected UI. They remain NOT RUN
 or PENDING (DEFERRED under this timing clause), never PASS without actual evidence. No new
@@ -354,15 +354,42 @@ Assert Selecting, exact retained membership/scope/exclusion, Confirm disabled an
 URL; no stale approval/history restoration. In the filtered Amber fixture this is Count2,
 ul > li, note-a excluded, exactly note-b/note-c and the Amber root retained.
 
-Positive controls: explicit valid target click locks, and separately verified trusted
-keyboard-focused Enter locks; both still require separate Confirm. Enter alone, untrusted
-input, script/redirected/stale focus, outside-scope or disconnected targets, wrong document,
-revoked authorization, cancellation/restart and delayed preview work cannot confer authority.
-Verify pointer-to-keyboard and keyboard-to-pointer transitions, valid return from embedded
-surfaces, exact identities, exclusion/Undo integrity and lifecycle cleanup. Safety controls
-remain P1a obligations; the additional positive nested path and other five approved carried
-assertions retain002.08 ownership/deadlines and NOT RUN/PENDING, never PASS by amendment.
-Existing keyboard positive controls and regression safety are not deferred or removed.
+Positive controls under EXT-06/EXT-12: a valid trusted mouse/pen/touch press-to-activation
+locks the correct current target; verified Tab focus then Enter activation also locks, including
+when a page consumes Enter but its generated click reaches the picker. Both still require
+separate Confirm, with all authorization/stale-selection checks. A generated keyboard click
+must not produce an additional incompatible lock after direct keyboard handling.
+
+Mandatory A1 negative under those same IDs: park the pointer away, script-focus or redirect
+focus to a catalogue link, let a page capture listener consume/intercept Enter, then trigger
+Chrome's trusted activation click. With no independently verified keyboard focus or matching
+pointer-device sequence, require no lock, Selecting retained, Confirm disabled and no stale
+authority. Control the negative so activation actually occurs; an intercepted/no-delivered
+click alone is not proof of this boundary. Preserve a control without the page listener and
+a positive with independently verified Tab focus. Report observed event/target/provenance;
+event.isTrusted, click.detail or event class alone cannot prove pointer-device input.
+
+Regress mismatched/stale/reused pointer press, different target/pointer/document/tab/session/
+scope, cancelled or incomplete sequence, navigation/replacement/reset and unrelated later
+activation. Each must reject pointer authority or pass the independently valid keyboard
+contract; neither cached hover nor prior presses may authorize an unrelated click. Demonstrate
+the selected classification/correlation mechanism on supported mouse, pen and touch sequences;
+do not assume one input's event ordering proves another. Record unsupported execution NOT RUN.
+
+Keep script/redirected/stale focus, disconnected/outside-scope targets, wrong document,
+revoked authorization, cancellation/restart and delayed preview negatives. Observable
+incompatible pointer movement/press, including minor trackpad motion, invalidates keyboard
+authority; subsequent Enter rejects until fresh verified keyboard navigation establishes it.
+Absent parent events cannot prove pointer authority, but independently valid focus can still
+authorize keyboard activation without detecting OOPIF entry. No timing/implicit restoration.
+Preserve all F1/F2 shadow-hosted and synthetic no-event OOPIF cases, exact identities,
+exclusion/Undo integrity and lifecycle cleanup. Safety controls remain P1a obligations.
+
+The additional positive nested path and other five approved carried assertions retain002.08
+ownership/deadlines and NOT RUN/PENDING, never PASS by amendment. Screen-reader activation
+and announcements remain explicitly within existing R11/002.08 assessment, not inherited
+from pointer classification. No extra accessibility carry/waiver or deletion of keyboard
+implementation. Existing keyboard positive controls/regression safety are not deferred.
 
 Use owned synthetic fixtures. Headless fulfilled-response OOPIF probes must have zero external
 egress and must be identified as synthetic; any test-only parent-response CSP change is
