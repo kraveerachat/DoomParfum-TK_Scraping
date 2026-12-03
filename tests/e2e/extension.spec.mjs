@@ -1358,6 +1358,12 @@ for (const prior of ['none', 'unconsumed', 'consumed']) test(`S23 pointer ${prio
     if (prior === 'consumed') {
         await item.click(); expect((await live(w)).view.state).toBe('locked');
         await live(w, 'RESELECT');
+        // Reselect legitimately queues a fresh hover preview. Settle that work
+        // before comparing retained preview identity across the masked click;
+        // preview changes are not pointer activation or approval authority.
+        const rect = await item.boundingBox();
+        await w.source.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        await r22Frames(w.source);
     }
     const before = (await live(w)).view;
     await w.source.evaluate(() => { window.s23HideClick = false; window.s23HidePress = true; window.s23Input = []; });
