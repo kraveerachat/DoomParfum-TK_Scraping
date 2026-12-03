@@ -26,11 +26,12 @@ function install() {
     let heartbeat = 0;
     let pointerFrame = 0;
     let inputMode: 'pointer' | 'keyboard' | null = null;
-    let keyboardTarget: Element | null = null;
+    type Binding = { tabId: number; documentId: string; generation: number; url: string; scope: Candidate | null; excluded: string[] };
+    type PointerProof = Binding & { target: Element; id: number; kind: string; button: number; pressedStamp: number; releasedStamp: number | null };
+    let pointerProof: PointerProof | null = null;
+    let keyboardProof: (Binding & { target: Element }) | null = null;
+    let pendingTab: { event: KeyboardEvent; expected: Element | null; tabId: number; documentId: string; generation: number; url: string } | null = null;
     let selectionUrl = '';
-    let keyboardFocusPending = false;
-    let expectedFocus: Element | null = null;
-    let keyboardTimer: ReturnType<typeof setTimeout> | undefined;
     let watchdog: ReturnType<typeof setInterval> | undefined;
     let focus: HTMLElement | null = null;
     let excluded = new Set<string>();
@@ -43,6 +44,34 @@ function install() {
         y: number;
     } | null = null;
     const current = () => selected;
+    function invalidateKeyboard() { keyboardProof = null; pendingTab = null; }
+    function invalidateInput() { pointerProof = null; invalidateKeyboard(); }
+    function binding(): Binding { return { tabId: view.tabId, documentId: view.documentId, generation: view.generation, url: selectionUrl, scope: selected, excluded: [...excluded] }; }
+    function matchesBinding(proof: Binding) {
+        return proof.tabId === view.tabId && proof.documentId === view.documentId && proof.generation === view.generation &&
+            proof.url === selectionUrl && proof.url === location.href &&
+            (proof.scope && selected ? sameScope(proof.scope, selected) : proof.scope === selected) &&
+            proof.excluded.length === excluded.size && proof.excluded.every(id => excluded.has(id));
+    }
+    function validDocument() {
+        if (!view.documentId || view.tabId < 0 || !selectionUrl || selectionUrl !== location.href || !authorize(location.href).allowed) {
+            end('error', 'Document or authorization changed. Activate toolbar again.');
+            return false;
+        }
+        if (!overlayIntact() || (selected && !intact(selected))) {
+            end('error', 'Selection no longer matches. Reselect.');
+            return false;
+        }
+        return true;
+    }
+    function validTarget(target: Element) {
+        return target.ownerDocument === document && target.isConnected && !!manual(target) &&
+            (!explicitScope || !selected || selected.items.some(item => item === target || item.contains(target)));
+    }
+    function rejectActivation() {
+        view = { ...view, message: 'Click an item, or Tab to it then Enter. Hover is preview only.' };
+        schedule();
+    }
     function save() { history.push({ index: view.candidateIndex, excluded: [...excluded] }); if (history.length > 30)
         history.shift(); }
     function cancelPointerFrame() {
@@ -61,11 +90,8 @@ function install() {
         cancelPointerFrame();
         lastPointer = null;
         inputMode = null;
-        keyboardTarget = null;
+        invalidateInput();
         selectionUrl = '';
-        keyboardFocusPending = false;
-        expectedFocus = null;
-        clearTimeout(keyboardTimer);
         if (watchdog)
             clearInterval(watchdog);
         watchdog = undefined;
@@ -89,7 +115,7 @@ function install() {
     function refresh() {
         const candidate = current();
         if (!candidate) {
-            view = { ...view, count: 0, scope: view.state === 'locked' ? 'Item locked. Choose Manual singleton.' : 'No repeating group. Point to an item, then click or Enter to lock.', confidence: 'none', recordIds: [], excludedIds: [] };
+            view = { ...view, count: 0, scope: view.state === 'locked' ? 'Item locked. Choose Manual singleton.' : 'No repeating group. Click an item, or Tab to it then Enter to lock.', confidence: 'none', recordIds: [], excludedIds: [] };
             return;
         }
         const items = candidate.items.filter(el => !excluded.has(stableRecordId(el, candidate.root) || ''));
@@ -110,13 +136,14 @@ function install() {
         frame = 0;
         if (!shadow)
             return;
+        if (!validDocument()) return;
         shadow.querySelectorAll('div,output').forEach(el => el.remove());
         if (selected) {
             box(selected.root, 'group');
             for (const item of selected.items.filter(el => !excluded.has(stableRecordId(el, selected!.root) || '')).slice(0, LIMITS.overlays))
                 box(item, 'item');
         }
-        if (hover)
+        if (hover && inputMode)
             box(hover, 'hover');
         if (!selected && !hover)
             return;
@@ -169,13 +196,17 @@ function install() {
         // History stores candidate indexes. Every changed-target refresh clears
         // it; current exclusions survive only for the retained identity scope.
         history = [];
-        view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false, candidateIndex: index < 0 ? 0 : index, candidateTotal: candidates.length, confirmed: false, message: explicitScope ? 'Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.' : candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Click or Enter on the item to lock it, then use Manual singleton.' };
+        view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false, candidateIndex: index < 0 ? 0 : index, candidateTotal: candidates.length, confirmed: false, message: explicitScope ? 'Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.' : candidates.length ? 'Click the page to lock. Review count, then Confirm Selection.' : 'No repeating group. Click the item, or Tab to it then Enter, then use Manual singleton.' };
         if (!hover)
             view.message = explicitScope ? 'Reviewed scope retained; this control is not selectable. Return inside the scope or Reselect.' : 'This page control is not selectable. Point to a visible record.';
         refresh();
         schedule();
     }
     function lock(target: Element) {
+        if (!validDocument() || !validTarget(target)) {
+            if (view.state === 'selecting') rejectActivation();
+            return;
+        }
         // Capture from the trusted click/Enter itself, never a pending hover frame.
         if (explicitScope && selected && !selected.items.some(item => item === target || item.contains(target))) {
             view = { ...view, message: 'Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.' };
@@ -205,39 +236,24 @@ function install() {
     }
     function lockFromEnter(eventTarget: EventTarget | null) {
         // A queued hover frame is preview work, never authority for a newer Enter.
+        // Generated keyboard clicks use this same independently established focus proof.
         cancelPointerFrame();
-        if (!view.documentId || !selectionUrl || location.href !== selectionUrl || !authorize(location.href).allowed) {
-            end('error', 'Document changed. Activate toolbar again.');
-            return;
-        }
-        if (selected && !intact(selected)) {
-            end('error', 'Selection no longer matches. Reselect.');
-            return;
-        }
-        const target = inputMode === 'keyboard'
-            ? keyboardTarget === document.activeElement && keyboardTarget === eventTarget ? keyboardTarget : null
-            : inputMode === 'pointer' && lastPointer && lastPointer.x >= 0 && lastPointer.y >= 0 && lastPointer.x < innerWidth && lastPointer.y < innerHeight
-                ? document.elementFromPoint(lastPointer.x, lastPointer.y) : null;
-        if (!target || target.ownerDocument !== document || !target.isConnected) {
-            hover = null;
-            view = { ...view, manualAvailable: false, message: 'Target unavailable. Hover or Tab to an item before locking.' };
-            schedule();
-            return;
+        const proof = keyboardProof;
+        keyboardProof = null; // one activation; its generated click cannot relock
+        pointerProof = null;
+        if (!validDocument()) return false;
+        if (!proof || inputMode !== 'keyboard' || !matchesBinding(proof) ||
+            proof.target !== document.activeElement || proof.target !== eventTarget || !validTarget(proof.target)) {
+            rejectActivation();
+            return false;
         }
         // Apply the same bounded discovery/retention rules as the pending preview.
         // Trusted Tab focus wins over old pointer coordinates; script focus cannot grant it.
-        choose(target);
-        if (view.state !== 'selecting')
-            return;
-        if (!manual(target)) {
-            hover = null;
-            view = { ...view, manualAvailable: false, message: 'This target is not selectable. Hover or Tab to a visible item.' };
-            schedule();
-            return;
-        }
-        lock(target);
+        lock(proof.target);
+        return view.state === 'locked';
     }
     function cycle(direction: 1 | -1) {
+        invalidateInput();
         if (!selected)
             return;
         // Traverse containment, not score order. Sibling scopes cannot masquerade as parents.
@@ -299,7 +315,7 @@ function install() {
         excluded.clear();
         history = [];
         focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        view = { ...emptyView(view.tabId), documentId: view.documentId, generation: view.generation + 1, state: 'selecting', message: 'Hover or Tab to a record. Enter locks; Alt+Up/Down changes scope; Escape cancels.' };
+        view = { ...emptyView(view.tabId), documentId: view.documentId, generation: view.generation + 1, state: 'selecting', message: 'Hover previews. Click to lock, or Tab to a record then Enter. Alt+Up/Down changes scope; Escape cancels.' };
         host = document.createElement('div');
         host.setAttribute('data-tks-overlay', '');
         host.style.cssText = 'all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important;contain:layout style!important;';
@@ -312,99 +328,140 @@ function install() {
         abort = new AbortController();
         const signal = abort.signal;
         document.addEventListener('pointermove', event => {
-            if (!event.isTrusted || view.state !== 'selecting')
-                return;
+            if (!event.isTrusted || view.state !== 'selecting') return;
+            if (selectionUrl !== location.href || !authorize(location.href).allowed) { end('error', 'Document or authorization changed. Activate toolbar again.'); return; }
+            invalidateKeyboard(); // even minor observable motion ends keyboard authority
+            if (pointerProof && (pointerProof.releasedStamp !== null || event.pointerId !== pointerProof.id ||
+                event.pointerType !== pointerProof.kind || clickTarget(event) !== pointerProof.target)) pointerProof = null;
             lastPointer = { x: event.clientX, y: event.clientY };
             inputMode = 'pointer';
-            keyboardTarget = null;
-            if (pointerFrame)
-                return;
-            pointerFrame = requestAnimationFrame(() => { pointerFrame = 0; const target = view.state === 'selecting' && inputMode === 'pointer' && lastPointer && document.elementFromPoint(lastPointer.x, lastPointer.y); if (target && target !== host)
-                choose(target); });
+            if (pointerFrame) return;
+            pointerFrame = requestAnimationFrame(() => {
+                pointerFrame = 0;
+                if (view.state !== 'selecting' || inputMode !== 'pointer' || !lastPointer || !validDocument()) return;
+                const target = document.elementFromPoint(lastPointer.x, lastPointer.y);
+                if (target && target !== host) choose(target);
+            });
         }, { signal, passive: true });
         const pointerBoundary = (event: PointerEvent) => {
-            if (!event.isTrusted || view.state !== 'selecting')
-                return;
-            const embedded = (target: EventTarget | null) => target instanceof Element && target.ownerDocument === document && !!target.closest('iframe,object,embed');
-            const outside = event.type === 'pointerout' && event.relatedTarget === null;
-            const entering = embedded(event.type === 'pointerover' ? event.target : event.relatedTarget);
-            const returning = embedded(event.type === 'pointerover' ? event.relatedTarget : event.target);
-            if (!outside && !entering && !returning)
-                return;
+            if (!event.isTrusted || view.state !== 'selecting' || !validDocument()) return;
             cancelPointerFrame();
             // Retain the reviewed preview/history for panel interaction. Only
             // authority changes: frames can emit boundaries without a parent move.
-            if (outside || entering) {
-                lastPointer = null;
-                if (entering || inputMode === 'pointer')
-                    inputMode = null;
-                if (entering)
-                    keyboardTarget = null;
-            }
-            else {
-                lastPointer = { x: event.clientX, y: event.clientY };
-                inputMode = 'pointer';
-                keyboardTarget = null;
-            }
+            // Generic retargeted boundaries need no frame allow-list or child reads.
+            lastPointer = null;
+            inputMode = null;
+            invalidateKeyboard();
+            // A pen can produce compatibility boundaries for the idle mouse.
+            // Only a boundary from this press's pointer can cancel its proof;
+            // other actual presses/moves still invalidate through their handlers.
+            if (pointerProof && pointerProof.releasedStamp === null && event.pointerId === pointerProof.id && event.pointerType === pointerProof.kind &&
+                (event.relatedTarget === null || clickTarget(event) !== pointerProof.target)) pointerProof = null;
+            schedule();
         };
         document.addEventListener('pointerout', pointerBoundary, { signal, passive: true, capture: true });
         document.addEventListener('pointerover', pointerBoundary, { signal, passive: true, capture: true });
+        document.addEventListener('focusout', () => { keyboardProof = null; pointerProof = null; }, { signal, capture: true });
         document.addEventListener('focusin', event => {
             // Script focus() may be trusted; only a real Tab default action may
-            // steer keyboard preview. A real Enter/click can still lock its target.
-            if (event.isTrusted && keyboardFocusPending && view.state === 'selecting' && event.target instanceof Element && event.target === expectedFocus) {
-                keyboardFocusPending = false;
-                cancelPointerFrame();
+            // steer keyboard preview. Synchronous script redirection during key
+            // dispatch and prevented defaults cannot establish focus authority.
+            const pending = pendingTab;
+            pendingTab = null;
+            keyboardProof = null;
+            if (!event.isTrusted || !pending || pending.event.eventPhase !== Event.NONE || pending.event.defaultPrevented ||
+                view.state !== 'selecting' || pending.tabId !== view.tabId || pending.documentId !== view.documentId ||
+                pending.generation !== view.generation || pending.url !== location.href || !validDocument() ||
+                !(event.target instanceof Element) || event.target !== pending.expected || event.target !== document.activeElement) return;
+            cancelPointerFrame();
+            pointerProof = null;
+            if (!validDocument()) return;
+            choose(event.target);
+            if (view.state === 'selecting' && validTarget(event.target)) {
                 inputMode = 'keyboard';
-                keyboardTarget = event.target;
-                choose(event.target);
+                keyboardProof = { ...binding(), target: event.target };
             }
-        }, { signal });
+        }, { signal, capture: true });
         const selectClick = (event: MouseEvent) => {
-            if (!event.isTrusted || (view.state !== 'selecting' && view.state !== 'locked'))
-                return;
+            if (!event.isTrusted || (view.state !== 'selecting' && view.state !== 'locked')) return;
+            if (!validDocument()) { event.preventDefault(); event.stopImmediatePropagation(); return; }
             const target = clickTarget(event);
-            if (!target || event.button > 1)
-                return;
+            if (!target || event.button > 1) { pointerProof = null; return; }
             event.preventDefault();
             event.stopImmediatePropagation();
-            if (view.state === 'selecting')
+            cancelPointerFrame();
+            const proof = pointerProof;
+            pointerProof = null; // consume or discard, including rejected activations
+            if (!validDocument() || view.state !== 'selecting') return;
+            // Chromium's activation carries its release packet timestamp. Exact
+            // equality is transaction correlation, never an elapsed-time window.
+            // Pointer identity/type/button, actual target and scoped session must
+            // ALSO match; trust/detail/class alone never establishes authority.
+            if (event instanceof PointerEvent && proof && proof.releasedStamp !== null &&
+                event.pointerId === proof.id && event.pointerType === proof.kind && event.button === proof.button &&
+                event.timeStamp === proof.releasedStamp && event.timeStamp >= proof.pressedStamp &&
+                target === proof.target && matchesBinding(proof) && validTarget(target)) {
+                invalidateKeyboard();
                 lock(target);
+            } else if (event instanceof PointerEvent && event.pointerType) {
+                invalidateKeyboard();
+                rejectActivation();
+            } else {
+                lockFromEnter(target); // keyboard-generated activation, never pointer fallback
+            }
         };
         document.addEventListener('click', selectClick, { capture: true, signal });
         document.addEventListener('auxclick', selectClick, { capture: true, signal });
         document.addEventListener('pointerdown', event => {
-            if (event.isTrusted && event.button <= 1 && clickTarget(event)) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-            }
+            if (!event.isTrusted) return;
+            invalidateInput();
+            inputMode = 'pointer';
+            if (view.state !== 'selecting' && view.state !== 'locked') return;
+            if (!validDocument()) return;
+            const target = clickTarget(event);
+            if (!target || event.button > 1) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            cancelPointerFrame();
+            if (view.state !== 'selecting' || !event.isPrimary || !['mouse', 'pen', 'touch'].includes(event.pointerType) || !validDocument()) return;
+            if (explicitScope && !validTarget(target)) { rejectActivation(); return; }
+            choose(target); // actual press target previews; a press alone never locks
+            if (view.state === 'selecting' && validTarget(target)) pointerProof = {
+                ...binding(), target, id: event.pointerId, kind: event.pointerType, button: event.button,
+                pressedStamp: event.timeStamp, releasedStamp: null
+            };
         }, { capture: true, signal });
+        document.addEventListener('pointerup', event => {
+            if (!event.isTrusted || !pointerProof) return;
+            if (!validDocument()) return;
+            const proof = pointerProof;
+            if (proof.releasedStamp !== null || event.pointerId !== proof.id || event.pointerType !== proof.kind ||
+                event.button !== proof.button || clickTarget(event) !== proof.target || !matchesBinding(proof) ||
+                !validDocument() || !validTarget(proof.target)) { pointerProof = null; return; }
+            proof.releasedStamp = event.timeStamp;
+        }, { capture: true, signal });
+        document.addEventListener('pointercancel', event => { if (event.isTrusted) invalidateInput(); }, { capture: true, signal });
+        document.addEventListener('keyup', event => { if (event.isTrusted && event.key === 'Tab') pendingTab = null; }, { capture: true, signal });
         document.addEventListener('keydown', event => {
-            if (!event.isTrusted)
-                return;
+            if (!event.isTrusted) return;
+            if (!validDocument()) { event.preventDefault(); return; }
+            pointerProof = null;
+            pendingTab = null;
             if (event.key === 'Tab') {
-                expectedFocus = nextFocus(event.shiftKey);
-                keyboardFocusPending = true;
-                clearTimeout(keyboardTimer);
-                keyboardTimer = setTimeout(() => { keyboardFocusPending = false; }, 0);
-            }
-            else if (event.key === 'Escape') {
+                keyboardProof = null;
+                pendingTab = { event, expected: nextFocus(event.shiftKey), tabId: view.tabId, documentId: view.documentId, generation: view.generation, url: selectionUrl };
+            } else if (event.key === 'Escape') {
                 event.preventDefault();
                 end('idle', 'Selection cancelled. Normal page controls restored.');
-            }
-            else if (event.altKey && event.key === 'ArrowUp') {
-                event.preventDefault();
-                cycle(1);
-            }
-            else if (event.altKey && event.key === 'ArrowDown') {
-                event.preventDefault();
-                cycle(-1);
-            }
-            else if (event.key === 'Enter' && !(event.target instanceof Element && event.target.closest('button,input,textarea,select,form'))) {
-                event.preventDefault();
+            } else if (event.altKey && event.key === 'ArrowUp') {
+                event.preventDefault(); cycle(1);
+            } else if (event.altKey && event.key === 'ArrowDown') {
+                event.preventDefault(); cycle(-1);
+            } else if (event.key === 'Enter' && !(event.target instanceof Element && event.target.closest('button,input,textarea,select,form'))) {
                 event.stopImmediatePropagation();
-                if (view.state === 'selecting')
-                    lockFromEnter(event.target);
+                // Valid native link activation may generate a click; the locked
+                // handler suppresses navigation without a second lock/approval.
+                if (view.state !== 'selecting' || !lockFromEnter(event.target)) event.preventDefault();
             }
         }, { capture: true, signal });
         window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
@@ -429,10 +486,10 @@ function install() {
         observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
         heartbeat = Date.now();
         watchdog = setInterval(() => {
-            if (!overlayIntact())
-                end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
-            else if (!authorize(location.href).allowed || Date.now() - heartbeat > 4500)
+            if (!authorize(location.href).allowed || selectionUrl !== location.href || Date.now() - heartbeat > 4500)
                 end('error', 'Authorization or panel connection ended. Start again.');
+            else if (!overlayIntact())
+                end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
         }, 1000);
     }
     chrome.runtime.onMessage.addListener((raw, sender, respond) => {
@@ -445,14 +502,14 @@ function install() {
             return false;
         const request = parsed.data;
         const reply = (ok = true, error?: ReplyMessage['error']) => respond({ requestId: request.requestId, ok, view, error });
-        if ((view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
-            end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
-            reply(false, { code: 'INVALID_SELECTION', message: 'Overlay integrity ended. Reselect.', retryable: false });
-            return false;
-        }
         if (!authorize(location.href).allowed) {
             end('error', 'Source authorization ended.');
             reply(false, { code: 'DENIED', message: 'Source denied.', retryable: false });
+            return false;
+        }
+        if ((view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
+            end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
+            reply(false, { code: 'INVALID_SELECTION', message: 'Overlay integrity ended. Reselect.', retryable: false });
             return false;
         }
         if (view.documentId && (view.documentId !== request.documentId || view.tabId !== request.tabId)) {
@@ -474,6 +531,7 @@ function install() {
         return false;
     });
     function act(request: RequestMessage): ReplyMessage['error'] | undefined {
+        if (request.action !== 'STATUS') invalidateInput();
         switch (request.action) {
             case 'STATUS': return;
             case 'START':
@@ -506,6 +564,7 @@ function install() {
                 return;
             }
             case 'CONFIRM':
+                if (!validDocument()) return { code: 'STALE_DOCUMENT', message: 'Document or authorization changed.', retryable: false };
                 if (view.state !== 'locked' || !selected || !intact(selected) || view.count < 1) {
                     end('error', 'Selection no longer matches. Reselect.');
                     return { code: 'INVALID_SELECTION', message: 'A valid locked selection is required.', retryable: false };
