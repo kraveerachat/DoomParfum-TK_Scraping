@@ -1,0 +1,316 @@
+{
+  "task": "TKS-PLAN-004",
+  "session": "S2",
+  "status": "PROPOSED_NOT_EFFECTIVE",
+  "planningBranch": "plan/tks-plan-004-explicit-selection-lock-authority",
+  "approvedMain": "070897caf11adac378d9b74434bcd1e085634136",
+  "priorReviewedPlanningSHA": "fc87e8a2951f74adebf58f5b2afc417746a0c992",
+  "implementationHeadPreserved": "096d35a4629a58e0c0a5334162bdd58ad2ac4ec6",
+  "latestImplementationRuntime": "b4f3e5d9c057dcfd0436db22537a91ba8d8446c7",
+  "ownerAuthorization": "Local documentation correction, validation and local commit only; no runtime, publication or grants",
+  "independentAmendmentReview": {
+    "sessionId": "9e90788c-05b4-4b92-8f3f-5fa5c8183dfa",
+    "messageUUID": "e74a9b08-27f3-48e6-b909-77fd3e642a9e",
+    "parentUUID": "66d355e8-487d-4afe-b88d-69761a5c7913",
+    "journalLine": 578,
+    "timestampUTC": "2026-12-02T16:12:35.517Z",
+    "model": "claude-opus-5-5",
+    "observedJournalSha256": "e375f219f5660c4686af7ef9738499c2fe2b7635aa6e122ace1a03c8ed632095",
+    "reviewedPlanningSHA": "fc87e8a2951f74adebf58f5b2afc417746a0c992",
+    "probeRuntimeSHA": "b4f3e5d9c057dcfd0436db22537a91ba8d8446c7",
+    "originalTextSha256": "77c8c2490da510b7211229e1b34ebeb02186167b024499267b90e17aaf673699",
+    "originalBytes": 6933,
+    "originalPath": "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt",
+    "redactions": 0,
+    "custody": "Read-only exact decoded assistant text; original journal untouched and not published; hash identity does not prove independent custody. PRIVATE_RETENTION_NOT_CONFIGURED."
+  },
+  "actualReviewVerdict": {
+    "amendment": "FAIL",
+    "F1F2DesignCauseAddressed": "YES",
+    "keyboardAccessibility": "YES",
+    "securityRequirements": "PARTIAL",
+    "mandatoryFindings": 1,
+    "A1": "MEDIUM — keyboard-generated trusted click bypasses keyboard authority",
+    "reviewedS1ReadyForOwnerApproval": "NO — fix A1 first"
+  },
+  "actualProbeEvidence": {
+    "toolUseID": "toolu_017bzkM1Mk4WR4dDeQ2u4dfw",
+    "callLine": 497,
+    "description": "Probe keyboard-synthesized click lock path",
+    "commandSha256": "4cc5813ee167135718b8ce8681c0824d4ae27d18541861a8a43ff59e3271b9c4",
+    "resultLine": 504,
+    "resultMessageUUID": "148b8d75-c562-4bd4-a90a-71c1925e9ccd",
+    "resultTimestampUTC": "2026-12-02T16:10:08.008Z",
+    "resultTextSha256": "f5b5abf08dc36ddc2622e8821a8134d3bafc2971d91feed906e890ff9359c926",
+    "capturedCases": [
+      {
+        "block": "none",
+        "state": "selecting",
+        "count": 0,
+        "url": "http://127.0.0.1:4173/fixtures/catalogue",
+        "clicks": []
+      },
+      {
+        "block": "page-blocks-keydown",
+        "state": "locked",
+        "count": 20,
+        "url": "http://127.0.0.1:4173/fixtures/catalogue",
+        "clicks": []
+      }
+    ],
+    "processExit": 0,
+    "helperCasesCompleted": 2,
+    "classification": "Reviewer scratch observations, not two security PASS assertions; helper logs states without asserting expected denial.",
+    "limitations": "Both click arrays empty: page click logger did not capture activation metadata. Trusted-click explanation is reviewer source/path analysis plus observed lock; no captured pointerType/detail evidence claimed. Confirm disabled is a future assertion, not captured in these two JSON records.",
+    "retainedLog": {
+      "name": "kbclick.log",
+      "sha256": "521aeac8213ee1b6459cce3e44d446df53c2db14bf2f9b9d88a14aea996bad20",
+      "bytes": 508
+    }
+  },
+  "normativeTargets": [
+    {
+      "path": "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+      "beforeApprovedMainSha256": "932ae59672f82a4cac2941cccf8db79b1cb4fccb3b6c9eae7cf5dfa734e6d240",
+      "beforeS1Sha256": "bbca82b87b9cd32c51e0d2ca1b72f345d59eda42ed3b45e8822bf0810077016e",
+      "afterS2Sha256": "2f2b4aa00674d3e87b7fcf3acdac64fe4bd8f0f852aac085d3cf9dbd05f9c15b"
+    },
+    {
+      "path": "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "beforeApprovedMainSha256": "9afeb6b2aadefd33d7efe01625c54f9888319587943e0f39d3eeecd3489afaee",
+      "beforeS1Sha256": "ba77e4d495722f9d5e8aae37b69807f7e02f0cac5094e6ef180771ebdf7af404",
+      "afterS2Sha256": "528d7df36d6ea802d83050801c08a136d6d884100268429c35afd6ca807a416a"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+      "beforeApprovedMainSha256": "152005c697995012725f9c0d2d5f90c01e99d77380ef182fb69d98c87122b518",
+      "beforeS1Sha256": "5ead3621f0bd5d0ae675c184881ff94b6fd701148daab02fc160014a22070c47",
+      "afterS2Sha256": "8a2d07c054866d43f000de4ce313244cb03b87f965cfd3cf2f1adfeb3f07df62"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "beforeApprovedMainSha256": "319e180bcdc069385d02caa1ac057aad1b3cf8137c3d0f0aecee6c8aac6f1f25",
+      "beforeS1Sha256": "8d4e93c0ebecb825b9cab37640c179ce594b7c6e02d5830158b35743e0dbbc31",
+      "afterS2Sha256": "ae0c940797c716502a0b0b66b7b59b70be8dcbdbd82cd332bff266b6673f50f9"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+      "beforeApprovedMainSha256": "b1e30e6542e94112e4ac049dd38d6273f4203d46dd01e175a9bb35e0d5ff1aa2",
+      "beforeS1Sha256": "c19de367d26dcaace89b142da740f5c97428aab1f8d6c6e4a12632606cc088ae",
+      "afterS2Sha256": "266f11a48175f3193ddaae7ccd7c0b23a5ed8710b7f35102040687b228b58a7f"
+    }
+  ],
+  "revisedPatch": {
+    "path": "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "sha256": "c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819",
+    "base": "070897caf11adac378d9b74434bcd1e085634136",
+    "format": "UTF-8 LF unified diff; empty context lines omit optional space prefix"
+  },
+  "preservedS1Patch": {
+    "path": "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "sha256": "db83ff64296e3ef4cf9c19c232f8055eb1d939642289b2add11c5402973b24e7"
+  },
+  "normativePathCount": 5,
+  "S2SupportingPaths": [
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "S2ChangedFileInventory": [
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "cumulativeMainChangedFileInventory": [
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S22_ReReview_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Report.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Summary.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "cumulativeCounts": {
+    "normative": 5,
+    "supporting": 22,
+    "total": 27
+  },
+  "counts": {
+    "majorTasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "registryCases": 210,
+    "IMP002": 13,
+    "IMP003": 11,
+    "addedNOTRUN": 28
+  },
+  "affectedRequirementTestInventory": [
+    {
+      "requirement": "R02.03",
+      "tests": [
+        "EXT-06",
+        "ALG-02",
+        "ALG-04"
+      ],
+      "contract": "matched pointer sequence or independent keyboard focus activation"
+    },
+    {
+      "requirement": "R02.04",
+      "tests": [
+        "EXT-07",
+        "EXT-08",
+        "EXT-12"
+      ],
+      "contract": "A1 negative; mixed input, cancellation and history; R11 existing carry"
+    },
+    {
+      "requirement": "R02.01/R02.05/R01.04/R13.01",
+      "tests": [
+        "EXT-04",
+        "EXT-09",
+        "EXT-10",
+        "EXT-11"
+      ],
+      "contract": "unchanged preview/document/recovery/authorization gates"
+    },
+    {
+      "requirement": "R02.06/R02.08/R16.04",
+      "tests": [
+        "COMP-04"
+      ],
+      "contract": "future activation wording consistent; still NOT RUN"
+    }
+  ],
+  "A1Correction": "proposed normative correction; independent re-review PENDING; no runtime implementation",
+  "nonblockingObservations": {
+    "N1": "Absent parent events cannot grant pointer authority; independently valid keyboard focus needs no unobservable OOPIF-entry detection",
+    "N2": "Observable incompatible pointer movement/press invalidates keyboard authority, including small trackpad motion; Enter rejects until fresh verified Tab/Shift+Tab; no timing or implicit restoration"
+  },
+  "carryForward": {
+    "owner": "002.08",
+    "deadline": "before002 acceptance/affected002.13 pilot",
+    "R03": "NOT RUN / DEFERRED; verified keyboard-focused positive nested Enter",
+    "remainingR10": "PENDING / DEFERRED",
+    "R11": "NOT RUN / DEFERRED; activation and announcements assessed explicitly, not pointer authority",
+    "R12": "NOT RUN / DEFERRED",
+    "R13": "NOT RUN / DEFERRED",
+    "R14": "NOT RUN / DEFERRED",
+    "EXT12": "PARTIAL",
+    "additionalDeferrals": 0
+  },
+  "nativeStatuses": {
+    "R01": "PARTIAL",
+    "R02": "PASS",
+    "R04": "NOT RUN post-final-fix; historical failure retained",
+    "R05": "PASS",
+    "R06": "PARTIAL",
+    "R07": "Owner PASS",
+    "R08": "Owner PASS",
+    "R09": "PARTIAL",
+    "R15": "Owner PASS",
+    "R16": "conditional N/A"
+  },
+  "newIndependentReReview": "PENDING",
+  "runtimeImplementationAuthorized": false,
+  "currentSessionRuntimeNativeTests": "NOT RUN — docs-only, no repeated native/probe execution",
+  "externalSourceApproval": false,
+  "remoteWrites": false,
+  "receiptCreated": false,
+  "authorDocumentationValidation": {
+    "status": "PASS",
+    "revisedPatchSHA256": "c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819",
+    "patchApplicability": "PASS; all five scratch-applied after blobs exact raw LF",
+    "normativeTargets": 5,
+    "S2Supporting": 16,
+    "S2ChangedPaths": 21,
+    "cumulativeChangedPaths": 27,
+    "cumulativeSupporting": 22,
+    "rawLFHashBindings": 15,
+    "counts": {
+      "majorTasks": 10,
+      "requirements": 75,
+      "subtasks": 91,
+      "registryCases": 210,
+      "IMP002": 13,
+      "IMP003": 11,
+      "addedNOTRUN": 28
+    },
+    "IDsDirectTraceabilityDependencies": "UNCHANGED/PASS",
+    "carryForwards": 6,
+    "additionalDeferrals": 0,
+    "canonicalCurrentArtifactHashes": 8,
+    "preservedPriorPlanningArtifacts": 20,
+    "originalImplementationTrackedFilesPreserved": 245,
+    "originalImplementation": "HEAD/clean/bytes unchanged",
+    "runtimeBuildHashesPreserved": 7,
+    "originalReview": "FAIL/A1 mandatory1 exact text preserved",
+    "A1ProbeCasesRecovered": 2,
+    "probeClassification": "observations only; helper exit0 not security PASS",
+    "authorContractConsistency": "PASS; independent re-review still PENDING",
+    "markdownFiles": 79,
+    "resolvedLocalReferences": 305,
+    "baselineLinkIssues": 0,
+    "introducedLinkIssues": 0,
+    "privacySecretsWhitespace": "PASS",
+    "runtimeNativeTests": "NOT RUN — documentation only",
+    "independentReReview": "PENDING",
+    "remoteWrites": false
+  },
+  "tools": {
+    "git": "2.53.0.windows.2",
+    "gh": "2.97.0 (2026-07-31)",
+    "ContextMode": "ctx_execute/ctx_search installed and used, no install",
+    "independentReReview": "NOT INVOKED; pending targeted handoff"
+  }
+}

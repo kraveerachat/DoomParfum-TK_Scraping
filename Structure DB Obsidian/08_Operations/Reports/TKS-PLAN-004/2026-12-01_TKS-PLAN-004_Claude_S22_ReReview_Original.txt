@@ -1,0 +1,92 @@
+# TKS-IMP-001 — S22 targeted F1 re-review
+
+The fix closes the exact case I reported in S21, but F1 is still open. I reproduced the same stale-lock defect through two boundary types the fix doesn't cover. Plain iframes and loaded `<embed>`/`<object>` are fixed.
+
+```
+F1 REMEDIATION REVIEW: FAIL
+S20-F01 SOURCE REMEDIATION VERIFIED: PARTIAL — original race and plain iframe/embed/object fixed; shadow-hosted and cross-origin frame variants still open
+S21 REMEDIATION PRESERVED: YES
+SECURITY/LIFECYCLE REGRESSION: NONE FOUND
+MANDATORY FINDINGS: 2
+REVIEWED_RUNTIME_SHA: b4f3e5d9c057dcfd0436db22537a91ba8d8446c7
+READY FOR NATIVE POST-FIX VERIFICATION: NO
+```
+
+## F1 (still open) — MEDIUM, mandatory: an iframe inside a shadow root still allows a stale Enter lock
+- **Where:** `pointerBoundary` in [index.ts:325-349](apps/extension/src/content/index.ts:325). The frame test at line 328 is `target.closest('iframe,object,embed')`.
+- **Cause:** when the iframe sits inside a shadow root, the document-level listener sees `relatedTarget` / `target` as the shadow host `DIV`, not the `IFRAME`. The event is therefore classified as an ordinary boundary and ignored, so `lastPointer` keeps the old LI coordinates.
+- **Reproduction (target build):** same setup as before (Child scope, note-a excluded, count 2). A same-origin `srcdoc` iframe sits inside a fixed host. Pointer moves from note-b to the frame centre, then trusted Enter.
+  - Result is `state: locked` for both open and closed shadow roots, in both the rapid and the rested (300 ms + 2 frames) cases. That is 4 of 4.
+  - The page hit-test at Enter time is `DIV#r04-embedded`.
+  - Events seen by the page: `pointerout LI→DIV`, `pointerover DIV←LI`, then `keydown`.
+- **Why mandatory:** this is the same F1 property ("Enter cannot authorize a stale hover target"). It is also in the non-waivable list in the acceptance matrix ("DOM/stale selection rejection", "outside-retained-scope Enter rejection").
+- **Required fix:** stop relying on an allow-list of frame elements. In the probes, every ordinary in-page boundary was followed by a parent `pointermove`. Shadow-hosted frames (and any similar element, such as `<fencedframe>`, which I did not test) produce no such follow-up move. A generic approach: any trusted `pointerover`/`pointerout` expires pointer authority, and only `pointermove` (or the existing verified return path) grants it back.
+- **Tests to add:** shadow-open and shadow-closed hosted iframe, rapid and rested. Use the existing rejected-Enter assertions (Selecting, count 2, note-a, Confirm disabled, URL and Amber root unchanged).
+
+## F2 — MEDIUM, mandatory under the current baseline: cross-origin (out-of-process) iframes send no event to the page
+- **Probe setup:** a fulfilled synthetic `http://tks-oopif.test/frame` with no network. The fixture page's CSP blocks any cross-origin frame, so for this probe only I removed that CSP header from the response.
+- **Result:** `state: locked` in rapid, rested and stepped-adjacent approaches.
+- **Why the fix can't see it:** the page receives **no** `pointerout`/`pointerover`. Its last event is a `pointermove` on the LI, and `:hover` stays on the LI. The page itself has no way to detect the frame entry.
+- **Native behaviour:** headed Chrome may behave differently and is NOT RUN. Cross-origin ads and video embeds are common on real catalogue pages.
+- **Required disposition (Owner decision):** either
+  - make Enter in pointer mode not lock (lock by click, or Tab+Enter). This changes UX and needs a Class C docs-only amendment, because existing keyboard functionality must not be removed silently; or
+  - show natively that Chrome does send the page a boundary event on cross-origin frame entry, and add a test for it.
+- An injection workaround is not an option. It would need frame injection and broader rights, which are prohibited.
+
+## Verified fixed at target
+| Case | Pre-fix build (eef4e25) | Target build |
+|---|---|---|
+| Same-origin iframe, rapid / rested | locked / locked | Selecting2 ✓ |
+| Loaded same-origin `<embed>`, rapid / rested | locked / locked | Selecting2 ✓ |
+| Loaded `<object>`, rapid / rested | locked / locked | Selecting2 ✓ |
+| Shadow-root-hosted iframe (open and closed) | locked | **locked ✗** |
+| Cross-origin out-of-process iframe | locked | **locked ✗** |
+
+Other checks:
+- **New S22 tests:** all 7 pass independently.
+- **Return to a valid LI and keyboard handoff:** correct. Returning sets real parent coordinates; a fresh lock still needs Confirm.
+- **Animation-frame cleanup:** a pending preview frame is cancelled on recognised frame boundaries and always on Enter.
+- **Escape / restart:** no old authority survives.
+- **Exclusions, scope, history, approval:** unchanged.
+- **Timing:** no delays are used as a substitute for target checks.
+
+## Evidence I ran myself (scratch copy, repo untouched)
+- **Commits:** b4f3e5d and 096d35a are as stated, and main 070897 is an ancestor. 096d35a is docs-only (no runtime change). Working tree is clean at HEAD `096d35a`.
+- **Code changes:** exactly 2 code/test files, and their before/after hashes match the handoff.
+- **Build:** all 7 dist hashes reproduce exactly, and the pre-fix `content.js` hash matches the report's "before" hash `2dd198…`.
+  - Matching needs a git archive with `core.autocrlf=false`, a real copy of `node_modules`, and `@tks` junctions pointed back at the scratch packages.
+  - With the default CRLF conversion or a junction to the repo's `node_modules`, the JS bundle hashes differ, because esbuild writes source paths into its comments. The S22 reproduction steps should mention this.
+- **Browser:** full suite 85/85 at target, exit 0, probes excluded.
+- **Unit/integration:** 13/13. **Security subset:** 9/9. **tsc:** 0. **ESLint (pristine copy):** 0.
+- **RED:** on the pre-fix build the S22 iframe cases and all 12 probes lock, which independently reproduces the original F1.
+- **Scope:** manifest, permissions, background, sidepanel, packages and scripts are unchanged. Injection is still `frameIds:[0]` only, so nothing is injected into frames.
+
+**Taken only from the Codex reports:** their RED/GREEN run history, the preflight/EMBED setup failures, and the replay exit file.
+
+**Harness note:**
+- I reused the fixture server already listening on 4173, started by the Codex runtime.
+- My first runs failed in the test setup because the long scratch path plus long test titles broke the Chrome profile. I moved the output folder to a short temp path; those failures were not product results.
+
+## Untested boundaries and how I classify them
+- **Loaded embed/object:** now covered by my probe, and they pass.
+- **Cross-origin frame:** reproduced in headless Chromium (F2). Native Chrome NOT RUN.
+- **`<fencedframe>`, and frames hosted in nested shadow roots:** NOT RUN. By reading the code, `fencedframe` is not in the selector, so it would fall under F1's fix.
+
+## Acceptance ledger (unchanged)
+- **Unchanged:** R02 and R05 PASS; R07, R08 and R15 Owner PASS; R16 conditional N/A.
+- **Still open:** R01, R06 and R09 PARTIAL; R04 native post-fix NOT RUN.
+- **Carry-forward:** the six IMP-002.08 rows are unchanged. The LOW Undo observation stays non-mandatory.
+- No automated result was substituted for native evidence.
+
+## Remaining blockers
+1. Fix F1 for the shadow-hosted case, add the tests above, and re-review at the new SHA.
+2. Owner disposition for F2: a design change through an amendment, or native evidence plus code that handles it.
+3. Run R04 natively on the final build.
+4. Native evidence for R01, R06 and R09.
+5. Owner acceptance and merge, and publication authorization.
+
+Additional runtime work is needed: yes for F1, and F2 depends on the Owner's choice.
+
+**Tool decision:** TKS-IMP-001 S22 re-review, Class D read-only, Claude Code. Used Git (read only), Node, and the installed Playwright 1.65.1, ESLint, tsc and esbuild.
+
+**Execution:** no Git or Obsidian writes, no runtime edits, no push, PR or merge, no production access. No Computer Use, Brave, external sites or installs. Scratch copies only.
