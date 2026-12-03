@@ -3,13 +3,37 @@ id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
 status: blocked
-updated: 2026-12-01
-planning_pr: 4
+updated: 2026-12-04
+planning_pr: 5
 original_plan_pr: 1
-approved_amendment_pr: 4
-previous_amendment_pr: 3
+approved_amendment_pr: 5
+previous_amendment_pr: 4
 implementation_pr: null
 ---
+
+## S23 current candidate — explicit authority locally verified, independent review PENDING
+2026-12-04 Asia/Bangkok (same authorized S23 session begun December3). Class A / local implementation.
+PR5 Owner-merged main `57c0c304ac85fb9b891024d4c00e286b9ebfef26` integrated by two-parent merge `1937ae67099325b5b8db15dcb6c012bb84113f65`. Five approved normative payloads unchanged.
+Runtime review target **`2ca0d8b31fa02504675d10afebd96658cf71773f`**; implementation checkpoint `a8a5a60b39cabbac265ad04d41d585af83ad0206` followed by a test-only synchronization checkpoint, no history rewrite.
+F1/F2/A1 remediated at source level; final123 browser/13 unit-integration/9 overlapping security subset and lint/type/build PASS, seven reproducible build files.
+Only content runtime and browser regression file changed among32 executable/config paths;30 unchanged. Only content.js changed among7 build files.
+Planning PASS is not runtime approval. Independent source/security review PENDING; R04 post-fix native NOT RUN.
+R01/R06/R09 PARTIAL; R02/R05 and Owner R07/R08/R15 PASS/R16 conditional N/A preserved. Six002.08 carries/deadlines and EXT-12 PARTIAL unchanged.
+No new native PASS, blanket waiver, Owner repeat campaign, receipt, push/PR/remote merge, source grant or IMP-002.
+[[2026-12-04_TKS-IMP-001_S23_Report]], [[2026-12-04_TKS-IMP-001_S23_Summary]],
+[[P1a_S23_Explicit_Authority_Independent_Review_Handoff]], [[P1a_S23_Minimal_Native_Acceptance_Proposal]].
+
+## S23 artifact register
+| Vault artifact | SHA-256 exact bytes |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-04_TKS-IMP-001_S23_Report.md | c85bdb6054d8487c31e6b6182b9e10c72987bc5d36869c0ca4d4e5a71a7c75f7 |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-04_TKS-IMP-001_S23_Summary.md | a78d88ebfd33b221db918f907a75738b14dc25b57943a8113b18b35471c48762 |
+| 08_Operations/P1a_S23_Explicit_Authority_Independent_Review_Handoff.md | 2afe3c4eed28f3e136d1733a8e224518e683db4255164185f9641480d03a9368 |
+| 08_Operations/P1a_S23_Minimal_Native_Acceptance_Proposal.md | f4d8b1ad8619e0ceee066b39f68a056e79b9ecf194570a10d7feb52b86ab3f16 |
+| 08_Operations/Evidence/TKS-IMP-001/S23/Verification_and_Preservation.json | ba185dc9f9b4c348f5313df780ca772358146a754be1dd6a7cc064b11696744a |
+
+## Historical S22 and earlier task record
+
 ## Current Task — S22 local verified / re-review pending / acceptance incomplete
 S22 /2026-12-01 / Class A LOCAL_ONLY: actual S21 Claude review recovered FAIL/mandatory1,
 F1 MEDIUM; original race fixed but iframe variant remained. New boundary fix LOCAL VERIFIED,
