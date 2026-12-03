@@ -2,6 +2,58 @@
 id: TKS-PLAN-004
 project: DoomParfum-TK_Scraping
 type: task
+status: publication-prepared
+classification: PUBLIC_SAFE
+updated: 2026-12-03
+---
+# TKS-PLAN-004 — S3 current publication state
+## Current Task
+Codex Class C, same branch `plan/tks-plan-004-explicit-selection-lock-authority`, reviewed start `532c178db04a843b98a594d147fa8db64b4f2946`, approved main `070897caf11adac378d9b74434bcd1e085634136`.
+Actual independent final S2 review PASS/mandatory0, A1/N1/N2 VERIFIED, keyboard/security
+preserved. Owner APPROVED FOR PUBLICATION with task-bounded kraveerachat exception: local
+records/normal planning push/one Draft PR only. Exception expires at task boundary; no main
+write, force push, merge, admin, implementation publication, runtime or source grants.
+Publication pending in this preparation record; actual push/PR metadata appended after readback.
+Review/Owner publication approval is not effective normative merge or runtime acceptance.
+
+## Verification and preservation
+Exact reviewed5 normative payload and patch `c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819`/all15 hashes
+unchanged. Cumulative reviewed27 +5 new governance records = intended32 paths (5 normative/
+27 supporting); S3 changes13 support paths only. Current protection/identity verified and
+recorded in [[08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Preflight.json]].
+Original001 `096d35a4629a58e0c0a5334162bdd58ad2ac4ec6`/runtime `b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`/245 tracked files/build7 preserved. Backup129 manifest
+files/135 total,0 mismatch; historical bundle/manifest digests match. No backup deletion.
+Same10/75/91/210,00213/00311,28 NOT RUN, six002.08 carries/deadlines, EXT-12 PARTIAL.
+
+## Acceptance and next gates
+F1/F2/A1 design causes addressed, runtime NOT remediated/accepted. R01/R06/R09 PARTIAL,
+R04 native post-fix NOT RUN; R02/R05 and Owner R07/R08/R15 PASS, R16 conditional N/A retained.
+Pen/touch evidence obligations retained; unsupported runs NOT RUN, modality determined during
+authorized remediation under applicable governance, no waiver. No new runtime/native tests,
+Computer Use/Brave/external scraping/grants/production/IMP-002 or acceptance receipt.
+Next authorized publication/readback, then Owner alone reviews/merges. Separate integration/
+runtime authorization after merge;001 acceptance/merge still precedes separately authorized002.
+
+## S3 session register and artifact hashes
+| Session | Purpose | State | Reviewed start | Evidence |
+|---|---|---|---|---|
+| S3 | Approved review publication | Preparation done; remote result pending | 532c178db04a843b98a594d147fa8db64b4f2946 | [[2026-12-03_TKS-PLAN-004_S3_Report]] |
+| Record | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_Claude_S2_ReReview_Original.txt | 365b1fdb6279cb5ca166f02d15467612497a8c98d672bbe8924cdcfc3b5cc42d |
+| 06_Engineering/TKS_PLAN_004_S2_ReReview_Provenance.md | c0384e2a0a3cf27c770be48024907d52846760ac113c683859dc4da067a77f0b |
+| 08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Preflight.json | f9ace38c3e16efd8106b4be8c7e5c8f5b54e1b13c817c55e3a1bac65cdf5449f |
+| 08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Report.md | 749f7d6f8b9e2abdde49cdb14df865122d0652b3a81e272556980ea7de78e4d7 |
+| 08_Operations/Summaries/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Summary.md | c48e99766bc883e86701fcfd3f5314ecd7050b0c38c287bff2c549b29927177a |
+
+## Historical S2 canonical snapshot — exact previous content
+The snapshot below preserves prior statuses/hashes and is superseded only by current S3
+publication/review statements above; the reviewed normative proposal itself is unchanged.
+
+---
+id: TKS-PLAN-004
+project: DoomParfum-TK_Scraping
+type: task
 status: acceptance-pending
 classification: PUBLIC_SAFE
 updated: 2026-12-02

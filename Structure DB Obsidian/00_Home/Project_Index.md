@@ -1,4 +1,20 @@
 
+## TKS-PLAN-004 S3 —2026-12-03, reviewed publication preparation
+Actual independent final S2 review PASS/mandatory0 at `532c178db04a843b98a594d147fa8db64b4f2946` recovered. A1/N1/N2
+verified; F1/F2/A1 addressed at DESIGN level only. Owner approves publication and authorizes
+kraveerachat task-bounded normal planning push + one Draft PR; no implementation publication/
+runtime/merge/admin/main writes/grants. Fresh protection verified: main070897 protected,
+X01 active/no bypass, Owner-Only-Merge active/admin PR-only, auto-merge false; no conflicting
+branch/PR before publication. Five normative files/patch/all15 hashes unchanged; original
+reviewed27 paths +5 new support paths =32 intended published paths (5 normative/27 support).
+Six002.08 carries/28 NOT RUN and native R01/R06/R09 PARTIAL,R04 NOT RUN retained. Runtime
+`b4f3e5d9c057dcfd0436db22537a91ba8d8446c7`/original001 `096d35a4629a58e0c0a5334162bdd58ad2ac4ec6`/245 files/build7 and backup129-manifest/135 total preserved.
+Publication still PENDING in this preparation snapshot; actual remote results appended later.
+No receipt, repeated tests, Computer Use/Brave/external scraping/production or IMP-002.
+[[TKS-PLAN-004_Explicit_Selection_Lock_Authority]], [[TKS_PLAN_004_S2_ReReview_Provenance]],
+[[2026-12-03_TKS-PLAN-004_S3_Report]], [[2026-12-03_TKS-PLAN-004_S3_Summary]].
+
+
 ## TKS-PLAN-004 S2 —2026-12-02, local A1 correction candidate
 Actual independent S1 amendment review FAIL/mandatory1 A1 MEDIUM recovered at `fc87e8a2951f74adebf58f5b2afc417746a0c992`.
 S2 proposal requires bound trusted mouse/pen/touch press-to-activation; trusted keyboard click
