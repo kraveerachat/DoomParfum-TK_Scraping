@@ -1,0 +1,408 @@
+{
+  "task": "TKS-PLAN-004",
+  "session": "S3",
+  "stage": "PREPUBLICATION",
+  "reviewedSHA": "532c178db04a843b98a594d147fa8db64b4f2946",
+  "approvedMain": "070897caf11adac378d9b74434bcd1e085634136",
+  "branch": "plan/tks-plan-004-explicit-selection-lock-authority",
+  "independentReview": {
+    "sessionId": "9e90788c-05b4-4b92-8f3f-5fa5c8183dfa",
+    "messageUUID": "1dc32064-e608-40fe-85b7-e51e4b45218a",
+    "parentUUID": "c09d8056-b844-41fe-a556-331b13e2fd09",
+    "journalLine": 697,
+    "timestampUTC": "2026-12-03T14:30:26.624Z",
+    "model": "claude-opus-5-5",
+    "observedJournalSHA256": "9c92e28dd5533cda0efa4c7b85c6a1bcaa31b1dc27dfa5df2801858f1eed1078",
+    "reviewedSHA": "532c178db04a843b98a594d147fa8db64b4f2946",
+    "originalPath": "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_Claude_S2_ReReview_Original.txt",
+    "originalUTF8Bytes": 5122,
+    "originalTextSHA256": "365b1fdb6279cb5ca166f02d15467612497a8c98d672bbe8924cdcfc3b5cc42d",
+    "redactions": 0,
+    "custody": "Exact decoded assistant text recovered read-only; private journal untouched/not copied; hash identity does not prove independent custody; PRIVATE_RETENTION_NOT_CONFIGURED."
+  },
+  "verdict": {
+    "amendment": "PASS",
+    "A1": "VERIFIED",
+    "N1N2": "VERIFIED",
+    "designCauses": "F1/F2/A1 addressed",
+    "keyboardAccessibility": "PRESERVED",
+    "security": "PRESERVED",
+    "mandatoryFindings": 0,
+    "readyForOwnerApproval": true,
+    "runtimeRemediated": false
+  },
+  "ownerAuthorization": {
+    "actor": "Owner",
+    "scope": "local governance/review-provenance, normal planning branch push, one Draft PR to main",
+    "identity": "kraveerachat",
+    "exception": "task-bounded; expires at task boundary; procedural not technical separation",
+    "prohibited": [
+      "direct main writes",
+      "force push",
+      "agent merge",
+      "repository administration",
+      "implementation publication",
+      "runtime remediation",
+      "source grants"
+    ]
+  },
+  "githubPreflight": {
+    "verifiedAtUTC": "2026-12-03T14:52:38.581650+00:00",
+    "repository": "kraveerachat/DoomParfum-TK_Scraping",
+    "origin": "https://github.com/kraveerachat/DoomParfum-TK_Scraping.git",
+    "identity": {
+      "login": "kraveerachat",
+      "id": 267377564,
+      "connectorNickname": "kraveerachat",
+      "connectorID": "267377564",
+      "exception": "Owner explicit TKS-PLAN-004 S3 publication only; expires at task boundary; procedural same-account exception, not technical identity isolation"
+    },
+    "main": {
+      "sha": "070897caf11adac378d9b74434bcd1e085634136",
+      "protected": true
+    },
+    "repositorySettings": {
+      "defaultBranch": "main",
+      "visibility": "public",
+      "autoMerge": false
+    },
+    "RulesetX01": {
+      "id": 28023684,
+      "name": "Ruleset-X01",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "kraveerachat/DoomParfum-TK_Scraping",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": false,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": true,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5Xquh6zgGrm4Q",
+      "created_at": "2026-11-25T04:29:27.697+07:00",
+      "updated_at": "2026-11-28T02:43:48.719+07:00",
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/kraveerachat/DoomParfum-TK_Scraping/rulesets/28023684"
+        },
+        "html": {
+          "href": "https://github.com/kraveerachat/DoomParfum-TK_Scraping/rules/28023684"
+        }
+      }
+    },
+    "OwnerOnlyMerge": {
+      "id": 28260238,
+      "name": "Owner-Only-Merge",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "kraveerachat/DoomParfum-TK_Scraping",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "~DEFAULT_BRANCH"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "update"
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5Xquh6zgGvN44",
+      "created_at": "2026-11-28T03:05:40.840+07:00",
+      "updated_at": "2026-11-28T03:15:53.486+07:00",
+      "bypass_actors": [
+        {
+          "actor_id": 5,
+          "actor_type": "RepositoryRole",
+          "bypass_mode": "pull_request"
+        }
+      ],
+      "current_user_can_bypass": "pull_requests_only",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/kraveerachat/DoomParfum-TK_Scraping/rulesets/28260238"
+        },
+        "html": {
+          "href": "https://github.com/kraveerachat/DoomParfum-TK_Scraping/rules/28260238"
+        }
+      }
+    },
+    "openPRCount": 0,
+    "conflictingPlanningPRCount": 0,
+    "remotePlanningBranch": "ABSENT",
+    "reviewedHead": "532c178db04a843b98a594d147fa8db64b4f2946",
+    "branch": "plan/tks-plan-004-explicit-selection-lock-authority",
+    "localWorktreesClean": true,
+    "preservation": {
+      "implementationTrackedFiles": 245,
+      "buildFiles": 7,
+      "backupID": "TKS-IMP-001-Backups/2026-11-25-directory-correction",
+      "manifestFiles": 129,
+      "hashMismatches": 0,
+      "backupTotalFiles": 135,
+      "manifestSHA256": "1b4f3b784fceaa417791207a0fe81a0a1f2343cf6016464f8f706acdb5053b86",
+      "bundleSHA256": "200c4c82cb4c722838d1fede79acd079ec848925bd86b11a9eb6c7726d3ed1e7",
+      "backupDeletionAuthorized": false
+    },
+    "remoteWritesPerformed": false
+  },
+  "reviewedNormativeTargets": [
+    {
+      "path": "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+      "beforeApprovedMainSha256": "932ae59672f82a4cac2941cccf8db79b1cb4fccb3b6c9eae7cf5dfa734e6d240",
+      "beforeS1Sha256": "bbca82b87b9cd32c51e0d2ca1b72f345d59eda42ed3b45e8822bf0810077016e",
+      "afterS2Sha256": "2f2b4aa00674d3e87b7fcf3acdac64fe4bd8f0f852aac085d3cf9dbd05f9c15b"
+    },
+    {
+      "path": "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "beforeApprovedMainSha256": "9afeb6b2aadefd33d7efe01625c54f9888319587943e0f39d3eeecd3489afaee",
+      "beforeS1Sha256": "ba77e4d495722f9d5e8aae37b69807f7e02f0cac5094e6ef180771ebdf7af404",
+      "afterS2Sha256": "528d7df36d6ea802d83050801c08a136d6d884100268429c35afd6ca807a416a"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+      "beforeApprovedMainSha256": "152005c697995012725f9c0d2d5f90c01e99d77380ef182fb69d98c87122b518",
+      "beforeS1Sha256": "5ead3621f0bd5d0ae675c184881ff94b6fd701148daab02fc160014a22070c47",
+      "afterS2Sha256": "8a2d07c054866d43f000de4ce313244cb03b87f965cfd3cf2f1adfeb3f07df62"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "beforeApprovedMainSha256": "319e180bcdc069385d02caa1ac057aad1b3cf8137c3d0f0aecee6c8aac6f1f25",
+      "beforeS1Sha256": "8d4e93c0ebecb825b9cab37640c179ce594b7c6e02d5830158b35743e0dbbc31",
+      "afterS2Sha256": "ae0c940797c716502a0b0b66b7b59b70be8dcbdbd82cd332bff266b6673f50f9"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+      "beforeApprovedMainSha256": "b1e30e6542e94112e4ac049dd38d6273f4203d46dd01e175a9bb35e0d5ff1aa2",
+      "beforeS1Sha256": "c19de367d26dcaace89b142da740f5c97428aab1f8d6c6e4a12632606cc088ae",
+      "afterS2Sha256": "266f11a48175f3193ddaae7ccd7c0b23a5ed8710b7f35102040687b228b58a7f"
+    }
+  ],
+  "revisedPatch": {
+    "path": "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "sha256": "c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819",
+    "base": "070897caf11adac378d9b74434bcd1e085634136",
+    "format": "UTF-8 LF unified diff; empty context lines omit optional space prefix"
+  },
+  "reviewedCumulativeInventory": [
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S22_ReReview_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Report.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Summary.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "reviewedCounts": {
+    "normative": 5,
+    "supporting": 22,
+    "total": 27
+  },
+  "S3PublicationRecordPaths": [
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_Claude_S2_ReReview_Original.txt",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S2_ReReview_Provenance.md",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Preflight.json",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Summary.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "newPublicationPaths": [
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_Claude_S2_ReReview_Original.txt",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S2_ReReview_Provenance.md",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Preflight.json",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Summary.md"
+  ],
+  "intendedPublishedInventory": [
+    "Structure DB Obsidian/00_Home/Project_Index.md",
+    "Structure DB Obsidian/00_Home/Project_Status.md",
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S22_ReReview_Provenance.md",
+    "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S2_ReReview_Provenance.md",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+    "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md",
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+    "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+    "Structure DB Obsidian/08_Operations/Change_Log.md",
+    "Structure DB Obsidian/08_Operations/Decision_Log.md",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Preflight.json",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Report.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_Claude_S2_ReReview_Original.txt",
+    "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Report.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Summary.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md",
+    "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Summary.md",
+    "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md",
+    "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+  ],
+  "intendedPublishedCounts": {
+    "normative": 5,
+    "supporting": 27,
+    "total": 32
+  },
+  "registryCounts": {
+    "majorTasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "registryCases": 210,
+    "IMP002": 13,
+    "IMP003": 11,
+    "addedNOTRUN": 28
+  },
+  "carryForward": {
+    "owner": "002.08",
+    "deadline": "before002 acceptance/affected002.13 pilot",
+    "R03": "NOT RUN / DEFERRED; verified keyboard-focused positive nested Enter",
+    "remainingR10": "PENDING / DEFERRED",
+    "R11": "NOT RUN / DEFERRED; activation and announcements assessed explicitly, not pointer authority",
+    "R12": "NOT RUN / DEFERRED",
+    "R13": "NOT RUN / DEFERRED",
+    "R14": "NOT RUN / DEFERRED",
+    "EXT12": "PARTIAL",
+    "additionalDeferrals": 0
+  },
+  "nativeStatuses": {
+    "R01": "PARTIAL",
+    "R02": "PASS",
+    "R04": "NOT RUN post-final-fix; historical failure retained",
+    "R05": "PASS",
+    "R06": "PARTIAL",
+    "R07": "Owner PASS",
+    "R08": "Owner PASS",
+    "R09": "PARTIAL",
+    "R15": "Owner PASS",
+    "R16": "conditional N/A"
+  },
+  "penTouch": "Required evidence modality determined during authorized runtime remediation; unsupported runs NOT RUN; no waiver",
+  "implementationPreservation": {
+    "head": "096d35a4629a58e0c0a5334162bdd58ad2ac4ec6",
+    "runtime": "b4f3e5d9c057dcfd0436db22537a91ba8d8446c7",
+    "trackedFiles": 245,
+    "buildFiles": 7,
+    "hashMismatches": 0
+  },
+  "normativeEdits": false,
+  "runtimeNativeTests": "NOT RUN — publication/docs only",
+  "receiptCreated": false,
+  "remoteWritesAtRecordCreation": false,
+  "publicationEvidencePlan": "After actual push/PR readback, append immutable S3 result/report/summary and local-only checkpoint. Do not silently add that checkpoint to published PR scope.",
+  "authorPublicationValidation": {
+    "status": "PASS",
+    "reviewedSHA": "532c178db04a843b98a594d147fa8db64b4f2946",
+    "normativePayload": "five files byte-identical",
+    "normativeHashBindings": 15,
+    "rawLFPatchApplication": "PASS/exact five blobs",
+    "patchSHA256": "c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819",
+    "reviewedInventory": 27,
+    "publicationSupportChanges": 13,
+    "newPublicationFiles": 5,
+    "intendedPublishedCounts": {
+      "normative": 5,
+      "supporting": 27,
+      "total": 32
+    },
+    "independentReview": "PASS/mandatory0/design-only",
+    "registry": {
+      "majorTasks": 10,
+      "requirements": 75,
+      "subtasks": 91,
+      "registryCases": 210,
+      "IMP002": 13,
+      "IMP003": 11,
+      "addedNOTRUN": 28
+    },
+    "carryForwards": 6,
+    "immutablePriorRecordsPreserved": 26,
+    "implementationTrackedPreserved": 245,
+    "runtimeBuildHashesPreserved": 7,
+    "backupManifestFiles": 129,
+    "backupTotalFilesPreserved": 135,
+    "backupMismatches": 0,
+    "markdownFiles": 82,
+    "resolvedLocalReferences": 342,
+    "baselineLinkIssues": 0,
+    "introducedLinkIssues": 0,
+    "privacySecretsWhitespace": "PASS",
+    "runtimeNativeTests": "NOT RUN",
+    "publication": "PENDING",
+    "receiptCreated": false
+  }
+}
