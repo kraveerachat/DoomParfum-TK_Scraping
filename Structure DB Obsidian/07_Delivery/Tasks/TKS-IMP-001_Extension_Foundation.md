@@ -11,6 +11,25 @@ previous_amendment_pr: 4
 implementation_pr: null
 ---
 
+## S24 — M1 locally verified, independent re-review pending
+
+The final S23 independent runtime review at `2ca0d8b31fa02504675d10afebd96658cf71773f` failed on M1 only. F1/F2/A1 were verified. S24 scoped correction at `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserves genuine Tab/Shift+Tab authority through scroll-driven pointer boundary events when the known device and screen position match. Real motion and presses still revoke keyboard authority. Final full browser 127/127, unit/integration 13/13, overlapping security 9/9, lint/type/build and reproducible build 7/7 passed.
+
+R01/R06/R09 remain PARTIAL and R04 native post-fix remains NOT RUN. R02/R05 and Owner R07/R08/R15 PASS, R16 conditional N/A, D02/D03 and LOW Undo remain as recorded. Six approved carry-forwards remain at 002.08 and EXT-12 full coverage remains PARTIAL. Acceptance remains blocked. [[2026-12-04_TKS-IMP-001_S24_Report]], [[2026-12-04_TKS-IMP-001_S24_Summary]], [[P1a_S24_M1_Independent_ReReview_Handoff]].
+
+## S24 exact artifact register
+
+| Artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-04_TKS-IMP-001_S24_Report.md | `2539b37b6da09f512eb8267d33edbb6994e98a6a1a5ba38c044666f94ca9e828` |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-04_TKS-IMP-001_S24_Summary.md | `c635db9fcc05e5856258e21ea281c863782960d3002e091b19f508417b82e33c` |
+| 08_Operations/Reports/TKS-IMP-001/2026-12-04_TKS-IMP-001_Claude_S23_Review_PublicSafe.txt | `9add932518609f744fddd90818cd20e4accfc36ab9b9cba376e7bb79c0e08ad1` |
+| 08_Operations/Evidence/TKS-IMP-001/S24/Verification_and_Review.json | `39eea661da2c1d99fa465cf3e01d96cc793b984909baa2e88ef0103ca604fd67` |
+| 08_Operations/P1a_S24_M1_Independent_ReReview_Handoff.md | `ab0518f1f57190d6eaa2496947d9223f14d55bc11f017a797a8ed4985a3c7d1e` |
+| 08_Operations/P1a_S23_Minimal_Native_Acceptance_Proposal.md | `22e40d14ebae85a8e3efa1701e1fe1a2f91141007f452d049dde237a5494a1d8` |
+
+## Historical S23 and earlier task records
+
 ## S23 current candidate — explicit authority locally verified, independent review PENDING
 2026-12-04 Asia/Bangkok (same authorized S23 session begun December3). Class A / local implementation.
 PR5 Owner-merged main `57c0c304ac85fb9b891024d4c00e286b9ebfef26` integrated by two-parent merge `1937ae67099325b5b8db15dcb6c012bb84113f65`. Five approved normative payloads unchanged.

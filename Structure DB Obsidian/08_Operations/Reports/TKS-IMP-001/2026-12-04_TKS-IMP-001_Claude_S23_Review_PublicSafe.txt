@@ -1,0 +1,122 @@
+# TKS-IMP-001 / S23: independent runtime review
+
+**TOOL DECISION:** S23 runtime review, Class D read-only, on DoomParfum-TK_Scraping branch `feat/tks-imp-001`.
+- Tools: Git (read only), and the repo's pinned Node 24.22.3, ESLint, tsc, esbuild, Playwright 1.65.1 and Chromium 159 (headless). Everything ran in isolated scratch copies.
+- No writes to Git or Obsidian, no runtime edits, no push, PR or merge. No production access, Computer Use, Brave or external network.
+
+**Repo state today:** HEAD is still `5877a0e` and the working tree is clean. `index.ts` is still `f7ea8098…`. Nothing outside the vault has changed since the target commit `2ca0d8b`.
+
+```
+S23 EXPLICIT LOCK AUTHORITY REVIEW: FAIL
+F1 REMEDIATION: VERIFIED
+F2 REMEDIATION: VERIFIED
+A1 REMEDIATION: VERIFIED
+TKS-PLAN-004 COMPLIANCE: NOT MET (keyboard positive path regressed, M1)
+SECURITY/LIFECYCLE REGRESSION: NONE FOUND (one fail-closed keyboard availability regression, M1)
+MANDATORY FINDINGS: 1
+REVIEWED_RUNTIME_SHA: 2ca0d8b31fa02504675d10afebd96658cf71773f
+READY FOR FINAL NATIVE VERIFICATION: NO (M1 fix + targeted re-review first)
+```
+
+## M1: scrolling under a resting cursor cancels a legitimate Tab+Enter lock (MEDIUM, mandatory, fails closed)
+
+- **Where:** `apps/extension/src/content/index.ts:346-363`, in `pointerBoundary`. It calls `invalidateKeyboard()` on every trusted `pointerover`/`pointerout` event.
+- **Mechanism:** Tab or Shift+Tab focuses a record, and the browser scrolls it into view. Chrome then recalculates what sits under the stationary cursor. It fires trusted `pointerout`/`pointerover` events with unchanged screen position, zero movement and no `pointermove`. Those events wipe the keyboard authority that was just created. Enter is then rejected and no click is generated.
+- **Introduced by S23:** before integration (`1937ae6`), this handler ignored ordinary element-to-element boundaries.
+- **Reproduction, re-run today with probe P13 on the catalogue fixture:**
+  - Cursor resting over content at (640, 400). One Shift+Tab focuses p20 and scrolls the page to y=596. Enter leaves the picker in **Selecting**, with no click.
+  - That is **7 of 7** runs across the earlier session and today.
+  - Event trace: `focusin p20 → pointerout ARTICLE p03 → pointerover ARTICLE p15 → keydown Enter`.
+  - Control with the cursor parked in the margin: **Locked, 7 of 7**.
+  - Control where the Tab needs no scroll (P03c): Locked, 3 of 3.
+  - Multi-Tab variant (P03): intermittent, depending on when the boundary events arrive.
+  - Measurements (P14): the boundary events after the scroll report screen position (659, 497) with movement (0, 0), identical to the last real move. A genuine 1px move reports (660, 497) with movement (1, 0).
+- **Requirements broken:**
+  - UX spec: "Preserve legitimate verified Tab then Enter activation".
+  - R02.04: "preserve accessible Tab/Enter".
+  - The plan lets keyboard authority be cancelled only by "observable trusted pointer-device movement or press". A hover update caused by scrolling is neither.
+  - Existing keyboard positive controls are not allowed to be deferred.
+- **Impact:** no stale lock or security bypass. Keyboard-only locking fails in the common case where the cursor rests over the page and focus changes scroll it. The owner's native Tab+Enter check would likely run into this.
+- **Minimum fix:** in `pointerBoundary`, only cancel keyboard authority when there is evidence the device moved. For example, check whether the screen position (`screenX`/`screenY`) differs from the last trusted pointer position. Real moves and presses must keep cancelling it. Leave the `pointerProof` boundary handling and the F1/F2 logic unchanged.
+- **Regression tests required:**
+  - P13 with the cursor over content must lock exactly once, with Confirm still a separate step.
+  - A real 1px move must still cancel keyboard authority.
+  - A single-packet move into an iframe must still be rejected.
+  - The existing minor-motion, press-only and zero-parent-event OOPIF keyboard cases must stay green.
+
+## Checked independently
+
+- **Commit history and diff scope:**
+  - The chain is `096d35a + 57c0c30 → 1937ae6 → a8a5a60 → 2ca0d8b → 5877a0e`.
+  - The integration merge changed nothing outside the vault.
+  - `1937ae6 → 2ca0d8b` touches exactly the two declared files, and their before/after SHA-256 values match.
+  - No changes to the manifest, background, side panel, source policy or CSP. No host permissions, no `all_frames`, no frame injection.
+- **Build:** all 7 output hashes are byte-identical to the expected values (`content.js` `206f3662…`).
+- **Checks:**
+  - Lint and typecheck: exit 0.
+  - Unit/integration: 13 pass. Security: 9 pass (overlapping).
+  - Full browser suite: 123 passed, with 0 failed, skipped or flaky and 0 global errors.
+- **Harness note:** port 4173 was held by a Codex fixture server whose files are byte-identical to the target's. I reused it without stopping it; this is not a product failure.
+- **Tests fail against the pre-S23 build (b4, `content.js` `621fd812…`):**
+  - 8 failures, all ending in a stale lock: shadow open/closed, rapid and rested (4); OOPIF rapid and rested (2); A1 script and redirected (2).
+  - The trusted activation click is asserted before the state check, so the click really happened.
+  - The stepped OOPIF, object/embed and A1 positive cases passed on b4, consistent with the report.
+- **Ways into the locked state (source review):** only two.
+  - **Pointer path (L405):** a one-use proof that a trusted primary press, release and click happened. It is bound to pointer ID, type, button and target, plus the tab, document, generation, URL, scope and exclusions, and the exact release-to-click timestamp.
+  - **Keyboard path (L252):** needs a real, unprevented Tab that landed on the expected element. The keyboard focus proof, the active element and the event target must all match, and the input mode must be keyboard.
+  - Keyboard-generated clicks never fall through to the pointer path. Confirm (L566) separately rechecks the source, staleness and identities.
+- **Adversarial probes, all behaving correctly:**
+  - Locks as it should: Tab focus followed by a mouse click on a different target; a fresh Tab restoring authority after pen hover; a middle-button auxclick (pre-existing behaviour).
+  - Rejected as it should: a script refocusing after a verified Tab; a synchronous redirect at Enter time (no click delivered); a script blurring and refocusing the same element; a key pressed during a press; a non-primary touch; a right-click; pen hover motion.
+  - In the locked state, Ctrl-click, plain click and Enter cause no relock, navigation or new page.
+
+## Taken only from Codex's reports
+
+- The pen pre-fix RED result and the intermediate run history.
+- The preservation and backup inventories and the documentation validation.
+- The planning re-review provenance hash.
+- That the 30 executable/config paths are unchanged (partly confirmed by my git diff).
+
+## Pen/touch and native evidence
+
+- **Pen/touch:** mouse, pen and touch pass only under browser-protocol (CDP) emulation, which meets the plan's automated three-input requirement. Physical pen/touch is **NOT RUN**. There is no separate physical-device mandate, so record it as NOT RUN, with no waiver.
+- **Statuses kept:** R01, R06 and R09 stay PARTIAL. R04 native after the fix stays NOT RUN. EXT-12 stays PARTIAL. The six 002.08 carry-forwards, the R11 screen-reader deferral, D02/D03 and the LOW Undo item are unchanged. R02/R05 and Owner R07/R08/R15 remain PASS, and R16 remains conditional N/A.
+
+## Codex's minimal native proposal
+
+Rows 1–2 are valid, but row 2 must be strengthened to cover M1. Row 3 and rows 4–6 add nothing mandatory.
+
+**Smallest valid native set, after the M1 fix and re-review:**
+1. **R04 on the nested fixture:**
+   - Hover, then Enter, both inside and outside the retained scope. The picker must stay in Selecting with 2 items, `ul > li`, exactly note-b/note-c, note-a excluded, Confirm disabled and no navigation.
+   - Then one fresh physical mouse click locks 2 without approving, followed by a separate Confirm.
+   - This also tests the release-to-click timestamp correlation on real hardware.
+2. **R04/A1 keyboard:**
+   - One genuine Tab or Shift+Tab, then Enter, **with the cursor resting over content and the focus change scrolling the page**. It must lock exactly once.
+   - Then a minor pointer movement or a press alone, and Enter must be rejected.
+   - Then a fresh Tab restores locking.
+3. **Not mandatory:**
+   - The native frame/OOPIF harness stays NOT RUN, because synthetic automated coverage is allowed.
+   - No repeat R01 route walkthroughs or worker Stop. Whether R01/R06/R09 evidence is sufficient remains the Owner's governance decision, with no automatic substitution.
+
+**Genuine blockers:**
+1. Fix M1 (Class A, writable, Codex).
+2. An independent re-review limited to that fix.
+3. The native set above.
+4. Owner acceptance.
+
+## Optional observations (not blockers)
+
+1. A middle-button press can lock a selection. This existed before S23; consider limiting locking to the left button.
+2. The exact release-to-click timestamp match is proven only under browser-protocol emulation. If it does not hold on physical devices, the lock fails closed.
+3. `nextFocus` skips shadow DOM, iframes and summary elements, and the sibling cap applies. Keyboard locking fails closed on those targets.
+
+**TOOL EXECUTION REPORT:**
+- Scratch folders:
+  - `[private scratch path redacted]` (target)
+  - `[private scratch path redacted]` (b4)
+- Logs in `s23r`: `e2e.log`, `review-out-results.json`, `red.log`, `probe*.log`, and today's `probe5.log` (15 probe runs).
+- Today's first two probe attempts used the wrong browser path and never launched Chromium. The third run used the repo's pinned Chromium in `.runtime\browsers` (read only).
+- No repo, Git or vault changes; HEAD is still `5877a0e`.
+
+This review is not Owner acceptance or publication authorization.

@@ -1,3 +1,11 @@
+## S24 — M1 locally verified, independent re-review pending
+
+The final S23 independent runtime review at `2ca0d8b31fa02504675d10afebd96658cf71773f` failed on M1 only. F1/F2/A1 were verified. S24 scoped correction at `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserves genuine Tab/Shift+Tab authority through scroll-driven pointer boundary events when the known device and screen position match. Real motion and presses still revoke keyboard authority. Final full browser 127/127, unit/integration 13/13, overlapping security 9/9, lint/type/build and reproducible build 7/7 passed.
+
+R01/R06/R09 remain PARTIAL and R04 native post-fix remains NOT RUN. R02/R05 and Owner R07/R08/R15 PASS, R16 conditional N/A, D02/D03 and LOW Undo remain as recorded. Six approved carry-forwards remain at 002.08 and EXT-12 full coverage remains PARTIAL. Acceptance remains blocked. [[2026-12-04_TKS-IMP-001_S24_Report]], [[2026-12-04_TKS-IMP-001_S24_Summary]], [[P1a_S24_M1_Independent_ReReview_Handoff]].
+
+Native Group A/B proposal updated for the focused review at [[P1a_S23_Minimal_Native_Acceptance_Proposal]]. No additional native evidence collected.
+
 ## S23 current candidate — explicit authority locally verified, independent review PENDING
 2026-12-04 Asia/Bangkok (same authorized S23 session begun December3). Class A / local implementation.
 PR5 Owner-merged main `57c0c304ac85fb9b891024d4c00e286b9ebfef26` integrated by two-parent merge `1937ae67099325b5b8db15dcb6c012bb84113f65`. Five approved normative payloads unchanged.

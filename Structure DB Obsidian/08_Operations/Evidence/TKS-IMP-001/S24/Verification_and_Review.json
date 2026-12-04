@@ -1,0 +1,3864 @@
+{
+  "task": "TKS-IMP-001/S24",
+  "date": "2026-12-04 Asia/Bangkok",
+  "classification": "PUBLIC_SAFE",
+  "startingHead": "5877a0ee882b7e22c4daa50edff55c9c0fcfa0b0",
+  "approvedMain": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+  "reviewTarget": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+  "previousIndependentReview": {
+    "reviewedRuntime": "2ca0d8b31fa02504675d10afebd96658cf71773f",
+    "reviewer": "Claude Code",
+    "model": "claude-opus-5-5",
+    "version": "2.1.334",
+    "journalLine": 649,
+    "session": "d1440deb-a3bf-4470-aead-52ab989f9848",
+    "message": "23251fd5-b8b3-429d-af98-143f31d40d8b",
+    "parent": "16c84a0d-a31d-413e-befd-5b92106ee36d",
+    "timestampUtc": "2026-12-03T19:31:52.984Z",
+    "decodedReviewSHA256": "416d1843ef3589b6e1d8c70ec932f008946efb514a8e63d2dd30ea4a8a7697b2",
+    "decodedReviewBytes": 10050,
+    "journalSHA256": "dd862e2c476b39f39ea8f35c01b48d3f626054c767001593b4fedf2cc155be12",
+    "publicSafeReviewSHA256": "9add932518609f744fddd90818cd20e4accfc36ab9b9cba376e7bb79c0e08ad1",
+    "redactions": 2,
+    "verdict": "FAIL",
+    "mandatory": 1,
+    "M1": "MEDIUM",
+    "F1": "VERIFIED",
+    "F2": "VERIFIED",
+    "A1": "VERIFIED",
+    "securityLifecycleRegression": "NONE FOUND"
+  },
+  "versions": {
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "mode": "automated headless only; physical Chrome/pen/touch not executed"
+  },
+  "sourceConfig": [
+    {
+      "path": ".gitattributes",
+      "beforeSha256": "66dbcd6867437bb88128ee8a9553ab8c08a02b11741fe8fe581a61bc57a3251d",
+      "afterSha256": "66dbcd6867437bb88128ee8a9553ab8c08a02b11741fe8fe581a61bc57a3251d"
+    },
+    {
+      "path": ".gitignore",
+      "beforeSha256": "07a3b7842f0408a215a07bc480c8ec90bbadecf499b8fdcf81964b69b1038c91",
+      "afterSha256": "07a3b7842f0408a215a07bc480c8ec90bbadecf499b8fdcf81964b69b1038c91"
+    },
+    {
+      "path": ".npmrc",
+      "beforeSha256": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108",
+      "afterSha256": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108"
+    },
+    {
+      "path": "apps/extension/manifest.json",
+      "beforeSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "afterSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a"
+    },
+    {
+      "path": "apps/extension/package.json",
+      "beforeSha256": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496",
+      "afterSha256": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496"
+    },
+    {
+      "path": "apps/extension/src/background/guards.ts",
+      "beforeSha256": "61ce6663c838eb9e95efb4b6a2c1e52f855f6bc39d104c2d4587ec56de4f53dc",
+      "afterSha256": "61ce6663c838eb9e95efb4b6a2c1e52f855f6bc39d104c2d4587ec56de4f53dc"
+    },
+    {
+      "path": "apps/extension/src/background/index.ts",
+      "beforeSha256": "77b139a26c198aba8071f132a125573539db48126929d82cb7e76f54eba0eb79",
+      "afterSha256": "77b139a26c198aba8071f132a125573539db48126929d82cb7e76f54eba0eb79"
+    },
+    {
+      "path": "apps/extension/src/content/index.ts",
+      "beforeSha256": "f7ea8098fb1fa9ce05a59872759eda87098ca687e7be30d496f98e83021b9b9f",
+      "afterSha256": "50cb2e9738fb117aea281e0bf682ca90f87d3736361948ed9514bfc834823484"
+    },
+    {
+      "path": "apps/extension/src/sidepanel/index.ts",
+      "beforeSha256": "4e484ca0fec82d95eb07152882565bf75da6d7a6b3ae9e1d6636bc66507f50d4",
+      "afterSha256": "4e484ca0fec82d95eb07152882565bf75da6d7a6b3ae9e1d6636bc66507f50d4"
+    },
+    {
+      "path": "apps/extension/src/sidepanel/sidepanel.css",
+      "beforeSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "afterSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27"
+    },
+    {
+      "path": "apps/extension/src/sidepanel/sidepanel.html",
+      "beforeSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "afterSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "beforeSha256": "e15b9e3471478cd4b9af1b20495e8a4424975f147e5868d5314a91866ec782cb",
+      "afterSha256": "e15b9e3471478cd4b9af1b20495e8a4424975f147e5868d5314a91866ec782cb"
+    },
+    {
+      "path": "package-lock.json",
+      "beforeSha256": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3",
+      "afterSha256": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3"
+    },
+    {
+      "path": "package.json",
+      "beforeSha256": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd",
+      "afterSha256": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "beforeSha256": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2",
+      "afterSha256": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "beforeSha256": "bf9baacf64f22e64ea9c83a1a6aaf791e3324255f1364cbede26a392f5a9b0d4",
+      "afterSha256": "bf9baacf64f22e64ea9c83a1a6aaf791e3324255f1364cbede26a392f5a9b0d4"
+    },
+    {
+      "path": "packages/picker/package.json",
+      "beforeSha256": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8",
+      "afterSha256": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8"
+    },
+    {
+      "path": "packages/picker/src/index.ts",
+      "beforeSha256": "4c2db3d7963556868a26a257486ae6fdedaa7f50176c27dec157c4e10e4754ab",
+      "afterSha256": "4c2db3d7963556868a26a257486ae6fdedaa7f50176c27dec157c4e10e4754ab"
+    },
+    {
+      "path": "packages/source-policy/package.json",
+      "beforeSha256": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31",
+      "afterSha256": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31"
+    },
+    {
+      "path": "packages/source-policy/src/index.ts",
+      "beforeSha256": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9",
+      "afterSha256": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9"
+    },
+    {
+      "path": "playwright.config.mjs",
+      "beforeSha256": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5",
+      "afterSha256": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "beforeSha256": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8",
+      "afterSha256": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8"
+    },
+    {
+      "path": "scripts/fixture-server.mjs",
+      "beforeSha256": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+      "afterSha256": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df"
+    },
+    {
+      "path": "scripts/verify-targeted-mutations.mjs",
+      "beforeSha256": "6ffa271a831e04cce1b31989ac432042fb70af5b93892976c0725f58409e54d6",
+      "afterSha256": "6ffa271a831e04cce1b31989ac432042fb70af5b93892976c0725f58409e54d6"
+    },
+    {
+      "path": "tests/e2e/extension.spec.mjs",
+      "beforeSha256": "af191a439fb8841d3d0c29e4547c1d8fc92a6c4f66f837de2c10235cb21907f0",
+      "afterSha256": "74bb47c2d118b61bbc6c3a37749da9052624f986a13272bda665f0c110060cce"
+    },
+    {
+      "path": "tests/e2e/picker.spec.mjs",
+      "beforeSha256": "238840197ffab3921f65b67773ef19ab6ff8947c0dd88bc17eacd0c7b82526a7",
+      "afterSha256": "238840197ffab3921f65b67773ef19ab6ff8947c0dd88bc17eacd0c7b82526a7"
+    },
+    {
+      "path": "tests/fixtures/expected.mjs",
+      "beforeSha256": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272",
+      "afterSha256": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272"
+    },
+    {
+      "path": "tests/fixtures/site.mjs",
+      "beforeSha256": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32",
+      "afterSha256": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+    },
+    {
+      "path": "tests/integration/broker.test.mjs",
+      "beforeSha256": "c8d2b93305c0d4ac6a8cc7f53b86c17f9f317835a8576faeff96e8b70f00b63f",
+      "afterSha256": "c8d2b93305c0d4ac6a8cc7f53b86c17f9f317835a8576faeff96e8b70f00b63f"
+    },
+    {
+      "path": "tests/unit/build-security.test.mjs",
+      "beforeSha256": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840",
+      "afterSha256": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840"
+    },
+    {
+      "path": "tests/unit/security.test.mjs",
+      "beforeSha256": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0",
+      "afterSha256": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0"
+    },
+    {
+      "path": "tsconfig.json",
+      "beforeSha256": "bde1e6ec162632b3b558817d6d7d6b0696f529af5624c1b6a9f885ceb333d408",
+      "afterSha256": "bde1e6ec162632b3b558817d6d7d6b0696f529af5624c1b6a9f885ceb333d408"
+    }
+  ],
+  "build": [
+    {
+      "path": "apps/extension/dist/background.js",
+      "beforeSha256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "afterSha256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a"
+    },
+    {
+      "path": "apps/extension/dist/content.js",
+      "beforeSha256": "206f36629d00485937296ae4a44080f53424b66838bfbad0b15cf36ffbc533dd",
+      "afterSha256": "1398138d8a4c9af0be608362857b116abf22257cb314af494ce6a6dc953910a0"
+    },
+    {
+      "path": "apps/extension/dist/manifest.json",
+      "beforeSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "afterSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a"
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.css",
+      "beforeSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "afterSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27"
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.html",
+      "beforeSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "afterSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246"
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.js",
+      "beforeSha256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "afterSha256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7"
+    },
+    {
+      "path": "apps/extension/dist/THIRD_PARTY_NOTICES.txt",
+      "beforeSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "afterSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  ],
+  "scratch": {
+    "sourceConfigCompared": 32,
+    "workspacePackages": [
+      "@tks/extension",
+      "@tks/contracts",
+      "@tks/picker",
+      "@tks/source-policy"
+    ],
+    "exit": 0,
+    "files": {
+      "background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "content.js": "1398138d8a4c9af0be608362857b116abf22257cb314af494ce6a6dc953910a0",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "overlay": {
+      "apps/extension/src/content/index.ts": "50cb2e9738fb117aea281e0bf682ca90f87d3736361948ed9514bfc834823484",
+      "tests/e2e/extension.spec.mjs": "74bb47c2d118b61bbc6c3a37749da9052624f986a13272bda665f0c110060cce"
+    },
+    "logSHA256": "70fa676067843dc176c910ae90ff183d57ae18c8ec8f342b7895ce8a37e0f1af",
+    "reviewTarget": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba"
+  },
+  "runs": {
+    "red": {
+      "exit": 1,
+      "startTime": "2026-12-04T12:09:49.458Z",
+      "duration": 28487.602000000003,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 6,
+      "flaky": 0,
+      "globalErrors": 0,
+      "resultsSHA256": "38e0db9b7efc6c1e8917873c0dff811973ca96bf5355e4c05aac1df37fe27902",
+      "logSHA256": "dfc62cef7a3f6a991ec3781cdc972b83de7cfd9b0508d8c2f45c164ca7c93d61"
+    },
+    "green": {
+      "exit": 0,
+      "startTime": "2026-12-04T12:11:06.430Z",
+      "duration": 81241.18000000001,
+      "expected": 24,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": 0,
+      "resultsSHA256": "dd53df68d43a119bba7939217349d8835ea15e400b7bf5cd0f0671dc48070ccd",
+      "logSHA256": "6809adea93067a0d9f36465494b945df6f70e6d9966dbf7518b70002fec69d38"
+    },
+    "full": {
+      "exit": 0,
+      "startTime": "2026-12-04T12:12:41.042Z",
+      "duration": 433121.20999999996,
+      "expected": 127,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "globalErrors": 0,
+      "resultsSHA256": "75363eabc843948e08373a3b074e69dd905cc22ee73faeb0e8012eda696b8bc6",
+      "logSHA256": "f67f2b262d5e87783ea755c31a6420bddf26180dca18da1b7ec50d4760837786"
+    }
+  },
+  "browserCommands": {
+    "red": "node node_modules/@playwright/test/cli.js test --config .runtime/s24/playwright.config.mjs -g 'S24 M1' --repeat-each=3",
+    "green": "node node_modules/@playwright/test/cli.js test --config .runtime/s24/playwright.config.mjs -g 'S24 M1|minor pointer movement|pointer press without movement|needs no unobservable|direct Enter and generated click' --repeat-each=3",
+    "full": "node node_modules/@playwright/test/cli.js test --config .runtime/s24/playwright.config.mjs"
+  },
+  "browserCases": {
+    "red": [
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "unexpected",
+        "results": [
+          "failed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ],
+    "green": [
+      {
+        "title": "S23 keyboard direct Enter and generated click consume one compatible activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard direct Enter and generated click consume one compatible activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard direct Enter and generated click consume one compatible activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard minor pointer movement invalidates and fresh Tab restores authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard minor pointer movement invalidates and fresh Tab restores authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard minor pointer movement invalidates and fresh Tab restores authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 single pointer packet into owned frame invalidates keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 single pointer packet into owned frame invalidates keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 single pointer packet into owned frame invalidates keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F2 independently verified keyboard focus needs no unobservable frame-entry event",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F2 independently verified keyboard focus needs no unobservable frame-entry event",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F2 independently verified keyboard focus needs no unobservable frame-entry event",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard pointer press without movement revokes focus authority until fresh Tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard pointer press without movement revokes focus authority until fresh Tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard pointer press without movement revokes focus authority until fresh Tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ],
+    "full": [
+      {
+        "title": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 M01/L06 trusted singleton lock survives pointer travel and Manual clears prior history",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 stepped article to li discovers Child and preserves its trusted lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 stepped heading to li discovers Child and preserves its trusted lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 stepped page to li discovers Child and preserves its trusted lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 refresh preserves valid exclusions and clears positional Undo history",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 rapid other-group Enter rejects stale Child authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 document-exit Enter has no stale target",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 page-control Enter has no stale target",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 rapid inside-scope hover Enter rejects; mouse lock retains exact Child filters",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 trusted keyboard scope wins over outside pointer",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 trusted keyboard scope rejects redirected focus",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 remove during pending input invalidates without stale lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 hide during pending input invalidates without stale lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 document exit preserves same-target Undo history",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 same-origin iframe rapid entry rejects stale Enter",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 same-origin iframe rested entry rejects stale Enter",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 return from iframe to valid LI permits a fresh legitimate lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 keyboard-before-frame respects latest trusted modality",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 keyboard-after-frame respects latest trusted modality",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 iframe boundary cleanup cannot restore old authority after Escape",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 unloaded object surface fails closed without child access",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 discovery refresh rejects old revision instead of confirming another scope",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 refreshed candidate membership still invalidates replaced items",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 locking after stepped travel preserves reachable Child and Parent alternatives",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01 reviewed child scope survives click and same-target pointer movement",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01 reviewed child scope survives Enter and same-target pointer movement",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01 deliberate parent remains twenty and invalidated child fails closed",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01b pointer-hover Enter rejects unrelated body focus",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01b pointer-hover Enter rejects unrelated nav focus",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M02-R eligible nested link icon cannot navigate or open a tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M02-R eligible nested link Control cannot navigate or open a tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M02-R eligible nested link middle cannot navigate or open a tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 L04-R relocated overlay cannot survive or confirm inside a hidden container",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N02.2 CONFIRM without lock is explicitly rejected by content boundary",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N02.3 queued panel action retains reviewed snapshot across delayed STATUS",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 focus steering during real Tab cannot replace the reviewed preview",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M01 focus gate rejects script focus after the genuine Tab window expires",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 EXT-12 keyboard-only table fixture record is reachable",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 EXT-12 keyboard-only single fixture record is reachable",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 L04 overlay host attribute tampering cleans in the mutation microtask",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 alternative scope is revalidated before exposing a stale count",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 eligible link pointerdown handlers cannot navigate before picker capture",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 CSSOM root hiding prevents confirmation even without an attribute mutation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 L04 valid overlay with reserved scrollbar gutter remains selectable and confirmable",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 popup mapping delay fails closed and recovers only its explicit source target",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 M01 synthetic pointer and programmatic focus cannot steer the preview",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 M02 singleton link locks without navigation; cancellation restores normal link behavior",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L03 SEC-01 actual content-script message reaches and is rejected by the broker sender boundary",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L04 overlay is closed and host hiding/removal invalidates safely",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L04 ALG-05 unrelated mutation preserves selection; selected subtree mutation invalidates",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L02 two host windows keep independent panel targets across focus changes",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-04 overlays track scroll/resize without layout shift",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-06/08 stable include/exclude, undo and reselect",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-09 navigation revokes consent and rejects stale commands",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-09 tab switch cleans old selection and never injects next tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-05 DOM mutation invalidates selected scope",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "SEC-01/04 page messages cannot activate picker or UI script",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-12 keyboard lock/cancel and panel at narrow light/dark widths",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-06 parent/child candidates and manual singleton",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-10 worker stop recovers by revoking old lease",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-11/SEC-18 unauthorized local path denied before injection",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-04 hovering a singleton clears old group outlines and outlines the hovered element",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-07/SEC-02 hovering a page control clears the old candidate and preserves its normal click",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "SEC-01 page-dispatched input cannot lock a group on behalf of the user",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-open rapid pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-open rested pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-closed rapid pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-closed rested pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif rapid pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif rested pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif stepped pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 object rapid pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 object rested pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 embed rapid pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 embed rested pointer Enter has no lock authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-closed return requires fresh pointer activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif return requires fresh pointer activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 script focus intercepted Enter generated click",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 redirected focus intercepted Enter generated click",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 verified focus intercepted Enter generated click",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 script focus without interceptor remains denied",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard direct Enter and generated click consume one compatible activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard minor pointer movement invalidates and fresh Tab restores authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 single pointer packet into owned frame invalidates keyboard lock",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer mouse matched press activation locks exact filtered scope",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer pen matched press activation locks exact filtered scope",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer touch matched press activation locks exact filtered scope",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer mismatched press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer incomplete press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer reset press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer detached press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer escape press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer cancel press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer navigate press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer denied press cannot authorize activation",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer cancelled touch and stale press cannot authorize later keyboard click",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer none proof cannot authorize a masked new interaction",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer unconsumed proof cannot authorize a masked new interaction",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer consumed proof cannot authorize a masked new interaction",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer actual outside-retained-scope activation rejects without losing exclusions",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard script-controlled Tab focus cannot establish authority",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F2 independently verified keyboard focus needs no unobservable frame-entry event",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard pointer press without movement revokes focus authority until fresh Tab",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-01 / EXT-05 exact independent catalogue keys, no sidebar",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-02 singleton never becomes repeating group",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-03 table excludes header and footer",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-04 nested groups remain independent",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-01 variable card count and field changes do not hardcode gold selector",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "SEC-02 password, hidden fields, scripts and forms are ineligible",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-05 locked match-set revalidation rejects replacement",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N02.4 ALG-05 revalidation rejects an added eligible member outside the stored identities",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      },
+      {
+        "title": "bounded grouping supports 100 and 1000 cards; reports measured p95",
+        "status": "expected",
+        "results": [
+          "passed"
+        ]
+      }
+    ]
+  },
+  "traces": [
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1225.3999999761581,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1251.6000000238419,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1251.6000000238419,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [],
+        "state": "selecting",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 0
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1234.8000000715256,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1275.8000000715256,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1275.8000000715256,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [],
+        "state": "selecting",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 0
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1241,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1292.8999999761581,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1135,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1164.5999999046326,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1164.5999999046326,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [],
+        "state": "selecting",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 0
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1239.2000000476837,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1278.5,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1278.5,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [],
+        "state": "selecting",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 0
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1095.8999999761581,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1144.7999999523163,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1249.5,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1279.9000000953674,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1279.9000000953674,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [],
+        "state": "selecting",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 0
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1207.1000000238419,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1248.1000000238419,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1248.1000000238419,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [],
+        "state": "selecting",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 0
+      }
+    },
+    {
+      "run": "red",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1243.5,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1298.7999999523163,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_MOTION",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 122,
+          "screenY": 492.984375,
+          "movementX": -60,
+          "movementY": 26,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1986.8000000715256,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        },
+        "next": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 123,
+          "screenY": 492.984375,
+          "movementX": 1,
+          "movementY": 0,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 2054.5,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        }
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1112.6000000238419,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1135.2000000476837,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1135.2000000476837,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1167.1000000238419,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1126.8999999761581,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1156,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1156,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1172.2999999523163,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1135,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1174.3000000715256,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_FRAME",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 998,
+          "screenY": 247,
+          "movementX": 816,
+          "movementY": -219,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1997.7999999523163,
+          "target": "NAV",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2073.1999999284744,
+            "target": "NAV",
+            "id": ""
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2073.1999999284744,
+            "target": "IFRAME",
+            "id": "r04-embedded"
+          }
+        ]
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_MOTION",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 122,
+          "screenY": 492.984375,
+          "movementX": -60,
+          "movementY": 26,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1969.8999999761581,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        },
+        "next": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 123,
+          "screenY": 492.984375,
+          "movementX": 1,
+          "movementY": 0,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 2036.8999999761581,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        }
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1238.3999999761581,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1263.8000000715256,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1263.8000000715256,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1304,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1234.6999999284744,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1268.7999999523163,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1268.7999999523163,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1301.3999999761581,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1231.8999999761581,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1274.8000000715256,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_FRAME",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 998,
+          "screenY": 247,
+          "movementX": 816,
+          "movementY": -219,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1989.5,
+          "target": "NAV",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2053,
+            "target": "NAV",
+            "id": ""
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2053,
+            "target": "IFRAME",
+            "id": "r04-embedded"
+          }
+        ]
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_MOTION",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 122,
+          "screenY": 492.984375,
+          "movementX": -60,
+          "movementY": 26,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1988.5,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        },
+        "next": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 123,
+          "screenY": 492.984375,
+          "movementX": 1,
+          "movementY": 0,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 2056.7999999523163,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        }
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1119.7999999523163,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1144.5,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1144.5,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1179.1999999284744,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1089.1999999284744,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1125.3999999761581,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1125.3999999761581,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1156.6999999284744,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1106.8999999761581,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1139.1999999284744,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "green",
+      "tag": "S24_FRAME",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 998,
+          "screenY": 247,
+          "movementX": 816,
+          "movementY": -219,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1981.6000000238419,
+          "target": "NAV",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2035.6999999284744,
+            "target": "NAV",
+            "id": ""
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2035.6999999284744,
+            "target": "IFRAME",
+            "id": "r04-embedded"
+          }
+        ]
+      }
+    },
+    {
+      "run": "full",
+      "tag": "S24_MOTION",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 122,
+          "screenY": 492.984375,
+          "movementX": -60,
+          "movementY": 26,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1994.2999999523163,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        },
+        "next": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 123,
+          "screenY": 492.984375,
+          "movementX": 1,
+          "movementY": 0,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 2049.2999999523163,
+          "target": "LI",
+          "id": "",
+          "record": "note-b"
+        }
+      }
+    },
+    {
+      "run": "full",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1099.4000000953674,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1121,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1121,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1154.7000000476837,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "full",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Tab",
+        "park": "content",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 659,
+          "screenY": 497,
+          "movementX": 544,
+          "movementY": 59,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1097.6999999284744,
+          "target": "ARTICLE",
+          "id": "",
+          "record": "p03"
+        },
+        "boundaries": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1125.8999999761581,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p03"
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 659,
+            "screenY": 497,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1125.8999999761581,
+            "target": "ARTICLE",
+            "id": "",
+            "record": "p15"
+          }
+        ],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1142.6000000238419,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "full",
+      "tag": "S24_M1",
+      "observed": {
+        "key": "Shift+Tab",
+        "park": "margin",
+        "startY": 0,
+        "endY": 596,
+        "lastMove": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 24,
+          "screenY": 887,
+          "movementX": -91,
+          "movementY": 449,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1123.5,
+          "target": "HTML",
+          "id": ""
+        },
+        "boundaries": [],
+        "activation": [
+          {
+            "type": "click",
+            "trusted": true,
+            "key": null,
+            "pointerId": -1,
+            "pointerType": "",
+            "screenX": 0,
+            "screenY": 0,
+            "movementX": 0,
+            "movementY": 0,
+            "button": 0,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 1163,
+            "target": "A",
+            "id": "",
+            "record": "p20"
+          }
+        ],
+        "state": "locked",
+        "recordIds": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "confirmed": false,
+        "revisionDelta": 1
+      }
+    },
+    {
+      "run": "full",
+      "tag": "S24_FRAME",
+      "observed": {
+        "previous": {
+          "type": "pointermove",
+          "trusted": true,
+          "key": null,
+          "pointerId": 1,
+          "pointerType": "mouse",
+          "screenX": 998,
+          "screenY": 247,
+          "movementX": 816,
+          "movementY": -219,
+          "button": -1,
+          "buttons": 0,
+          "detail": 0,
+          "stamp": 1983.2999999523163,
+          "target": "NAV",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "pointerout",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2031.5999999046326,
+            "target": "NAV",
+            "id": ""
+          },
+          {
+            "type": "pointerover",
+            "trusted": true,
+            "key": null,
+            "pointerId": 1,
+            "pointerType": "mouse",
+            "screenX": 1000,
+            "screenY": 247,
+            "movementX": 0,
+            "movementY": 0,
+            "button": -1,
+            "buttons": 0,
+            "detail": 0,
+            "stamp": 2031.5999999046326,
+            "target": "IFRAME",
+            "id": "r04-embedded"
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unit-integration": {
+      "command": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+      "exit": 0,
+      "logSHA256": "010b5394c3563bce512d19284219fb9dbb8e95e0c264c9ff61acfffb9569c300",
+      "pass": 13
+    },
+    "security": {
+      "command": "node --test tests/unit/security.test.mjs tests/integration/broker.test.mjs",
+      "exit": 0,
+      "logSHA256": "b92d9ac4b85136ace8c9737341b2a5f13736fe98dc3f3861ae82549b6178d430",
+      "pass": 9
+    },
+    "build": {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "logSHA256": "c02aa461429924aa81d0ea7f22ab65f06338813261cb788979bd83ca9480b1ff"
+    }
+  },
+  "immutableBaselineCount": 113,
+  "planning": {
+    "sha": "469569de32cbad2167b4c595f39d4cb66158225e",
+    "files": 93,
+    "mismatches": 0
+  },
+  "backup": {
+    "files": 135,
+    "mismatches": 0
+  },
+  "carryRows": [
+    "| R03 | N09/C07; R02.04/EXT-12 positive-input subcase | Additional positive fresh nested Enter-lock/Confirm | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| Remaining R10 | N20/C16; R02.04/EXT-12 | Remaining non-security keyboard-only control reachability | PENDING | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R11 | N20/C17; R02.04/EXT-12 | Actual reader/version/control/status announcements | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R12 | N20/C17; R02.04/EXT-12 | Zoom80/100/125% usability | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R13 | N20/C17; R02.04/EXT-12 | Measured panel-width usability | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R14 | N20/C17; R02.04/EXT-12 | Light/dark measured contrast | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |"
+  ],
+  "acceptance": {
+    "independentM1ReReview": "PENDING",
+    "R01": "PARTIAL",
+    "R04": "NOT RUN",
+    "R06": "PARTIAL",
+    "R09": "PARTIAL",
+    "nativeFrames": "NOT RUN; synthetic coverage sufficient for frame cases",
+    "physicalPenTouch": "NOT RUN",
+    "EXT-12": "PARTIAL"
+  },
+  "github": {
+    "main": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+    "protected": true,
+    "planningPR5": "MERGED",
+    "implementationPRs": [],
+    "publicationPerformed": false
+  },
+  "documentValidation": {
+    "documentationPaths": 14,
+    "artifactDigests": 6,
+    "verifiedNormativePaths": 25,
+    "oldUnresolvedLinks": 3,
+    "newUnresolvedLinks": 3,
+    "introducedUnresolvedLinks": 0,
+    "privacy": "PASS",
+    "whitespace": "PASS",
+    "previousTrackedFilesOutsideScope": "unchanged"
+  }
+}
