@@ -1,0 +1,238 @@
+{
+  "task": "TKS-IMP-001/S26",
+  "date": "2026-12-04",
+  "timezone": "Asia/Bangkok",
+  "start": "3caff06a65015abfdf68572abdc1c5f477bf2c88",
+  "main": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+  "reviewRuntime": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+  "sourceConfigMatches": 32,
+  "buildOutputMatches": 7,
+  "priorReview": "PASS, mandatory findings 0, browser 127, unit/integration 13, overlapping security 9",
+  "R04": "Owner-reported PASS, Groups A 9/9 and B 8/8; actual historical loaded hash unverified",
+  "R01": {
+    "status": "PARTIAL",
+    "ids": [
+      "N07",
+      "N08",
+      "C06",
+      "EXT-06",
+      "ALG-04"
+    ],
+    "routes": [
+      {
+        "route": "Card edge",
+        "startingState": "Not attributable to this route. Owner attested Selecting without naming the starting location.",
+        "childWhileSelecting": "Not individually attested.",
+        "evidence": "S18 Owner reply and report lines 59–63, S16 journal N07 and locked screenshots, S24 automated D01 route PASS.",
+        "missing": "Named fresh start at this origin and result while Selecting at an Amber Kite LI before lock."
+      },
+      {
+        "route": "Card heading",
+        "startingState": "Not attributable to this route. Owner attested Selecting without naming the starting location.",
+        "childWhileSelecting": "Not individually attested.",
+        "evidence": "S18 Owner reply and report lines 59–63, S16 journal N07 and locked screenshots, S24 automated D01 route PASS.",
+        "missing": "Named fresh start at this origin and result while Selecting at an Amber Kite LI before lock."
+      },
+      {
+        "route": "Left page edge",
+        "startingState": "Not attributable to this route. Owner attested Selecting without naming the starting location.",
+        "childWhileSelecting": "Not individually attested.",
+        "evidence": "S18 Owner reply and report lines 59–63, S16 journal N07 and locked screenshots, S24 automated D01 route PASS.",
+        "missing": "Named fresh start at this origin and result while Selecting at an Amber Kite LI before lock."
+      }
+    ]
+  },
+  "R06": {
+    "status": "PARTIAL",
+    "ids": [
+      "N11",
+      "C09",
+      "R02.04",
+      "EXT-06"
+    ],
+    "automatedProcedureChecks": {
+      "controls": {
+        "command": "node node_modules/@playwright/test/cli.js test --config .runtime/s26/r06.config.mjs -g 'S26 R06'",
+        "exit": 0,
+        "pass": 1,
+        "trace": {
+          "amber": {
+            "state": "selecting",
+            "count": 2,
+            "excluded": [
+              "note-a"
+            ]
+          },
+          "beforeUndo": {
+            "state": "selecting",
+            "count": 20,
+            "rev": 11
+          },
+          "afterUndo": {
+            "state": "selecting",
+            "count": 20,
+            "rev": 11
+          },
+          "child": {
+            "state": "selecting",
+            "count": 3,
+            "scope": "ul > li",
+            "ids": [
+              "note-a",
+              "note-b",
+              "note-c"
+            ],
+            "excluded": [],
+            "confirmed": false,
+            "root": "Quiet Orbit"
+          },
+          "confirmDisabled": true
+        },
+        "logSHA256": "9c4e943cfaa2a53894861f4f9ad16b8d00c3bf52b927781570c005091cedda07",
+        "resultSHA256": "f1f490f1d0d7c288287c40c852bc4cf6e54e45e32ea12de8a942b3c7edf8b299"
+      },
+      "prefocus": {
+        "command": "node node_modules/@playwright/test/cli.js test --config .runtime/s26/r06-prefocus.config.mjs -g 'S26 R06'",
+        "exit": 0,
+        "pass": 1,
+        "trace": {
+          "amber": {
+            "state": "selecting",
+            "count": 2,
+            "excluded": [
+              "note-a"
+            ]
+          },
+          "beforeUndo": {
+            "state": "selecting",
+            "count": 20,
+            "rev": 11
+          },
+          "afterUndo": {
+            "state": "selecting",
+            "count": 20,
+            "rev": 11
+          },
+          "child": {
+            "state": "selecting",
+            "count": 3,
+            "scope": "ul > li",
+            "ids": [
+              "note-a",
+              "note-b",
+              "note-c"
+            ],
+            "excluded": [],
+            "confirmed": false,
+            "root": "Quiet Orbit"
+          },
+          "confirmDisabled": true
+        },
+        "logSHA256": "09b75c027d90b13de37aa2460ffdb5fadb4701b3d7eab4636fd6593b3e8a4556",
+        "resultSHA256": "2bb351ce5dada6f0a713c34984e2681c4ff0670eefe29436acb4ec27efcf95bf"
+      }
+    },
+    "nativeS26": "NOT RUN"
+  },
+  "R09": {
+    "status": "PARTIAL",
+    "ids": [
+      "N17",
+      "C14",
+      "R01.04",
+      "EXT-10"
+    ],
+    "timeline": [
+      {
+        "event": "Before Stop",
+        "evidence": "Owner recalled earlier Locked/Confirmed Catalogue20; immediately pre-stop state unknown.",
+        "disposition": "Gap"
+      },
+      {
+        "event": "Tab/window transition",
+        "evidence": "Inspector opened in another tab of the same Chrome window. Source activation changes can revoke the old lease independently.",
+        "disposition": "Confounded"
+      },
+      {
+        "event": "Worker restart",
+        "evidence": "Owner identified the exact extension worker and observed STOPPED then RUNNING; S20 relays ChatGPT inspection of the screenshots. The original worker images are not available in the inspected local evidence.",
+        "disposition": "Owner-reported PASS"
+      },
+      {
+        "event": "Old selection invalidation",
+        "evidence": "Inspector panel showed Unsupported page, Count0, no group and Confirm disabled. Returned Catalogue state before a fresh gesture was not attested. S19 automated same-document recovery/old authority denial passes.",
+        "disposition": "Worker-specific native assertion missing"
+      },
+      {
+        "event": "Fresh toolbar activation",
+        "evidence": "Exact moment/order before Start after return was not recalled. It cannot be used to date the reset.",
+        "disposition": "Unknown"
+      },
+      {
+        "event": "Successful recovery",
+        "evidence": "Owner selected and confirmed Catalogue20 again. S16 separate panel close/reopen shows Idle0 and no stale approval.",
+        "disposition": "Owner-reported recovery PASS and separate S16 panel PASS"
+      }
+    ]
+  },
+  "nativeJournalRows": {
+    "N07-parent-child-transitions": {
+      "time": "2026-11-28T09:50:03.180Z",
+      "id": "N07-parent-child-transitions",
+      "result": "PASS",
+      "actual": "From Amber Kite LI context: explicit Child3/ul > li, Parent20/section > article, Child3, Parent20; locked scope count changes only via deliberate controls."
+    },
+    "N09-parent-lock-confirm": {
+      "time": "2026-11-28T09:50:12.132Z",
+      "id": "N09-parent-lock-confirm",
+      "result": "PASS",
+      "actual": "Native Parent20 High section > article confirmed; screenshot SHA256 78d803fb99c9e23e14a39412821b4048b0d7b9a67aab229b45e8a774f0e36ecb"
+    },
+    "N11-include-undo-same-scope": {
+      "time": "2026-11-28T09:53:29.405Z",
+      "id": "N11-include-undo-same-scope",
+      "result": "PASS",
+      "actual": "Exact note-a Exclude3->2, Include2->3, Undo3->2 with excluded label, second Undo2->3 with inclusion restored; same ul > li scope and confirmation requires review."
+    },
+    "N11-explicit-target-reset-history": {
+      "time": "2026-11-28T09:54:07.289Z",
+      "id": "N11-explicit-target-reset-history",
+      "result": "PASS",
+      "actual": "After Amber Kite note-a exclusion2, Reselect cleared scope/history. Quiet Orbit LI then Child showed3, no inherited exclusion; Undo returned new target Parent20, not Amber2. Natural hover-refresh variant remains NOT RUN."
+    },
+    "N17-panel-close-cleanup": {
+      "time": "2026-11-28T10:25:26.622Z",
+      "id": "N17-panel-close-cleanup",
+      "result": "PASS",
+      "actual": "Panel X initially left transient outlines; separate settled read removed HUD/outlines. panel_closed_settled_cleanup.jpg SHA256 554c5fae91796839a9915237e636afa1f7961f919809b18ea6d8ae59b3f80bad"
+    },
+    "N17-panel-reopen": {
+      "time": "2026-11-28T10:25:32.494Z",
+      "id": "N17-panel-reopen",
+      "result": "PASS",
+      "actual": "Toolbar reopened native Side Panel Idle0/None/no group, Confirm disabled, no stale lock/approval."
+    }
+  },
+  "localImagesInspectedSHA256": {
+    "nested_parent20_confirmed.jpg": "78d803fb99c9e23e14a39412821b4048b0d7b9a67aab229b45e8a774f0e36ecb",
+    "nested_exclude_note_a_two.jpg": "95764442de6ba8bc0abd097776bbade7830079b22c1d1573a284b8e0d76b3190",
+    "panel_closed_settled_cleanup.jpg": "554c5fae91796839a9915237e636afa1f7961f919809b18ea6d8ae59b3f80bad"
+  },
+  "preservation": {
+    "historicalImmutablePaths": 121,
+    "planningPaths": 93,
+    "planningHead": "469569de32cbad2167b4c595f39d4cb66158225e",
+    "backupPaths": 135,
+    "mismatches": 0
+  },
+  "carryForwardCount": 6,
+  "carryForwardOwner": "002.08",
+  "receipt": false,
+  "push": false,
+  "PR": false,
+  "remoteReadback": {
+    "main": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+    "protected": true,
+    "openImplementationPRs": []
+  }
+}

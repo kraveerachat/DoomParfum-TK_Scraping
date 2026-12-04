@@ -11,6 +11,20 @@ previous_amendment_pr: 4
 implementation_pr: null
 ---
 
+## S26 — Still PARTIAL on R01, R06, R09
+
+Reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` and current 32 source/config and seven build hashes agree. S24 independent PASS with zero findings and S25 Owner-reported R04 PASS, Groups A 9/9 and B 8/8 stand. Exact historical loaded build remains retrospectively unverified. Six approved carry-forwards remain with 002.08.
+
+R01 fresh natural starts remain unattributed across the three C06 routes. R06 has one executable focus-before-hover sequence, verified in the automated harness, awaiting the single native observation. R09 restart/recovery observations stand. A same-window tab switch and missing pre-/post-stop state leave the original authority reset unproven on unchanged Catalogue before reauthorization. Acceptance still blocked under 001.09. No receipt, push, Draft PR, merge or IMP-002. [[2026-12-04_TKS-IMP-001_S26_Report]], [[2026-12-04_TKS-IMP-001_S26_Summary]].
+
+| S26 artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-04_TKS-IMP-001_S26_Report.md | `67692f26ac0697c8c4aae1999461b32ecc1945593664d1f3dd18f543e868a5b4` |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-04_TKS-IMP-001_S26_Summary.md | `b7dc79456b488b4e90aefab0aa5845993e141537cfd88d9856d14e533ef9a49f` |
+| 08_Operations/Evidence/TKS-IMP-001/S26/Targeted_Native_Adjudication.json | `d04cf602a9e96b43b2d74de3077111d589f4658f0743bbfafdbe3436ebf2b08d` |
+
+## Earlier task records
+
 ## S25 — Independent review PASS and Owner Groups A/B PASS; acceptance pending
 
 Target `e69d17d12a8c8b2e49f437a58309b1cac1b133ba`. S24 Claude Code review PASS with zero mandatory findings, verified M1 positive path and real movement invalidation, preserved F1/F2/A1, verified PLAN-004 compliance and found no security/lifecycle regression. The Owner reported native Chrome Group A 9/9 and Group B 8/8 complete. R04 is PASS for the attested post-fix workflow. Current local runtime and build hashes match review evidence. The attestation has no retrospective binary hash or separately captured browser metadata.
