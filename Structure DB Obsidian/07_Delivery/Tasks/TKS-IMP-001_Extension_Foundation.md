@@ -11,6 +11,23 @@ previous_amendment_pr: 4
 implementation_pr: null
 ---
 
+## S25 — Independent review PASS and Owner Groups A/B PASS; acceptance pending
+
+Target `e69d17d12a8c8b2e49f437a58309b1cac1b133ba`. S24 Claude Code review PASS with zero mandatory findings, verified M1 positive path and real movement invalidation, preserved F1/F2/A1, verified PLAN-004 compliance and found no security/lifecycle regression. The Owner reported native Chrome Group A 9/9 and Group B 8/8 complete. R04 is PASS for the attested post-fix workflow. Current local runtime and build hashes match review evidence. The attestation has no retrospective binary hash or separately captured browser metadata.
+
+R01, R06 and R09 remain PARTIAL for the exact native assertions below or in the S25 report. Existing native PASS records retain their scope. All six approved carries stay at 002.08 and full EXT-12 stays PARTIAL. 001.09 and acceptance remain pending. Conditional same-account publication is inactive while these gates are open. No receipt, push or Draft PR. [[2026-12-04_TKS-IMP-001_S25_Report]], [[2026-12-04_TKS-IMP-001_S25_Summary]].
+
+## S25 artifact digests
+
+| Artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-04_TKS-IMP-001_S25_Report.md | `112b36ec6d9e2691dec607edaec4a09c4393fda2411d9fe298d7232bd5d249ce` |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-04_TKS-IMP-001_S25_Summary.md | `f2c2b689b31e8696726160567224870ba1223fcc2ba7a5b05cbb6777cf1f0ec2` |
+| 08_Operations/Reports/TKS-IMP-001/2026-12-04_TKS-IMP-001_Claude_S24_Review_PublicSafe.txt | `4343e265334e7fa6bde2535852bdbd223e0b205c070bf53a9d2bd23d72a1893a` |
+| 08_Operations/Evidence/TKS-IMP-001/S25/Acceptance_Reconciliation.json | `13d63954896826dcd1f3d336ab9cb864451e9c3ac54e98ec6bad69d08ed80888` |
+
+## Historical S24 and earlier records
+
 ## S24 — M1 locally verified, independent re-review pending
 
 The final S23 independent runtime review at `2ca0d8b31fa02504675d10afebd96658cf71773f` failed on M1 only. F1/F2/A1 were verified. S24 scoped correction at `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserves genuine Tab/Shift+Tab authority through scroll-driven pointer boundary events when the known device and screen position match. Real motion and presses still revoke keyboard authority. Final full browser 127/127, unit/integration 13/13, overlapping security 9/9, lint/type/build and reproducible build 7/7 passed.

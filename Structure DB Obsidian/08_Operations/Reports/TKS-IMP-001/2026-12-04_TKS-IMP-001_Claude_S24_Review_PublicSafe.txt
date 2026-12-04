@@ -1,0 +1,101 @@
+# TKS-IMP-001 / S24: targeted M1 re-review
+
+M1 is fixed and I found no mandatory issues: the review passes. Tab or Shift+Tab followed by Enter now locks even when the page scrolls under a resting cursor, and real pointer movement still cancels keyboard authority. All S23 findings (F1, F2, A1) remain fixed.
+
+**TOOL DECISION:** M1 re-review, Class D read-only, branch `feat/tks-imp-001`.
+- Tools: Git (read only) and the repo's pinned Node, ESLint, tsc, esbuild, Playwright 1.65.1 and Chromium 159 (headless), used without changing them. Everything ran in isolated scratch copies.
+- No Git or Obsidian writes, no runtime edits, no push, PR or merge, no production access, Computer Use, Brave or external network.
+
+```
+M1 REMEDIATION REVIEW: PASS
+M1 KEYBOARD POSITIVE PATH: VERIFIED
+REAL POINTER MOVEMENT INVALIDATION: VERIFIED
+F1/F2/A1 REMEDIATION PRESERVED: YES
+TKS-PLAN-004 COMPLIANCE: VERIFIED
+SECURITY/LIFECYCLE REGRESSION: NONE FOUND
+MANDATORY FINDINGS: 0
+REVIEWED_RUNTIME_SHA: e69d17d12a8c8b2e49f437a58309b1cac1b133ba
+READY FOR FINAL NATIVE VERIFICATION: YES
+```
+
+## Independent verification
+
+**Commits and scope**
+- The chain is `2ca0d8b → 5877a0e (vault only) → e69d17d → 0073f8a (vault only)`. HEAD is `0073f8a` and the working tree is clean.
+- Between `2ca0d8b` and `e69d17d`, only `apps/extension/src/content/index.ts` (`50cb2e97…`) and `tests/e2e/extension.spec.mjs` (`74bb47c2…`) changed. Both match the handoff hashes. No manifest, permission, CSP, background or source-policy changes.
+
+**How the fix works (source review)**
+- The device position is stored once per selection session, from trusted `pointermove`, `pointerdown` and boundary events.
+- A boundary event counts as stationary only if all of these match the stored sample: pointer ID, pointer type, exact screen X and Y, and zero movement in both directions. There is no distance threshold and no timing window.
+- If there is no stored position, or the device, coordinates or movement differ, keyboard authority is cleared (fails closed).
+- `pointermove`, `pointerdown` and `pointercancel` still clear keyboard authority unconditionally.
+- Unchanged behaviour:
+  - Every boundary still clears the hover preview.
+  - Boundaries still cancel a pending press for the same pointer.
+  - Pointer mode is always reset.
+  - Keyboard mode survives only a stationary boundary.
+- Nothing restores authority except the existing verified-Tab path. `lockFromEnter`, `selectClick` and Confirm are untouched.
+
+**Build and checks**
+- Scratch build from raw LF source with scratch-local workspace links: **all 7 outputs match**, including `content.js` `1398138d…`; the other six are identical to S23.
+- Lint and typecheck: exit 0. Unit/integration: 13/13. Security: 9/9 (overlapping).
+- **Full browser suite: 127 passed**, with 0 failed, skipped, flaky or global errors, in 7.3 minutes. That is S23's 123 plus the 4 new S24 tests; all 38 S23 tests pass, including F1, F2, A1, pen compatibility and the OOPIF keyboard case with no parent events.
+- **RED (S24 tests on the S23 build, 3 repetitions):**
+  - The 6 cursor-over-content cases fail with `selecting` instead of `locked`.
+  - The 3 margin controls and 3 frame-packet negatives pass.
+  - The failures happen after the test has already confirmed the stationary-boundary conditions, so the regression genuinely detects the original defect.
+- **Focused GREEN (3 repetitions):** 24/24.
+
+**My own probes on both builds (2 repetitions each)**
+
+| Probe | S23 | S24 |
+|---|---|---|
+| Tab or Shift+Tab that scrolls, cursor over content | selecting (defect) | **locked**: p01–p20, `section > article`, one revision, a second Enter adds nothing, Confirm enabled and still separate |
+| Same, cursor in the margin | locked | locked |
+| 1px move after the scroll, then Enter | rejected | **rejected**; a fresh Tab restores locking |
+| Press alone (right button) | rejected | rejected |
+| Page script moves focus, intercepted Enter | rejected | rejected |
+| Return from iframe to the parent in one packet | rejected | rejected |
+| Cursor resting inside the frame, verified Tab | locked | locked (allowed by the plan) |
+| Page-script scroll after a verified Tab | rejected | locked (see observations) |
+| Wheel scroll with a still cursor | rejected | locked (see observations) |
+
+**Harness-only failures (not product failures)**
+- One probe-module path error. I fixed it by moving the probe file inside the scratch copy.
+- One probe failed after Escape because a later Enter in the idle state made the page navigate. That is normal link behaviour, not the picker.
+
+## Taken only from Codex's records
+
+The handoff's provenance hashes for the archived S23 review, the Chromium trace numbers in the handoff (which match my own P14 measurement), and the documentation inventories.
+
+## Native verification readiness
+
+**Group A** (hover then Enter rejected, Selecting with 2 items, note-a excluded, Confirm disabled; one fresh physical click locks 2; Confirm pressed separately): executable as written. The S24 change does not affect this path.
+
+**Group B:** executable, with two clarifications for the native steps:
+- Click Start in the panel, move the cursor over the content, press F6 to put focus in the page (as in the earlier N06 walkthrough), then press Tab until focus moves far enough to scroll the page, without touching the mouse. Enter should lock exactly once.
+- For the negative control, use **a slight mouse movement**, not a left-button press. A real left press and release is a genuine pointer activation and will legitimately lock. The automated press-only test suppresses the click with a page script, which the Owner cannot do natively.
+
+**Preserved unchanged:** R01/R06/R09 PARTIAL, R04 native after the fix NOT RUN, established PASS results, EXT-12 PARTIAL, the six 002.08 carry-forwards, the R11 screen-reader deferral, and physical pen/touch NOT RUN (CDP emulation stays separate). No new mandatory native test and no waiver.
+
+## Remaining acceptance blockers
+
+1. Run native Groups A and B.
+2. Owner decision on whether the R01/R06/R09 PARTIAL evidence is sufficient.
+3. The six 002.08 carry-forwards and EXT-12 PARTIAL remain open as scheduled.
+4. Owner task acceptance and merge. Separate IMP-002 authorization is still needed after that.
+
+## Optional observations (not mandatory)
+
+1. Page-script scrolling and wheel scrolling now keep keyboard authority. This is consistent with the spec, because neither is "pointer-device movement or press" and focus is still re-verified at Enter. The Owner may still want to note the wheel case.
+2. If the cursor has not produced any sample since the selection started, the first boundary clears authority by design (fails closed). I couldn't trigger this in the harness because Chrome supplied a sample.
+3. Exact screen-coordinate equality under Windows display scaling is unproven on real hardware; native Group B covers it, and the check fails closed.
+4. The earlier optional points (middle-button locking, release-to-click timestamp correlation, unsupported focus targets) are unchanged.
+
+**TOOL EXECUTION REPORT:**
+- Scratch copy: `[private scratch path redacted]`.
+- Logs in that folder: `e2e.log`, `review-out-results.json`, `red.log`, `green.log`, `probe-s24.log`, `probe-s23.log`, and the probe spec `probes\s24probe.spec.mjs`.
+- The S23 comparison build is in `[private scratch path redacted]`.
+- The fixture server was started and stopped by Playwright. No repo changes; HEAD is `0073f8a`.
+
+This review PASS is not Owner acceptance.

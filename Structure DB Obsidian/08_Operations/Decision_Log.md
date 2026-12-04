@@ -1,3 +1,9 @@
+## S25 — Independent review PASS and Owner Groups A/B PASS; acceptance pending
+
+Target `e69d17d12a8c8b2e49f437a58309b1cac1b133ba`. S24 Claude Code review PASS with zero mandatory findings, verified M1 positive path and real movement invalidation, preserved F1/F2/A1, verified PLAN-004 compliance and found no security/lifecycle regression. The Owner reported native Chrome Group A 9/9 and Group B 8/8 complete. R04 is PASS for the attested post-fix workflow. Current local runtime and build hashes match review evidence. The attestation has no retrospective binary hash or separately captured browser metadata.
+
+R01, R06 and R09 remain PARTIAL for the exact native assertions below or in the S25 report. Existing native PASS records retain their scope. All six approved carries stay at 002.08 and full EXT-12 stays PARTIAL. 001.09 and acceptance remain pending. Conditional same-account publication is inactive while these gates are open. No receipt, push or Draft PR. [[2026-12-04_TKS-IMP-001_S25_Report]], [[2026-12-04_TKS-IMP-001_S25_Summary]].
+
 ## S23 current candidate — explicit authority locally verified, independent review PENDING
 2026-12-04 Asia/Bangkok (same authorized S23 session begun December3). Class A / local implementation.
 PR5 Owner-merged main `57c0c304ac85fb9b891024d4c00e286b9ebfef26` integrated by two-parent merge `1937ae67099325b5b8db15dcb6c012bb84113f65`. Five approved normative payloads unchanged.

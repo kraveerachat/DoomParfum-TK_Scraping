@@ -1,3 +1,34 @@
+## S25 — Independent review PASS and Owner Groups A/B PASS; acceptance pending
+
+Target `e69d17d12a8c8b2e49f437a58309b1cac1b133ba`. S24 Claude Code review PASS with zero mandatory findings, verified M1 positive path and real movement invalidation, preserved F1/F2/A1, verified PLAN-004 compliance and found no security/lifecycle regression. The Owner reported native Chrome Group A 9/9 and Group B 8/8 complete. R04 is PASS for the attested post-fix workflow. Current local runtime and build hashes match review evidence. The attestation has no retrospective binary hash or separately captured browser metadata.
+
+R01, R06 and R09 remain PARTIAL for the exact native assertions below or in the S25 report. Existing native PASS records retain their scope. All six approved carries stay at 002.08 and full EXT-12 stays PARTIAL. 001.09 and acceptance remain pending. Conditional same-account publication is inactive while these gates are open. No receipt, push or Draft PR. [[2026-12-04_TKS-IMP-001_S25_Report]], [[2026-12-04_TKS-IMP-001_S25_Summary]].
+
+| Case | Current disposition | Evidence | Exact native remainder | Minimum evidence action |
+|---|---|---|---|---|
+| R01 (N07/N08, C06, R02.03, EXT-06, ALG-04) | PARTIAL | Owner observed a genuine nested Selecting approach, retained Parent20 and successful Parent20/Child3 panel and Alt transitions. S16 exact identity and R02 sibling travel are already evidenced. Automated three-origin regressions pass. | Native C06/N08 lacks origin-by-origin attestation that fresh article-edge, heading and page-left approaches each exposed the correct Child candidate without premature lock. Owner specifically could not remember which of the three were complete. | Use an existing observation or recording naming the origins actually covered and the resulting scope/count or Child availability. Credit each covered route individually. Only an outstanding route would still need evidence. No rerun request for all three. |
+| R04 (N09, C07, EXT-04/06/12, 001.08–09) | PASS — Owner-reported native Groups A and B | Group A retained Amber Kite Child2, note-b/note-c, note-a excluded, hover+Enter rejected inside/outside while Selecting with Confirm disabled, then genuine mouse lock and separate Confirm. Group B verified keyboard navigation with focus scrolling under a resting cursor, Enter lock, a fresh selection, motion invalidation and Enter rejection, then fresh Tab restored locking. | Current local build is hash-bound to the review. Historical browser/profile/build bytes, screenshots and raw events were not captured by this session. The Owner attestation is scoped to the reported workflow. | No new action on A/B. Review and Owner reports are retained as distinct evidence. The unrelated deferred nested-positive timing row stays open. |
+| R06 (N11, C09, R02.04, EXT-06; retained incompatible Undo history gate) | PARTIAL | Native static Include/Exclude/Undo, Reselect reset and Undo-to-Parent evidence retained. Owner natural-path attempt ended Locked. S19 automated Choosing/Selecting changed-target trace preserved valid Parent history, then chose Quiet Orbit Child3 without Amber exclusion and rejected stale Confirm. | No native evidence of the remaining natural changed-target path in Selecting reaching Quiet Orbit with clean history. The Locked attempt does not demonstrate a Selecting transition. Group A covers same retained scope, not cross-scope Undo. | Use one existing Selecting before/after observation of Parent20 → travel to Quiet Orbit → Undo → Child3 with Quiet Orbit membership and no Amber exclusion. If none exists, only this single changed-target assertion needs native evidence. |
+| R09 (N17, C14, R01.04, EXT-10; retained security-critical worker lifecycle gate) | PARTIAL | Owner reported exact worker STOPPED/RUNNING and subsequent successful Catalogue20 selection/Confirm. S16 native panel-close cleanup/reopen Idle0 remains PASS. S19 automated unchanged-source worker case rejects old approval and resets panel. | Same-window inspector tab switch can independently revoke authority. Owner could not verify a live old selection just before worker stop or denial/reset on unchanged source before fresh toolbar/Start. Recovery PASS stands. Worker-specific stale rejection remains unobserved natively. | Use a prior same-source before/after observation showing live pre-stop authority and reset/denial before a fresh authorization, independent of tab switching. No repeat worker Stop requested. Absent that evidence, the specific gate remains pending. |
+
+| Case | Retained disposition |
+|---|---|
+| R02 | PASS retained sibling travel |
+| R03 | NOT RUN / DEFERRED to 002.08 |
+| R05 | PASS retained exclusion travel |
+| R07 | Owner PASS Ctrl+click suppression |
+| R08 | Owner PASS same-document navigation and cleanup |
+| R10 | PENDING / DEFERRED to 002.08 |
+| R11–R14 | NOT RUN / DEFERRED to 002.08 |
+| R15 | Owner PASS no Extension Errors |
+| R16 | Conditional N/A native Side Panel fallback |
+| EXT-02 | Historical Brave-only out of scope |
+| EXT-12 | Full coverage PARTIAL |
+| Native iframe/OOPIF | NOT RUN. Independent reviewer accepted owned synthetic automated frame coverage. |
+| Physical pen/touch | NOT RUN. CDP emulation satisfies the automated three-input requirement. |
+
+## Historical native evidence
+
 ## S24 — M1 locally verified, independent re-review pending
 
 The final S23 independent runtime review at `2ca0d8b31fa02504675d10afebd96658cf71773f` failed on M1 only. F1/F2/A1 were verified. S24 scoped correction at `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserves genuine Tab/Shift+Tab authority through scroll-driven pointer boundary events when the known device and screen position match. Real motion and presses still revoke keyboard authority. Final full browser 127/127, unit/integration 13/13, overlapping security 9/9, lint/type/build and reproducible build 7/7 passed.
