@@ -1,9 +1,9 @@
 # Roadmap and reviewable tasks
-P0 TKS-PLAN-001 docs-only, Gate P owner merge. P1-P8 tasks below proposed, not approved or started. Each branch from latest main after predecessor merge; open one Draft implementation PR per task, independent review, owner merge. Split further if scope grows, never skip dependency.
+P0 TKS-PLAN-001 docs-only, Gate P owner merge. P1-P8 tasks below proposed, not approved or started. For normal implementation, branch from latest main after predecessor merge; the merged [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]] permits a local-only P1b prototype; open one Draft implementation PR per task, independent review, owner merge. Split further if scope grows, never skip dependency.
 | Phase / task | Scope | Depends | Acceptance evidence |
 |---|---|---|---|
 | P1a TKS-IMP-001 | workspace, synthetic fixtures, MV3 shell, picker and group detection | P0 | build, load unpacked Google Chrome on Windows, 20 cards incl. distractor, count exact, cancel/cleanup |
-| P1b TKS-IMP-002 | field discovery, list preview, recipe save, standalone table, JSON/CSV | 001 | exact fixture rows, manual edit, Unicode export, no server/model required |
+| P1b TKS-IMP-002 | automatic field suggestions, list preview, recipe save, standalone table, JSON/CSV | 001 accepted/merged; local prototype uses the PLAN-005 entry in the task map | exact fixture rows, manual edit, Unicode export, no server/model required |
 | P2 TKS-IMP-003 | detail extractor and nested sections/arrays, generic perfume fixtures | 002 | hero + accords + votes + pyramid exact fixture comparison, missing field handling |
 | P3 TKS-IMP-004 | daemon, authenticated bridge, SQLite, custom MCP preview/status | 003 | pairing, expiry, origin denial, restart and typed tool validation; fixture-only |
 | P4a TKS-IMP-005 | runner, next/load-more/bounded scroll, list-to-detail, job cancel | 004 | synthetic multi-page results exact, cycles/limits/cancel/recovery, no external traffic |

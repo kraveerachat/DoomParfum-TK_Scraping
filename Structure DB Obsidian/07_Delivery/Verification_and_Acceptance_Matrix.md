@@ -337,7 +337,7 @@ scope/record identity, incompatible exclusion/Undo history, outside-retained-sco
 rejection, normal/Ctrl/middle link suppression, Cancel/Escape cleanup, DOM/stale selection
 rejection, tab/window isolation, full/same-document navigation, or security-critical panel/
 worker recovery. P1a retains evidence and Owner acceptance/merge of these applicable gates
-before P1b implementation. No external grant, pilot or implementation authorization follows.
+before normal P1b implementation and publication. The merged [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]] changes only local development timing, with separate Owner instruction. It does not close any acceptance evidence or grant a source, pilot or production capability.
 The carry-forward ledger must identify each open subcase, existing evidence, owning002.08
 checkpoint and its before002-acceptance/pilot deadline. Failure to close blocks that later
 gate; it cannot roll automatically to a later milestone. No replacement for IMP-006 security
@@ -399,3 +399,9 @@ Chrome remains separate, required under the effective baseline; automation never
 replaces mandatory native evidence. Preserve historical PASS/failure evidence as historical;
 record revised-contract results separately at the final reviewed SHA/build. No automatic
 further deferral or blanket native waiver; unresolved mandatory evidence remains pending.
+
+## PLAN-005 — agent-led local prototype verification
+
+Apply only after separate review and Owner merge, and only under the [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]]. No new test ID, registry count, waiver or PASS. Run unit, integration, supported browser E2E and applicable regressions/security checks on the exact fixture-only candidate. Record actual outcomes, build SHA/hashes and modality, failures/skips/NOT RUN separately. Validate exact list and table gold rows, relative column inference and optional/missing/ambiguous cases (ALG-06–12, applicable COMP); deterministic extraction and source/document/session scope, stale exclusions/Undo and operation authorization (applicable AUTH/UX/SEC); IndexedDB reopen after source close, safe text rendering and no silent overwrites (EXT-13–16, applicable DATA); local JSON/CSV downloads and round-trip Thai/Unicode, commas, quotes, newlines and spreadsheet formula neutralization (applicable DATA, SEC-14/15). Recheck reproducible builds. These are existing tests and expected results for the future slice.
+
+Close defects before the short Owner demonstration: select a group, see the populated table, export and open CSV. Reuse established evidence; ask only for remaining applicable mandatory evidence. Keep browser harness results separate from actual native Chrome evidence. Do not repeat completed individual controls merely for a demo, treat automation as a waiver, record R01/R06/R09 PASS, change the six existing 002.08 carry rows or accelerate the pilot. The demonstration does not replace required native evidence. All publication, acceptance, security and external-source gates remain as defined in the task map and approved source policy.
