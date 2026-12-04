@@ -327,10 +327,16 @@ function install() {
         document.documentElement.append(host);
         abort = new AbortController();
         const signal = abort.signal;
+        // Keep device position separate from the client coordinates used for preview.
+        let pointerPosition: { id: number; kind: string; x: number; y: number } | null = null;
+        function rememberPointerPosition(event: PointerEvent) {
+            pointerPosition = { id: event.pointerId, kind: event.pointerType, x: event.screenX, y: event.screenY };
+        }
         document.addEventListener('pointermove', event => {
             if (!event.isTrusted || view.state !== 'selecting') return;
             if (selectionUrl !== location.href || !authorize(location.href).allowed) { end('error', 'Document or authorization changed. Activate toolbar again.'); return; }
             invalidateKeyboard(); // even minor observable motion ends keyboard authority
+            rememberPointerPosition(event);
             if (pointerProof && (pointerProof.releasedStamp !== null || event.pointerId !== pointerProof.id ||
                 event.pointerType !== pointerProof.kind || clickTarget(event) !== pointerProof.target)) pointerProof = null;
             lastPointer = { x: event.clientX, y: event.clientY };
@@ -346,12 +352,16 @@ function install() {
         const pointerBoundary = (event: PointerEvent) => {
             if (!event.isTrusted || view.state !== 'selecting' || !validDocument()) return;
             cancelPointerFrame();
-            // Retain the reviewed preview/history for panel interaction. Only
-            // authority changes: frames can emit boundaries without a parent move.
-            // Generic retargeted boundaries need no frame allow-list or child reads.
+            // Scroll/layout can retarget a resting pointer without any device
+            // movement. A frame entry can also report a changed screen position
+            // without a parent pointermove. An unknown position is inconclusive.
+            const stationary = pointerPosition?.id === event.pointerId && pointerPosition.kind === event.pointerType &&
+                pointerPosition.x === event.screenX && pointerPosition.y === event.screenY &&
+                event.movementX === 0 && event.movementY === 0;
+            rememberPointerPosition(event);
             lastPointer = null;
-            inputMode = null;
-            invalidateKeyboard();
+            if (!stationary) invalidateKeyboard();
+            if (!stationary || inputMode === 'pointer') inputMode = null;
             // A pen can produce compatibility boundaries for the idle mouse.
             // Only a boundary from this press's pointer can cancel its proof;
             // other actual presses/moves still invalidate through their handlers.
@@ -415,6 +425,7 @@ function install() {
         document.addEventListener('pointerdown', event => {
             if (!event.isTrusted) return;
             invalidateInput();
+            rememberPointerPosition(event);
             inputMode = 'pointer';
             if (view.state !== 'selecting' && view.state !== 'locked') return;
             if (!validDocument()) return;

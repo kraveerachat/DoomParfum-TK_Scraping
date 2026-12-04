@@ -1141,6 +1141,8 @@ async function s23Trace(w) {
             window.addEventListener(type, event => {
                 window.s23Input.push({ type, trusted: event.isTrusted, key: event.key ?? null,
                     pointerId: event.pointerId ?? null, pointerType: event.pointerType ?? null,
+                    screenX: event.screenX ?? null, screenY: event.screenY ?? null,
+                    movementX: event.movementX ?? null, movementY: event.movementY ?? null,
                     button: event.button ?? null, buttons: event.buttons ?? null, detail: event.detail ?? null,
                     stamp: event.timeStamp, target: event.target instanceof Element ? event.target.tagName : null,
                     id: event.target instanceof Element ? event.target.id : null,
@@ -1264,11 +1266,83 @@ test('S23 keyboard minor pointer movement invalidates and fresh Tab restores aut
     const point = await w.source.locator('#catalogue article li').nth(1).boundingBox();
     await w.source.mouse.move(point.x + 12, point.y + 8);
     await s23TabTo(w, '#catalogue article:first-child li:nth-child(2)');
+    const previous = await w.source.evaluate(() => window.s23Input.findLast(e => e.type === 'pointermove'));
     await w.source.mouse.move(point.x + 13, point.y + 8); await w.source.keyboard.press('Enter');
+    const next = await w.source.evaluate(() => window.s23Input.findLast(e => e.type === 'pointermove'));
+    expect(next.trusted).toBe(true);
+    expect([next.screenX - previous.screenX, next.screenY - previous.screenY]).toEqual([1, 0]);
+    console.log('S24_MOTION ' + JSON.stringify({ previous, next }));
     await s23Retained(w, 'minor-motion');
     await w.source.keyboard.press('Tab'); await w.source.keyboard.press('Shift+Tab');
     await expect(w.source.locator('#catalogue article li').nth(1)).toBeFocused();
     await w.source.keyboard.press('Enter'); expect((await live(w)).view.state).toBe('locked');
+});
+for (const [key, park] of [['Shift+Tab', 'content'], ['Tab', 'content'], ['Shift+Tab', 'margin']]) {
+    test(`S24 M1 ${key} scroll with cursor over ${park} preserves keyboard lock`, async ({ workbench: w }) => {
+        await s23Trace(w); await w.source.reload(); await w.grant(); await select(w);
+        const links = w.source.locator('#catalogue article h2 a');
+        const target = links.nth(19);
+        await w.source.mouse.move(park === 'content' ? 640 : 5, park === 'content' ? 400 : 790);
+        await r22Frames(w.source);
+        const lastMove = await w.source.evaluate(() => window.s23Input.findLast(e => e.type === 'pointermove'));
+        expect(lastMove.trusted).toBe(true);
+        if (key === 'Tab') await links.nth(18).evaluate(el => el.focus({ preventScroll: true }));
+        else await w.source.evaluate(() => document.activeElement.blur());
+        const startY = await w.source.evaluate(() => { window.s23Input = []; return scrollY; });
+        await w.source.keyboard.press(key);
+        await expect(target).toBeFocused();
+        await expect.poll(() => w.source.evaluate(() => scrollY)).toBeGreaterThan(startY);
+        if (park === 'content') await w.source.waitForFunction(() =>
+            window.s23Input.some(e => e.type === 'pointerover' && e.trusted));
+        await r22Frames(w.source);
+        const scroll = await w.source.evaluate(() => ({ y: scrollY, events: window.s23Input }));
+        const boundaries = scroll.events.filter(e => e.trusted && ['pointerover', 'pointerout'].includes(e.type));
+        expect(scroll.events.filter(e => e.type === 'pointermove')).toEqual([]);
+        if (park === 'content') expect(boundaries.map(e => e.type)).toEqual(expect.arrayContaining(['pointerout', 'pointerover']));
+        for (const event of boundaries) {
+            expect([event.pointerId, event.pointerType, event.screenX, event.screenY]).toEqual([
+                lastMove.pointerId, lastMove.pointerType, lastMove.screenX, lastMove.screenY
+            ]);
+            expect([event.movementX, event.movementY]).toEqual([0, 0]);
+        }
+        const before = (await live(w)).view;
+        await w.source.keyboard.press('Enter');
+        const after = (await live(w)).view;
+        const activation = await w.source.evaluate(() => window.s23Input.filter(e => e.type === 'click'));
+        console.log('S24_M1 ' + JSON.stringify({ key, park, startY, endY: scroll.y, lastMove, boundaries, activation, state: after.state,
+            recordIds: after.recordIds, confirmed: after.confirmed, revisionDelta: after.candidateRevision - before.candidateRevision }));
+        expect(after.state).toBe('locked');
+        expect(after.scope).toBe('section > article');
+        expect(after.recordIds).toEqual(Array.from({ length: 20 }, (_, i) => `p${String(i + 1).padStart(2, '0')}`));
+        expect(after.candidateRevision).toBe(before.candidateRevision + 1);
+        expect(after.confirmed).toBe(false);
+        expect(activation).toEqual([expect.objectContaining({ trusted: true, record: 'p20', detail: 0 })]);
+        await w.source.keyboard.press('Enter');
+        expect((await live(w)).view.candidateRevision).toBe(after.candidateRevision);
+        await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/catalogue');
+        await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeEnabled();
+        await w.panel.locator('#confirm').click();
+        await expect(w.panel.locator('#message')).toContainText('Selection confirmed');
+    });
+}
+test('S24 M1 single pointer packet into owned frame invalidates keyboard lock', async ({ workbench: w }) => {
+    await s23Trace(w); await r04Setup(w, { focusable: true, embedded: 'iframe' });
+    const edge = await w.source.locator('#r04-embedded').boundingBox();
+    const y = edge.y + edge.height / 2;
+    await w.source.mouse.move(edge.x - 1, y);
+    await s23TabTo(w, '#catalogue article:first-child li:nth-child(2)');
+    const previous = await w.source.evaluate(() => {
+        const move = window.s23Input.findLast(e => e.type === 'pointermove'); window.s23Input = []; return move;
+    });
+    await w.source.mouse.move(edge.x + 1, y);
+    await w.source.waitForFunction(() => window.s23Input.some(e => e.trusted && ['pointerout', 'pointerover', 'pointermove'].includes(e.type)));
+    const events = await w.source.evaluate(() => window.s23Input);
+    const boundary = events.find(e => e.trusted && ['pointerout', 'pointerover'].includes(e.type) &&
+        e.pointerId === previous.pointerId && (e.screenX !== previous.screenX || e.screenY !== previous.screenY));
+    expect(boundary).toBeDefined();
+    console.log('S24_FRAME ' + JSON.stringify({ previous, events }));
+    await expect(w.source.locator('#catalogue article:first-child li:nth-child(2)')).toBeFocused();
+    await w.source.keyboard.press('Enter'); await s23Retained(w, 'frame-packet-motion');
 });
 for (const pointerType of ['mouse', 'pen', 'touch']) test(`S23 pointer ${pointerType} matched press activation locks exact filtered scope`, async ({ workbench: w }) => {
     await s23Trace(w); await r04Setup(w);
