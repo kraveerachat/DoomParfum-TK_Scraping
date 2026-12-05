@@ -145,7 +145,7 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
         }
         if (reply.view)
             await chrome.storage.session.set({ [key(request.tabId)]: { ...current, generation: reply.view.generation } });
-        if (epoch(request.tabId) !== requestEpoch) {
+        if (epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
             await revoke(request.tabId);
             return fail('STALE_DOCUMENT', 'Authorization changed while saving selection state.');
         }

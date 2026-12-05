@@ -43,7 +43,7 @@ export type LiveFixtureContext = Readonly<{ binding: FixtureContext; active: boo
 type Validity = Readonly<{ notBefore: string | null; expiresAt: string | null; revoked: boolean }>;
 
 export function isCurrentFixtureWindow(window: Validity, now: number): boolean {
-    if (window.revoked || !Number.isFinite(now) || !window.notBefore || !window.expiresAt) return false;
+    if (window.revoked !== false || !Number.isFinite(now) || !window.notBefore || !window.expiresAt) return false;
     const start = Date.parse(window.notBefore), end = Date.parse(window.expiresAt);
     if (!Number.isFinite(start) || !Number.isFinite(end) || end > Date.parse(FIXTURE_GRANT.expiresAt)) return false;
     const utc = (time: number) => new Date(time).toISOString().replace('.000Z', 'Z');

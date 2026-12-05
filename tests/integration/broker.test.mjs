@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { panelSender } from '../../apps/extension/src/background/guards.ts';
 import { emptyView } from '../../packages/contracts/src/index.ts';
-import { FIXTURE_V1_STAMP } from '../../packages/source-policy/src/index.ts';
+import { FIXTURE_GRANT, FIXTURE_V1_STAMP } from '../../packages/source-policy/src/index.ts';
 test('SEC-01 sender must be this extension panel, never page/content script', () => {
     assert.equal(panelSender({ id: 'ext', url: 'chrome-extension://ext/sidepanel.html' }, 'ext'), true);
     assert.equal(panelSender({ id: 'ext', url: 'chrome-extension://ext/sidepanel.html', tab: { id: 1 } }, 'ext'), true);
@@ -16,7 +16,7 @@ async function broker() {
     const store = {};
     const forwarded = [];
     const tab = { id: 1, active: true, windowId: 10, url: 'http://127.0.0.1:4173/fixtures/catalogue' };
-    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false;
+    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false, onSessionSet;
     const event = name => ({ addListener(fn) { listeners[name] = fn; } });
     const previous = globalThis.chrome;
     globalThis.chrome = {
@@ -25,7 +25,7 @@ async function broker() {
         permissions: { onRemoved: event('permissions') },
         storage: { session: {
             async get(key) { return structuredClone(key === null ? store : { [key]: store[key] }); },
-            async set(values) { Object.assign(store, structuredClone(values)); },
+            async set(values) { Object.assign(store, structuredClone(values)); onSessionSet?.(); },
             async remove(key) { delete store[key]; }
         } },
         tabs: {
@@ -50,6 +50,7 @@ async function broker() {
     });
     return { store, forwarded, tab, grant, request, send,
         counts: () => ({ gets, injections }), mismatch: () => { mismatch = true; }, wrongDocument: () => { mismatchDocument = true; },
+        onSessionSet: fn => { onSessionSet = fn; },
         restore: () => { globalThis.chrome = previous; } };
 }
 test('EXT-09 real broker rejects wrong document and stale generation before forwarding', async () => {
@@ -111,6 +112,21 @@ test('AUTH-03 a lease missing the current grant binding is removed and its old s
         assert.equal(b.store['lease:1'], undefined);
         assert.equal(b.counts().injections, 0);
         assert.deepEqual(b.forwarded.map(x => [x.command.action, x.options.documentId]), [['CANCEL', 'doc-a']]);
+    } finally { b.restore(); }
+});
+test('AUTH-03 grant expiry during the session update cancels the selection before publishing a view', async context => {
+    const b = await broker();
+    try {
+        b.grant();
+        const expiry = Date.parse(FIXTURE_GRANT.expiresAt);
+        let now = expiry - 1;
+        context.mock.method(Date, 'now', () => now);
+        b.onSessionSet(() => { now = expiry; });
+        const reply = await b.send(b.request());
+        assert.equal(reply.error?.code, 'STALE_DOCUMENT');
+        assert.equal(reply.view, undefined);
+        assert.equal(b.store['lease:1'], undefined);
+        assert.deepEqual(b.forwarded.map(x => x.command.action), ['CONFIRM', 'CANCEL']);
     } finally { b.restore(); }
 });
 test('SEC-01 actual broker listener rejects content-script sender before tab access', async () => {
