@@ -1,3 +1,7 @@
+## TKS-IMP-002 S1 — local 002.09 review candidate, disabled v2
+
+Verified Owner-merged PLAN-005 at `f3315fdf1847b2d752b266bb1f45817facb02207` and explicit local prototype authorization. History-preserving integration `9cad48857538adee7556aaeb32e0786024766e5e`, reviewed 001 foundation was byte-exact before runtime changes. S1 candidate `1ddcb28f186511de0982053efefc9ebbcd5c4a36`, v2 config revision 2 SHA-256 `9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a`, PROPOSED/unapproved and no effects. v1 inspect-only. Automated 20 unit/integration, 16 overlapping security, 15 affected browser PASS; seven reproducible builds. Independent review and later explicit Owner issuance pending, 002.10 only after the gate. Original IMP-001/R01/R06/R09 statuses and six 002.08 carries retained. No runtime publication, pilot or receipt. [[TKS-IMP-002_Local_Fixture_Vertical_Slice]], [[2026-12-06_TKS-IMP-002_S1_Report]], [[TKS_IMP_002_S1_Fixture_V2_Independent_Review]].
+
 ## S23 current candidate — explicit authority locally verified, independent review PENDING
 2026-12-04 Asia/Bangkok (same authorized S23 session begun December3). Class A / local implementation.
 PR5 Owner-merged main `57c0c304ac85fb9b891024d4c00e286b9ebfef26` integrated by two-parent merge `1937ae67099325b5b8db15dcb6c012bb84113f65`. Five approved normative payloads unchanged.
