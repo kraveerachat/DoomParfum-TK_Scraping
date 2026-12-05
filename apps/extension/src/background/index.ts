@@ -1,6 +1,6 @@
 import { Request, Reply, emptyView, timeout } from '@tks/contracts';
 import type { RequestMessage, ReplyMessage } from '@tks/contracts';
-import { authorize } from '@tks/source-policy';
+import { authorize, FIXTURE_V1_STAMP } from '@tks/source-policy';
 import { panelSender } from './guards.ts';
 import { z } from 'zod';
 type Lease = {
@@ -8,15 +8,24 @@ type Lease = {
     url: string;
     documentId: string;
     generation: number;
+    grantStamp?: string;
 };
-const LeaseSchema = z.strictObject({ tabId: z.number().int().nonnegative(), url: z.string(), documentId: z.string(), generation: z.number().int().nonnegative() });
+const LeaseSchema = z.strictObject({ tabId: z.number().int().nonnegative(), url: z.string(), documentId: z.string(), generation: z.number().int().nonnegative(), grantStamp: z.string().max(80).optional() });
 const key = (tabId: number) => `lease:${tabId}`;
 const epochs = new Map<number, number>();
 const epoch = (tabId: number) => epochs.get(tabId) || 0;
-async function lease(tabId: number): Promise<Lease | undefined> { const parsed = LeaseSchema.safeParse((await chrome.storage.session.get(key(tabId)))[key(tabId)]); return parsed.success ? parsed.data : undefined; }
+async function storedLease(tabId: number): Promise<Lease | undefined> {
+    const parsed = LeaseSchema.safeParse((await chrome.storage.session.get(key(tabId)))[key(tabId)]);
+    return parsed.success && parsed.data.tabId === tabId ? parsed.data : undefined;
+}
+async function lease(tabId: number): Promise<Lease | undefined> {
+    const stored = await storedLease(tabId);
+    return stored?.grantStamp === FIXTURE_V1_STAMP ? stored : undefined;
+}
 async function revoke(tabId: number) {
     epochs.set(tabId, epoch(tabId) + 1);
-    const current = await lease(tabId);
+    // Old revisions can be used only for targeted cleanup, never as authority.
+    const current = await storedLease(tabId);
     await chrome.storage.session.remove(key(tabId));
     if (current?.documentId)
         await chrome.tabs.sendMessage(tabId, { channel: 'tks-broker', ...message('CANCEL', current) }, { documentId: current.documentId }).catch(() => undefined);
@@ -45,7 +54,7 @@ chrome.action.onClicked.addListener(tab => {
         const activationEpoch = epoch(tabId);
         const active = await chrome.tabs.get(tabId).catch(() => null);
         if (active?.active && active.url === tab.url && authorize(tab.url || '').allowed && epoch(tabId) === activationEpoch) {
-            await chrome.storage.session.set({ [key(tabId)]: { tabId, url: tab.url, documentId: '', generation: 0 } });
+            await chrome.storage.session.set({ [key(tabId)]: { tabId, url: tab.url, documentId: '', generation: 0, grantStamp: FIXTURE_V1_STAMP } });
             if (epoch(tabId) !== activationEpoch) await revoke(tabId);
         }
     });
@@ -94,10 +103,9 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
             await revoke(request.tabId);
             return fail('DENIED', authorize(tab.url || '').reason);
         }
-        let current = await lease(request.tabId);
-        if (!current || current.url !== tab.url) {
-            if (current)
-                await revoke(request.tabId);
+        let current = await storedLease(request.tabId);
+        if (!current || current.grantStamp !== FIXTURE_V1_STAMP || current.url !== tab.url) {
+            if (current) await revoke(request.tabId);
             return fail('DENIED', 'Click the extension toolbar on this fixture to authorize its current tab.');
         }
         if (request.action === 'STATUS' && !current.documentId)
@@ -107,14 +115,16 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
             const documentId = results[0]?.documentId;
             // Navigation/tab-switch may have revoked consent during injection.
             const after = await chrome.tabs.get(request.tabId);
-            if (!documentId || !after.active || after.url !== current.url || !await lease(request.tabId)) {
+            const stillCurrent = await lease(request.tabId);
+            if (!documentId || !after.active || after.url !== current.url || stillCurrent?.url !== current.url ||
+                epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
                 await revoke(request.tabId);
                 return fail('STALE_DOCUMENT', 'Document changed. Activate the toolbar again.');
             }
             current = { ...current, documentId };
             await chrome.storage.session.set({ [key(request.tabId)]: current });
         }
-        if (epoch(request.tabId) !== requestEpoch) {
+        if (epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
             await revoke(request.tabId);
             return fail('STALE_DOCUMENT', 'Authorization changed. Activate the toolbar again.');
         }
@@ -127,8 +137,12 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
         if (reply.requestId !== request.requestId || (reply.view && (reply.view.tabId !== current.tabId || reply.view.documentId !== current.documentId)))
             return fail('STALE_DOCUMENT', 'Mismatched document response.');
         const latest = await lease(request.tabId);
-        if (!latest || latest.documentId !== current.documentId)
+        if (!latest || latest.documentId !== current.documentId || latest.url !== current.url ||
+            epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
+            if (epoch(request.tabId) === requestEpoch && latest?.documentId === current.documentId)
+                await revoke(request.tabId);
             return fail('STALE_DOCUMENT', 'Authorization changed while the request was running.');
+        }
         if (reply.view)
             await chrome.storage.session.set({ [key(request.tabId)]: { ...current, generation: reply.view.generation } });
         if (epoch(request.tabId) !== requestEpoch) {

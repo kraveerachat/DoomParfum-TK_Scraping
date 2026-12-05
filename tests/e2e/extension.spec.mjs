@@ -1,6 +1,7 @@
 import { test as base, expect, chromium } from '@playwright/test';
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { FIXTURE_V1_STAMP } from '../../packages/source-policy/src/index.ts';
 // Automation cannot click the real Chrome/Brave toolbar. A separate test copy
 // receives ONLY the exact fixture host permission and simulated gesture lease.
 // Production manifest stays activeTab-only; EXT-01/02 require Owner evidence.
@@ -34,7 +35,7 @@ const test = base.extend({
         await source.bringToFront();
         // STATUS has completed by now, including broker startup recovery.
         await expect(panel.locator('#message')).toContainText(/toolbar/i);
-        const grant = async () => worker.evaluate(async (tabId) => { const tab = await chrome.tabs.get(tabId); await chrome.storage.session.set({ [`lease:${tabId}`]: { tabId, url: tab.url, documentId: '', generation: 0 } }); }, tabId);
+        const grant = async () => worker.evaluate(async ({ tabId, grantStamp }) => { const tab = await chrome.tabs.get(tabId); await chrome.storage.session.set({ [`lease:${tabId}`]: { tabId, url: tab.url, documentId: '', generation: 0, grantStamp } }); }, { tabId, grantStamp: FIXTURE_V1_STAMP });
         await grant();
         const action = async (name) => panel.locator(`#${name}`).evaluate(el => el.click());
         await use({ context, worker, source, panel, tabId, grant, action, popup });
@@ -901,7 +902,7 @@ test('S4 L02 two host windows keep independent panel targets across focus change
     const tabB = second.tabs[0].id;
     const panelB = await panelIn(second.id);
     await sourceB.bringToFront();
-    await w.worker.evaluate(async tabId => { const tab = await chrome.tabs.get(tabId); await chrome.storage.session.set({ [`lease:${tabId}`]: { tabId, url: tab.url, documentId: '', generation: 0 } }); }, tabB);
+    await w.worker.evaluate(async ({ tabId, grantStamp }) => { const tab = await chrome.tabs.get(tabId); await chrome.storage.session.set({ [`lease:${tabId}`]: { tabId, url: tab.url, documentId: '', generation: 0, grantStamp } }); }, { tabId: tabB, grantStamp: FIXTURE_V1_STAMP });
     await panelB.locator('#start').evaluate(el => el.click()); await expect(panelB.locator('#state')).toHaveText('selecting');
     await sourceB.locator('tbody td').first().click(); await expect(panelB.locator('#count')).toHaveText('4');
     await sourceB.waitForTimeout(5600); // longer than watchdog; both panels must heartbeat their own source

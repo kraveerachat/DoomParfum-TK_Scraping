@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { panelSender } from '../../apps/extension/src/background/guards.ts';
 import { emptyView } from '../../packages/contracts/src/index.ts';
+import { FIXTURE_V1_STAMP } from '../../packages/source-policy/src/index.ts';
 test('SEC-01 sender must be this extension panel, never page/content script', () => {
     assert.equal(panelSender({ id: 'ext', url: 'chrome-extension://ext/sidepanel.html' }, 'ext'), true);
     assert.equal(panelSender({ id: 'ext', url: 'chrome-extension://ext/sidepanel.html', tab: { id: 1 } }, 'ext'), true);
@@ -40,7 +41,7 @@ async function broker() {
     };
     await import(`../../apps/extension/src/background/index.ts?test=${crypto.randomUUID()}`);
     await new Promise(resolve => setImmediate(resolve)); // startup recovery finishes before granting
-    const grant = () => { store['lease:1'] = { tabId: 1, url: tab.url, documentId: 'doc-a', generation: 2 }; };
+    const grant = () => { store['lease:1'] = { tabId: 1, url: tab.url, documentId: 'doc-a', generation: 2, grantStamp: FIXTURE_V1_STAMP }; };
     const request = (patch = {}) => ({ v: 1, requestId: crypto.randomUUID(), action: 'CONFIRM', tabId: 1, documentId: 'doc-a', generation: 2, ...patch });
     const send = (raw, sender = { id: 'ext', url: 'chrome-extension://ext/sidepanel.html' }) => new Promise(resolve => {
         let replied = false;
@@ -98,7 +99,18 @@ test('S5 N02.5 EXT-09 actual broker rejects reply documentId without publishing 
         assert.equal(reply.error.code, 'STALE_DOCUMENT');
         assert.equal(reply.view, undefined);
         assert.equal(b.forwarded.length, 2);
-        assert.deepEqual(b.store['lease:1'], { tabId: 1, url: b.tab.url, documentId: 'doc-a', generation: 2 });
+        assert.deepEqual(b.store['lease:1'], { tabId: 1, url: b.tab.url, documentId: 'doc-a', generation: 2, grantStamp: FIXTURE_V1_STAMP });
+    } finally { b.restore(); }
+});
+test('AUTH-03 a lease missing the current grant binding is removed and its old selection is cancelled', async () => {
+    const b = await broker();
+    try {
+        b.grant();
+        delete b.store['lease:1'].grantStamp;
+        assert.equal((await b.send(b.request())).error.code, 'DENIED');
+        assert.equal(b.store['lease:1'], undefined);
+        assert.equal(b.counts().injections, 0);
+        assert.deepEqual(b.forwarded.map(x => [x.command.action, x.options.documentId]), [['CANCEL', 'doc-a']]);
     } finally { b.restore(); }
 });
 test('SEC-01 actual broker listener rejects content-script sender before tab access', async () => {
