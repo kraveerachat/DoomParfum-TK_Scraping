@@ -116,7 +116,8 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
         const permit = tab.active && tab.url ? await inspection(tab.url) : null;
         if (!permit) {
             await revoke(request.tabId);
-            return fail('DENIED', 'Fixture source or current inspection authority is unavailable.');
+            const source = authorize(tab.url || '');
+            return fail('DENIED', source.allowed ? 'Inspection denied. An active fixture tab and current authorization are required.' : source.reason);
         }
         let current = await storedLease(request.tabId);
         if (!current || current.grantStamp !== permit.stamp || current.url !== tab.url ||
