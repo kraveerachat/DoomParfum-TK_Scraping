@@ -149,3 +149,16 @@ test('SEC-18 URL mismatch immediately revokes and cancels through real broker', 
         assert.equal(b.forwarded[0].command.action, 'CANCEL');
     } finally { b.restore(); }
 });
+test('AUTH-04/10 ordinary panel commands cannot provision authority or restore a foreign lease', async () => {
+    const b = await broker();
+    try {
+        b.grant();
+        const proposedStamp = `owned-fixtures-v2:2:2:${'0'.repeat(64)}`;
+        assert.equal((await b.send(b.request({ fixtureInspection: { stamp: proposedStamp } }))).error.code, 'INVALID_MESSAGE');
+        assert.deepEqual(b.counts(), { gets: 0, injections: 0 });
+        b.store['lease:1'].grantStamp = proposedStamp;
+        assert.equal((await b.send(b.request({ action: 'STATUS' }))).error.code, 'DENIED');
+        assert.equal(b.store['lease:1'], undefined);
+        assert.deepEqual(b.forwarded.map(x => x.command.action), ['CANCEL']);
+    } finally { b.restore(); }
+});

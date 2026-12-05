@@ -60,6 +60,8 @@ test('AUTH-03/05 context checks deny missing or changed binding and off-scope UR
         assert.equal(evaluateFixtureOperation('inspect', { ...v1, ...patch }, live(v1), now), 'INVALID_CONTEXT');
     assert.equal(evaluateFixtureOperation('inspect', v1, { ...live(v1), revoked: true }, now), 'INVALID_CONTEXT');
     assert.equal(evaluateFixtureOperation('inspect', v1, null, now), 'INVALID_CONTEXT');
+    assert.equal(evaluateFixtureOperation('inspect', v1, { active: true, revoked: false }, now), 'INVALID_CONTEXT');
+    assert.equal(evaluateFixtureOperation('inspect', v1, live({}), now), 'INVALID_CONTEXT');
     for (const url of ['https://example.invalid/', `${v1.url}?`, `${v1.url}#`, `${v1.url}/`, `${FIXTURE_ORIGIN}/fixtures/unregistered`]) {
         const offscope = { ...v1, url };
         assert.equal(evaluateFixtureOperation('inspect', offscope, live(offscope), now), 'SOURCE_DENIED');

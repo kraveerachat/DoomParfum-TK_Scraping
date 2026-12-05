@@ -1,9 +1,13 @@
 import { build } from 'esbuild';
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { verifyProtectedFixtureV2Integrity } from '../packages/source-policy/src/protected-fixture.ts';
+import { verifyIssuedCandidateIntegrity } from '../packages/source-policy/src/fixture-owner-authority.ts';
 const protectedConfig = await readFile(new URL('../packages/source-policy/src/fixture-grant-v2.json', import.meta.url));
 if (!await verifyProtectedFixtureV2Integrity(protectedConfig))
     throw Error('Protected fixture configuration hash mismatch.');
+const issuedCandidate = await readFile(new URL('../packages/source-policy/src/fixture-grant-v2-issued-candidate.json', import.meta.url));
+if (!await verifyIssuedCandidateIntegrity(issuedCandidate))
+    throw Error('Issued fixture candidate configuration hash mismatch.');
 const out = 'apps/extension/dist';
 await mkdir(out, { recursive: true });
 for (const [name, path] of Object.entries({ background: 'background/index.ts', content: 'content/index.ts', sidepanel: 'sidepanel/index.ts' })) {

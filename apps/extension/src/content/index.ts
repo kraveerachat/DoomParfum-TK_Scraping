@@ -1,6 +1,8 @@
 import { Request, emptyView } from '@tks/contracts';
 import type { PickerView, ReplyMessage, RequestMessage } from '@tks/contracts';
 import { authorize } from '@tks/source-policy';
+import { isCurrentFixtureInspection } from '@tks/source-policy/fixture-owner-authority';
+import type { FixtureV2Inspection } from '@tks/source-policy/fixture-owner-authority';
 import { detect, manual, intact, stableRecordId, eligible, LIMITS } from '@tks/picker';
 import type { Candidate } from '@tks/picker';
 // This marker belongs to the isolated world, not the host page's window.
@@ -12,6 +14,8 @@ if (!isolated.__tksInstalled && authorize(location.href).allowed) {
     install();
 }
 function install() {
+    let inspectionGrant: FixtureV2Inspection | null = null;
+    const inspectAllowed = () => inspectionGrant ? isCurrentFixtureInspection(inspectionGrant, location.href) : authorize(location.href).allowed;
     let view: PickerView = emptyView();
     let candidates: Candidate[] = [];
     let selected: Candidate | null = null;
@@ -54,7 +58,7 @@ function install() {
             proof.excluded.length === excluded.size && proof.excluded.every(id => excluded.has(id));
     }
     function validDocument() {
-        if (!view.documentId || view.tabId < 0 || !selectionUrl || selectionUrl !== location.href || !authorize(location.href).allowed) {
+        if (!view.documentId || view.tabId < 0 || !selectionUrl || selectionUrl !== location.href || !inspectAllowed()) {
             end('error', 'Document or authorization changed. Activate toolbar again.');
             return false;
         }
@@ -334,7 +338,7 @@ function install() {
         }
         document.addEventListener('pointermove', event => {
             if (!event.isTrusted || view.state !== 'selecting') return;
-            if (selectionUrl !== location.href || !authorize(location.href).allowed) { end('error', 'Document or authorization changed. Activate toolbar again.'); return; }
+            if (selectionUrl !== location.href || !inspectAllowed()) { end('error', 'Document or authorization changed. Activate toolbar again.'); return; }
             invalidateKeyboard(); // even minor observable motion ends keyboard authority
             rememberPointerPosition(event);
             if (pointerProof && (pointerProof.releasedStamp !== null || event.pointerId !== pointerProof.id ||
@@ -497,7 +501,7 @@ function install() {
         observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
         heartbeat = Date.now();
         watchdog = setInterval(() => {
-            if (!authorize(location.href).allowed || selectionUrl !== location.href || Date.now() - heartbeat > 4500)
+            if (!inspectAllowed() || selectionUrl !== location.href || Date.now() - heartbeat > 4500)
                 end('error', 'Authorization or panel connection ended. Start again.');
             else if (!overlayIntact())
                 end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
@@ -506,25 +510,35 @@ function install() {
     chrome.runtime.onMessage.addListener((raw, sender, respond) => {
         if (sender.id !== chrome.runtime.id || sender.tab || !raw || raw.channel !== 'tks-broker')
             return false;
-        const { channel: _channel, ...body } = raw;
+        const { channel: _channel, fixtureInspection, ...body } = raw;
         void _channel;
         const parsed = Request.safeParse(body);
         if (!parsed.success)
             return false;
         const request = parsed.data;
         const reply = (ok = true, error?: ReplyMessage['error']) => respond({ requestId: request.requestId, ok, view, error });
-        if (!authorize(location.href).allowed) {
+        if (view.documentId && (view.documentId !== request.documentId || view.tabId !== request.tabId)) {
+            reply(false, { code: 'STALE_DOCUMENT', message: 'Document scope mismatch.', retryable: false });
+            return false;
+        }
+        const supplied: unknown = fixtureInspection;
+        const grant = isCurrentFixtureInspection(supplied, location.href) ? supplied : null;
+        if (request.action !== 'CANCEL' && (
+            (supplied !== undefined && !grant) ||
+            (request.action !== 'START' && inspectionGrant?.stamp !== grant?.stamp))) {
+            end('error', 'Inspection authorization changed. Activate toolbar again.');
+            reply(false, { code: 'DENIED', message: 'Inspection authorization changed.', retryable: false });
+            return false;
+        }
+        if (request.action === 'START') inspectionGrant = grant;
+        if (request.action !== 'CANCEL' && !inspectAllowed()) {
             end('error', 'Source authorization ended.');
             reply(false, { code: 'DENIED', message: 'Source denied.', retryable: false });
             return false;
         }
-        if ((view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
+        if (request.action !== 'CANCEL' && (view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
             end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
             reply(false, { code: 'INVALID_SELECTION', message: 'Overlay integrity ended. Reselect.', retryable: false });
-            return false;
-        }
-        if (view.documentId && (view.documentId !== request.documentId || view.tabId !== request.tabId)) {
-            reply(false, { code: 'STALE_DOCUMENT', message: 'Document scope mismatch.', retryable: false });
             return false;
         }
         view = { ...view, documentId: request.documentId, tabId: request.tabId };

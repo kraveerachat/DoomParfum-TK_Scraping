@@ -65,7 +65,7 @@ const safeIndex = (value: number) => Number.isSafeInteger(value) && value >= 0;
 export type FixtureDecision = 'INSPECT_ONLY' | 'INVALID_CONTEXT' | 'SOURCE_DENIED' | 'GRANT_MISMATCH' | 'CAPABILITY_DENIED' | 'V2_UNAPPROVED';
 
 export function evaluateFixtureOperation(operation: FixtureOperation, requested: FixtureContext | null, live: LiveFixtureContext | null, now = Date.now()): FixtureDecision {
-    if (!requested || live?.active !== true || live.revoked !== false || !Number.isFinite(now) ||
+    if (!requested || live?.active !== true || live.revoked !== false || !live.binding || !Number.isFinite(now) ||
         typeof requested.documentId !== 'string' || !requested.documentId || typeof requested.sessionId !== 'string' || !requested.sessionId ||
         ![requested.tabId, requested.generation, requested.candidateRevision].every(safeIndex) ||
         bindingFields.some(field => requested[field] !== live.binding[field])) return 'INVALID_CONTEXT';

@@ -1,6 +1,8 @@
 import { Request, Reply, emptyView, timeout } from '@tks/contracts';
 import type { RequestMessage, ReplyMessage } from '@tks/contracts';
 import { authorize, FIXTURE_V1_STAMP } from '@tks/source-policy';
+import { isCurrentFixtureInspection, makeFixtureAuthorityReader } from '@tks/source-policy/fixture-owner-authority';
+import type { FixtureV2Inspection } from '@tks/source-policy/fixture-owner-authority';
 import { panelSender } from './guards.ts';
 import { z } from 'zod';
 type Lease = {
@@ -10,17 +12,28 @@ type Lease = {
     generation: number;
     grantStamp?: string;
 };
-const LeaseSchema = z.strictObject({ tabId: z.number().int().nonnegative(), url: z.string(), documentId: z.string(), generation: z.number().int().nonnegative(), grantStamp: z.string().max(80).optional() });
+const LeaseSchema = z.strictObject({ tabId: z.number().int().nonnegative(), url: z.string(), documentId: z.string(), generation: z.number().int().nonnegative(), grantStamp: z.string().max(110).optional() });
+type Inspection = { stamp: string; grant?: FixtureV2Inspection };
+const readAuthority = makeFixtureAuthorityReader(async file => {
+    const url = chrome.runtime.getURL(file);
+    const response = await fetch(url, { redirect: 'error', cache: 'no-store' });
+    if (!response.ok || response.url !== url) throw Error('Protected local asset unavailable');
+    return new Uint8Array(await response.arrayBuffer());
+});
+const stillCurrent = (permit: Inspection, url: string) => permit.grant ? isCurrentFixtureInspection(permit.grant, url) : authorize(url).allowed;
+async function inspection(url: string): Promise<Inspection | null> {
+    if (!authorize(url).allowed) return null;
+    const policy = await readAuthority();
+    const permit = policy.mode === 'V1_INSPECT' ? { stamp: FIXTURE_V1_STAMP } :
+        policy.mode === 'V2_INSPECT' ? { stamp: policy.grant.stamp, grant: policy.grant } : null;
+    return permit && stillCurrent(permit, url) ? permit : null;
+}
 const key = (tabId: number) => `lease:${tabId}`;
 const epochs = new Map<number, number>();
 const epoch = (tabId: number) => epochs.get(tabId) || 0;
 async function storedLease(tabId: number): Promise<Lease | undefined> {
     const parsed = LeaseSchema.safeParse((await chrome.storage.session.get(key(tabId)))[key(tabId)]);
     return parsed.success && parsed.data.tabId === tabId ? parsed.data : undefined;
-}
-async function lease(tabId: number): Promise<Lease | undefined> {
-    const stored = await storedLease(tabId);
-    return stored?.grantStamp === FIXTURE_V1_STAMP ? stored : undefined;
 }
 async function revoke(tabId: number) {
     epochs.set(tabId, epoch(tabId) + 1);
@@ -53,9 +66,10 @@ chrome.action.onClicked.addListener(tab => {
         await revoke(tabId);
         const activationEpoch = epoch(tabId);
         const active = await chrome.tabs.get(tabId).catch(() => null);
-        if (active?.active && active.url === tab.url && authorize(tab.url || '').allowed && epoch(tabId) === activationEpoch) {
-            await chrome.storage.session.set({ [key(tabId)]: { tabId, url: tab.url, documentId: '', generation: 0, grantStamp: FIXTURE_V1_STAMP } });
-            if (epoch(tabId) !== activationEpoch) await revoke(tabId);
+        const permit = active?.active && active.url && active.url === tab.url ? await inspection(active.url) : null;
+        if (permit && active?.url && stillCurrent(permit, active.url) && epoch(tabId) === activationEpoch) {
+            await chrome.storage.session.set({ [key(tabId)]: { tabId, url: active.url, documentId: '', generation: 0, grantStamp: permit.stamp } });
+            if (epoch(tabId) !== activationEpoch || !stillCurrent(permit, active.url)) await revoke(tabId);
         }
     });
 });
@@ -99,12 +113,14 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
     const fail = (code: NonNullable<ReplyMessage['error']>['code'], text: string): ReplyMessage => ({ requestId: request.requestId, ok: false, error: { code, message: text, retryable: code === 'UNAVAILABLE' } });
     try {
         const tab = await chrome.tabs.get(request.tabId);
-        if (!tab.active || !authorize(tab.url || '').allowed) {
+        const permit = tab.active && tab.url ? await inspection(tab.url) : null;
+        if (!permit) {
             await revoke(request.tabId);
-            return fail('DENIED', authorize(tab.url || '').reason);
+            return fail('DENIED', 'Fixture source or current inspection authority is unavailable.');
         }
         let current = await storedLease(request.tabId);
-        if (!current || current.grantStamp !== FIXTURE_V1_STAMP || current.url !== tab.url) {
+        if (!current || current.grantStamp !== permit.stamp || current.url !== tab.url ||
+            epoch(request.tabId) !== requestEpoch || !stillCurrent(permit, current.url)) {
             if (current) await revoke(request.tabId);
             return fail('DENIED', 'Click the extension toolbar on this fixture to authorize its current tab.');
         }
@@ -115,16 +131,18 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
             const documentId = results[0]?.documentId;
             // Navigation/tab-switch may have revoked consent during injection.
             const after = await chrome.tabs.get(request.tabId);
-            const stillCurrent = await lease(request.tabId);
-            if (!documentId || !after.active || after.url !== current.url || stillCurrent?.url !== current.url ||
-                epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
+            const observed = await storedLease(request.tabId);
+            const refreshed = await inspection(current.url);
+            if (!documentId || !after.active || after.url !== current.url || observed?.url !== current.url || observed.grantStamp !== permit.stamp ||
+                refreshed?.stamp !== permit.stamp || epoch(request.tabId) !== requestEpoch || !stillCurrent(permit, current.url)) {
                 await revoke(request.tabId);
                 return fail('STALE_DOCUMENT', 'Document changed. Activate the toolbar again.');
             }
             current = { ...current, documentId };
             await chrome.storage.session.set({ [key(request.tabId)]: current });
         }
-        if (epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
+        const beforeCommand = permit.grant ? await inspection(current.url) : permit;
+        if (beforeCommand?.stamp !== permit.stamp || epoch(request.tabId) !== requestEpoch || !stillCurrent(permit, current.url)) {
             await revoke(request.tabId);
             return fail('STALE_DOCUMENT', 'Authorization changed. Activate the toolbar again.');
         }
@@ -132,20 +150,23 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
             return fail('INVALID_SELECTION', 'Start Selection first.');
         if (!['START', 'STATUS', 'CANCEL'].includes(request.action) && (request.documentId !== current.documentId || request.generation !== current.generation))
             return fail('STALE_DOCUMENT', 'Selection changed. Refresh and reselect.');
-        const command = { ...request, documentId: current.documentId, generation: current.generation, channel: 'tks-broker' };
+        const command = { ...request, documentId: current.documentId, generation: current.generation, channel: 'tks-broker',
+            ...(permit.grant ? { fixtureInspection: permit.grant } : {}) };
         const reply = Reply.parse(await timeout(chrome.tabs.sendMessage(request.tabId, command, { documentId: current.documentId })));
         if (reply.requestId !== request.requestId || (reply.view && (reply.view.tabId !== current.tabId || reply.view.documentId !== current.documentId)))
             return fail('STALE_DOCUMENT', 'Mismatched document response.');
-        const latest = await lease(request.tabId);
-        if (!latest || latest.documentId !== current.documentId || latest.url !== current.url ||
-            epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
+        const latest = await storedLease(request.tabId);
+        const beforeView = permit.grant ? await inspection(current.url) : permit;
+        if (!latest || latest.grantStamp !== permit.stamp || latest.documentId !== current.documentId || latest.url !== current.url ||
+            beforeView?.stamp !== permit.stamp || epoch(request.tabId) !== requestEpoch || !stillCurrent(permit, current.url)) {
             if (epoch(request.tabId) === requestEpoch && latest?.documentId === current.documentId)
                 await revoke(request.tabId);
             return fail('STALE_DOCUMENT', 'Authorization changed while the request was running.');
         }
         if (reply.view)
             await chrome.storage.session.set({ [key(request.tabId)]: { ...current, generation: reply.view.generation } });
-        if (epoch(request.tabId) !== requestEpoch || !authorize(current.url).allowed) {
+        const beforeReply = permit.grant ? await inspection(current.url) : permit;
+        if (beforeReply?.stamp !== permit.stamp || epoch(request.tabId) !== requestEpoch || !stillCurrent(permit, current.url)) {
             await revoke(request.tabId);
             return fail('STALE_DOCUMENT', 'Authorization changed while saving selection state.');
         }

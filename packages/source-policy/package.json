@@ -1,1 +1,1 @@
-{"name":"@tks/source-policy","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts"}
+{"name":"@tks/source-policy","version":"0.1.0","private":true,"type":"module","exports":{".":"./src/index.ts","./fixture-owner-authority":"./src/fixture-owner-authority.ts"}}
