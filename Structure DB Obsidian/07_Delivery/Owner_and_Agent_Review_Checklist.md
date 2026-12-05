@@ -43,7 +43,7 @@ This exact documentation payload is PROPOSED, not implementation or source autho
 - [ ] Independently check LOW-5 affected Security/Registry/architecture/002.09/13/AUTH-04/09/10 clauses, without repeating completed unchanged architecture/source review.
 - [ ] Before actual pilot, all G01–G10 exact-SHA/config/grant/network/rights and explicit Owner bindings pass; otherwise BLOCKED.
 - [ ] Full006 and later007 authority review remain mandatory; no universal host-traffic claims or reused fixture-loopback exception.
-- [ ] Close native001 acceptance/Owner merge and separate002 instruction; plan merge is not implementation/source/pilot/production authorization.
+- [ ] Close native001 acceptance/Owner merge before normal 002 implementation and any 002 publication, acceptance or pilot. Verify a separate 002 instruction. If starting the earlier local prototype, check every condition in the merged [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]]; plan merge alone is not implementation, source, pilot or production authorization.
 
 ## S13 browser-scope amendment — pending Owner approval/merge
 

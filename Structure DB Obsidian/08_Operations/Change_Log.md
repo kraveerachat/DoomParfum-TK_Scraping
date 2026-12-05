@@ -1,3 +1,6 @@
+## TKS-PLAN-005 — 2026-12-05 preparation
+
+Separate Class C docs-only branch `plan/tks-plan-005-functional-prototype-first` from `57c0c304ac85fb9b891024d4c00e286b9ebfef26`. Targeted review and Owner merge required. Proposed exact local-only 002.01–12 fixture prototype, monitored by evidence and independent review; no acceptance or publication shortcut. Original S26 `6ae4b35daffe114badf0ca342a81b08afda7d463` and reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserved. R01/R06/R09 PARTIAL, six 002.08 carries intact. Normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`. See [[TKS-PLAN-005_Functional_Prototype_First]], [[2026-12-05_TKS-PLAN-005_S1_Report]] and [[TKS_PLAN_005_Targeted_Independent_Review]].
 ## S26 — Still PARTIAL on R01, R06, R09
 
 Reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` and current 32 source/config and seven build hashes agree. S24 independent PASS with zero findings and S25 Owner-reported R04 PASS, Groups A 9/9 and B 8/8 stand. Exact historical loaded build remains retrospectively unverified. Six approved carry-forwards remain with 002.08.

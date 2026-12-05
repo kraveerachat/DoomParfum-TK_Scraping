@@ -1,0 +1,223 @@
+{
+  "task": "TKS-PLAN-005/S2",
+  "date": "2026-12-05",
+  "verifiedWorktreeRelative": ".runtime/worktrees/tks-plan-005",
+  "base": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+  "inputHead": "77b360e980e1e46eda35e073adcb4620b882f152",
+  "branch": "plan/tks-plan-005-functional-prototype-first",
+  "auth": "Explicit Owner publication exception for kraveerachat in S2, planning-only, normal push plus one Draft PR; expires at task boundary",
+  "review": {
+    "reviewer": "Claude Code",
+    "cliVersion": "2.1.335",
+    "model": "claude-opus-5-5",
+    "sessionId": "efce1307-e771-45f6-82d3-0bff4a22a971",
+    "messageId": "32b021da-d8b7-4d0f-a8ff-23e91791d8a1",
+    "parentMessageId": "5998bbc4-ec11-4f1b-bd89-f29de1c2f739",
+    "reviewUtc": "2026-12-04T18:05:39.277Z",
+    "journalLine": 209,
+    "journalSHA256": "2837ccfc1e5e2cc881a1d8e917fd020349723b194399416cd1a8c3a9c350002d",
+    "originalUTF8Bytes": 6652,
+    "originalUTF8SHA256": "053daed403c45db855277e1914883806b6bda5dc68c9b9923551ec14ea96506a",
+    "sanitizedSHA256": "0f02ccd43894a9d1fb5994585bc0a73dee3ec45f019393d1a1b5fdbbffd961e7",
+    "privatePathRedactions": 2,
+    "checkedToolResultLines": [
+      78,
+      97,
+      110,
+      123,
+      195
+    ],
+    "verdict": "PASS",
+    "mandatoryFindings": 0,
+    "reviewedSHA": "7119bf7ffb5651bf3f3c30e20351f5c515f5fe8d",
+    "normativeDiffSHA256": "47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f",
+    "localFixturePrototypePath": "VERIFIED",
+    "dependencyConsistency": "CONSISTENT",
+    "securityRequirementsPreserved": true,
+    "acceptanceGatesPreserved": true,
+    "readyForOwnerApproval": true
+  },
+  "remote": {
+    "login": "kraveerachat",
+    "repository": {
+      "allow_auto_merge": false,
+      "default_branch": "main"
+    },
+    "main": {
+      "head": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+      "protected": true
+    },
+    "rulesets": {
+      "X01": {
+        "bypass_actors": [],
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "enforcement": "active",
+        "name": "Ruleset-X01",
+        "rules": [
+          "deletion",
+          "non_fast_forward",
+          "pull_request"
+        ],
+        "target": "branch"
+      },
+      "OwnerOnly": {
+        "bypass_actors": [
+          {
+            "actor_id": 5,
+            "actor_type": "RepositoryRole",
+            "bypass_mode": "pull_request"
+          }
+        ],
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "enforcement": "active",
+        "name": "Owner-Only-Merge",
+        "rules": [
+          "deletion",
+          "non_fast_forward",
+          "update"
+        ],
+        "target": "branch"
+      }
+    },
+    "effectiveRules": [
+      {
+        "ruleset_id": 28260238,
+        "type": "deletion"
+      },
+      {
+        "ruleset_id": 28260238,
+        "type": "non_fast_forward"
+      },
+      {
+        "ruleset_id": 28260238,
+        "type": "update"
+      },
+      {
+        "ruleset_id": 28023684,
+        "type": "deletion"
+      },
+      {
+        "ruleset_id": 28023684,
+        "type": "non_fast_forward"
+      },
+      {
+        "ruleset_id": 28023684,
+        "type": "pull_request"
+      }
+    ],
+    "openPRs": [],
+    "duplicates": [],
+    "planningRef": ""
+  },
+  "preservation": {
+    "implementationHead": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "runtime": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+    "trackedImplementationFiles": 282,
+    "reviewedSourceConfig": 32,
+    "build": 7,
+    "priorWorktrees": {
+      "tks-plan-002": {
+        "head": "3723244a49a9d9aa07913db52f6d7ad85f11472f",
+        "files": 66
+      },
+      "tks-plan-003": {
+        "head": "e8e03884eeea1f51050cd1cd2798a8fa10c9c679",
+        "files": 72
+      },
+      "tks-plan-004": {
+        "head": "469569de32cbad2167b4c595f39d4cb66158225e",
+        "files": 93
+      }
+    },
+    "backupFiles": 135,
+    "mismatches": 0
+  },
+  "expectedPayload": {
+    "normative": [
+      "AGENTS.md",
+      "DEVELOPMENT_WORKFLOW.md",
+      "Structure DB Obsidian/00_Home/Master_Specification.md",
+      "Structure DB Obsidian/03_Data/Source_Registry.md",
+      "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/WORKFLOW.md",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/AGENTS.md",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Git_PR_Lifecycle.md",
+      "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "Structure DB Obsidian/07_Delivery/Owner_and_Agent_Review_Checklist.md",
+      "Structure DB Obsidian/07_Delivery/Roadmap_and_Backlog.md",
+      "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md"
+    ],
+    "supporting": [
+      "Structure DB Obsidian/00_Home/Project_Status.md",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_005_Independent_Review_Provenance.md",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_005_Prototype_First_Decision_Package.md",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-005_Functional_Prototype_First.md",
+      "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+      "Structure DB Obsidian/08_Operations/Change_Log.md",
+      "Structure DB Obsidian/08_Operations/Decision_Log.md",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-005/S1/Normative_Manifest.json",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-005/S1/Review_and_Publication_Status.json",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-005/S2/Publication_Preflight.json",
+      "Structure DB Obsidian/08_Operations/Handoffs/TKS_PLAN_005_Targeted_Independent_Review.md",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-005/2026-12-05_TKS-PLAN-005_Claude_Review_PublicSafe.txt",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-005/2026-12-05_TKS-PLAN-005_S1_Report.md",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-005/2026-12-05_TKS-PLAN-005_S1_Summary.md",
+      "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+    ],
+    "paths": [
+      "AGENTS.md",
+      "DEVELOPMENT_WORKFLOW.md",
+      "Structure DB Obsidian/00_Home/Master_Specification.md",
+      "Structure DB Obsidian/00_Home/Project_Status.md",
+      "Structure DB Obsidian/03_Data/Source_Registry.md",
+      "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/WORKFLOW.md",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/AGENTS.md",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Git_PR_Lifecycle.md",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_005_Independent_Review_Provenance.md",
+      "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "Structure DB Obsidian/07_Delivery/Owner_and_Agent_Review_Checklist.md",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_005_Prototype_First_Decision_Package.md",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+      "Structure DB Obsidian/07_Delivery/Roadmap_and_Backlog.md",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-005_Functional_Prototype_First.md",
+      "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+      "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+      "Structure DB Obsidian/08_Operations/Change_Log.md",
+      "Structure DB Obsidian/08_Operations/Decision_Log.md",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-005/S1/Normative_Manifest.json",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-005/S1/Review_and_Publication_Status.json",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-005/S2/Publication_Preflight.json",
+      "Structure DB Obsidian/08_Operations/Handoffs/TKS_PLAN_005_Targeted_Independent_Review.md",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-005/2026-12-05_TKS-PLAN-005_Claude_Review_PublicSafe.txt",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-005/2026-12-05_TKS-PLAN-005_S1_Report.md",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-005/2026-12-05_TKS-PLAN-005_S1_Summary.md",
+      "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+    ]
+  },
+  "registry": {
+    "tasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "verificationCases": 210,
+    "IMP002Subtasks": 13,
+    "IMP003Subtasks": 11,
+    "newCasesNotRun": 28
+  },
+  "stateAtEvidence": "Verified before publication, actual branch/PR readback recorded separately"
+}

@@ -5,7 +5,7 @@ Derived from parent DEVELOPMENT_WORKFLOW §§3, 5, 6. No repo administration act
 Planning PR is docs-only: requirements, design, task map, acceptance, risks, source policy, ADRs and Obsidian. Branch plan/<slug> from verified latest main. Draft for revisions; Owner decides readiness and merges. Record planning PR merged + approved plan SHA + accepted scope before assigning coding. PR #1 remains Draft on Owner instruction; PR #2 governance independent, also Draft. Do not code before both accepted and root instruction links reconciled.
 
 ## Gate I
-Implementation branch feat/<slug>, fix/<slug>, test/<slug>, docs/<slug>, data/<slug> from updated main after verified dependency merge. New independently reviewable task = new Draft PR; continuation = same branch/PR. Stacked PR only explicit Owner approval with base/dependency recorded. No stacked work assumed. Check status before changing files and protect other uncommitted work.
+Implementation branch feat/<slug>, fix/<slug>, test/<slug>, docs/<slug>, data/<slug> from updated main after verified dependency merge. New independently reviewable task = new Draft PR; continuation = same branch/PR. Stacked PR only explicit Owner approval with base/dependency recorded. No stacked work assumed. The merged [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]] is a separate local-only exception for development; it does not authorize a push, Draft implementation PR or stacked publication. Check status before changing files and protect other uncommitted work.
 Example sequence (commands to run only with actual local checkout and authority):
 ```bash
 git fetch origin
