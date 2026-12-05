@@ -1,3 +1,10 @@
+## TKS-PLAN-005 S2 — independent PASS and Owner publication approval
+
+Exact reviewed candidate `7119bf7ffb5651bf3f3c30e20351f5c515f5fe8d`, normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`, all 12 normative files unchanged. Claude Code independent PASS with zero mandatory findings and three optional observations. Owner explicitly authorizes the task-bounded planning-only `kraveerachat` exception. Preparation is current in the registered `.runtime/worktrees/tks-plan-005` worktree beneath the repository root. See [[TKS_PLAN_005_Independent_Review_Provenance]] and [[08_Operations/Evidence/TKS-PLAN-005/S2/Publication_Preflight.json]]. This entry precedes the normal planning push and Draft PR. No runtime, source grant, acceptance or merge is authorized.
+
+## TKS-PLAN-005 — 2026-12-05 preparation
+
+Separate Class C docs-only branch `plan/tks-plan-005-functional-prototype-first` from `57c0c304ac85fb9b891024d4c00e286b9ebfef26`. Targeted review and Owner merge required. Proposed exact local-only 002.01–12 fixture prototype, monitored by evidence and independent review; no acceptance or publication shortcut. Original S26 `6ae4b35daffe114badf0ca342a81b08afda7d463` and reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserved. R01/R06/R09 PARTIAL, six 002.08 carries intact. Normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`. See [[TKS-PLAN-005_Functional_Prototype_First]], [[2026-12-05_TKS-PLAN-005_S1_Report]] and [[TKS_PLAN_005_Targeted_Independent_Review]].
 
 ## TKS-PLAN-004 S3 —2026-12-03, reviewed publication preparation
 Actual independent final S2 review PASS/mandatory0 at `532c178db04a843b98a594d147fa8db64b4f2946` recovered. A1/N1/N2

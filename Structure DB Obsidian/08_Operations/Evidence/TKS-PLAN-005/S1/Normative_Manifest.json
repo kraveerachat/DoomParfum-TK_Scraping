@@ -1,0 +1,90 @@
+{
+  "classification": "PUBLIC_SAFE",
+  "task": "TKS-PLAN-005",
+  "base": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+  "planningBranch": "plan/tks-plan-005-functional-prototype-first",
+  "reviewedFoundation": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+  "foundationCheckpoint": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+  "prototypeBranchProposed": "proto/tks-imp-002-fixture-vertical-slice",
+  "normativeDiffSHA256": "47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f",
+  "normative": [
+    {
+      "path": "AGENTS.md",
+      "beforeSHA256": "c07ce3de45be244bb7192b3d853e5c566d0edeeda9cc64730b659b3baf063a0f",
+      "afterSHA256": "819cc67d46954ab5e1b8bbe441addb320bc08eb7210e5bf39a316101013761dc"
+    },
+    {
+      "path": "DEVELOPMENT_WORKFLOW.md",
+      "beforeSHA256": "71dadef957cb0ed1d1179724b4ae3c0fe7aa7d0687cd9708a337860ebc4569b3",
+      "afterSHA256": "0acfc0a2d2192379e34ebf2a2944d06e4437f8743cd67117c2e489779bd9a1e7"
+    },
+    {
+      "path": "Structure DB Obsidian/00_Home/Master_Specification.md",
+      "beforeSHA256": "c937f831c34d77c1b234839b3a54d5c598f3f523051d26d88acff0d9b669652d",
+      "afterSHA256": "563bdc6900c29dab74f48ac89e4bde70253d870db988820e5b78371b42d98137"
+    },
+    {
+      "path": "Structure DB Obsidian/03_Data/Source_Registry.md",
+      "beforeSHA256": "90e5030728aac3f552cd37db25a86929d842487d8eaa898d1f51756622d7e474",
+      "afterSHA256": "5c0a2aafabe6425ddea814e4135609c57ba9210bc831e4b2a096f06e209e115e"
+    },
+    {
+      "path": "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "beforeSHA256": "528d7df36d6ea802d83050801c08a136d6d884100268429c35afd6ca807a416a",
+      "afterSHA256": "3f7d4fe0a745c2db97cbcca2c6c64135c1da05f22de8e81fab339b6158d0a3b5"
+    },
+    {
+      "path": "Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/WORKFLOW.md",
+      "beforeSHA256": "372882b243a89aa169a913a47a7a4801264dd8588118f2a295aca2bfb5245f2f",
+      "afterSHA256": "fae19ddad8957123bf2a5328e8c239cbe9c95e87df40a1a58ce329c783904bbe"
+    },
+    {
+      "path": "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/AGENTS.md",
+      "beforeSHA256": "7815513ec6003e6b80f63bd615c76c90f4624d58fa1f15f3e784e9a44f7acefd",
+      "afterSHA256": "b9e12567bfaf3825630c5c44f8a44b1db31f670cc23a47616f4657df84474c2d"
+    },
+    {
+      "path": "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Git_PR_Lifecycle.md",
+      "beforeSHA256": "03f013f276ba04396cef0f10c1451b0990c7663a350d67aef3c8a1d7554d6799",
+      "afterSHA256": "1ec69237c8176ee8726143f535dbd0216dfafe5fce757abce2f9e465d014833d"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "beforeSHA256": "ae0c940797c716502a0b0b66b7b59b70be8dcbdbd82cd332bff266b6673f50f9",
+      "afterSHA256": "35cc3e7c5bd6630bf26605a81f22943650f166c631cd0112a9bbbc51912d030e"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Owner_and_Agent_Review_Checklist.md",
+      "beforeSHA256": "c0c3c3d444b9e788e8af3801f3ccb958ee94f94300baaefb369d294f7aa36c43",
+      "afterSHA256": "0203aa06ea09014403bb8dcf186f6d76c0d4c5eda202d8756ec0c7d78dbe19ba"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Roadmap_and_Backlog.md",
+      "beforeSHA256": "be0abb9690961717c5e1656ccf37aee5bbedeac4a15e73914bf7079452c77bba",
+      "afterSHA256": "95567dce87372d4076e4a975557d41ec200c870b5807a65cafe7e2387d4e2ca4"
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+      "beforeSHA256": "8a2d07c054866d43f000de4ce313244cb03b87f965cfd3cf2f1adfeb3f07df62",
+      "afterSHA256": "c8a867a9ebd7908139b893d1650568e320dba26681a28e162a6eb38a7e85d963"
+    }
+  ],
+  "registry": {
+    "tasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "verificationCases": 210,
+    "IMP002Subtasks": 13,
+    "IMP003Subtasks": 11,
+    "newCasesNotRun": 28
+  },
+  "nativeDisposition": {
+    "R01": "PARTIAL",
+    "R06": "PARTIAL",
+    "R09": "PARTIAL",
+    "R04": "Owner-reported PASS",
+    "carry00208": 6
+  },
+  "sourceAuthority": "None issued",
+  "reviewStateAtPreparation": "Pending"
+}
