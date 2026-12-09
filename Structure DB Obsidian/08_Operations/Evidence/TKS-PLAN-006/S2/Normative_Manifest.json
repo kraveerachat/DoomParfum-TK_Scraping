@@ -1,0 +1,140 @@
+{
+  "base": "f3315fdf1847b2d752b266bb1f45817facb02207",
+  "previousHead": "67bd6557a1837e7e573bab520491eeec617b655e",
+  "previousNormativeCommit": "26b3e596560f47b4ff97479b3836d3f40ce9941a",
+  "previousPatchSha256": "08852f5e033a01f9676ad731b6e6caad6316f7db822df852da482c4b1321af08",
+  "branch": "plan/tks-plan-006-bounded-synthetic-development",
+  "patchSha256": "f97ab1c9f11bfbe10ff38c36ff5ea27dc587fd405d17941fdd63adf32c8310fd",
+  "patchBytes": 43562,
+  "deltaPatchSha256": "12d5da2abf4c84b6dbf3d4cdaf3a2a193a79a324624fd029cb9902adf5d2decb",
+  "deltaPatchBytes": 10491,
+  "deltaPaths": [
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+    "Structure DB Obsidian/06_Engineering/Security_and_Source_Policy_Spec.md",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md"
+  ],
+  "files": {
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md": {
+      "beforeSha256": "2f2b4aa00674d3e87b7fcf3acdac64fe4bd8f0f852aac085d3cf9dbd05f9c15b",
+      "previousNormativeSha256": "db4fb8626f4554fc35f26241c21fd8b66f8bb88b227de40fe6b7877bb8a626e0",
+      "afterSha256": "db4fb8626f4554fc35f26241c21fd8b66f8bb88b227de40fe6b7877bb8a626e0"
+    },
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md": {
+      "beforeSha256": "3f7d4fe0a745c2db97cbcca2c6c64135c1da05f22de8e81fab339b6158d0a3b5",
+      "previousNormativeSha256": "3f7d4fe0a745c2db97cbcca2c6c64135c1da05f22de8e81fab339b6158d0a3b5",
+      "afterSha256": "1bd1c41a48f42f90dbe16646821dfb25c5fe95f62618f98a7bdb7b88857d8ee6"
+    },
+    "Structure DB Obsidian/06_Engineering/Architecture_Implementation_Spec.md": {
+      "beforeSha256": "d6189cb7f7bdce873d93ef571a2b17c24e530007933b98f7260aec1752d9dc4f",
+      "previousNormativeSha256": "ee6c342eb80a70f21a4b9520ad7632e5f00ce0d499f93ecfcb86a655b6928956",
+      "afterSha256": "ee6c342eb80a70f21a4b9520ad7632e5f00ce0d499f93ecfcb86a655b6928956"
+    },
+    "Structure DB Obsidian/06_Engineering/Security_and_Source_Policy_Spec.md": {
+      "beforeSha256": "22d8a797c5f0be667d164730f045e22f21e990742e041268851eb3a160688671",
+      "previousNormativeSha256": "5e31a6266e526268bbe10d59be39272710d020342a47512f144921de4c5a4fa1",
+      "afterSha256": "9ba9326fbdf8ce58ed21966404005b9ba3c98ff27cd13748bfcafa6d09005b2a"
+    },
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md": {
+      "beforeSha256": "35cc3e7c5bd6630bf26605a81f22943650f166c631cd0112a9bbbc51912d030e",
+      "previousNormativeSha256": "63cb8e72450f5fcab4eabea59d000309fcfb1cd1a008e5e1f59ed0cb4e64fe62",
+      "afterSha256": "b5e36cae47662c7f873e71ec42254f45662cc3001e0f37bd409f8bba9e0ad3d7"
+    },
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md": {
+      "beforeSha256": "266f11a48175f3193ddaae7ccd7c0b23a5ed8710b7f35102040687b228b58a7f",
+      "previousNormativeSha256": "349c8b5a03a1b5d30c23ca295a274f2c4e3237acf008ef798f71cb3f8483cf5f",
+      "afterSha256": "349c8b5a03a1b5d30c23ca295a274f2c4e3237acf008ef798f71cb3f8483cf5f"
+    },
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md": {
+      "beforeSha256": "c8a867a9ebd7908139b893d1650568e320dba26681a28e162a6eb38a7e85d963",
+      "previousNormativeSha256": "3c1e393786275cae7896ae675eee5b7aa3767eedce8a7ca0769d136c4761b6f2",
+      "afterSha256": "3c1e393786275cae7896ae675eee5b7aa3767eedce8a7ca0769d136c4761b6f2"
+    }
+  },
+  "sourceRegistrySha256": "5c0a2aafabe6425ddea814e4135609c57ba9210bc831e4b2a096f06e209e115e",
+  "fixtureSourceFiles": {
+    "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+    "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+  },
+  "counts": {
+    "majorTasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "verificationCases": 210,
+    "imp002": 13,
+    "imp003": 11,
+    "compAuthUxNotRun": 28
+  },
+  "preserved": {
+    "prototypeHead": "a9214c1b7289769a867bbd0a24284f2d9c2acd0a",
+    "s2Runtime": "0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e",
+    "s2ChangedFileHashes": 10,
+    "s2BuildHashes": {
+      "background.js": "cde3b5d2428748ee34bd71d54639b494e239b94c79e064c7df7cdbb4fd4b608a",
+      "content.js": "3df56294b1bb2c791b27e810af1dcf4dfbd20891a03ddb26eeea52709cc65ef3",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "imp001Head": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "imp001SourceConfigHashes": 32,
+    "imp001BuildHashes": 7,
+    "imp001TrackedBytes": 282,
+    "backupHashes": 135
+  },
+  "s1SupportingArtifactsVerified": 13,
+  "normativeCommit": "8f9a09c87da5abce603123d9cb89276fa4d1f6f0",
+  "authorizationPacketPath": "Structure DB Obsidian/08_Operations/Handoffs/TKS_PLAN_006_S2_Synthetic_Development_Authorization.md",
+  "authorizationPacketSha256": "3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370",
+  "previousAuthorizationPacketSha256": "6efaf5b45585815ecefebbfb94b8a8caec4a50ba689243af493fe1d4f51b02b4",
+  "independentS1": {
+    "scope": "PLAN-006 S1 independent amendment review",
+    "sessionId": "23997e93-e83b-4c46-ace5-9b62f9a14db0",
+    "journalLine": 230,
+    "entryUuid": "5e20e3e8-1fdf-4ca2-a587-33053dfa0f35",
+    "parentUuid": "29294fda-87bf-44de-be58-ae2f09085a18",
+    "timestampUtc": "2026-12-09T13:38:16.369Z",
+    "cliVersion": "2.1.335",
+    "model": "claude-opus-5-5",
+    "journalSha256AtCapture": "d325d15f88da83887b0aec294141af24b176d7283afb1ec6f22e62186dd09529",
+    "decodedOriginalSha256": "3bd0da73d664efb8d12b92f2a6a1c05037fe86cb3a676903eaf2b8546201254f",
+    "decodedOriginalUtf8Bytes": 7940,
+    "archive": "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-006/2026-12-09_TKS-PLAN-006_S1_Independent_Review_PublicSafe.txt",
+    "archiveSha256": "137789e8f487568cf1bc457a48c793f8df5e6c4d1ea9d8bc9775fc05f639b42d",
+    "redactions": 2,
+    "whitespaceOnlyLinesNormalized": 1,
+    "reviewedNormativeSha": "26b3e596560f47b4ff97479b3836d3f40ce9941a",
+    "reviewedSupportingHead": "67bd6557a1837e7e573bab520491eeec617b655e",
+    "verdict": "FAIL",
+    "mandatoryFindings": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "developmentContainment": "PASS",
+    "protectedReleasePreservation": "PASS",
+    "acceptanceGatesPreserved": "PASS",
+    "ownerPacket": "STRUCTURALLY COMPLETE",
+    "ownerApprovalReadiness": "NO, PENDING REMEDIATION"
+  },
+  "independentS2DeltaReview": "PENDING",
+  "ownerApproval": "PENDING",
+  "approvedMainRemoteReadback": {
+    "sha": "f3315fdf1847b2d752b266bb1f45817facb02207",
+    "protected": true,
+    "plan005Pr": 6,
+    "plan005": "MERGED",
+    "openPrs": []
+  },
+  "notRun": [
+    "runtime",
+    "native browser",
+    "development activation",
+    "protected release activation",
+    "protected AUTH-06"
+  ],
+  "remotePublication": false,
+  "branchMutationOutsidePlan006": false,
+  "agentMerge": false
+}

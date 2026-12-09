@@ -1,0 +1,123 @@
+{
+  "base": "f3315fdf1847b2d752b266bb1f45817facb02207",
+  "branch": "plan/tks-plan-006-bounded-synthetic-development",
+  "patchSha256": "08852f5e033a01f9676ad731b6e6caad6316f7db822df852da482c4b1321af08",
+  "patchBytes": 38096,
+  "files": {
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md": {
+      "beforeSha256": "2f2b4aa00674d3e87b7fcf3acdac64fe4bd8f0f852aac085d3cf9dbd05f9c15b",
+      "afterSha256": "db4fb8626f4554fc35f26241c21fd8b66f8bb88b227de40fe6b7877bb8a626e0"
+    },
+    "Structure DB Obsidian/06_Engineering/Architecture_Implementation_Spec.md": {
+      "beforeSha256": "d6189cb7f7bdce873d93ef571a2b17c24e530007933b98f7260aec1752d9dc4f",
+      "afterSha256": "ee6c342eb80a70f21a4b9520ad7632e5f00ce0d499f93ecfcb86a655b6928956"
+    },
+    "Structure DB Obsidian/06_Engineering/Security_and_Source_Policy_Spec.md": {
+      "beforeSha256": "22d8a797c5f0be667d164730f045e22f21e990742e041268851eb3a160688671",
+      "afterSha256": "5e31a6266e526268bbe10d59be39272710d020342a47512f144921de4c5a4fa1"
+    },
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md": {
+      "beforeSha256": "35cc3e7c5bd6630bf26605a81f22943650f166c631cd0112a9bbbc51912d030e",
+      "afterSha256": "63cb8e72450f5fcab4eabea59d000309fcfb1cd1a008e5e1f59ed0cb4e64fe62"
+    },
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md": {
+      "beforeSha256": "266f11a48175f3193ddaae7ccd7c0b23a5ed8710b7f35102040687b228b58a7f",
+      "afterSha256": "349c8b5a03a1b5d30c23ca295a274f2c4e3237acf008ef798f71cb3f8483cf5f"
+    },
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md": {
+      "beforeSha256": "c8a867a9ebd7908139b893d1650568e320dba26681a28e162a6eb38a7e85d963",
+      "afterSha256": "3c1e393786275cae7896ae675eee5b7aa3767eedce8a7ca0769d136c4761b6f2"
+    }
+  },
+  "sourceRegistrySha256": "5c0a2aafabe6425ddea814e4135609c57ba9210bc831e4b2a096f06e209e115e",
+  "fixtureSourceFiles": {
+    "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+    "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+  },
+  "counts": {
+    "majorTasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "verificationCases": 210,
+    "imp002": 13,
+    "imp003": 11,
+    "compAuthUxNotRun": 28
+  },
+  "preserved": {
+    "prototypeHead": "a9214c1b7289769a867bbd0a24284f2d9c2acd0a",
+    "s2Runtime": "0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e",
+    "s2ChangedFileHashes": 10,
+    "s2BuildHashes": {
+      "background.js": "cde3b5d2428748ee34bd71d54639b494e239b94c79e064c7df7cdbb4fd4b608a",
+      "content.js": "3df56294b1bb2c791b27e810af1dcf4dfbd20891a03ddb26eeea52709cc65ef3",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "imp001Head": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "imp001SourceConfigHashes": 32,
+    "imp001BuildHashes": 7,
+    "imp001TrackedBytes": 282,
+    "backupHashes": 135
+  },
+  "task": "TKS-PLAN-006",
+  "session": "S1",
+  "timeZone": "Asia/Bangkok",
+  "date": "2026-12-09",
+  "normativeCommit": "26b3e596560f47b4ff97479b3836d3f40ce9941a",
+  "authorizationPacketSha256": "6efaf5b45585815ecefebbfb94b8a8caec4a50ba689243af493fe1d4f51b02b4",
+  "s2IndependentReview": {
+    "reviewedRuntime": "0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e",
+    "reviewedPrototypeHead": "a9214c1b7289769a867bbd0a24284f2d9c2acd0a",
+    "session": "2f5a013b-58b1-4fa2-b008-f9579da1b68d",
+    "journalLine": 555,
+    "entryUuid": "d9d9d8cf-bb54-467e-9810-7516ca9c424c",
+    "parentUuid": "23072172-cb15-495d-a13c-3f3603a42160",
+    "utc": "2026-12-05T18:45:58.194Z",
+    "cliVersion": "2.1.335",
+    "model": "claude-opus-5-5",
+    "journalSha256AtCapture": "d81d1da58388ac7565f406a0a8e6fa0f2b0ca1634437b1f88095d20fbdc3f769",
+    "decodedReviewSha256": "264c81ae3c85c4859cbd190e56b88e6a8da3a1b3daa8842993ef94bd9dabe21a",
+    "verifier": "PASS",
+    "mandatoryVerifierCodeFindings": 0,
+    "signatureVerification": "VERIFIED",
+    "configurationIntegrity": "VERIFIED",
+    "buildBinding": "VERIFIED WITH DEPLOYMENT LIMITATION",
+    "probes": {
+      "verifier": 11,
+      "brokerWithTestPinInScratch": 3,
+      "passed": "14/14"
+    },
+    "unitIntegration": "26/26",
+    "securitySubset": "22/22 (overlapping)",
+    "reproducibleBuild": "7/7",
+    "ownerAuthorityIsolation": "BLOCKED",
+    "v2Activation": "NONE",
+    "AUTH-06": "NOT RUN",
+    "extractionStorageExport": "NOT RUN",
+    "browserE2EAndNative": "NOT RUN"
+  },
+  "remoteReadback": {
+    "main": "f3315fdf1847b2d752b266bb1f45817facb02207",
+    "mainProtected": true,
+    "plan005": "PR #6 MERGED",
+    "allPrs": "PRs #1–#6 MERGED; no open PR in returned inventory"
+  },
+  "patchChecks": [
+    "git diff --check",
+    "git apply --cached --check",
+    "git apply --reverse --check",
+    "committed patch byte comparison"
+  ],
+  "amendmentIndependentReview": "PENDING",
+  "ownerAmendmentMerge": "PENDING",
+  "ownerDevelopmentAuthorization": "PENDING",
+  "developmentExecution": "NOT RUN",
+  "protectedV2Activation": "NONE",
+  "protectedAUTH06": "NOT RUN",
+  "publication": false,
+  "pr": null,
+  "productionMutation": false
+}
