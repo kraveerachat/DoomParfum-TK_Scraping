@@ -93,3 +93,7 @@ Fresh readback: PR #1 merged at `ca385cb07d64df2e71303df7a003990d4d7bee0f`; PR #
 
 Exact 25 normative plus 11 supporting paths: [[2026-11-28_TKS-PLAN-002_S1_Report]]. No implementation commits copied,
 push, PR, merge or settings change. Proposed successor ordering is non-circular; IMP-002 remains unauthorized.
+
+## TKS-PLAN-006 S1 — reviewed amendment requested
+
+Prepared the docs-only development/release authority split at `26b3e596560f47b4ff97479b3836d3f40ce9941a` from verified merged PLAN-005 main. S2 verifier independent PASS, Owner isolation BLOCKED. PLAN-006 review and one bounded Owner fixture development authorization pending. Runtime/builds and all acceptance gates preserved. No publication or implementation start. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S1_Report]] · [[TKS_PLAN_006_Independent_Delta_Review]]

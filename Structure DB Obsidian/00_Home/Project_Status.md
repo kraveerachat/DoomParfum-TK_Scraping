@@ -104,3 +104,7 @@ Gate P: ACCEPTANCE PENDING. P1–P8: NOT STARTED. Runtime tests: NOT RUN. Fragra
 
 ## S3 — current verified state
 Owner merged Governance PR #2 into main at ffb9468dad7e383232fa7144e9cbfdbde58835ac; PR #1 remains OPEN DRAFT at S3 intake 317e7b425f691d067c3b8aea60ef900611146a9a. Root instructions and vault navigation reconciled in this planning checkpoint; final combined-main verification remains pending PR #1 merge. Owner indicated planning complete and wishes to start coding; next Owner action review and merge PR #1 personally after confirming docs. Runtime P1–P8 NOT STARTED. First coding task TKS-IMP-001 P1a, only after both gates verified. No source authorization or deployment inferred. Skill packaging and standalone modes clarified, existing P5/P6 scope and counts retained. See live PR for checkpoint SHA. Report readiness explicitly at future reviews.
+
+## TKS-PLAN-006 S1 — reviewed amendment requested
+
+Prepared the docs-only development/release authority split at `26b3e596560f47b4ff97479b3836d3f40ce9941a` from verified merged PLAN-005 main. S2 verifier independent PASS, Owner isolation BLOCKED. PLAN-006 review and one bounded Owner fixture development authorization pending. Runtime/builds and all acceptance gates preserved. No publication or implementation start. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S1_Report]] · [[TKS_PLAN_006_Independent_Delta_Review]]
