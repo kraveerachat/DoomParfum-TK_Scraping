@@ -3,7 +3,7 @@ id: TKS-PLAN-006
 project: DoomParfum-TK_Scraping
 type: task
 classification: PUBLIC_SAFE
-status: ready-for-independent-review
+status: ready-for-targeted-re-review
 updated: 2026-12-09
 requirements: [R13.06, R13.07, R13.08, R16.04]
 planning_pr: null
@@ -16,9 +16,10 @@ Class C · local preparation · branch `plan/tks-plan-006-bounded-synthetic-deve
 |---|---|
 | S2 independent verifier review | PASS, zero mandatory verifier-code findings. [[08_Operations/Evidence/TKS-PLAN-006/S1/Amendment_Verification.json]] |
 | PLAN-006 normative preparation | DONE at `26b3e596560f47b4ff97479b3836d3f40ce9941a`, patch `08852f5e033a01f9676ad731b6e6caad6316f7db822df852da482c4b1321af08`, six files. [[TKS_PLAN_006_Bounded_Synthetic_Development_Decision]] |
-| New independent delta review | PENDING. [[TKS_PLAN_006_Independent_Delta_Review]] |
+| S1 independent amendment review | FAIL on M1–M3. Containment, protected release and acceptance gates PASS. [[08_Operations/Reports/TKS-PLAN-006/2026-12-09_TKS-PLAN-006_S1_Independent_Review_PublicSafe.txt]] |
+| S2 targeted re-review | PENDING for `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`. [[TKS_PLAN_006_S2_Independent_Delta_ReReview]] |
 | Planning publication | BLOCKED on genuine independent PASS. No remote branch/PR created in S1. |
-| Owner merge and development rights | PENDING. Separate exact rights statement binds packet `6efaf5b45585815ecefebbfb94b8a8caec4a50ba689243af493fe1d4f51b02b4`. [[TKS_PLAN_006_Synthetic_Development_Authorization]] |
+| Owner merge and development rights | PENDING. Separate exact rights statement binds revised packet `3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370`. [[TKS_PLAN_006_S2_Synthetic_Development_Authorization]] |
 | Protected release v2/actual AUTH-06 | BLOCKED/NOT RUN. Current environment lacks independently verified Owner execution isolation. |
 
 ## Exact next implementation entry
@@ -35,3 +36,17 @@ After genuine PLAN-006 review PASS, authorized planning publication, Owner merge
 | [[TKS_PLAN_006_Independent_Delta_Review]] | `6099d6e2b4838c6bed9d91637b4d68d9c7c38f50e9512d1cdb89eb5e741b5cdd` |
 
 The local documentation commit follows the normative commit. PLAN-006 remains unmerged and inactive.
+
+## S2 session register
+
+Normative SHA `8f9a09c87da5abce603123d9cb89276fa4d1f6f0` and full patch SHA-256 `f97ab1c9f11bfbe10ff38c36ff5ea27dc587fd405d17941fdd63adf32c8310fd` supersede the S1 proposal. Author changes limited to M1–M3. Targeted re-review and publication remain pending. Source rights come from an authentic Owner scope decision after amendment merge. Follow the preserved implementation entry above using the revised packet.
+
+| Artifact | SHA-256 |
+|---|---|
+| [[2026-12-09_TKS-PLAN-006_S2_Report]] | `9014b1fed851e1e22d604657d7fcf7c435f1dc76e3c8b05fa2f3cfa3ad3831ae` |
+| [[2026-12-09_TKS-PLAN-006_S2_Summary]] | `bf49eb7dc7d932f1df5691b6e7e20127c14c794d0f7456ba93d89dbfdfefe10d` |
+| [[08_Operations/Reports/TKS-PLAN-006/2026-12-09_TKS-PLAN-006_S1_Independent_Review_PublicSafe.txt]] | `137789e8f487568cf1bc457a48c793f8df5e6c4d1ea9d8bc9775fc05f639b42d` |
+| [[08_Operations/Evidence/TKS-PLAN-006/S2/Normative_Manifest.json]] | `ca63e3384915ca19a87342d3d60d1e110f81b36f7c4507124e43ae709b1ef9d7` |
+| [[TKS_PLAN_006_S2_Bounded_Synthetic_Development_Decision]] | `c18f0b70572ae761db6a801c45f1b2292a32faaf46a83d0489d60dd7ab93f635` |
+| [[TKS_PLAN_006_S2_Synthetic_Development_Authorization]] | `3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370` |
+| [[TKS_PLAN_006_S2_Independent_Delta_ReReview]] | `9f8b2cc4deaa3cdc414e005c13a7c3b9d1473578a399a65753285e0c0ffc0222` |
