@@ -74,7 +74,7 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 
 **Planned paths:** apps/extension/{content,sidepanel,data-page,background}; packages/{contracts,extractor,recipes,export}; tests; vault.
 
-**Out of scope:** Multi-page/automated navigation, nested detail workflow, daemon and external agent. The only external-origin exception is a separately approved bounded PG-MANUAL-1 pilot; protected Fixture v2 is required for fixture extraction/storage/export. No ordinary/agent source administration.
+**Out of scope:** Multi-page/automated navigation, nested detail workflow, daemon and external agent. The only external-origin exception is a separately approved bounded PG-MANUAL-1 pilot. Fixture extraction, storage and export require protected Fixture Grant v2 in `PROTECTED_RELEASE`. The local prototype may use the current explicitly Owner-authorized PLAN-006 `SYNTHETIC_DEVELOPMENT` scope for 002.01–002.12 only. 002.13 remains outside that development scope. No ordinary/agent source administration.
 
 ### Ordered subtasks
 | ID | Work item | Implementation detail | Required evidence |
