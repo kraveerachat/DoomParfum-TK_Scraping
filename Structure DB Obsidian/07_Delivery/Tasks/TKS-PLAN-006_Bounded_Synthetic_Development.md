@@ -3,7 +3,7 @@ id: TKS-PLAN-006
 project: DoomParfum-TK_Scraping
 type: task
 classification: PUBLIC_SAFE
-status: ready-for-targeted-re-review
+status: authorized-publication-pending
 updated: 2026-12-09
 requirements: [R13.06, R13.07, R13.08, R16.04]
 planning_pr: null
@@ -17,8 +17,8 @@ Class C · local preparation · branch `plan/tks-plan-006-bounded-synthetic-deve
 | S2 independent verifier review | PASS, zero mandatory verifier-code findings. [[08_Operations/Evidence/TKS-PLAN-006/S1/Amendment_Verification.json]] |
 | PLAN-006 normative preparation | DONE at `26b3e596560f47b4ff97479b3836d3f40ce9941a`, patch `08852f5e033a01f9676ad731b6e6caad6316f7db822df852da482c4b1321af08`, six files. [[TKS_PLAN_006_Bounded_Synthetic_Development_Decision]] |
 | S1 independent amendment review | FAIL on M1–M3. Containment, protected release and acceptance gates PASS. [[08_Operations/Reports/TKS-PLAN-006/2026-12-09_TKS-PLAN-006_S1_Independent_Review_PublicSafe.txt]] |
-| S2 targeted re-review | PENDING for `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`. [[TKS_PLAN_006_S2_Independent_Delta_ReReview]] |
-| Planning publication | BLOCKED on genuine independent PASS. No remote branch/PR created in S1. |
+| S2 targeted re-review | PASS at `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`. M1–M3 verified, zero mandatory findings. [[08_Operations/Reports/TKS-PLAN-006/2026-12-09_TKS-PLAN-006_S2_ReReview_PublicSafe.txt]] |
+| Planning publication | Authorized in S3 for one Draft PR. Protected main and rulesets verified. [[08_Operations/Evidence/TKS-PLAN-006/S3/Publication_Preflight.json]] |
 | Owner merge and development rights | PENDING. Separate exact rights statement binds revised packet `3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370`. [[TKS_PLAN_006_S2_Synthetic_Development_Authorization]] |
 | Protected release v2/actual AUTH-06 | BLOCKED/NOT RUN. Current environment lacks independently verified Owner execution isolation. |
 

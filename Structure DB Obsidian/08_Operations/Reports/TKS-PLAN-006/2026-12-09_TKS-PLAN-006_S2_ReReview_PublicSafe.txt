@@ -1,0 +1,57 @@
+**TKS-PLAN-006 S2 RE-REVIEW: PASS.** All three findings from the S1 review (M1–M3) are fixed, and the Owner can now review the amendment for approval. This was read-only: no Git or Obsidian writes, no development or grant activation, no push, PR or merge.
+
+### Integrity
+- **Commits:** HEAD is `90fdf8e` and the working tree is clean. The history from main is `f3315fd → 26b3e59 → 67bd655 → 8f9a09c → 90fdf8e`, all ancestors confirmed.
+- **Full patch:** `Normative.patch` has SHA-256 `f97ab1c9…10fd` and is byte-identical to the documented diff of `f3315fd..8f9a09c` over the 7 normative files. It applies cleanly to main.
+- **Fix patch:** `M1-M3.patch` has SHA-256 `12d5da2a…ecb` and is byte-identical to `26b3e59..8f9a09c`. It touches exactly 3 files (UX spec, Security spec, Task Map) and applies cleanly to the previous normative commit.
+- **File hashes:** all 7 before/after hashes match the manifest. HEAD equals `8f9a09c` for every normative file, so nothing changed after review.
+- **Inventory:** 7 normative files plus 20 supporting files, 27 in total, all in the vault. No runtime files changed.
+
+### Findings
+- **M1 — VERIFIED.** `Implementation_Master_Task_Map.md:77` now requires Fixture Grant v2 only in `PROTECTED_RELEASE`. The local prototype may use the Owner-authorized PLAN-006 `SYNTHETIC_DEVELOPMENT` scope for 002.01–002.12 only. 002.13 and the external-origin restriction (only a PG-MANUAL-1 pilot) are unchanged.
+  - The remaining mentions of v2 are about release or gates: `Security_and_Source_Policy_Spec.md:319`, `Architecture_Implementation_Spec.md:230`, VAM AUTH-01, the review checklist, and Source Registry (which correctly stays unedited). None of them block development work.
+- **M2 — VERIFIED.** `UX_Interaction_Specification.md:191` now accepts whichever profile is active: v2 in protected release, or the PLAN-006 scope in development.
+  - It still requires the explicit selection lock, separate Confirm Selection, a separate extraction approval, exact live identity and every operation check in both profiles.
+  - The next paragraph, covering automatic field suggestions and the advanced manual controls, is unchanged.
+  - The workflow can run in development without activating the protected grant.
+- **M3 — VERIFIED.** A new paragraph in `Security_and_Source_Policy_Spec.md` (Source and operation scope), repeated word-for-word in the packet, covers in-memory test inputs:
+  - Unit and integration tests that never touch a browser source may use in-memory synthetic inputs written in the repository, with no fixture-origin authority.
+  - They must cover Thai and other Unicode, CSV delimiters and quotes, embedded newlines, formula injection, optional/missing/ambiguous fields, invalid records and cardinality.
+  - They stay within the same budgets, disposable destinations and 24-hour retention.
+  - They may not do DOM extraction from a real browser source, reach external sites, use personal or production data, make unapproved requests, widen browser permissions or touch protected release.
+  - Any change to the served fixture files, server files or paths needs a new reviewed scope revision and Owner authorization.
+  - Results are labelled by profile and test type, and they never replace the required browser end-to-end or protected-release evidence.
+
+### Verdict
+- **TKS-PLAN-006 S2 RE-REVIEW:** PASS
+- **M1 REMEDIATION:** VERIFIED
+- **M2 REMEDIATION:** VERIFIED
+- **M3 REMEDIATION:** VERIFIED
+- **DEVELOPMENT DEADLOCK RESOLVED:** YES. One Owner scope decision is enough, with no per-build signing or review.
+- **AGENT-LED EFFECT TESTING PERMITTED:** YES, once the amendment is merged and the scope is authorized. Agents can change code, rebuild, extract from the fixtures, test real IndexedDB and CSV/JSON downloads, run browser and integration tests, debug, retest and demo.
+- **AUTHORIZATION PACKET BINDING:** VERIFIED. The packet hashes to `3147fb38…3370` and binds `8f9a09c` with patch `f97ab1c9…`.
+  - Its contents are the nine paths, a window of at most 30 days, 24-hour retention, the Owner's rights/scope/validity statement, revocation and disposal, development without per-build signing, no expansion or renewal through inputs, and no protected-release authority.
+  - The only other difference from the S1 packet is the added in-memory test section.
+- **DEVELOPMENT CONTAINMENT PRESERVED:** YES
+- **PROTECTED RELEASE PRESERVED:** YES. The ECDSA, signed-build and Owner-isolation requirements are unchanged, and the Windows isolation blocker stays BLOCKED.
+- **ACCEPTANCE GATES PRESERVED:** YES.
+  - Source Registry hash `5c0a2aaf…` is unchanged.
+  - Fixture server `c173e2f2…` and `site.mjs` `0b883fc4…` are unchanged.
+  - The prototype branch is still at `a9214c1`.
+  - NOT RUN and PARTIAL counts and table row counts match in every affected file.
+  - R01/R06/R09 remain PARTIAL, the six 002.08 carry-forwards remain, protected AUTH-06 and all 28 COMP/AUTH/UX cases remain NOT RUN.
+  - Counts stay at 10 major tasks, 75 requirements, 91 subtasks and 210 cases, with no acceptance, pilot or publication authority added.
+- **MANDATORY FINDINGS:** none
+- **REVIEWED_SHA:** normative `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`; record head `90fdf8ed4af6dbc84f7d49b0e2f2dcc273bc83d0`
+- **READY FOR OWNER APPROVAL:** YES
+
+**Confirmed:** after the Owner merges the amendment and separately authorizes the development scope against packet `3147fb38…`, Codex may start on `proto/tks-imp-002-fixture-vertical-slice` at `a9214c1`:
+1. Merge the approved main into the branch without rewriting history, and verify the reviewed bindings.
+2. Implement 002.09, separating development from release.
+3. Continue in the approved order: 002.10, then 002.01/02, 002.03, 002.04, 002.05, 002.06 and 002.07. 002.11 follows 002.10, and 002.12 comes before the 002.08 walkthrough.
+
+Ordinary development rebuilds inside the scope need no new Owner signature.
+
+### Optional observations
+- The S1 packet (`6efaf5b4…`) is kept unchanged as history. When recording the decision, the Owner must cite the S2 packet hash `3147fb38…`, which the S2 decision and task note already state supersedes S1.
+- Optionally, add "for protected release" to `Security_and_Source_Policy_Spec.md:319` so it is clear it is a release statement.
