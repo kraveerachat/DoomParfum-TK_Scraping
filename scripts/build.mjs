@@ -14,6 +14,8 @@ for (const [name, path] of Object.entries({ background: 'background/index.ts', c
     const result = await build({ entryPoints: [`apps/extension/src/${path}`], outfile: `${out}/${name}.js`, bundle: true, platform: 'browser', format: name === 'content' ? 'iife' : 'esm', target: 'chrome116', metafile: true, legalComments: 'eof' });
     if (Object.values(result.metafile.outputs).some(output => output.imports.length))
         throw Error('Extension output must be self-contained.');
+    if (Object.keys(result.metafile.inputs).some(path => /(?:^|\/)development\//.test(path)))
+        throw Error('Development authority is excluded from protected builds.');
 }
 await copyFile('apps/extension/manifest.json', `${out}/manifest.json`);
 await copyFile('node_modules/zod/LICENSE', `${out}/THIRD_PARTY_NOTICES.txt`);

@@ -155,6 +155,8 @@ test('AUTH-04/10 ordinary panel commands cannot provision authority or restore a
         b.grant();
         const proposedStamp = `owned-fixtures-v2:2:2:${'0'.repeat(64)}`;
         assert.equal((await b.send(b.request({ fixtureInspection: { stamp: proposedStamp } }))).error.code, 'INVALID_MESSAGE');
+        const development = { channel: 'tks-development-panel', command: { op: 'extract', profile: 'SYNTHETIC_DEVELOPMENT' } };
+        assert.equal((await b.send(development)).error.code, 'INVALID_MESSAGE');
         assert.deepEqual(b.counts(), { gets: 0, injections: 0 });
         b.store['lease:1'].grantStamp = proposedStamp;
         assert.equal((await b.send(b.request({ action: 'STATUS' }))).error.code, 'DENIED');
