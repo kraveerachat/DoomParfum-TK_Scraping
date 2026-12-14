@@ -2,27 +2,30 @@
 id: TKS-IMP-002
 project: DoomParfum-TK_Scraping
 type: task
-status: in-progress-v2-issuance-blocked
+status: local-synthetic-prototype-verified
 classification: PUBLIC_SAFE
-updated: 2026-12-06
+updated: 2026-12-14
 planning_pr: 6
+development_amendment_pr: 7
 implementation_pr: null
 ---
 # TKS-IMP-002 — Local fixture vertical slice
 
 ## Current task
 
-Class B, PLAN-005 local exception and explicit Owner S1 instruction. `proto/tks-imp-002-fixture-vertical-slice` from S26 `6ae4b35daffe114badf0ca342a81b08afda7d463` and merged approved main `f3315fdf1847b2d752b266bb1f45817facb02207`. Integration `9cad48857538adee7556aaeb32e0786024766e5e` verified with prior runtime/build binding. Foundation review target `1ddcb28f186511de0982053efefc9ebbcd5c4a36`, config revision 2 `9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a`. S1 foundation independently reviewed PASS at `1ddcb28f186511de0982053efefc9ebbcd5c4a36`; S2 candidate locally verified at `0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e`. S2 independent review, Owner trust provisioning and authentic authorization pending. No acceptance/push/PR/source grant or production mutation.
+Local PLAN-005 prototype with merged PLAN-006 development authority and explicit Owner fixture scope. Branch `proto/tks-imp-002-fixture-vertical-slice`, runtime `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996`. [[Owner_Development_Decision]]. Targeted independent implementation review is pending.
 
-| Subtask | Status and evidence |
+| Subtask | State |
 |---|---|
-|002.09|BLOCKED for issuance. Detached verifier and broker binding implemented. No verified Owner key/custody/execution boundary or receipt. v1 inspect-only, S2 AUTH-01/03/04/05/10 subcase evidence only and AUTH-06 NOT RUN.|
-|002.10|Next after v2 gate, generic live membership and validated SelectionRef.|
-|002.01/002.02|Not started, automatic suggestions and shared extraction contracts after 002.10.|
-|002.03/002.11|Not started, bounded editor/preview and contextual Undo before approval.|
-|002.04–002.07|Not started, extraction, local persistence, workspace and local exports.|
-|002.12/002.08|Not started. Readiness UX precedes walkthrough, all six carry-forwards preserved.|
-|002.13|Outside the local prototype exception.|
+| 002.09 | Synthetic development/release separation locally verified. Protected v2 issuance and execution isolation remain blocked. |
+| 002.10 | Local generic record membership and SelectionRef verified. |
+| 002.01 / 002.02 | Local automatic fields and typed raw/normalized rows verified. |
+| 002.03 / 002.11 | Local sample, editor and identity-bound Parent/Child/Undo verified. |
+| 002.04–002.07 | Local single-page extraction, IndexedDB, workspace, downloads and deletion verified. |
+| 002.12 / 002.08 | Local readiness and automated walkthrough verified. Owner-native acceptance and all six carry-forwards remain tracked. |
+| 002.13 | Outside authorized development scope. |
+
+Protected AUTH-06 remains NOT RUN. R01/R06/R09 remain PARTIAL. Scope and publication gates remain separate. [[TKS_IMP_002_S3_Local_Synthetic_Demo]]
 
 ## S1 register and artifact digests
 
@@ -50,3 +53,14 @@ Source checkpoint `0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e` follows `4c050f62a1
 | `08_Operations/Handoffs/TKS_IMP_002_S2_Fixture_V2_Owner_Authorization.md` | `fedfe59a144496a9e5b0ec47d5806cbff2a39f5ead892a6d004a0efe056050b6` |
 
 [[2026-12-06_TKS-IMP-002_S2_Report]] · [[2026-12-06_TKS-IMP-002_S2_Summary]] · [[08_Operations/Reports/TKS-IMP-002/2026-12-06_TKS-IMP-002_Claude_S1_Review_PublicSafe.txt]]
+
+## S3 — merged PLAN-006 and local functional verification
+
+Effective merged main `3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98`, normal local merge `977370f4136142cb440162247ca4f9faaface4c4`. Owner authorization verified at `2026-12-14T10:22:15.440Z` for `2026-12-14T11:00:00Z` through exclusive `2027-01-13T11:00:00Z`. [[Owner_Development_Decision]]. Reviewed protected v2 remains inactive. The local synthetic prototype implements 002.01–002.12 with 002.08 Owner-native carries still open. Exact runtime candidate `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996`. Independent review pending. Protected AUTH-06 NOT RUN. No PR, publication, external source or acceptance.
+
+| Artifact | SHA-256 |
+|---|---|
+| [[2026-12-14_TKS-IMP-002_S3_Report]] | `655c709e05992c86d7ad62aa5a1ad6b70f176e31fbfe48fe4253fd6cb659a9e4` |
+| [[2026-12-14_TKS-IMP-002_S3_Summary]] | `f0182e7457566434a22e24c9fcd6ea2b7c2e7ae5e40d001c133ffbe69a2fa992` |
+| [[08_Operations/Evidence/TKS-IMP-002/S3/Functional_Prototype_Verification.json]] | `c02ab475cadc68fb06a1fe84196f46257d33b11a81bb53ba229fcf658100eff9` |
+| [[TKS_IMP_002_S3_Local_Synthetic_Demo]] | `544591330f644877ddd1dfc472f44ebd3401cdc134419e87ee9aa53e7dc7c349` |
