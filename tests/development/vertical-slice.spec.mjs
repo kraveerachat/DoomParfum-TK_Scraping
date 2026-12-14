@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { launchSynthetic, revokeRun } from '../../scripts/synthetic-runner.mjs';
 import { ORIGIN, PROFILE } from '../../apps/extension/src/development/scope.ts';
+import { gold } from '../fixtures/expected.mjs';
 
 const invoke = promisify(execFile);
 const installProbe = async extension => {
@@ -17,6 +18,9 @@ const installProbe = async extension => {
 const windowsToolbar = await readFile(new URL('./toolbar.ps1', import.meta.url), 'utf8');
 const command = Buffer.from(windowsToolbar, 'utf16le').toString('base64');
 const workspacePath = run => run.worker.url().replace(/background\.js$/, 'workspace.html');
+const catalogueNames = ['Amber Kite', 'Quiet Orbit', 'Paper Moon', 'Cedar Echo', 'Silver Fern', 'Moss Postcard', 'Velvet Tide', 'Copper Cloud',
+    'Blue Lantern', 'Linen Trail', 'Saffron Rain', 'Glass Garden', 'Juniper Map', 'Ivory Dawn', 'Tea Horizon', 'Olive Comet', 'Indigo Field',
+    'Coral Night', 'Birch Letter', 'Golden Still'];
 
 async function panelFor(run, source) {
     await source.bringToFront();
@@ -91,11 +95,11 @@ test('S3 AUTH-05 ALG-06 EXT-13–16 DATA-01 real catalogue selection, automatic 
         const data = JSON.parse(await file(run, workspace, '#json'));
         expect(data.schema).toBe('tks.synthetic-export.v1');
         expect(data.dataset.profile).toBe(PROFILE);
-        expect(data.rows).toHaveLength(20);
-        expect(data.rows[0].cells.map(cell => cell.value)).toEqual(['Amber Kite', 'Fictional study 1', ORIGIN + '/fixtures/single']);
-        expect(data.rows.at(-1).cells[0].value).toBe('Golden Still');
-        expect(csv.split('\r\n')).toHaveLength(22);
-        expect(csv.split('\r\n')[1]).toBe(`"Amber Kite","Fictional study 1","${ORIGIN}/fixtures/single"`);
+        const goldValues = catalogueNames.map((name, index) => [name, `Fictional study ${index + 1}`, ORIGIN + '/fixtures/single']);
+        expect(data.rows.map(row => row.sourceRecordId)).toEqual(gold.catalogue);
+        expect(data.rows.map(row => row.cells.map(cell => cell.value))).toEqual(goldValues);
+        expect(csv.split('\r\n')).toEqual(['"Product","Description","Fixture link"',
+            ...goldValues.map(row => row.map(value => `"${value}"`).join(',')), '']);
         await workspace.getByRole('checkbox', { name: 'Select record p02' }).check();
         await workspace.locator('#filter').selectOption('selected');
         await expect(workspace.locator('#records tbody tr')).toHaveCount(1);
@@ -126,6 +130,14 @@ test('S3 AUTH-02/03/05, COMP identity: table body, stale DOM, denied path and re
         await expect(panel.locator('#field-preview')).toContainText('Fiction a');
         await panel.locator('#extract').click();
         await expect(panel.locator('#result')).toContainText('Saved 4 records');
+        const opened = run.context.waitForEvent('page');
+        await panel.locator('#open-workspace').click();
+        const workspace = await opened;
+        await expect(workspace.locator('#records tbody tr')).toHaveCount(4);
+        const tableData = JSON.parse(await file(run, workspace, '#json'));
+        expect(tableData.rows.map(row => row.sourceRecordId)).toEqual(gold.table);
+        expect(tableData.rows.map(row => row.cells.map(cell => cell.value))).toEqual(['a','b','c','d'].map(letter => [`Fiction ${letter}`, 'Study']));
+        await workspace.close();
         await panel.close();
         await source.goto(ORIGIN + '/fixtures/nested');
         const nested = await panelFor(run, source);

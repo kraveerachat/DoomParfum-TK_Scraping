@@ -164,6 +164,7 @@ export async function launchSynthetic({ headless = false, startPage = true, inst
     await writeFile(join(runDir, 'owned-run.json'), JSON.stringify({ sessionId, decision: OWNER_DECISION_SHA256,
         pid: process.pid, discardAt: Math.min(EXPIRES, start + LIMITS.retention) }));
     let child, proxy, context, browserLaunching, heartbeat, started, stopped, stopping;
+    let startupDiagnostics = '';
     let lastVerified = 0;
     let stoppedResolve;
     const done = new Promise(resolve => { stoppedResolve = resolve; });
@@ -205,15 +206,16 @@ export async function launchSynthetic({ headless = false, startPage = true, inst
         await mkdir(downloadsPath);
         child = spawn(process.execPath, ['scripts/fixture-server.mjs'], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
         child.stdout.resume();
-        child.stderr.on('data', data => { if (!started) stopped = data.toString().trim(); });
+        child.stderr.on('data', data => { if (!started) startupDiagnostics = (startupDiagnostics + data.toString()).slice(-1000); });
         child.once('error', fail);
         const expected = approvedResponses();
         for (let i = 0; i < 12 && !started; i++) {
-            if (child.exitCode !== null || stopped) throw Error('Fixture startup failed: ' + (stopped || child.exitCode));
+            if (child.exitCode !== null || child.signalCode !== null || stopping)
+                throw Error('Fixture startup failed: ' + (startupDiagnostics.trim() || child.exitCode || child.signalCode));
             started = await listenerBelongsTo(child);
             if (!started) await delay(125);
         }
-        if (!started) throw Error('Fixture listener does not belong to the runner.');
+        if (!started) throw Error('Fixture listener does not belong to the runner. ' + startupDiagnostics.trim());
         for (const [url, entry] of expected) await verifiedResponse(url, entry);
         async function refresh() {
             if (stopping) return;
