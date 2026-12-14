@@ -26,6 +26,8 @@ const listen = async (server, port) => {
 const close = server => new Promise(done => { server.closeAllConnections?.(); server.close(done); });
 const isMissing = path => stat(path).then(() => false, error => { if (error.code !== 'ENOENT') throw error; return true; });
 const delay = ms => new Promise(done => setTimeout(done, ms));
+const ignoreMissing = error => { if (error.code !== 'ENOENT') throw error; };
+const ignoreExisting = error => { if (error.code !== 'EEXIST') throw error; };
 
 export function approvedResponses() {
     const result = new Map(PATHS.map(path => [ORIGIN + path, { body: fixture(path.slice('/fixtures/'.length)), type: 'text/html; charset=utf-8' }]));
@@ -96,57 +98,75 @@ function interceptFixtureTraffic(expected, usable, ownsListener, fail) {
     return proxy;
 }
 
+async function ownedRun(sessionId) {
+    const runDir = join(root, sessionId);
+    if (await realpath(runDir).catch(ignoreMissing) !== runDir || relative(root, runDir) !== sessionId) return;
+    const marker = join(runDir, 'owned-run.json');
+    if (await realpath(marker).catch(ignoreMissing) !== marker) return;
+    const raw = await readFile(marker, 'utf8').catch(ignoreMissing);
+    if (raw === undefined) return;
+    let tracked;
+    try { tracked = JSON.parse(raw); }
+    catch (error) { if (error instanceof SyntaxError) return; throw error; }
+    if (tracked?.sessionId !== sessionId || tracked.decision !== OWNER_DECISION_SHA256 ||
+        !Number.isSafeInteger(tracked.pid) || tracked.pid <= 0 || !Number.isFinite(tracked.discardAt)) return;
+    return { runDir, pid: tracked.pid, discardAt: tracked.discardAt };
+}
+
+async function markRunRevoked(runDir) {
+    await writeFile(join(runDir, 'revoke'), 'Owner revoked synthetic development\n', { flag: 'wx' }).catch(ignoreExisting);
+    const extension = join(runDir, 'extension');
+    const session = join(extension, 'development-session.json');
+    if (await realpath(extension).catch(ignoreMissing) === extension && await realpath(session).catch(ignoreMissing) === session)
+        await writeFile(session, '{"revoked":true}\n');
+}
+
 export async function revokeRun(sessionId) {
     if (!uuid.test(sessionId)) throw Error('Expected a development run ID.');
-    const runDir = join(root, sessionId);
-    if (await realpath(runDir) !== runDir) throw Error('Invalid development run path.');
-    await writeFile(join(runDir, 'revoke'), 'Owner revoked synthetic development\n', { flag: 'wx' });
-    await writeFile(join(runDir, 'extension', 'development-session.json'), '{"revoked":true}\n');
+    const tracked = await ownedRun(sessionId);
+    if (!tracked) throw Error('Development run ownership could not be verified.');
+    await markRunRevoked(tracked.runDir).catch(ignoreMissing);
+    await disposeExpiredRuns();
 }
 
 export async function revokeScope() {
     await mkdir(root, { recursive: true });
     if (await realpath(root) !== root) throw Error('Development root resolves outside the intended path.');
-    await writeFile(revocation, 'Owner revoked the exact PLAN-006 development decision.\n', { flag: 'wx' });
-    for (const entry of await readdir(root, { withFileTypes: true })) {
-        if (!entry.isDirectory() || !uuid.test(entry.name)) continue;
-        const directory = join(root, entry.name);
-        if (await realpath(directory).catch(() => null) !== directory) continue;
-        const marker = join(directory, 'owned-run.json');
-        if (await isMissing(marker)) continue;
-        const owned = JSON.parse(await readFile(marker, 'utf8'));
-        if (owned.sessionId !== entry.name || owned.decision !== OWNER_DECISION_SHA256) continue;
-        try { await revokeRun(entry.name); }
-        catch (error) { if (!['EEXIST', 'ENOENT'].includes(error.code)) throw error; }
+    await writeFile(revocation, 'Owner revoked the exact PLAN-006 development decision.\n', { flag: 'wx' }).catch(ignoreExisting);
+    try {
+        for (const entry of await readdir(root, { withFileTypes: true })) {
+            if (!entry.isDirectory() || !uuid.test(entry.name)) continue;
+            const tracked = await ownedRun(entry.name);
+            if (tracked) await markRunRevoked(tracked.runDir).catch(ignoreMissing);
+        }
+    } finally {
+        await disposeExpiredRuns();
     }
 }
 
 export async function disposeExpiredRuns() {
     if (await isMissing(root)) return;
     if (await realpath(root) !== root) throw Error('Development root resolves outside the intended path.');
+    const scopeEnded = Date.now() >= EXPIRES || !(await isMissing(revocation));
     for (const entry of await readdir(root, { withFileTypes: true })) {
         if (!entry.isDirectory() || !uuid.test(entry.name)) continue;
-        const directory = join(root, entry.name);
-        const actual = await realpath(directory);
-        if (actual !== directory || relative(root, actual) !== entry.name) continue;
-        const marker = join(directory, 'owned-run.json');
-        if (await isMissing(marker)) continue;
-        const tracked = JSON.parse(await readFile(marker, 'utf8'));
-        if (tracked.sessionId !== entry.name || tracked.decision !== OWNER_DECISION_SHA256 ||
-            !Number.isSafeInteger(tracked.pid) || tracked.pid <= 0 || !Number.isFinite(tracked.discardAt) || tracked.discardAt > Date.now())
+        const tracked = await ownedRun(entry.name);
+        if (!tracked || (!scopeEnded && tracked.discardAt > Date.now() && await isMissing(join(tracked.runDir, 'revoke'))))
             continue;
         try { process.kill(tracked.pid, 0); continue; }
         catch (error) { if (error.code !== 'ESRCH') continue; }
-        // A stale credential is never usable. Remove only this runner's disposable path.
-        await rm(actual, { recursive: true, force: false, maxRetries: 4, retryDelay: 150 });
+        const actual = await realpath(tracked.runDir).catch(ignoreMissing);
+        if (actual === tracked.runDir && relative(root, actual) === entry.name)
+            await rm(actual, { recursive: true, force: false, maxRetries: 4, retryDelay: 150 }).catch(ignoreMissing);
     }
 }
 
 export async function launchSynthetic({ headless = false, startPage = true, installTestPage } = {}) {
+    await disposeExpiredRuns();
+    if (!(await isMissing(revocation))) throw Error('The Owner revoked this development scope.');
     const start = Date.now();
     if (!approvedTime(start)) throw Error('Development scope is not active.');
     await fixturesArePinned();
-    if (!(await isMissing(revocation))) throw Error('The Owner revoked this development scope.');
     const reservation = http.createServer();
     try { await listen(reservation, 4173); }
     catch { throw Error('Port 4173 is occupied. Leave the existing process untouched.'); }
@@ -159,7 +179,6 @@ export async function launchSynthetic({ headless = false, startPage = true, inst
     const profile = join(runDir, 'chrome-profile');
     await mkdir(root, { recursive: true });
     if (await realpath(root) !== root) throw Error('Development root resolves outside the intended path.');
-    await disposeExpiredRuns();
     await mkdir(runDir);
     await writeFile(join(runDir, 'owned-run.json'), JSON.stringify({ sessionId, decision: OWNER_DECISION_SHA256,
         pid: process.pid, discardAt: Math.min(EXPIRES, start + LIMITS.retention) }));
