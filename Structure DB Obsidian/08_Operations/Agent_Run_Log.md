@@ -80,3 +80,11 @@ Publication not yet performed in this preparation snapshot. Original001 remains 
 native evidence pending there; no integration/merge/Computer Use/runtime/source grant/002.
 [[TKS-PLAN-003_P1a_Acceptance_Timing]], [[2026-11-28_TKS-PLAN-003_S1_Report]],
 [[2026-11-28_TKS-PLAN-003_S1_Summary]], [[TKS_PLAN_003_Review_Provenance]].
+
+## TKS-PLAN-006 S1 — reviewed amendment requested
+
+Prepared the docs-only development/release authority split at `26b3e596560f47b4ff97479b3836d3f40ce9941a` from verified merged PLAN-005 main. S2 verifier independent PASS, Owner isolation BLOCKED. PLAN-006 review and one bounded Owner fixture development authorization pending. Runtime/builds and all acceptance gates preserved. No publication or implementation start. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S1_Report]] · [[TKS_PLAN_006_Independent_Delta_Review]]
+
+## TKS-PLAN-006 S2 — M1–M3 delta prepared
+
+Recorded S1 independent FAIL on three findings with containment, protected release and acceptance PASS. Author remediation at `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`; revised scope packet and targeted re-review pending. Registry, prototype, fixture scope and protected acceptance gates preserved. No runtime, activation, publication or production change. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S2_Report]] · [[TKS_PLAN_006_S2_Independent_Delta_ReReview]]
