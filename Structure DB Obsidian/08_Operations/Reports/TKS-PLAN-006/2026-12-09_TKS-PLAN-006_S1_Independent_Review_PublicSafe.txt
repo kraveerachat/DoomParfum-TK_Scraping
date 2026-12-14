@@ -1,0 +1,70 @@
+**TKS-PLAN-006 AMENDMENT REVIEW: FAIL** (three narrow mandatory findings, all fixable in the docs)
+
+Your path `[private local path redacted]` does not exist. The real path is `[private local path redacted]` (separator missing), and I reviewed there. Nothing was written: no Git or Obsidian changes, no authorization, no runtime run.
+
+### Provenance checks — all pass
+- **Branch and ancestry:** HEAD is `67bd655` on `plan/tks-plan-006-bounded-synthetic-development`, clean. Both main `f3315fd` and the review commit `26b3e59` are ancestors.
+- **Patch:** `Normative.patch` has SHA-256 `08852f5e…af08` and 38096 bytes. It is byte-identical to `git diff --full-index f3315fd 26b3e59` and applies cleanly to main.
+- **Six normative files:** all before/after hashes match. HEAD equals `26b3e59` for all six, so nothing drifted after review.
+- **Supporting records:** all 13 hashes match. The packet hash is `6efaf5b4…02b4`.
+- **Runtime:** only vault files changed. Source Registry hash `5c0a2aaf…` is unchanged at main, HEAD and the prototype.
+- **Prototype:** `a9214c1` is the prototype branch tip, and the S2 verifier `0d7bec6` is in its history.
+- **Fixture files:** at `a9214c1`, `fixture-server.mjs` (`c173e2f2…`) and `site.mjs` (`0b883fc4…`) match the packet. The server serves only `127.0.0.1:4173`, and the nine paths exist.
+- **Counts:** row structure is unchanged. NOT RUN and PARTIAL counts are the same before and after.
+
+### Mandatory findings
+
+**M1 — The 002 out-of-scope line still requires Fixture v2 for fixture work.**
+- **Location:** `Implementation_Master_Task_Map.md:77`, the 002 "Out of scope" line, which this amendment did not change.
+- **Problem:** it says "protected Fixture v2 is required for fixture extraction/storage/export." That covers all 002 work, including the local prototype, so it conflicts with line 90, line 353 and PLAN-005 item 2. An agent following line 77 would refuse development effects, and the deadlock comes back.
+- **Fix:** add "…in PROTECTED_RELEASE; the local prototype may instead use the authorized PLAN-006 `SYNTHETIC_DEVELOPMENT` scope (002.01–002.12 only)."
+
+**M2 — The UX flow for the prototype still requires Fixture v2 before extraction.**
+- **Location:** `05_UX/UX_Interaction_Specification.md:191`, the PLAN-005 default path, which was not changed.
+- **Problem:** it says "Respect independently reviewed, Owner-authorized Fixture Grant v2" for the prototype flow. That makes v2 a condition for Confirm/Extract and export in development.
+- **Fix:** change it to "…Fixture Grant v2 in protected release, or the current authorized PLAN-006 development scope in the development build, and exact live identity." This makes the UX spec a seventh normative file.
+
+**M3 — The fixture files are locked by hash, but the required tests need content they don't have.**
+- **Location:** `Security_and_Source_Policy_Spec.md:19`, together with the packet line "changed fixture bytes … blocks admission". The conflicting requirements are in `Verification_and_Acceptance_Matrix.md:407` and the 002.07 row at `Implementation_Master_Task_Map.md:88`.
+- **Problem:** `site.mjs` has no Thai text, commas, quotes, newlines, spreadsheet formulas, or optional/missing/ambiguous fields. The required evidence (DATA-01, SEC-14/15, ALG-06–12 optional/missing/ambiguous) can't come from extracting the locked fixture pages. Adding fixture content means a new scope revision and a new Owner decision mid-iteration, which is a smaller form of the same deadlock. The amendment also never says whether in-memory synthetic test inputs need fixture-origin authority.
+- **Fix:** add one sentence to the "Source and operation scope" bullet. It should say that unit/integration tests may use in-memory, repository-authored synthetic inputs (including Unicode, delimiter, newline, formula and optional/missing/ambiguous cases) without fixture-origin authority. It should also say that changing the served fixture/server files or paths needs a new scope revision.
+
+Correcting these changes the normative commit and patch hash. The packet binds both, so it must be updated to the new values, which also changes its own hash, and then gets a targeted re-check.
+
+### Verdict
+- **TKS-PLAN-006 AMENDMENT REVIEW:** FAIL
+- **DEVELOPMENT DEADLOCK RESOLVED:** PARTIAL. No per-build signing or review is needed, and the Security spec, PLAN-005 item 2, the VAM and line 353 are consistent. M1 and M2 leave text that still requires v2, and M3 leaves the fixture-content gap.
+- **AGENT-LED EFFECT TESTING PERMITTED:** YES once M1–M3 are fixed. Agents may change code, rebuild, run real extraction, IndexedDB and CSV/JSON downloads, run browser tests, fix and repeat, and demo, all inside the authorized scope.
+- **DEVELOPMENT CONTAINMENT:** PASS. It covers:
+  - the nine paths and owned-process identity;
+  - the 30-day limit, ending no later than `2027-11-25`, and 24-hour retention;
+  - a separate profile, disposable storage and export roots, and the DEVELOPMENT / FIXTURE ONLY label;
+  - no external traffic, uploads, AI, crawling, Sources-UI grants or renewal by inputs;
+  - enforceable separation of builds and release artifacts.
+
+  It also states the administrator limitation and does not claim protection against an administrator.
+- **PROTECTED RELEASE REQUIREMENTS PRESERVED:** PASS. ECDSA signature and pinned key, the reviewed SHA, configuration, rights and build binding, isolation, independent review, expiry/revocation, per-operation checks and fail-closed behaviour are all kept. The Windows isolation blocker stays BLOCKED, and protected AUTH-06 stays NOT RUN.
+- **DEPENDENCY CONSISTENCY:** PASS, apart from M1. The order is 002.09 → 002.10 → 002.01/02 → …, with 002.11/12 before approval and the walkthrough, resuming from `a9214c1`.
+- **ACCEPTANCE GATES PRESERVED:** PASS. That covers:
+  - 10 major tasks, 75 requirements, 91 subtasks and 210 cases;
+  - all 28 cases still NOT RUN;
+  - R01/R06/R09 still PARTIAL;
+  - the six 002.08 carry-forward obligations;
+  - PG-MANUAL-1;
+  - no IMP-001 or IMP-002 acceptance, push, stacked PR or pilot.
+- **MANDATORY FINDINGS:** 3 (M1–M3)
+- **REVIEWED_SHA:** normative `26b3e596560f47b4ff97479b3836d3f40ce9941a`; record head `67bd6557a1837e7e573bab520491eeec617b655e`
+- **READY FOR OWNER APPROVAL:** NO. Fix M1–M3 in the docs, update the packet hashes, then run a targeted re-check.
+
+### Owner authorization packet
+The packet is complete: one origin and nine paths, the allowed operations, visible fields only, the limits, an exact UTC window of at most 30 days, 24-hour retention and disposal, revocation at any time, the prohibited destinations, and no protected release or 002.13. The decision still open for the Owner is to record the rights and scope statement with the actual merged SHA, the packet hash, and the UTC start and end. That happens after merge, and I did not grant it.
+
+**Next implementation step, once fixed, merged and authorized:** on `proto/tks-imp-002-fixture-vertical-slice` at `a9214c1`:
+1. Merge the approved main into the branch without rewriting history, and verify the reviewed bindings.
+2. Implement 002.09: a separate development entry point, extension identity, profile and storage/export roots; the scope admission and recheck rules; and checks that development authority is absent from, and rejected by, the release build.
+3. Then implement 002.10.
+
+### Optional observations
+- `Security_and_Source_Policy_Spec.md:317` ("P1b/P2 … uses reviewed protected Fixture v2") reads as a release-gate statement. Adding "for protected release" would make it clearer.
+- `Source_Registry.md:84–96` describes 002.04–07 only under v2. Leaving it unedited is correct, because the S2 verifier binds its exact bytes.
+- Record development results under a profile label, for example "AUTH-06 [SYNTHETIC_DEVELOPMENT] PASS; protected AUTH-06 NOT RUN", so the single status column isn't misread.

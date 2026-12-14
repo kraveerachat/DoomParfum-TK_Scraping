@@ -357,3 +357,11 @@ IMP001 PR query0, later identity/protection/authorization readiness still requir
 ## TKS-IMP-002 S2 — Owner authority candidate, issuance blocked
 
 S1 independent foundation PASS at `1ddcb28f186511de0982053efefc9ebbcd5c4a36`, 14/14 additional probes, zero mandatory findings. S2 detached Owner approval source `0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e` and candidate `543b5f6c3507b49b072ecd7ac7fbe3cefccb7e127a10e40f63ed38e1bf96873e` verified locally. Build/lint/typecheck passed, 26 unit/integration, 22 overlapping security, 15 affected automated browser, reproducible 7/7. Current v1 inspection only. Exact S2 review and real Owner custody/protected deployment/approval remain mandatory. AUTH-06 and v2 effects NOT RUN. 002.10 pending. No remote mutation, production change or receipt. [[TKS-IMP-002_Local_Fixture_Vertical_Slice]] · [[2026-12-06_TKS-IMP-002_S2_Report]] · [[TKS_IMP_002_S2_Fixture_V2_Issuance_Independent_Review]].
+
+## TKS-PLAN-006 S1 — reviewed amendment requested
+
+Prepared the docs-only development/release authority split at `26b3e596560f47b4ff97479b3836d3f40ce9941a` from verified merged PLAN-005 main. S2 verifier independent PASS, Owner isolation BLOCKED. PLAN-006 review and one bounded Owner fixture development authorization pending. Runtime/builds and all acceptance gates preserved. No publication or implementation start. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S1_Report]] · [[TKS_PLAN_006_Independent_Delta_Review]]
+
+## TKS-PLAN-006 S2 — M1–M3 delta prepared
+
+Recorded S1 independent FAIL on three findings with containment, protected release and acceptance PASS. Author remediation at `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`; revised scope packet and targeted re-review pending. Registry, prototype, fixture scope and protected acceptance gates preserved. No runtime, activation, publication or production change. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S2_Report]] · [[TKS_PLAN_006_S2_Independent_Delta_ReReview]]
