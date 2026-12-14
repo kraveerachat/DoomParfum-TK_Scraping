@@ -2,7 +2,7 @@
 id: TKS-IMP-002
 project: DoomParfum-TK_Scraping
 type: task
-status: local-synthetic-prototype-verified
+status: local-m1-remediated-rereview-pending
 classification: PUBLIC_SAFE
 updated: 2026-12-14
 planning_pr: 6
@@ -13,7 +13,7 @@ implementation_pr: null
 
 ## Current task
 
-Local PLAN-005 prototype with merged PLAN-006 development authority and explicit Owner fixture scope. Branch `proto/tks-imp-002-fixture-vertical-slice`, runtime `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996`. [[Owner_Development_Decision]]. Targeted independent implementation review is pending.
+Local PLAN-005 prototype with merged PLAN-006 development authority and explicit Owner fixture scope. Branch `proto/tks-imp-002-fixture-vertical-slice`, runtime `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996`. [[Owner_Development_Decision]]. Independent S3 review recovered: functional prototype PASS, overall FAIL on M1 only. S4 retention fix `99096bfdb0c5e7669223ae7686ff664f4e42069e` awaits targeted re-review.
 
 | Subtask | State |
 |---|---|
@@ -64,3 +64,14 @@ Effective merged main `3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98`, normal local m
 | [[2026-12-14_TKS-IMP-002_S3_Summary]] | `f0182e7457566434a22e24c9fcd6ea2b7c2e7ae5e40d001c133ffbe69a2fa992` |
 | [[08_Operations/Evidence/TKS-IMP-002/S3/Functional_Prototype_Verification.json]] | `c02ab475cadc68fb06a1fe84196f46257d33b11a81bb53ba229fcf658100eff9` |
 | [[TKS_IMP_002_S3_Local_Synthetic_Demo]] | `544591330f644877ddd1dfc472f44ebd3401cdc134419e87ee9aa53e7dc7c349` |
+
+## S4 session register
+
+The S3 independent re-review concluded FAIL on M1 and passed the core synthetic workflow, build and authorization evidence. M1 author fix `99096bfdb0c5e7669223ae7686ff664f4e42069e` now covers the reviewed red case, direct and whole-scope revocation, active/foreign controls and expiry cleanup before admission. Independent targeted M1 re-review PENDING. No change to protected grant, packet, fixtures, active Owner scope or acceptance.
+
+| Artifact | SHA-256 |
+|---|---|
+| [[2026-12-14_TKS-IMP-002_S4_Report]] | `9e056005f9c43c4a319f7e60df893d28700fa488a26f64171c3452867c37b658` |
+| [[2026-12-14_TKS-IMP-002_S4_Summary]] | `887a65a4124a4cead9f1b827a473591b678aa64fd7ff4e0189d6a8619cada9e6` |
+| [[08_Operations/Evidence/TKS-IMP-002/S4/M1_Retention_Verification.json]] | `2bc7f50c132023d78c5c5f13c861c15c8e8f2e148269e281858ef9da15c03ab5` |
+| [[08_Operations/Reports/TKS-IMP-002/2026-12-14_TKS-IMP-002_S3_Claude_Review_PublicSafe.txt]] | `dd35db2ee094840afe87a1f80b383fc54d1841664633fab7b879cbb60e247e5f` |

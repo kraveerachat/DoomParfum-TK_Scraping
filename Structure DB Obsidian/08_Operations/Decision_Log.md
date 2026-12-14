@@ -350,3 +350,7 @@ Recorded S1 independent FAIL on three findings with containment, protected relea
 ## TKS-IMP-002 S3 — functional synthetic prototype verified locally
 
 Owner-merged PLAN-006 `3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98` and exact synthetic scope recorded. Local runtime `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996` exercised the fixture selection, preview, extraction, IndexedDB, Workspace and actual CSV/JSON. 31 unit/integration, 27 overlapping security, 127 protected picker and 3 development browser PASS. Protected AUTH-06 and Owner-native acceptance pending; no implementation publication or source expansion. [[TKS-IMP-002_Local_Fixture_Vertical_Slice]] · [[2026-12-14_TKS-IMP-002_S3_Report]] · [[08_Operations/Evidence/TKS-IMP-002/S3/Functional_Prototype_Verification.json]].
+
+## TKS-IMP-002 S4 — M1 retention remediation
+
+S3 independent FAIL on one mandatory finding, functional checks PASS. Local M1 fix `99096bfdb0c5e7669223ae7686ff664f4e42069e`, review-specific regression RED on prior code and GREEN after fix. 35/35 unit/integration, unchanged extension builds, active synthetic scope and protected gates preserved. Targeted re-review pending. No publication or acceptance receipt. [[TKS-IMP-002_Local_Fixture_Vertical_Slice]] · [[2026-12-14_TKS-IMP-002_S4_Report]] · [[08_Operations/Evidence/TKS-IMP-002/S4/M1_Retention_Verification.json]].
