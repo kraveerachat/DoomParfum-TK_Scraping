@@ -13,7 +13,12 @@ const maxNodes = 128;
 function visible(node: Element) {
     if (node.closest(excluded) || !node.isConnected) return false;
     const style = getComputedStyle(node);
-    return style.visibility === 'visible' && style.display !== 'none' && node.getClientRects().length > 0;
+    if (style.visibility !== 'visible' || !node.getClientRects().length) return false;
+    for (let ancestor: Element | null = node; ancestor; ancestor = ancestor.parentElement) {
+        const own = ancestor === node ? style : getComputedStyle(ancestor);
+        if (own.display === 'none' || own.opacity === '0' || own.contentVisibility === 'hidden') return false;
+    }
+    return true;
 }
 function safeText(el: Element): string | null {
     const values: string[] = [];
@@ -117,7 +122,8 @@ export function discover(nodes: Element[], deadline: number): Plan[] {
             samples.length && samples.every(value => /^(true|false)$/i.test(value)) ? 'boolean' : 'text';
         return { path, locator, type, available, ambiguous, missing: nodes.length - available - ambiguous, cardinality: { min, max } } as const;
     }).filter(field => field.available || field.ambiguous);
-    scores.sort((a, b) => b.available - a.available || a.ambiguous - b.ambiguous);
+    scores.sort((a, b) => b.available - a.available || a.ambiguous - b.ambiguous ||
+        Number(a.locator.attribute === 'href') - Number(b.locator.attribute === 'href'));
     const labels = new Map<string, number>();
     return scores.slice(0, LIMITS.fields).map((field, i) => {
         const base = fieldLabel(field.locator, nodes[0]!);

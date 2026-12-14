@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { LIMITS, PROFILE, OWNER_DECISION_SHA256, SCOPE_REVISION, bytes, uuid, fixturePath } from './scope.ts';
 
+z.config({ jitless: true });
 const id = z.string().regex(uuid);
 const clock = z.number().int().nonnegative();
 const revision = z.number().int().nonnegative();
