@@ -16,6 +16,7 @@ const sources = {
 const packet = 'Structure DB Obsidian/08_Operations/Handoffs/TKS_PLAN_006_S2_Synthetic_Development_Authorization.md';
 const packetHash = '3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370';
 const root = resolve('.runtime/synthetic-development');
+const revocation = join(root, `scope-${SCOPE_REVISION}-${OWNER_DECISION_SHA256}.revoked`);
 const sha = data => createHash('sha256').update(data).digest('hex');
 const listen = async (server, port) => {
     server.listen({ host: '127.0.0.1', port, exclusive: true });
@@ -103,6 +104,23 @@ export async function revokeRun(sessionId) {
     await writeFile(join(runDir, 'extension', 'development-session.json'), '{"revoked":true}\n');
 }
 
+export async function revokeScope() {
+    await mkdir(root, { recursive: true });
+    if (await realpath(root) !== root) throw Error('Development root resolves outside the intended path.');
+    await writeFile(revocation, 'Owner revoked the exact PLAN-006 development decision.\n', { flag: 'wx' });
+    for (const entry of await readdir(root, { withFileTypes: true })) {
+        if (!entry.isDirectory() || !uuid.test(entry.name)) continue;
+        const directory = join(root, entry.name);
+        if (await realpath(directory).catch(() => null) !== directory) continue;
+        const marker = join(directory, 'owned-run.json');
+        if (await isMissing(marker)) continue;
+        const owned = JSON.parse(await readFile(marker, 'utf8'));
+        if (owned.sessionId !== entry.name || owned.decision !== OWNER_DECISION_SHA256) continue;
+        try { await revokeRun(entry.name); }
+        catch (error) { if (!['EEXIST', 'ENOENT'].includes(error.code)) throw error; }
+    }
+}
+
 export async function disposeExpiredRuns() {
     if (await isMissing(root)) return;
     if (await realpath(root) !== root) throw Error('Development root resolves outside the intended path.');
@@ -128,6 +146,7 @@ export async function launchSynthetic({ headless = false, startPage = true, inst
     const start = Date.now();
     if (!approvedTime(start)) throw Error('Development scope is not active.');
     await fixturesArePinned();
+    if (!(await isMissing(revocation))) throw Error('The Owner revoked this development scope.');
     const reservation = http.createServer();
     try { await listen(reservation, 4173); }
     catch { throw Error('Port 4173 is occupied. Leave the existing process untouched.'); }
@@ -199,14 +218,14 @@ export async function launchSynthetic({ headless = false, startPage = true, inst
         async function refresh() {
             if (stopping) return;
             await fixturesArePinned();
-            if (!approvedTime(Date.now()) || Date.now() >= start + LIMITS.retention || !(await isMissing(join(runDir, 'revoke'))) ||
+            if (!approvedTime(Date.now()) || Date.now() >= start + LIMITS.retention || !(await isMissing(revocation)) || !(await isMissing(join(runDir, 'revoke'))) ||
                 !(await listenerBelongsTo(child))) throw Error('Development scope ended or fixture listener changed.');
             lastVerified = Date.now();
             const next = join(extension, 'development-session.next');
             await writeFile(next, JSON.stringify({ profile: PROFILE, scopeRevision: SCOPE_REVISION,
                 ownerDecisionSha256: OWNER_DECISION_SHA256, sessionId, serverPid: child.pid,
                 verifiedAt: lastVerified, revoked: false }));
-            if (stopping || !(await isMissing(join(runDir, 'revoke')))) throw Error('Development scope revoked.');
+            if (stopping || !(await isMissing(revocation)) || !(await isMissing(join(runDir, 'revoke')))) throw Error('Development scope revoked.');
             await rename(next, join(extension, 'development-session.json'));
             if (!stopping) heartbeat = setTimeout(() => void refresh().catch(fail), 800);
         }

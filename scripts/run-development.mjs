@@ -1,7 +1,8 @@
-import { disposeExpiredRuns, launchSynthetic, revokeRun } from './synthetic-runner.mjs';
+import { disposeExpiredRuns, launchSynthetic, revokeRun, revokeScope } from './synthetic-runner.mjs';
 import { ORIGIN } from '../apps/extension/src/development/scope.ts';
 
 if (process.argv[2] === '--revoke') await revokeRun(process.argv[3] || '');
+else if (process.argv[2] === '--revoke-scope') await revokeScope();
 else if (process.argv[2] === '--cleanup') await disposeExpiredRuns();
 else {
     const run = await launchSynthetic();
