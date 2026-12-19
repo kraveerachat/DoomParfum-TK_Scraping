@@ -1,0 +1,98 @@
+## TOOL DECISION
+- **Task:** TKS-IMP-002 / S4, targeted re-review of the M1 fix only (read-only, Class D).
+- **Branch:** `proto/tks-imp-002-fixture-vertical-slice`. Local HEAD is `ebd915d`; the fix under review is `99096bf`.
+- **Tools:** Git (read only), Node 24.22.3, and the esbuild, TypeScript, ESLint, Playwright and Chromium already installed. Nothing was installed.
+- **Writes:** no Git or Obsidian writes, no real Owner scope revocation. Production: NO.
+
+## TOOL EXECUTION REPORT
+- **Environment:** a raw-blob copy of `99096bf` at a short temp path, plus the old `dd36e73` runner in the same copy for the RED runs. The scope revocations in my tests were all against the copy's own `.runtime` folder, never the real one. The authorized window was checked at 13:32Z and 13:35Z.
+- **Cleanup:** the copy is deleted. No processes from it are left running and port 4173 is free. The real worktree's `.runtime/synthetic-development` is still empty with no revocation file, and the worktree is clean at `ebd915d`.
+- **Logs (outside the repository):** in `[private reviewer scratch path redacted]`. SHA-256 prefixes: `probe4.log` `8d5a83b1…`, `s4-dev-e2e.log` `1c700b7f…`, `s4-dev-e2e-control.log` `d3c06f32…`.
+
+## Evidence
+
+**Identity and delta — VERIFIED**
+- `dd36e73` → `563b6cf` → `99096bf` → `ebd915d` is a straight line of ancestry.
+- The runtime change from `dd36e73` to `99096bf` is only `scripts/synthetic-runner.mjs` and the new `tests/integration/development-retention.test.mjs`. `99096bf` → `ebd915d` changes Obsidian records only.
+- Nothing under `apps/`, `packages/` or the fixture files changed.
+
+**Retention tests, old runner vs fixed runner — VERIFIED**
+
+| Check | `dd36e73` (old) | `99096bf` (fixed) |
+|---|---|---|
+| Author's `development-retention.test.mjs` | 0/4, the run folders were kept | 4/4 |
+| My own retention probe | 12 pass / 7 fail. The test with damaged and foreign run folders stopped the old cleanup with an error. | 38/38 |
+
+**Cleanup after revocation (fixed runner) — VERIFIED**
+- I reproduced the exact S3 case: a crashed runner, a future deletion deadline, then scope revocation. The run folder is now deleted by the revocation itself, and `--cleanup` leaves nothing behind.
+- Revoking twice is safe. The old runner failed the second time with `EEXIST`.
+- A single-run revocation on a crashed run deletes it immediately. It leaves other runs within their 24 hours alone and does not revoke the scope.
+- Scope expiry (with the clock mocked to `EXPIRES`) deletes runs whose runner has died.
+- Startup cleans up before it refuses a revoked or expired scope.
+
+**Active-run safety — VERIFIED, with a real headless Chromium run**
+- **Live run, scope revoked from another process:**
+  1. The revoking process did not delete the live run's folder.
+  2. The runner itself stopped within the 10-second check ("Development scope ended…") and deleted its own folder.
+  3. The fixture server process ended and port 4173 was freed.
+  4. The next launch was refused: "The Owner revoked this development scope."
+- **Runner hard-killed** (Node only, the realistic M1 case):
+  1. Chromium and the fixture server closed with it, so no process kept the profile locked.
+  2. The profile and export were left on disk.
+  3. `revokeScope()` completed and deleted them.
+- One check in my probe reported a fail ("leftover process"). The only match was the probe's own PowerShell query, so it is an artifact of the probe, not a leftover.
+- Runs whose owning process is still alive are kept: this process's own run, and a run whose recorded process was another live Node process. After that other process exited, the revoked run was deleted.
+
+**Unrelated-data protection — VERIFIED.** Cleanup after scope revocation kept all of these:
+- a non-UUID folder and loose files in the runner root;
+- a UUID folder with no marker;
+- a marker for a different decision;
+- malformed marker JSON;
+- a marker whose session ID does not match its folder;
+- a marker with process ID 0, a text process ID, or an invalid deadline;
+- the scope revocation file itself.
+
+Links pointing outside the runner root (Windows junctions) were never followed:
+- A UUID-named junction pointing outside, with a valid-looking marker, was left alone along with its target.
+- A crashed run containing an inner junction was deleted, and the file it pointed to outside the run was kept.
+- If the runner root itself is a junction, both revocation and cleanup refuse with "resolves outside the intended path."
+
+Single-run revocation of an unowned, missing or malformed run ID is refused and writes no `revoke` marker. The old runner wrote markers into unowned folders.
+
+**Builds unchanged — VERIFIED.** Protected 7/7 and development 10/10 hashes are identical to S3 and the S4 JSON, for example `background.js` `cde3b5d2…`, which holds the ECDSA verifier.
+
+**Other checks — VERIFIED.** Unit/integration 35/35, typecheck PASS, lint PASS (including the old runner).
+
+**Development browser suite — partly reproduced in S4**
+- Tests 2 (table/containment) and 3 (in-memory and Unicode) passed. The Unicode CSV `a1e524c4…` is byte-identical to the S3 file.
+- Test 1, the headed catalogue run, failed three times:
+  - Twice, Extract was refused with "Review and explicitly approve a fresh field preview." when clicked right after editing a column label.
+  - Once, the toolbar shortcut could not reach the test window because of desktop focus.
+- A control run with the old `dd36e73` runner also failed, at the focus guard.
+- The extension bundles and the spec file are byte-identical to S3, where this test passed, so the failure is not caused by the delta. **NOT REPRODUCED in S4**; S3's verified 3/3 still stands as S3 evidence. Codex's S4 report also records the headed run as unverified.
+
+**Still NOT RUN:** Owner-native, protected AUTH-06, grant activation, 002.13, PG-MANUAL-1. **Still BLOCKED:** Windows Owner-isolation.
+
+---
+
+**S4 TARGETED M1 RE-REVIEW: PASS**
+
+**M1 CLOSURE: CLOSED**
+- Scope revocation, single-run revocation, expiry and startup now all delete crashed runs right away.
+- Deletion only happens when the run folder is the exact UUID path, its marker is valid for this decision, and its owning process is gone.
+- Live runs are left to their own runner, which stops itself within one 800 ms check.
+
+**REMAINING MANDATORY FINDINGS: NONE**
+
+**NEW OPTIONAL OBSERVATIONS** (O1–O9 from S3 carry forward unchanged):
+- **O10:** if the runner's process ID has been reused by an unrelated live process, cleanup keeps the revoked run until that process exits. This fails safe (keeps data rather than deleting the wrong thing). Recording the process start time would remove it.
+- **O11:** the catalogue browser test races the column-label edit against Extract, and Extract fails closed with "fresh field preview". It is worth waiting for the preview to refresh, or holding Extract until then, and making the headed toolbar step less dependent on desktop focus.
+
+**OVERALL SYNTHETIC FUNCTIONAL PROTOTYPE REVIEW: PASS**
+- All S3 functional conclusions are preserved: column detection, extraction, IndexedDB, Data Workspace, CSV/JSON files, identity and selection, authorization, containment and protected-release separation.
+- R01/R06/R09 remain PARTIAL, and the six 002.08 carry-forwards are still tracked.
+- No acceptance receipt is created and no publication, protected activation or production change is authorized. This is synthetic development verification, not protected release acceptance.
+
+**REVIEWED_SHA:** `99096bfdb0c5e7669223ae7686ff664f4e42069e`. Local HEAD `ebd915d` adds documentation only.
+
+**READY FOR OWNER FUNCTIONAL DEMONSTRATION: YES.**

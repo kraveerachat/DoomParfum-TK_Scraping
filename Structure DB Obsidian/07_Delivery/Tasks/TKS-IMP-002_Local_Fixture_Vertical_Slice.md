@@ -2,9 +2,9 @@
 id: TKS-IMP-002
 project: DoomParfum-TK_Scraping
 type: task
-status: local-m1-remediated-rereview-pending
+status: independently-verified-owner-demo-ready
 classification: PUBLIC_SAFE
-updated: 2026-12-14
+updated: 2026-12-19
 planning_pr: 6
 development_amendment_pr: 7
 implementation_pr: null
@@ -13,19 +13,19 @@ implementation_pr: null
 
 ## Current task
 
-Local PLAN-005 prototype with merged PLAN-006 development authority and explicit Owner fixture scope. Branch `proto/tks-imp-002-fixture-vertical-slice`, runtime `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996`. [[Owner_Development_Decision]]. Independent S3 review recovered: functional prototype PASS, overall FAIL on M1 only. S4 retention fix `99096bfdb0c5e7669223ae7686ff664f4e42069e` awaits targeted re-review.
+Local PLAN-005/006 synthetic fixture prototype on `proto/tks-imp-002-fixture-vertical-slice`. Functional implementation IMPLEMENTED. Independent S4 re-review PASS at `99096bfdb0c5e7669223ae7686ff664f4e42069e`, M1 CLOSED, remaining mandatory findings NONE. Synthetic functional prototype independently VERIFIED. Owner functional demonstration READY. Formal acceptance OUTSTANDING and implementation publication NOT AUTHORIZED. [[08_Operations/Evidence/TKS-IMP-002/S5/Independent_Review_Closure.json]] · [[TKS_IMP_002_S5_Owner_Functional_Demo]]
 
-| Subtask | State |
+| Subtask | Current state |
 |---|---|
-| 002.09 | Synthetic development/release separation locally verified. Protected v2 issuance and execution isolation remain blocked. |
-| 002.10 | Local generic record membership and SelectionRef verified. |
-| 002.01 / 002.02 | Local automatic fields and typed raw/normalized rows verified. |
-| 002.03 / 002.11 | Local sample, editor and identity-bound Parent/Child/Undo verified. |
-| 002.04–002.07 | Local single-page extraction, IndexedDB, workspace, downloads and deletion verified. |
-| 002.12 / 002.08 | Local readiness and automated walkthrough verified. Owner-native acceptance and all six carry-forwards remain tracked. |
-| 002.13 | Outside authorized development scope. |
+| 002.09 | Synthetic authority and release separation independently verified. Protected issuance and execution isolation BLOCKED. |
+| 002.10 | Generic membership and SelectionRef independently verified in synthetic development. |
+| 002.01 / 002.02 | Automatic columns and typed extraction independently verified. |
+| 002.03 / 002.11 | Preview/editor and selection integrity independently verified. O11 optional. |
+| 002.04–002.07 | Extraction, persistence, Workspace and actual CSV/JSON independently verified. M1 CLOSED. |
+| 002.12 / 002.08 | Synthetic workflow verified with S4 headed catalogue test 1 NOT REPRODUCED. Owner-native acceptance and six carried obligations remain tracked. |
+| 002.13 | NOT AUTHORIZED. |
 
-Protected AUTH-06 remains NOT RUN. R01/R06/R09 remain PARTIAL. Scope and publication gates remain separate. [[TKS_IMP_002_S3_Local_Synthetic_Demo]]
+R01/R06/R09 PARTIAL, protected AUTH-06 NOT RUN, protected v2 disabled and Windows Owner isolation BLOCKED. PG-MANUAL-1 NOT AUTHORIZED. Current development scope expiry `2027-01-13T11:00:00Z`. [[TKS_IMP_002_S5_Owner_Functional_Demo]]
 
 ## S1 register and artifact digests
 
@@ -75,3 +75,15 @@ The S3 independent re-review concluded FAIL on M1 and passed the core synthetic 
 | [[2026-12-14_TKS-IMP-002_S4_Summary]] | `887a65a4124a4cead9f1b827a473591b678aa64fd7ff4e0189d6a8619cada9e6` |
 | [[08_Operations/Evidence/TKS-IMP-002/S4/M1_Retention_Verification.json]] | `2bc7f50c132023d78c5c5f13c861c15c8e8f2e148269e281858ef9da15c03ab5` |
 | [[08_Operations/Reports/TKS-IMP-002/2026-12-14_TKS-IMP-002_S3_Claude_Review_PublicSafe.txt]] | `dd35db2ee094840afe87a1f80b383fc54d1841664633fab7b879cbb60e247e5f` |
+
+## S5 session register
+
+Independent S4 re-review PASS and M1 CLOSED at `99096bfdb0c5e7669223ae7686ff664f4e42069e`. Owner demonstration READY, formal acceptance and publication gates outstanding. Historical S1–S4 evidence preserved.
+
+| Artifact | SHA-256 |
+|---|---|
+| [[2026-12-19_TKS-IMP-002_S5_Report]] | `1bd57c346919be76f494516d098c11ebeb2478b7961c3b7e225f3c6f4f6b707a` |
+| [[2026-12-19_TKS-IMP-002_S5_Summary]] | `65f969e814bfaff7ecd003bf47a066117ff93b083b6e492aa345ffb0867a2c13` |
+| [[08_Operations/Evidence/TKS-IMP-002/S5/Independent_Review_Closure.json]] | `e6aa3e59f9361fda55cc261585ecc1c31df456e5804ac0e62341bb95ad1f64c4` |
+| [[08_Operations/Reports/TKS-IMP-002/2026-12-14_TKS-IMP-002_S4_Claude_ReReview_PublicSafe.txt]] | `6cee4f034563b8353d1e9c38051cc0bef5cbd8794b202935eaa912dd74b0cd9e` |
+| [[TKS_IMP_002_S5_Owner_Functional_Demo]] | `02d399dbb529d90a0d8c6d94a18adeff967d71bc254e43b151d256b93137120a` |
