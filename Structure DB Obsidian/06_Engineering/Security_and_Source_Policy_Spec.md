@@ -289,6 +289,9 @@ browser/computer-use capabilities against this boundary. If isolation is not dem
 block affected approval/agent exposure. AUTH-10 plus SEC-18 and AGENT-05/07 carry this constraint.
 Fixturev2 AI-ingestion denial is not implicitly broadened to make agent demos pass.
 
+For manual use in the `OWNER_SITE` profile, [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]] defines the approval form and records the accepted risk. The ban above still applies to agents.
+
+
 ### 6.2 Wall-clock expiry at every operation — LOW-4
 
 Evaluate current wall clock against valid expiresAt/status/revision for every applicable
@@ -327,3 +330,55 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## PLAN-007 — Owner-approved sites
+
+Effective only after independent review and Owner merge of TKS-PLAN-007. It adds one execution profile, `OWNER_SITE`, for manual collection of one open page at a time. **Which text wins.** For manual `OWNER_SITE` use only, this section replaces these conditions wherever they appear in this vault, including the governance files:
+
+- the signature, isolated-environment and PG-MANUAL-1 conditions;
+- the block on dynamic approval of non-fixture sites, and the rule that a trusted click or the Sources UI cannot approve;
+- the DNS and IP egress condition in Control detail 3;
+- the limit to owned fixtures;
+- the denial of unknown query keys in Architecture section 6. Here they are ignored and removed.
+
+All other rules remain, including every ban on agents. Every other profile, the disabled protected v2 grant and the full TKS-IMP-006 gate for automated access are unchanged.
+
+### Build
+A separate entry point, output directory, extension identity and storage. It contains no fixture, development or protected-v2 authority, and those builds contain no `OWNER_SITE` authority. It uses `activeTab` and requests no host permission, required or optional. It makes no network request of its own. The Owner installs the independently reviewed build, identified by its hashes.
+
+### Site approval
+Every site is denied until an approval exists. Only the approval form on the extension's own page can create one, and the person must type the host name. The record is immutable and holds:
+
+- exact HTTPS origin and a path prefix that matches whole path segments;
+- the query keys that are part of a page address on this site, such as a page number. Other query keys in the page address do not affect access and are not saved. Saved record links follow Operation 4;
+- terms or licence URL and the date the Owner read it;
+- basis: own site, written permission with a reference, or terms or licence that allow this collection and storage;
+- allowed actions: inspect, extract, store and export, each separate;
+- creation time, revision and expiry of at most 90 days.
+
+Records live in extension storage that content scripts cannot read or write, and they do not sync. The build is disabled in incognito windows.
+
+Change or renewal creates a new revision. The Owner reads the terms again before each renewal and revokes the approval if they change. If the terms prohibit the collection or are unclear, the site must not be approved. An approval covers collection, local storage and export only. It does not permit publication, redistribution, AI use or image reuse.
+
+### Built-in denials
+The approval form and every later check deny:
+
+- any host whose name contains `fragrantica`, such as `fragranticarabia.com` or a translation proxy. Removing this needs written permission that covers the use, then a reviewed code change that cites it;
+- non-HTTPS pages, addresses with credentials, IP-address hosts, `localhost`, single-label hosts and hosts ending in `.local`, `.internal` or `.localhost`;
+- browser pages, extension stores, frames and pages outside the approved origin and path prefix.
+
+The extension does not resolve DNS, so it cannot detect a public name that points to a private address. It reads only the page the Owner already has open.
+
+### Operation
+1. Each document needs a new toolbar click. The broker checks approval, revision, expiry, tab and document at that click, after every wait, and immediately before each read, store and export. The existing lock, Confirm and field preview steps remain.
+2. Limits per extraction: one page, 1,000 records, 16 fields per record, 4 KiB per field, 8 MiB per dataset.
+3. No paging, automatic scrolling, crawling, background work or retry. The tool does not log in, solve challenges or work around a denial. If the page shows one, the Owner stops.
+4. No passwords, form values, hidden content or asset downloads. The Owner must not collect personal data or pages shown only after a login. Saved links lose their query and fragment unless the Owner keeps the query for that field in the preview.
+5. Navigation, including an in-page change of address, revocation, expiry or a revision change ends the lease and pending work. Revocation keeps saved data and shows a retention reminder.
+6. A failed storage read denies. The revocation gap recorded as N1 in TKS-IMP-002 S6 must be fixed in this build.
+
+### Authority and remaining risk
+Pages, imports, recipes, messages, MCP, daemons, AI and agents must not create, widen, renew or operate an approval, including by driving the browser. Software cannot prove that a person used the form, so a program that already controls the Owner's browser or Windows account could. The extension also cannot tell whether a page needs a login, whether terms have changed, or whether a page is a copy of a blocked site under an unrelated name, such as a web archive. The Owner must not approve such copies. A page that replaces its content without changing its address is caught only by the existing record-identity checks. Merging this amendment records that the Owner accepts these risks for manual use. AUTH-10 must be reassessed before IMP-007 exposes any agent workflow.
+
+### Development and tests
+Merging this amendment also authorizes agents to test this build in disposable profiles, on repository-authored fictional pages. The harness answers every request itself under reserved `.test` names, and external traffic must be blocked and shown to be absent. As the sole exception to the bans above and in section 6.1, that harness may create and operate approvals for `.test` origins in its own disposable profile. It must never use the Owner's profile or installed copy. Agents must not open, inspect or collect from a real site with this build. The live check is performed by the Owner.

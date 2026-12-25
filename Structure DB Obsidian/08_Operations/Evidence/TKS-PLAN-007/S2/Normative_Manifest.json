@@ -1,0 +1,44 @@
+{
+  "task": "TKS-PLAN-007/S2",
+  "base": "9e463da00fb468800c312626221535195a071d46",
+  "reviewed": "ae58711d1d9bc4703184835453697c8249f9d508",
+  "patchSHA256": "31a940f6dc78a1341bf3aaf4b3a6a33e723c1825c8c3110ed25acdfb362df37a",
+  "totals": {
+    "requirements": 78,
+    "subtasks": 94,
+    "cases": 219
+  },
+  "review": [
+    {
+      "sha": "c9a8b63e012753be02989d9b5c37757c0617b7c0",
+      "verdict": "FAIL",
+      "mandatory": 4
+    },
+    {
+      "sha": "e538cfe0695a1bc1537027a0b2d98c5bfe18a78c",
+      "verdict": "FAIL",
+      "mandatory": 1
+    },
+    {
+      "sha": "ae58711d1d9bc4703184835453697c8249f9d508",
+      "verdict": "PASS",
+      "mandatory": 0
+    }
+  ],
+  "reviewer": "separate read-only AI agent, same model family; not a human or legal review",
+  "normativeFiles": {
+    "README.md": "810ffc28360085e77027e791b38a3948ee798c0ada54024298002bd43b1ef59b",
+    "Structure DB Obsidian/00_Home/Master_Specification.md": "63d79d30f510e1ff4ca635f250110d5d40c3c3023da315f405940dab992e7361",
+    "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md": "6452ed1e01b7b6dc2bd2a9477f00244f9a46160a09e3f4d088122dfaea1e6f5e",
+    "Structure DB Obsidian/03_Data/Perfume_Data_and_Parent_Handoff_Spec.md": "5591875972ee780a9c2ac0b2f56d8cc641320d544a57b243214da73992cade80",
+    "Structure DB Obsidian/03_Data/Source_Registry.md": "0304ea52d93f865ec391fdd5150ef9ddf7161596a295bb3ca37ecc256ddf1a73",
+    "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md": "65b26a6a217bdddc42e0483c2a11fcc8f89f921003bfe945ba4aec162bd407ab",
+    "Structure DB Obsidian/06_Engineering/Architecture_Implementation_Spec.md": "faea2bb76b1f83fb174e8756f5dcdecadcf4e0682b8df8b27692f5cfb9497f78",
+    "Structure DB Obsidian/06_Engineering/Security_and_Source_Policy_Spec.md": "68765c26f539df994b7221ff2b1f0356f3aea1e361154932777b53f170ab5de2",
+    "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md": "4eaae6fdd9ac7cbef2d463a58d50ac05d54b4c2a40c49a6ce7a6e1314d8e529e",
+    "Structure DB Obsidian/07_Delivery/Owner_and_Agent_Review_Checklist.md": "9975614a29a5ac080de868cceae566b829f562da5f6b79e8cde36a3fccb36409",
+    "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PLAN_007_Owner_Approved_Sites_Decision.md": "9acda9dd07ad64543b499badb3fafaf6eed80fb3025aa5f06a018697b33959ea",
+    "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md": "a3f571fcf3e48b1addd116bc8eaabee1a1e26bb308b95be6f27b4150f503ffab",
+    "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md": "762bce04b54b7c251fff8b5bc4598f3deb40a099125fe4a65f66380954a65e62"
+  }
+}

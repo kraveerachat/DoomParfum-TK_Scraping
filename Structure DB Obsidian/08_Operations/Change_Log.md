@@ -3,6 +3,13 @@
 2026-12-26 Asia/Bangkok. The Owner merged PR 8 as `9e463da00fb468800c312626221535195a071d46`, which closes TKS-IMP-001, and authorized local reconciliation. Merge `a0bdc724b441fc1d4fee3da54157a8f2f7497cc4`, broker fix `064055d1cf680406fe9f245cbb4a7190b608512a`, reviewed head `1b323c085ba35cf49035cd8965975da75e111390`. R1 is closed and R3 is closed for failed lease removal. Unit and integration 46/46, protected browser 127/127, development browser 3/3 after a harness fix. Independent review PASS with zero mandatory findings; LOW N1 to N4 open.
 
 Five of the six 002.08 carries were observed in installed Chrome with injected input and await Owner disposition. The screen reader is NOT RUN. Protected AUTH-06 is BLOCKED and 002.13 is NOT AUTHORIZED. No receipt, push or PR. [[2026-12-26_TKS-IMP-002_S6_Report]], [[2026-12-26_TKS-IMP-002_S6_Summary]].
+## TKS-PLAN-007 S2 — reviewed, Owner merge pending
+
+2026-12-26 Asia/Bangkok. Normative text `ae58711d1d9bc4703184835453697c8249f9d508` passed independent review with zero mandatory findings after two FAIL rounds. One Draft PR authorized. Not effective until Owner merge. All SITE cases NOT RUN. [[2026-12-26_TKS-PLAN-007_S2_Report]], [[2026-12-26_TKS-PLAN-007_S2_Summary]].
+
+## TKS-PLAN-007 S1 — Owner-approved sites proposed
+
+2026-12-26 Asia/Bangkok. Draft route from the fixture-only prototype to an installable extension for sites the Owner approves. PROPOSED only: no review, merge, source authorization or code. Fragrantica stays blocked without written permission. [[TKS_PLAN_007_Owner_Approved_Sites_Decision]], [[2026-12-26_TKS-PLAN-007_S1_Report]].
 
 ## S28 — Owner disposition recorded; ready for review
 

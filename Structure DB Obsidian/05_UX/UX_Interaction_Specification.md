@@ -193,3 +193,9 @@ After Owner merge, under the [[Implementation_Master_Task_Map#PLAN-005 — bound
 Suggest fields deterministically from repeated relative DOM structures and permitted visible text, link/image references and attributes across bounded samples. Show meaningful provisional names/types, actual row and column counts (label sampled or partial results), coverage/cardinality, optional/missing values and ambiguity warnings. Display only verified extracted values as data. Users can rename/edit and manually pick fields, with revalidation and approval invalidation. Retain Parent, Child, Exclude, Undo and manual relative selectors as advanced options, with existing safety and accessibility contracts. Support the ordinary list path without per-field configuration or paid service, cloud AI, backend, MCP or local model dependency. Later optional semantic labeling and agent workflows remain in their approved phases.
 
 PandaExtract and Ultimate Web Scraper are workflow references only. Produce an original interface and independent implementation. No proprietary code, copied assets, product automation or permission inferred from those references.
+
+## PLAN-007 — Owner-approved site flow
+
+Effective with TKS-PLAN-007. On a new site the panel says the site is not approved and offers **Review this site**. That opens the approval form with the origin filled in. The Owner enters the terms address and basis, types the host name and approves. The Owner then returns to the page and clicks the toolbar button again.
+
+After that the flow is unchanged: select, lock, confirm, preview, extract, workspace. The panel always shows the approved site and expiry. This form is the only approval surface; other Sources screens still cannot approve. The workspace adds **Summary by column** and **DoomParfum CSV**. A blocked site shows the reason and no approve button. Policy: [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]].
