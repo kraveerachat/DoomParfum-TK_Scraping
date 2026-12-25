@@ -27,6 +27,21 @@ R01/R06/R09 PARTIAL; R02/R05 and Owner R07/R08/R15 PASS/R16 conditional N/A pres
 No new native PASS, blanket waiver, Owner repeat campaign, receipt, push/PR/remote merge, source grant or IMP-002.
 [[2026-12-04_TKS-IMP-001_S23_Report]], [[2026-12-04_TKS-IMP-001_S23_Summary]],
 [[P1a_S23_Explicit_Authority_Independent_Review_Handoff]], [[P1a_S23_Minimal_Native_Acceptance_Proposal]].
+## TKS-PLAN-005 S2 — independent PASS and Owner publication approval
+
+Exact reviewed candidate `7119bf7ffb5651bf3f3c30e20351f5c515f5fe8d`, normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`, all 12 normative files unchanged. Claude Code independent PASS with zero mandatory findings and three optional observations. Owner explicitly authorizes the task-bounded planning-only `kraveerachat` exception. Preparation is current in the registered `.runtime/worktrees/tks-plan-005` worktree beneath the repository root. See [[TKS_PLAN_005_Independent_Review_Provenance]] and [[08_Operations/Evidence/TKS-PLAN-005/S2/Publication_Preflight.json]]. This entry precedes the normal planning push and Draft PR. No runtime, source grant, acceptance or merge is authorized.
+
+## S1 outcome — ready for independent review, local only
+
+Exact normative candidate `7119bf7ffb5651bf3f3c30e20351f5c515f5fe8d` on `plan/tks-plan-005-functional-prototype-first`, base `57c0c304ac85fb9b891024d4c00e286b9ebfef26`. Raw LF normative patch SHA-256 `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`. Checked 12 normative and 12 supporting paths in the candidate, exact applicable scope, no new unresolved links, all prior working trees and backup digests preserved. Later status metadata adds no normative delta.
+
+Claude Code 2.1.330 was available. Automatic approval review rejected the attempted review command before execution because it would transfer internal repository documentation and diff to an external service without specific verified permission for that transfer. No payload was sent and no independent finding or verdict was produced. The active handoff is [[TKS_PLAN_005_Targeted_Independent_Review]]. Fallback is to submit the exact candidate through an authorized review channel. Read-only GitHub preflight verified protected main, Ruleset-X01 with no bypass, Owner-Only-Merge with PR-only administrator bypass, and auto-merge disabled. The independent PASS gate remains open, so the task-bounded planning publication exception could not be used. No push or Draft PR.
+
+Outcome evidence [[08_Operations/Evidence/TKS-PLAN-005/S1/Review_and_Publication_Status.json]], SHA-256 `c773522d39790f58f177bd82d84b7f132f2a8a37a2f9e3164b5572d9c01bf65f`. Next implementation entry remains 002.09 via the bounded local prototype clause, after genuine review, authorized Draft publication, actual Owner merge and separate prototype instruction.
+
+## TKS-PLAN-005 — 2026-12-05 preparation
+
+Separate Class C docs-only branch `plan/tks-plan-005-functional-prototype-first` from `57c0c304ac85fb9b891024d4c00e286b9ebfef26`. Targeted review and Owner merge required. Proposed exact local-only 002.01–12 fixture prototype, monitored by evidence and independent review; no acceptance or publication shortcut. Original S26 `6ae4b35daffe114badf0ca342a81b08afda7d463` and reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserved. R01/R06/R09 PARTIAL, six 002.08 carries intact. Normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`. See [[TKS-PLAN-005_Functional_Prototype_First]], [[2026-12-05_TKS-PLAN-005_S1_Report]] and [[TKS_PLAN_005_Targeted_Independent_Review]].
 
 ## TKS-PLAN-004 S3 —2026-12-03, reviewed publication preparation
 Actual independent final S2 review PASS/mandatory0 at `532c178db04a843b98a594d147fa8db64b4f2946` recovered. A1/N1/N2
@@ -519,3 +534,25 @@ Next: explicit publication authorization and governance gates; independent actua
 Owner amendment merge; separately authorized history-preserving IMP-001 integration and remaining
 Chrome acceptance; Owner IMP-001 merge; separate IMP-002 instruction.
 See [[TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment]], [[2026-11-28_TKS-PLAN-002_S1_Report]], [[2026-11-28_TKS-PLAN-002_S1_Summary]] and [[TKS_PLAN_002_S1_Review_Provenance]].
+
+## Preserved historical snapshots — superseded where stated above
+
+# Current truth — 2026-11-25
+TKS-PLAN-001 / S1: proposed docs-only baseline, Owner acceptance pending; initial main 40166f338ed3cf5c198a8e9add1217633812ab6b; no prior PR at intake. See task and live PR for latest publication evidence. P1–P8 NOT STARTED. Runtime tests NOT RUN. Fragrantica live access NO-GO; synthetic fixtures only until source rights verified. Parent read-only. Next Owner reviews plan; only after merge Codex P1. Do not infer state from historical records.
+
+Publication verified: [Draft PR #1](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/1), OPEN, unmerged; original docs commit 2ec48ddff1dcf9192ebc452ee503220ff380c0b1. See live PR for current head. Owner acceptance pending.
+
+## S2 expanded master specification — current status
+Same TKS-PLAN-001 / Draft PR #1 / class A. S1 summary was insufficient for implementation-level review; S2 expands the proposed plan from product scope through release. 17 major requirements, 65 detailed requirements, 9 phases, 10 implementation tasks, 83 ordered subtasks, 182 planned verification cases including conditional/deferred reviews. All 65 detailed requirements directly mapped; unique test IDs checked. See [[Master_Specification]], [[Implementation_Master_Task_Map]], [[Requirement_Traceability_Matrix]] and [[Verification_and_Acceptance_Matrix]].
+Gate P: ACCEPTANCE PENDING. P1–P8: NOT STARTED. Runtime tests: NOT RUN. Fragrantica: NO-GO absent written grant. Parent repository: read-only. Owner reviews S2 master plan and merges personally; only then start Codex TKS-IMP-001 after verifying merge SHA. See live PR for latest published SHA; no final receipt yet.
+
+## S3 — current verified state
+Owner merged Governance PR #2 into main at ffb9468dad7e383232fa7144e9cbfdbde58835ac; PR #1 remains OPEN DRAFT at S3 intake 317e7b425f691d067c3b8aea60ef900611146a9a. Root instructions and vault navigation reconciled in this planning checkpoint; final combined-main verification remains pending PR #1 merge. Owner indicated planning complete and wishes to start coding; next Owner action review and merge PR #1 personally after confirming docs. Runtime P1–P8 NOT STARTED. First coding task TKS-IMP-001 P1a, only after both gates verified. No source authorization or deployment inferred. Skill packaging and standalone modes clarified, existing P5/P6 scope and counts retained. See live PR for checkpoint SHA. Report readiness explicitly at future reviews.
+
+## TKS-PLAN-006 S1 — reviewed amendment requested
+
+Prepared the docs-only development/release authority split at `26b3e596560f47b4ff97479b3836d3f40ce9941a` from verified merged PLAN-005 main. S2 verifier independent PASS, Owner isolation BLOCKED. PLAN-006 review and one bounded Owner fixture development authorization pending. Runtime/builds and all acceptance gates preserved. No publication or implementation start. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S1_Report]] · [[TKS_PLAN_006_Independent_Delta_Review]]
+
+## TKS-PLAN-006 S2 — M1–M3 delta prepared
+
+Recorded S1 independent FAIL on three findings with containment, protected release and acceptance PASS. Author remediation at `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`; revised scope packet and targeted re-review pending. Registry, prototype, fixture scope and protected acceptance gates preserved. No runtime, activation, publication or production change. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S2_Report]] · [[TKS_PLAN_006_S2_Independent_Delta_ReReview]]

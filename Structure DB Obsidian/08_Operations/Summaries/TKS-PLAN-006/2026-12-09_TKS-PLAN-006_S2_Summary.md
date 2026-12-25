@@ -1,0 +1,3 @@
+# TKS-PLAN-006 S2 — summary
+
+2026-12-09 · Codex · Class C · PUBLIC_SAFE. Recovered actual S1 independent FAIL on M1–M3 with containment, protected release and acceptance PASS. Remediated three clauses locally, seven total normative files. `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`, full patch `f97ab1c9f11bfbe10ff38c36ff5ea27dc587fd405d17941fdd63adf32c8310fd`, Owner packet `3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370`. Both patches pass applicability checks; counts, exact fixtures, registry, prototype, builds and backups verified. Scoped delta re-review pending. No activation, runtime changes, publication or acceptance. [[2026-12-09_TKS-PLAN-006_S2_Report]] · [[TKS_PLAN_006_S2_Independent_Delta_ReReview]]

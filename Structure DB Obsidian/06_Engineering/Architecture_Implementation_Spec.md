@@ -239,6 +239,8 @@ All decisions also require implemented functionality and limits. Automated navig
 disabled/unimplemented in002/003; future005 and its gates still apply even if a grant schema
 can represent that capability. No AI, daemon or job engine is moved into these phases.
 
+For the bounded PLAN-006 local prototype, build and run the development authority through its own entry point, distinct identity, browser profile and storage/export roots as defined in [[Security_and_Source_Policy_Spec#PLAN-006 — bounded synthetic development and protected release]]. The Sources interface below cannot grant either profile's authority. Keep protected grant verification and shared extraction contracts independent of development policy code.
+
 ## 6. Source Management interface and grant workflow
 
 Propose a **Sources** page under Settings, plus a source-status card in the Side Panel:

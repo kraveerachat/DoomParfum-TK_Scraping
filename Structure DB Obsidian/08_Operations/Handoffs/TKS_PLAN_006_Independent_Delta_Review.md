@@ -1,0 +1,12 @@
+# TKS-PLAN-006 — targeted independent delta review
+
+2026-12-09 · PUBLIC_SAFE · read-only · REVIEW PENDING
+
+Review base `f3315fdf1847b2d752b266bb1f45817facb02207`, exact normative commit `26b3e596560f47b4ff97479b3836d3f40ce9941a`, raw normative patch SHA-256 `08852f5e033a01f9676ad731b6e6caad6316f7db822df852da482c4b1321af08`, and proposed Owner packet SHA-256 `6efaf5b45585815ecefebbfb94b8a8caec4a50ba689243af493fe1d4f51b02b4`. Supporting documentation is separate from the six normative targets. Previous S2 verifier PASS applies to runtime `0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e`. See [[08_Operations/Evidence/TKS-PLAN-006/S1/Amendment_Verification.json]] for the actual original-review identity and digests. Limit scope to the development exception, its negative controls and its interaction with the unchanged release gate.
+
+1. Verify source origin/nine paths and expected owned process/response identity, exact operations and field scopes, UTC admission/rechecks, practical budget/retention/revocation, safe local destinations and no broader access. The Owner must separately approve source and downstream rights. Inputs cannot create or expand authority and a plain build flag cannot confer it.
+2. Verify distinct build entry points/identities, profile/namespace/export isolation, bounded browser egress and absence/rejection of development authority in protected source, artifacts, lease/approval and data flows. Assess the explicit administrator limitation. Preserve the S2 verifier and its byte-exact Source Registry rights evidence.
+3. Verify 002.09 precedes operational work, 002.10 precedes contracts/extraction, and 002.11 and 002.12 precede dependent approval/walkthrough. Check existing IDs, native evidence, release AUTH-06, role separation, budgets, retention and pilot/001/002.08 prerequisites. The development path must permit end-to-end fixture tests once approved without per-build signing.
+4. Verify history, patch/blob hashes, packet and unchanged status rows. Check that no code, protected issuance, runtime activation or external source change is included. Count only actual evidence.
+
+Return exact reviewed SHA and packet digest, PASS or findings by severity, required corrections and whether ready for Owner amendment approval. No file edits or runtime exercise. [[TKS_PLAN_006_Bounded_Synthetic_Development_Decision]] · [[TKS_PLAN_006_Synthetic_Development_Authorization]]

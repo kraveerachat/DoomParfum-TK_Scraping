@@ -15,6 +15,9 @@ R01/R06/R09 PARTIAL; R02/R05 and Owner R07/R08/R15 PASS/R16 conditional N/A pres
 No new native PASS, blanket waiver, Owner repeat campaign, receipt, push/PR/remote merge, source grant or IMP-002.
 [[2026-12-04_TKS-IMP-001_S23_Report]], [[2026-12-04_TKS-IMP-001_S23_Summary]],
 [[P1a_S23_Explicit_Authority_Independent_Review_Handoff]], [[P1a_S23_Minimal_Native_Acceptance_Proposal]].
+## TKS-PLAN-005 — 2026-12-05 preparation
+
+Separate Class C docs-only branch `plan/tks-plan-005-functional-prototype-first` from `57c0c304ac85fb9b891024d4c00e286b9ebfef26`. Targeted review and Owner merge required. Proposed exact local-only 002.01–12 fixture prototype, monitored by evidence and independent review; no acceptance or publication shortcut. Original S26 `6ae4b35daffe114badf0ca342a81b08afda7d463` and reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserved. R01/R06/R09 PARTIAL, six 002.08 carries intact. Normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`. See [[TKS-PLAN-005_Functional_Prototype_First]], [[2026-12-05_TKS-PLAN-005_S1_Report]] and [[TKS_PLAN_005_Targeted_Independent_Review]].
 
 ## TKS-PLAN-004 S3 —2026-12-03, reviewed publication preparation
 Actual independent final S2 review PASS/mandatory0 at `532c178db04a843b98a594d147fa8db64b4f2946` recovered. A1/N1/N2
@@ -327,3 +330,10 @@ Ten safety/integrity/evidence IDs remain, existing Owner mouse/Alt/native PASS r
 001.09 PARTIAL/no receipt. No Computer Use/runtime edit/new review/source grant/Brave/push/PR/
 GitHub merge/production/original-project/backup change/002. Current session publication forbidden;
 IMP001 PR query0, later identity/protection/authorization readiness still required.
+## TKS-PLAN-006 S1 — reviewed amendment requested
+
+Prepared the docs-only development/release authority split at `26b3e596560f47b4ff97479b3836d3f40ce9941a` from verified merged PLAN-005 main. S2 verifier independent PASS, Owner isolation BLOCKED. PLAN-006 review and one bounded Owner fixture development authorization pending. Runtime/builds and all acceptance gates preserved. No publication or implementation start. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S1_Report]] · [[TKS_PLAN_006_Independent_Delta_Review]]
+
+## TKS-PLAN-006 S2 — M1–M3 delta prepared
+
+Recorded S1 independent FAIL on three findings with containment, protected release and acceptance PASS. Author remediation at `8f9a09c87da5abce603123d9cb89276fa4d1f6f0`; revised scope packet and targeted re-review pending. Registry, prototype, fixture scope and protected acceptance gates preserved. No runtime, activation, publication or production change. [[TKS-PLAN-006_Bounded_Synthetic_Development]] · [[2026-12-09_TKS-PLAN-006_S2_Report]] · [[TKS_PLAN_006_S2_Independent_Delta_ReReview]]

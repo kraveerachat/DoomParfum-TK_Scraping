@@ -1,0 +1,50 @@
+The amendment passes with no mandatory findings, and it's ready for Owner approval. The patch, all 12 file hashes and every gate you asked about check out; I have three optional notes below.
+
+The handoff paths were missing a backslash: they are under `[repository root]/.runtime/…`, not `TK-Web-Scraping.runtime`. I reviewed the files at the correct paths.
+
+**TKS-PLAN-005 AMENDMENT REVIEW: PASS**
+**LOCAL FIXTURE PROTOTYPE PATH: VERIFIED**
+
+### Integrity (checked locally)
+- **Commits:** 7119bf7 is the preparation commit. Its parent is approved main `57c0c30`. HEAD `77b360e` only adds 5 supporting records and changes none of the 12 normative files.
+- **Patch hash:** I regenerated the patch with the command given in the decision package. Its SHA-256 is `47ee4e3a…975f` and it is byte-identical to the supplied `normative.patch`.
+- **Patch applicability:** the patch applies cleanly to main, and reverses cleanly from 7119bf7. Applying it to main produces exactly the 7119bf7 version of each of the 12 files.
+- **File hashes:** the before/after SHA-256 of all 12 files match the decision package table and `Normative_Manifest.json`. The hashes of the 5 supporting records match the task note.
+- **Scope:** only the 12 normative files plus documentation and records changed. No runtime files changed.
+- **Ancestry:** the reviewed runtime `e69d17d` is an ancestor of the S26 checkpoint `6ae4b35`. Between them only `Structure DB Obsidian/` files changed. `6ae4b35` already contains approved main. The S24 evidence lists 32 source/config hashes, 7 build hashes and the `content.js` hash `1398138d…`.
+
+### Review points 1–11
+1. **No false acceptance of IMP-001:** item 4 of the PLAN-005 section in `Implementation_Master_Task_Map` says local work is "neither acceptance nor production release", R01/R06/R09 stay PARTIAL and no receipt is issued. The matrix's PLAN-005 section says the same.
+2. **Branch starting point:** the prototype branch starts at `6ae4b35`. Ancestry and the 32+7 hashes must be checked before main is merged in. History is preserved, and work stops if either check differs.
+3. **Grant v2 order:** v2 must be independently reviewed and the Owner's fixture-rights and per-operation authorization recorded before extraction, storage or export are enabled or exercised, including in tests. No bypass grant is allowed, and v1 stays inspect-only (registry transition step 1 and the 002.09 row agree).
+4. **Security requirements kept:**
+   - Identity checks are kept: document/session, membership and the 002.10 SelectionRef, which comes before 002.01/02.
+   - Exclusion/Undo integrity and fail-closed checks are kept.
+   - Any change to authorization, scope, document or recipe invalidates the affected operation.
+   - Non-fixture access stays denied.
+5. **Carry-forward obligations:** R01, R06 and R09 are PARTIAL in the S24 evidence. The S24 evidence lists 6 carry rows, the 002.08 row is unchanged, and the matrix forbids changing them.
+6. **Nothing premature is authorized:** no push, implementation PR, stacked PR, merge, external origin, automated navigation, 002.13 or PG-MANUAL-1 (per `Git_PR_Lifecycle` and items 2 and 4).
+7. **Workflow:** the UX PLAN-005 clause defines Start Selection → Select Group → Automatic Field Detection → Data Preview → Confirm / Extract → Data Workspace → Export CSV or JSON.
+8. **Manual controls:** Parent, Child, Exclude, Undo and manual relative selectors are advanced options. The ordinary path needs no per-field configuration.
+9. **No paid or external dependency:** the UX clause rules out paid services, cloud AI, a backend, MCP and local models, and item 2 rules out daemon/MCP/model input.
+10. **Agent testing vs native evidence:** agent-led testing is the default, but browser test-harness results are kept separate from native Chrome evidence. A demo or automated result is not a waiver or a PASS.
+11. **Traceability:** every cited test ID exists exactly once in the matrix, and no new IDs are added. Counts are unchanged: 75 requirements, 91 subtasks, 210 cases.
+
+**DEPENDENCY CONSISTENCY:** Consistent. Order is 002.09 → 002.10 → 002.01/02 → 002.03 → 002.04 → 002.05 → 002.06 → 002.07. 002.11 comes after 002.10 and before extraction approval. 002.12 comes before the 002.08 walkthrough, and 002.13 stays on the normal route. No unchanged normative document conflicts with this order.
+**SECURITY REQUIREMENTS PRESERVED:** YES
+**ACCEPTANCE GATES PRESERVED:** YES
+**MANDATORY FINDINGS:** 0
+
+### Optional notes (not blockers)
+- **A1:** In root `AGENTS.md` line 4, "one reviewable task/branch/PR/receipt" became "one reviewable publication unit/PR/receipt". That drops "branch" for every task, not just the prototype. The detailed governance `AGENTS.md` §2 still says one task, one branch. Minimum fix: "one reviewable task/branch/PR/receipt (PLAN-005 local prototype branch excepted)".
+- **A2:** Merging the amendment's main into `6ae4b35` will conflict in 6 append-only logs: Project_Status, Workstream_Index, Agent_Run_Log, Change_Log, Decision_Log and Tool_Usage_Log. All 12 normative files merge cleanly. Keeping both sets of entries fixes it, and re-checking the 32+7 hashes after the merge confirms nothing changed. The existing stop-condition covers this.
+- **A3:** Showing sample values in 002.01/03 before v2 is already blocked, because the amendment allows only v1 operations until then and v1 is "inspect structure only, no extraction". It could say explicitly that showing sample values counts as extraction under v2.
+
+**REVIEWED_SHA:** `7119bf7ffb5651bf3f3c30e20351f5c515f5fe8d` (normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`)
+**READY FOR OWNER APPROVAL:** YES. This covers only Owner approval and authorized publication of the plan. It does not approve code, a source grant, a pilot or production.
+
+### Permitted entry after Owner merge plus a separate Owner instruction
+- **Branch:** `proto/tks-imp-002-fixture-vertical-slice`. It is local only and starts at `6ae4b35daffe114badf0ca342a81b08afda7d463`. After the hash and ancestry checks, the merged main is brought in with a normal merge.
+- **First work item:** 002.09, Protected Fixture Grant v2 and operation authorization.
+
+This was read-only. Git, Obsidian, runtime, push, PR and merge writes were all NO. I checked commits, hashes, patch applicability and merge conflicts with local Git commands only; I ran no runtime tests or native walkthroughs and accessed no external sites. The only file I wrote was a scratch copy of the regenerated patch at `[private reviewer scratch path redacted]`.

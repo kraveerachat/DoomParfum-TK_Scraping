@@ -66,7 +66,7 @@ fetch or unrelated browser data. Budgets remain the lower of grant/global/recipe
 
 ## Explicit transition and invalidation
 
-1. After the amended plan and001 predecessor gates,002.09 obtains explicit Owner fixture-rights
+1. After the applicable merged plan and 001 predecessor gates, or for fixture-only 002.09 after the merged [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]] and separate Owner prototype authorization, obtain explicit Owner fixture-rights
    approval and independent review of the exact v2 implementation/metadata. Record grant hash,
    allowed actions/fields and expiry; do not silently alter v1's existing record/history.
 2. Ship a strict versioned contract/configuration change. Revoke all old fixture leases,
