@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tk-Web-Scraper</title><link rel="stylesheet" href="sidepanel.css"><link rel="stylesheet" href="site.css"></head>
+<body><header><span class="mark" aria-hidden="true">tk</span><div><h1>Tk-Web-Scraper</h1><p>APPROVED SITES ONLY</p></div><span class="phase">OWNER</span></header>
+<nav aria-label="Workspace"><button id="open-workspace">Saved data</button><button id="open-approvals">Approved sites</button></nav>
+<main><section class="source" aria-labelledby="site-title"><span class="eyebrow" id="site-title">THIS SITE</span><p id="source">Checking the page…</p><p id="site-reason" role="status"></p><small id="site-expiry"></small>
+<button id="review" class="primary" hidden>Review this site</button></section>
+<section><div class="heading"><span class="eyebrow">1 · SELECT</span><span id="state" class="badge">Idle</span></div><h2>Choose the repeating boxes.</h2><p class="intro">Press Start, then click one item on the page. Every matching item is outlined.</p>
+<button id="start" class="primary">Start Selection <span aria-hidden="true">↗</span></button>
+<p id="message" role="status" aria-live="polite">Click the toolbar button on the page to begin.</p>
+<div class="metrics"><div><span class="eyebrow">MATCHING ITEMS</span><strong id="count">0</strong></div><div><span class="eyebrow">MATCH QUALITY</span><strong id="confidence" class="confidence">None</strong></div></div>
+<dl><dt>Current scope</dt><dd id="scope">No group selected</dd></dl>
+<div class="row"><button id="parent">↑ Larger group</button><button id="child">↓ Smaller group</button></div>
+<div class="row"><button id="manual">Only this item</button><button id="undo">Undo change</button></div>
+<details><summary>Leave out an item</summary><label for="record">Item, counted from the top of the group</label><select id="record"><option value="">No items</option></select><div class="row"><button id="exclude">Leave out</button><button id="include">Put back</button></div></details>
+<button id="confirm" class="primary secondary">Confirm Selection</button><div class="row"><button id="reselect">Reselect</button><button id="cancel" class="danger">Cancel Selection</button></div>
+<p class="hint">On the page: Tab to an item · Enter to lock<br>Alt + ↑ / ↓ changes the group · Esc cancels</p></section>
+<section aria-labelledby="preview-title"><span class="eyebrow">2 · COLUMNS</span><h2 id="preview-title">Review and save.</h2>
+<p id="field-status" role="status">Confirm a group to see its columns.</p><div id="field-list"></div>
+<div class="preview-scroll" tabindex="0" role="region" aria-label="Preview of the first records"><table id="field-preview"></table></div>
+<div class="row"><button id="refresh-preview" disabled>Refresh preview</button><button id="extract" class="primary" disabled>Save records</button></div>
+<p id="result" role="status"></p></section></main>
+<footer>One page at a time <span>STORED ON THIS COMPUTER</span></footer><script type="module" src="sidepanel.js"></script></body></html>

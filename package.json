@@ -15,7 +15,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
     "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build-site.mjs",
     "test:e2e": "playwright test",
+    "test:site": "node scripts/build-site.mjs && playwright test -c tests/site",
     "test:security": "node --test tests/unit/security.test.mjs tests/integration/broker.test.mjs",
     "fixtures:start": "node scripts/fixture-server.mjs",
     "fixtures:stop": "node scripts/fixture-server.mjs --stop"

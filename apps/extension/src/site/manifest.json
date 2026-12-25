@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Tk-Web-Scraper",
+  "version": "0.2.0",
+  "description": "Select matching items on a page you approved, then save them as a table on this computer.",
+  "minimum_chrome_version": "116",
+  "incognito": "not_allowed",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "action": { "default_title": "Use Tk-Web-Scraper on this page" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" }
+}

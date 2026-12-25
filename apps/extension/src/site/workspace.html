@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saved data · Tk-Web-Scraper</title><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="site.css"></head>
+<body class="data-workspace"><header class="workspace-bar"><div><strong>Tk-Web-Scraper</strong><span>Saved data</span></div><span class="environment">STORED ON THIS COMPUTER</span></header>
+<main class="workspace-main"><div class="workspace-top"><div><h1 id="dataset-name">Saved data</h1><p id="dataset-source"></p></div><label>Dataset <select id="datasets"><option value="">No saved data yet</option></select></label></div>
+<p id="workspace-status" role="status" aria-live="polite"></p><p id="notice" class="notice" hidden></p>
+<div id="dataset-tools" hidden>
+<nav class="tabs" aria-label="Views"><button data-view="records" aria-pressed="true">Records</button><button data-view="summary" aria-pressed="false">Summary by column</button><button data-view="doomparfum" aria-pressed="false">DoomParfum CSV</button></nav>
+<section id="view-records" aria-label="Records"><div class="workspace-actions"><label>Search <input id="search" type="search"></label>
+<label>Show <select id="filter"><option value="all">All records</option><option value="issues">Records with gaps</option><option value="selected">Ticked records</option></select></label>
+<label>Export <select id="export-scope"><option value="all">All records</option><option value="selected">Ticked records</option></select></label>
+<div class="export-buttons"><button id="csv" class="action">Download CSV</button><button id="json">Download JSON</button></div></div>
+<p id="dataset-counts"></p><div class="workspace-table" tabindex="0" role="region" aria-label="Records table"><table id="records"></table></div>
+<div class="workspace-footer"><span id="visible-count"></span><div><button id="previous">Previous</button> <button id="next">Next</button></div></div></section>
+<section id="view-summary" aria-label="Summary by column" hidden><div class="workspace-actions"><label>Column <select id="summary-field"></select></label><div class="export-buttons"><button id="summary-csv" class="action">Download summary CSV</button></div></div>
+<p id="summary-counts" role="status"></p><div class="workspace-table" tabindex="0" role="region" aria-label="Summary table"><table id="summary"></table></div></section>
+<section id="view-doomparfum" aria-label="DoomParfum CSV" hidden><p>Choose which saved column fills each DoomParfum column. Nothing is guessed: rows with gaps stay in the file and are marked.</p>
+<div id="mapping" class="mapping"></div><p id="mapping-result" role="status"></p><ul id="incomplete"></ul><button id="doomparfum-csv" class="action">Download DoomParfum CSV</button></section>
+<div class="workspace-footer"><button id="delete" class="destructive">Delete dataset</button></div></div></main>
+<dialog id="confirm-deletion" aria-labelledby="delete-title"><h2 id="delete-title">Delete this dataset?</h2><p>This cannot be undone. Files you already downloaded are not deleted.</p><form method="dialog"><button value="cancel">Cancel</button> <button value="delete" class="destructive">Delete dataset</button></form></dialog>
+<script type="module" src="workspace.js"></script></body></html>

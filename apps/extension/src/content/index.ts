@@ -20,6 +20,8 @@ type PickerOptions = {
     recordKey: (el: Element, root: Element) => string | null;
     confirmedMessage: string;
     label: string;
+    /** Attribute names whose change alone does not end a selection that is still intact. */
+    cosmetic?: RegExp;
 };
 export function install(options?: PickerOptions) {
     let inspectionGrant: FixtureV2Inspection | null = null;
@@ -85,6 +87,13 @@ export function install(options?: PickerOptions) {
     function rejectActivation() {
         view = { ...view, message: 'Click an item, or Tab to it then Enter. Hover is preview only.' };
         schedule();
+    }
+    /** Drops purely cosmetic changes, but only while they leave the selected records intact. */
+    function relevant(records: MutationRecord[]) {
+        const cosmetic = options?.cosmetic;
+        if (!cosmetic) return records;
+        const rest = records.filter(record => record.type !== 'attributes' || record.target === host || !cosmetic.test(record.attributeName || ''));
+        return rest.length === records.length || !selected || intact(selected) ? rest : records;
     }
     function save() { history.push({ index: view.candidateIndex, excluded: [...excluded], ...(options && selected ? { liveScope: selected } : {}) }); if (history.length > 30)
         history.shift(); }
@@ -492,7 +501,8 @@ export function install(options?: PickerOptions) {
         window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
         window.addEventListener('resize', schedule, { passive: true, signal });
         window.addEventListener('pagehide', () => end('error', 'Document changed. Activate toolbar again.'), { signal });
-        observer = new MutationObserver(records => {
+        observer = new MutationObserver(all => {
+            const records = relevant(all);
             if (!host?.isConnected || records.some(record => record.target === host) || host.parentNode !== document.documentElement) {
                 end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
                 return;
@@ -647,7 +657,7 @@ export function install(options?: PickerOptions) {
     return {
         confirmedSelection() {
             if (!selected || view.state !== 'locked' || !view.confirmed || !validDocument()) return null;
-            if (observer?.takeRecords().length) {
+            if (relevant(observer?.takeRecords() ?? []).length) {
                 end('error', 'DOM changed. Selection invalidated; reselect explicitly.');
                 return null;
             }

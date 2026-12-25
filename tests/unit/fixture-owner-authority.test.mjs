@@ -43,8 +43,10 @@ test('AUTH-04 packaged candidate and source-rights evidence match their exact pi
         Buffer.from(config.toString().replace('"grantRevision":2', '"grantRevision":3')),
         Buffer.from(config.toString().replace('/fixtures/catalogue', '/fixtures/unregistered'))
     ]) assert.equal(await verifyIssuedCandidateIntegrity(modified), false);
-    const registry = await readFile(new URL('../../Structure%20DB%20Obsidian/03_Data/Source_Registry.md', import.meta.url));
-    assert.equal(Buffer.from(await crypto.subtle.digest('SHA-256', registry)).toString('hex'), FIXTURE_RIGHTS_EVIDENCE_SHA256);
+    const registry = await readFile(new URL('../../Structure%20DB%20Obsidian/03_Data/Source_Registry.md', import.meta.url), 'utf8');
+    // TKS-PLAN-007 appended a section after this pin. The pinned evidence is every byte before it, with the LF endings stored in Git.
+    const pinned = Buffer.from(registry.replaceAll('\r\n', '\n').split('\n## PLAN-007 ')[0]);
+    assert.equal(Buffer.from(await crypto.subtle.digest('SHA-256', pinned)).toString('hex'), FIXTURE_RIGHTS_EVIDENCE_SHA256);
 });
 
 test('AUTH-04/10 only the pinned signing key can verify the exact reviewed context', async () => {
