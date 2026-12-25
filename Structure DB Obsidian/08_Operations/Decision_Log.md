@@ -1,3 +1,9 @@
+## S27 — Broker defect fixed; real-Chrome evidence awaits Owner disposition
+
+2026-12-26 Asia/Bangkok. Class A, local only. Approved main `3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98` merged as `4f17a400699bfda176a96395f8bc9f062e145852`. Runtime candidate `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4`. A real-Chrome run on the earlier build failed and exposed a defect: a request to a departing document could cancel a fresh toolbar authorization. It was fixed test-first. Unit and integration 17/17, browser 127/127, navigation stress 27/27. Independent review of `e69d17d..a236ccd` PASS with zero mandatory findings; LOW observations R1, R2, R3, O3, O4 and O5 remain open.
+
+Real installed Chrome runs 4 and 5 on this build show the missing R01, R06 and R09 assertions with injected input, not a human hand. All three stay PARTIAL until the Owner records a disposition. The six 002.08 carries are unchanged. No receipt, push, Draft PR or merge. [[2026-12-26_TKS-IMP-001_S27_Report]], [[2026-12-26_TKS-IMP-001_S27_Summary]].
+
 ## S25 — Independent review PASS and Owner Groups A/B PASS; acceptance pending
 
 Target `e69d17d12a8c8b2e49f437a58309b1cac1b133ba`. S24 Claude Code review PASS with zero mandatory findings, verified M1 positive path and real movement invalidation, preserved F1/F2/A1, verified PLAN-004 compliance and found no security/lifecycle regression. The Owner reported native Chrome Group A 9/9 and Group B 8/8 complete. R04 is PASS for the attested post-fix workflow. Current local runtime and build hashes match review evidence. The attestation has no retrospective binary hash or separately captured browser metadata.

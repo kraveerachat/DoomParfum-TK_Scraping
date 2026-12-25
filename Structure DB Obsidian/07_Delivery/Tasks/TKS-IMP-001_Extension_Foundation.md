@@ -2,14 +2,26 @@
 id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
-status: blocked
-updated: 2026-12-04
+status: acceptance-pending
+updated: 2026-12-26
 planning_pr: 5
 original_plan_pr: 1
 approved_amendment_pr: 5
 previous_amendment_pr: 4
 implementation_pr: null
 ---
+
+## S27 — Broker defect fixed; real-Chrome evidence awaits Owner disposition
+
+2026-12-26 Asia/Bangkok. Class A, local only. Approved main `3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98` merged as `4f17a400699bfda176a96395f8bc9f062e145852`. Runtime candidate `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4`. A real-Chrome run on the earlier build failed and exposed a defect: a request to a departing document could cancel a fresh toolbar authorization. It was fixed test-first. Unit and integration 17/17, browser 127/127, navigation stress 27/27. Independent review of `e69d17d..a236ccd` PASS with zero mandatory findings; LOW observations R1, R2, R3, O3, O4 and O5 remain open.
+
+Real installed Chrome runs 4 and 5 on this build show the missing R01, R06 and R09 assertions with injected input, not a human hand. All three stay PARTIAL until the Owner records a disposition. The six 002.08 carries are unchanged. No receipt, push, Draft PR or merge. [[2026-12-26_TKS-IMP-001_S27_Report]], [[2026-12-26_TKS-IMP-001_S27_Summary]].
+
+| S27 artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-26_TKS-IMP-001_S27_Report.md | `1ad96d0865a2523052ca2a5ce3fd36ba42bfe96c007d76a84e2efb9bd85ef8cb` |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-26_TKS-IMP-001_S27_Summary.md | `731971b47caa0b2ea90cf04cb17d71e03984fe5b1b45b7c080a632beb0e093d8` |
+| 08_Operations/Evidence/TKS-IMP-001/S27/Verification.json | `e5f8eb2a7fd0ccdb223b2061a21cbbfaf0893400af720fe66feef56bc7827143` |
 
 ## S26 — Still PARTIAL on R01, R06, R09
 
