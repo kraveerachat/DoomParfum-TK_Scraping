@@ -28,6 +28,9 @@ async function panelFor(run, source) {
     await source.evaluate(value => { document.title = value; }, marker);
     const popup = run.context.waitForEvent('page');
     await run.worker.evaluate(async () => {
+        // The popup stands in for the Side Panel. Without this the toolbar also opens the real one,
+        // and its automatic preview replaces the preview under test about a second later.
+        await chrome.sidePanel.setOptions({ enabled: false });
         const [target] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
         if (!target || target.id === undefined) throw Error('Missing actual fixture test tab.');
         const win = await chrome.windows.create({ type: 'popup', url: chrome.runtime.getURL('sidepanel.html'), width: 520, height: 950 });
