@@ -1,0 +1,92 @@
+{
+  "task": "TKS-IMP-002/S6",
+  "date": "2026-12-26",
+  "timezone": "Asia/Bangkok",
+  "mergedMain": "9e463da00fb468800c312626221535195a071d46",
+  "start": "573171af735ade270c55bd935945711fb523d441",
+  "merge": "a0bdc724b441fc1d4fee3da54157a8f2f7497cc4",
+  "fix": "064055d1cf680406fe9f245cbb4a7190b608512a",
+  "reviewed": "1b323c085ba35cf49035cd8965975da75e111390",
+  "checks": {
+    "lint": 0,
+    "typecheck": 0,
+    "unitIntegration": "46/46",
+    "protectedBrowser": {
+      "expected": 127,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "shards": 7,
+      "binding": "by timing, output holds no build hash"
+    },
+    "developmentBrowser": {
+      "first": "2/3, harness opened two panels",
+      "afterHarnessFix": "3/3"
+    },
+    "navigationStress": "27/27",
+    "nativeRegression": "R01, R06 and R09 flows pass, one run",
+    "carryForward": "five of six observed; screen reader NOT RUN"
+  },
+  "firstCarryRun": "R10 reported unreachable controls because the probe stopped at the end of the panel instead of wrapping; corrected and rerun",
+  "probeDigestNote": "probeSHA256 inside results is of the executed file; the files here are stored with LF line endings and trailing spaces removed",
+  "browser": "Chrome/159.0.8154.113",
+  "modality": "installed Google Chrome, real Side Panel, CDP-injected input, not a human hand",
+  "protectedDist": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "developmentDist": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "a3b4185255ef4dbd6a07ac22edc644b44bed0e276cbc1d5a53f5ca8c89710d79",
+    "content.js": "8087d94068ce0b860a2956dd21b24056ca91e7f857f537291cf1d153fe8f1d19",
+    "development.css": "a9e10f190c7946fd61191f64ec7b8f9d029b977264e9e843829d65d71cd51a45",
+    "manifest.json": "fcf6053aaee7f29661ab980228e2982fb379e411fe5ad55cf827ebb189fa723b",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "304a16b74bcea4468a84c41b9d4c13d2b2e0c6ad403cd9b8c5fe646cc344c0d3",
+    "sidepanel.js": "be06470c0f24d255505dc236956b55a4d88ffa60c4586941998cb2dbe76a1395",
+    "workspace.html": "7b062ffb6bf2fe54ac318e24b3201718e584a4f20d5d5eb4bc09d18ef548310c",
+    "workspace.js": "ef63526c503e10edac42c34f5ee32a03abf68436bfb9bea38cd8e19c4b172411"
+  },
+  "frozen": {
+    "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+    "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+  },
+  "independentReview": {
+    "range": "573171a..1b323c0",
+    "verdict": "PASS",
+    "mandatory": 0,
+    "optionalLow": [
+      "N1",
+      "N2",
+      "N3",
+      "N4"
+    ],
+    "context": "separate read-only agent, same model family"
+  },
+  "files": {
+    "Carry_Forward_Observations.json": "e087ed2b38033846074c318995e2ab425ef3d7c205644c5852b8c6575ce2c7d9",
+    "Native_Chrome_Regression.json": "365b25f64cfd04bb3349df75c87e41c8e33bc0968140655d7f776d29367a7e86",
+    "Navigation_Stress.json": "a6dd94b196fdcd72e21451d77e3d9ae80023601643aeff74646b3ff19612dc6d",
+    "R03-focused-page.png": "0eda713ff52a4a398ac80beb47708bd10866bca2a064d8a24827276e018f98d8",
+    "R03-focused-panel.png": "171616619874273a5df35b207cb7e852284d6fef3f816da8321765194aed81ec",
+    "R03-locked-page.png": "81eb234378f03696bbf8584cd37af8c9ea0294724d8d769e8b0018206e6bf15a",
+    "R03-locked-panel.png": "e8ab7367f6513e9217f2ca74b63b33feb0789df2280c8503f25d31e6385e3991",
+    "R12-page-125-page.png": "64b4d94a1521ca8b54f01d85f83301d5cb33fb604e868597e7a1e19301b65802",
+    "R12-page-125-panel.png": "e30dec31a14528a0e7860a5717032891a7361464aaf3ef5675c07a908735a5ec",
+    "R12-page-80-page.png": "ac59489145b817558dd7ae782409457ee74d9590500fe431f9551f669dbd941a",
+    "R12-page-80-panel.png": "e30dec31a14528a0e7860a5717032891a7361464aaf3ef5675c07a908735a5ec",
+    "R12-panel-100.png": "55d384729a68680ac788d7eca3c84089c9e3f1675090f3af12a4ceace980f01f",
+    "R12-panel-125.png": "4559988990309d3c0859a4a84543c8882d86bc7256a1129b2864df83c29c0136",
+    "R12-panel-80.png": "c8fab236209430914d90b229571b5f14df98242437da1537bbec430f53f3fe67",
+    "R14-dark.png": "68e2a2dcece20cc99dcf31d6db110cb58554ca427d74b3b1e53398ccf4d8fb88",
+    "R14-light.png": "e30dec31a14528a0e7860a5717032891a7361464aaf3ef5675c07a908735a5ec",
+    "carries.probe.mjs.txt": "1140e2105285ae4a6a9be2683b9033a520f9a178c4a5aaf3a2a33e7c79503fca",
+    "native-chrome.probe.mjs.txt": "22a177b83f5360f52f8fa6dcbb9a8bae65979d7473fe514c9d2cd63816fe2b5c",
+    "navigation-stress.probe.mjs.txt": "a3e9c6db2aa25a0f13a844de2a01deac645576ad3116e9ca2241a5fa9bead3a2"
+  }
+}

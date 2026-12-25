@@ -2,13 +2,26 @@
 id: TKS-IMP-002
 project: DoomParfum-TK_Scraping
 type: task
-status: independently-verified-owner-demo-ready
+status: in-progress-acceptance-gates-open
 classification: PUBLIC_SAFE
-updated: 2026-12-19
+updated: 2026-12-26
 planning_pr: 6
 development_amendment_pr: 7
 implementation_pr: null
 ---
+
+## TKS-IMP-002 S6 — reconciled with merged IMP-001; acceptance gates open
+
+2026-12-26 Asia/Bangkok. The Owner merged PR 8 as `9e463da00fb468800c312626221535195a071d46`, which closes TKS-IMP-001, and authorized local reconciliation. Merge `a0bdc724b441fc1d4fee3da54157a8f2f7497cc4`, broker fix `064055d1cf680406fe9f245cbb4a7190b608512a`, reviewed head `1b323c085ba35cf49035cd8965975da75e111390`. R1 is closed and R3 is closed for failed lease removal. Unit and integration 46/46, protected browser 127/127, development browser 3/3 after a harness fix. Independent review PASS with zero mandatory findings; LOW N1 to N4 open.
+
+Five of the six 002.08 carries were observed in installed Chrome with injected input and await Owner disposition. The screen reader is NOT RUN. Protected AUTH-06 is BLOCKED and 002.13 is NOT AUTHORIZED. No receipt, push or PR. [[2026-12-26_TKS-IMP-002_S6_Report]], [[2026-12-26_TKS-IMP-002_S6_Summary]].
+
+| S6 artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-002/2026-12-26_TKS-IMP-002_S6_Report.md | `1c0785fdae41cc48c9f369fda43c2657e80e637386e1f4a42481394b23ea390b` |
+| 08_Operations/Summaries/TKS-IMP-002/2026-12-26_TKS-IMP-002_S6_Summary.md | `cd9e4dd6e4e2e01c7b959b909e7de09b622daee53ce7e02cd45e0b51fb4f9ea5` |
+| 08_Operations/Evidence/TKS-IMP-002/S6/Verification.json | `130c0d9a9c251314782ea9376b4d2387a3bbf5e36fe5882fda4c0bcb4d994a82` |
+
 # TKS-IMP-002 — Local fixture vertical slice
 
 ## Current task

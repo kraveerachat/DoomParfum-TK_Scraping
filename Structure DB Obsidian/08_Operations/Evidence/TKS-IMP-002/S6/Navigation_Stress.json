@@ -1,0 +1,39 @@
+{
+  "task": "TKS-IMP-002/S6",
+  "started": "2026-12-25T20:33:08.978Z",
+  "modality": "installed Google Chrome, unmodified production build, real Side Panel, CDP-injected trusted input",
+  "distBefore": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "extensionId": "bfhkjhnlgbdmhjjfnefiohollmchejpl",
+  "panelTarget": {
+    "type": "page",
+    "url": "chrome-extension://bfhkjhnlgbdmhjjfnefiohollmchejpl/sidepanel.html"
+  },
+  "profileRemoved": true,
+  "distAfter": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "finished": "2026-12-25T20:34:19.316Z",
+  "journal": [],
+  "probeSHA256": "a3e9c6db2aa25a0f13a844de2a01deac645576ad3116e9ca2241a5fa9bead3a2"
+}

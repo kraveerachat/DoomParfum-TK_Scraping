@@ -2,14 +2,18 @@
 id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
-status: ready-for-review
+status: merged-closed
 updated: 2026-12-26
 planning_pr: 5
 original_plan_pr: 1
 approved_amendment_pr: 5
 previous_amendment_pr: 4
-implementation_pr: null
+implementation_pr: 8
 ---
+
+## Post-merge event — PR 8
+
+The Owner merged PR 8 on 2026-12-26 03:22 Asia/Bangkok as `9e463da00fb468800c312626221535195a071d46`, from head `38f80394eca47d01853f248b0f761eb7ff9aad70`. The merge and ancestry were verified on GitHub. The receipt is unchanged. The six carries continue at 002.08.
 
 ## S28 — Owner disposition recorded; ready for review
 

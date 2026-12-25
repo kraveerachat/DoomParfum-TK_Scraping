@@ -1,0 +1,508 @@
+{
+  "task": "TKS-IMP-002/S6",
+  "started": "2026-12-25T20:36:07.538Z",
+  "modality": "installed Google Chrome, unmodified production build, real Side Panel, CDP-injected trusted input",
+  "distBefore": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "extensionId": "bfhkjhnlgbdmhjjfnefiohollmchejpl",
+  "panelTarget": {
+    "type": "page",
+    "url": "chrome-extension://bfhkjhnlgbdmhjjfnefiohollmchejpl/sidepanel.html"
+  },
+  "failures": 0,
+  "profileRemoved": true,
+  "distAfter": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "finished": "2026-12-25T20:36:35.639Z",
+  "journal": [
+    {
+      "utc": "2026-12-25T20:36:15.357Z",
+      "id": "R03-nested-enter",
+      "outcome": "observed",
+      "tabs": 9,
+      "focus": {
+        "tag": "A",
+        "text": "Amber Kite",
+        "card": "p01",
+        "focus": true,
+        "visible": true
+      },
+      "focused": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "locked": {
+        "state": "locked",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Group locked. Review scope and Confirm Selection.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": false,
+        "focus": "start"
+      },
+      "confirmed": {
+        "state": "locked",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Selection confirmed for this document. Extraction is not implemented in P1a.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": ""
+      },
+      "image": [
+        {
+          "file": "R03-focused-page.png",
+          "sha256": "0eda713ff52a4a398ac80beb47708bd10866bca2a064d8a24827276e018f98d8"
+        },
+        {
+          "file": "R03-focused-panel.png",
+          "sha256": "171616619874273a5df35b207cb7e852284d6fef3f816da8321765194aed81ec"
+        },
+        {
+          "file": "R03-locked-page.png",
+          "sha256": "81eb234378f03696bbf8584cd37af8c9ea0294724d8d769e8b0018206e6bf15a"
+        },
+        {
+          "file": "R03-locked-panel.png",
+          "sha256": "e8ab7367f6513e9217f2ca74b63b33feb0789df2280c8503f25d31e6385e3991"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:36:20.337Z",
+      "id": "R10-keyboard-only",
+      "outcome": "observed",
+      "selecting": {
+        "seen": [
+          {
+            "id": "undo",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "SUMMARY:Reproducible",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "record",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "reselect",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "cancel",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "BUTTON:Tools",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "start",
+            "ring": "solid 2.4px",
+            "inView": true
+          }
+        ],
+        "missing": []
+      },
+      "locked": {
+        "seen": [
+          {
+            "id": "SUMMARY:Reproducible",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "record",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "exclude",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "confirm",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "reselect",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "cancel",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "BUTTON:Tools",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "start",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "manual",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "undo",
+            "ring": "solid 2.4px",
+            "inView": true
+          }
+        ],
+        "missing": []
+      },
+      "confirmed": {
+        "state": "locked",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Selection confirmed for this document. Extraction is not implemented in P1a.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": ""
+      }
+    },
+    {
+      "utc": "2026-12-25T20:36:20.343Z",
+      "id": "R11-accessibility-tree-only",
+      "outcome": "observed",
+      "pick": [
+        {
+          "role": "navigation",
+          "name": "Workspace"
+        },
+        {
+          "role": "heading",
+          "name": "Tk-Web-Scraper"
+        },
+        {
+          "role": "button",
+          "name": "Tools"
+        },
+        {
+          "role": "button",
+          "name": "Recipes"
+        },
+        {
+          "role": "button",
+          "name": "Data"
+        },
+        {
+          "role": "button",
+          "name": "Jobs"
+        },
+        {
+          "role": "button",
+          "name": "Settings"
+        },
+        {
+          "role": "heading",
+          "name": "Find the repeating pattern."
+        },
+        {
+          "role": "button",
+          "name": "Start Selection"
+        },
+        {
+          "role": "status",
+          "name": "",
+          "live": "polite"
+        },
+        {
+          "role": "button",
+          "name": "↑ Parent candidate"
+        },
+        {
+          "role": "button",
+          "name": "↓ Child candidate"
+        },
+        {
+          "role": "button",
+          "name": "Manual singleton"
+        },
+        {
+          "role": "button",
+          "name": "Undo change"
+        },
+        {
+          "role": "button",
+          "name": "Confirm Selection"
+        },
+        {
+          "role": "button",
+          "name": "Reselect"
+        },
+        {
+          "role": "button",
+          "name": "Cancel Selection"
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Reproducible include / exclude"
+        },
+        {
+          "role": "combobox",
+          "name": "Stable record ID"
+        },
+        {
+          "role": "button",
+          "name": "Exclude"
+        },
+        {
+          "role": "button",
+          "name": "Include again"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:36:23.780Z",
+      "id": "R12-R13-zoom-width",
+      "outcome": "observed",
+      "levels": [
+        {
+          "zoom": 0.8,
+          "dpr": 1,
+          "innerWidth": 450,
+          "scrollWidth": 431,
+          "clientWidth": 431,
+          "bad": [],
+          "pageDpr": 1,
+          "image": [
+            {
+              "file": "R12-panel-80.png",
+              "sha256": "c8fab236209430914d90b229571b5f14df98242437da1537bbec430f53f3fe67"
+            }
+          ]
+        },
+        {
+          "zoom": 1,
+          "dpr": 1.25,
+          "innerWidth": 360,
+          "scrollWidth": 345,
+          "clientWidth": 345,
+          "bad": [],
+          "pageDpr": 1.25,
+          "image": [
+            {
+              "file": "R12-panel-100.png",
+              "sha256": "55d384729a68680ac788d7eca3c84089c9e3f1675090f3af12a4ceace980f01f"
+            }
+          ]
+        },
+        {
+          "zoom": 1.25,
+          "dpr": 1.5625,
+          "innerWidth": 288,
+          "scrollWidth": 276,
+          "clientWidth": 276,
+          "bad": [],
+          "pageDpr": 1.5625,
+          "image": [
+            {
+              "file": "R12-panel-125.png",
+              "sha256": "4559988990309d3c0859a4a84543c8882d86bc7256a1129b2864df83c29c0136"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:36:34.069Z",
+      "id": "R12-page-selection",
+      "outcome": "observed",
+      "out": [
+        {
+          "zoom": 0.8,
+          "dpr": 1,
+          "hovered": "section > article",
+          "locked": 20,
+          "image": [
+            {
+              "file": "R12-page-80-page.png",
+              "sha256": "ac59489145b817558dd7ae782409457ee74d9590500fe431f9551f669dbd941a"
+            },
+            {
+              "file": "R12-page-80-panel.png",
+              "sha256": "e30dec31a14528a0e7860a5717032891a7361464aaf3ef5675c07a908735a5ec"
+            }
+          ]
+        },
+        {
+          "zoom": 1.25,
+          "dpr": 1.5625,
+          "hovered": "section > article",
+          "locked": 20,
+          "image": [
+            {
+              "file": "R12-page-125-page.png",
+              "sha256": "64b4d94a1521ca8b54f01d85f83301d5cb33fb604e868597e7a1e19301b65802"
+            },
+            {
+              "file": "R12-page-125-panel.png",
+              "sha256": "e30dec31a14528a0e7860a5717032891a7361464aaf3ef5675c07a908735a5ec"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:36:34.624Z",
+      "id": "R14-contrast",
+      "outcome": "observed",
+      "light": {
+        "min": 5.14,
+        "below": [],
+        "ring": 3.61,
+        "n": 42,
+        "image": [
+          {
+            "file": "R14-light.png",
+            "sha256": "e30dec31a14528a0e7860a5717032891a7361464aaf3ef5675c07a908735a5ec"
+          }
+        ]
+      },
+      "dark": {
+        "min": 4.83,
+        "below": [],
+        "ring": 4.14,
+        "n": 42,
+        "image": [
+          {
+            "file": "R14-dark.png",
+            "sha256": "68e2a2dcece20cc99dcf31d6db110cb58554ca427d74b3b1e53398ccf4d8fb88"
+          }
+        ]
+      }
+    }
+  ],
+  "probeSHA256": "25dae9bdf20a004a1f5610c074f0b76d460abf8262ce7ea7f38867749d9011a9"
+}

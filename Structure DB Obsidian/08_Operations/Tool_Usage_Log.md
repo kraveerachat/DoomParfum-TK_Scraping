@@ -1,3 +1,9 @@
+## TKS-IMP-002 S6 — reconciled with merged IMP-001; acceptance gates open
+
+2026-12-26 Asia/Bangkok. The Owner merged PR 8 as `9e463da00fb468800c312626221535195a071d46`, which closes TKS-IMP-001, and authorized local reconciliation. Merge `a0bdc724b441fc1d4fee3da54157a8f2f7497cc4`, broker fix `064055d1cf680406fe9f245cbb4a7190b608512a`, reviewed head `1b323c085ba35cf49035cd8965975da75e111390`. R1 is closed and R3 is closed for failed lease removal. Unit and integration 46/46, protected browser 127/127, development browser 3/3 after a harness fix. Independent review PASS with zero mandatory findings; LOW N1 to N4 open.
+
+Five of the six 002.08 carries were observed in installed Chrome with injected input and await Owner disposition. The screen reader is NOT RUN. Protected AUTH-06 is BLOCKED and 002.13 is NOT AUTHORIZED. No receipt, push or PR. [[2026-12-26_TKS-IMP-002_S6_Report]], [[2026-12-26_TKS-IMP-002_S6_Summary]].
+
 ## S28 — Owner disposition recorded; ready for review
 
 2026-12-26 Asia/Bangkok. The Owner accepted the installed-Chrome evidence of runs 4 and 5 as closing R01, R06 and R09 for TKS-IMP-001 at `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4` only, with the stated limit that input was injected and not by a human hand. The Owner separately authorized pushing `feat/tks-imp-001` and opening one Draft PR to main. No agent merge. 001.09 is complete and the receipt exists. The six 002.08 carries, full EXT-12 PARTIAL and the open LOW observations are unchanged. IMP-002 reconciliation waits for a verified merge. [[2026-12-26_TKS-IMP-001_S28_Report]], [[2026-12-26_TKS-IMP-001_S28_Summary]], [[2026-12-26_031449_TKS-IMP-001_extension-foundation]].
