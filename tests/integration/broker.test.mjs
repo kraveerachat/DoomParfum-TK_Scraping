@@ -15,12 +15,13 @@ async function broker() {
     const store = {};
     const forwarded = [];
     const tab = { id: 1, active: true, windowId: 10, url: 'http://127.0.0.1:4173/fixtures/catalogue' };
-    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false;
+    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false, departed = false;
     const event = name => ({ addListener(fn) { listeners[name] = fn; } });
     const previous = globalThis.chrome;
     globalThis.chrome = {
         runtime: { id: 'ext', onMessage: event('message') },
         action: { onClicked: event('action') },
+        sidePanel: { async open() {} },
         permissions: { onRemoved: event('permissions') },
         storage: { session: {
             async get(key) { return structuredClone(key === null ? store : { [key]: store[key] }); },
@@ -32,6 +33,7 @@ async function broker() {
             async get() { gets++; return { ...tab }; },
             async sendMessage(tabId, command, options) {
                 forwarded.push({ tabId, command, options });
+                if (departed) return new Promise(() => {}); // Chrome may never settle a message to a document being navigated away
                 return { requestId: mismatch ? 'wrong-request' : command.requestId, ok: true,
                     view: { ...emptyView(tabId), documentId: mismatchDocument ? 'wrong-doc' : 'doc-a', generation: 2, state: 'locked' } };
             }
@@ -47,7 +49,7 @@ async function broker() {
         const keep = listeners.message(raw, sender, reply => { replied = true; resolve(reply); });
         if (!keep && !replied) resolve(undefined);
     });
-    return { store, forwarded, tab, grant, request, send,
+    return { store, forwarded, tab, grant, request, send, listeners, depart: () => { departed = true; },
         counts: () => ({ gets, injections }), mismatch: () => { mismatch = true; }, wrongDocument: () => { mismatchDocument = true; },
         restore: () => { globalThis.chrome = previous; } };
 }
@@ -119,5 +121,35 @@ test('SEC-18 URL mismatch immediately revokes and cancels through real broker', 
         assert.equal(b.store['lease:1'], undefined);
         assert.equal(b.forwarded.length, 1);
         assert.equal(b.forwarded[0].command.action, 'CANCEL');
+    } finally { b.restore(); }
+});
+const within = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve('PENDING'), ms))]);
+test('S27 EXT-10 a request to the departed document cannot stall or revoke a fresh toolbar authorization', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.depart();
+        const old = b.send(b.request({ action: 'STATUS' }));
+        while (!b.forwarded.length) await new Promise(resolve => setImmediate(resolve));
+        b.tab.url = 'http://127.0.0.1:4173/fixtures/nested';
+        b.listeners.updated(1, { status: 'loading', url: b.tab.url });
+        await new Promise(resolve => setTimeout(resolve, 20));
+        b.listeners.action({ ...b.tab });
+        await new Promise(resolve => setTimeout(resolve, 20)); // the panel's next poll follows the click
+        const next = await within(b.send(b.request({ action: 'STATUS' })), 1000);
+        assert.notEqual(next, 'PENDING', 'fresh STATUS is queued behind the departed document');
+        assert.equal(next.ok, true);
+        assert.match(next.view.message, /^Fixture authorized/);
+        assert.equal((await old).ok, false);
+        await new Promise(resolve => setTimeout(resolve, 4200)); // past the departed request's own timeout
+        assert.deepEqual(b.store['lease:1'], { tabId: 1, url: b.tab.url, documentId: '', generation: 0 });
+    } finally { b.restore(); }
+});
+test('S27 EXT-10 an unanswered document with no newer authorization still times out and is revoked', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.depart();
+        const reply = await within(b.send(b.request({ action: 'STATUS' })), 5500);
+        assert.equal(reply.error?.code, 'TIMEOUT');
+        assert.equal(b.store['lease:1'], undefined);
     } finally { b.restore(); }
 });
