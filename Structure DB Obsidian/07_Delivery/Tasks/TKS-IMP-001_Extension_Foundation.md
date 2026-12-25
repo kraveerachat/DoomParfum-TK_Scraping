@@ -2,7 +2,7 @@
 id: TKS-IMP-001
 project: DoomParfum-TK_Scraping
 type: task
-status: acceptance-pending
+status: ready-for-review
 updated: 2026-12-26
 planning_pr: 5
 original_plan_pr: 1
@@ -10,6 +10,16 @@ approved_amendment_pr: 5
 previous_amendment_pr: 4
 implementation_pr: null
 ---
+
+## S28 — Owner disposition recorded; ready for review
+
+2026-12-26 Asia/Bangkok. The Owner accepted the installed-Chrome evidence of runs 4 and 5 as closing R01, R06 and R09 for TKS-IMP-001 at `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4` only, with the stated limit that input was injected and not by a human hand. The Owner separately authorized pushing `feat/tks-imp-001` and opening one Draft PR to main. No agent merge. 001.09 is complete and the receipt exists. The six 002.08 carries, full EXT-12 PARTIAL and the open LOW observations are unchanged. IMP-002 reconciliation waits for a verified merge. [[2026-12-26_TKS-IMP-001_S28_Report]], [[2026-12-26_TKS-IMP-001_S28_Summary]], [[2026-12-26_031449_TKS-IMP-001_extension-foundation]].
+
+| S28 artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-001/2026-12-26_TKS-IMP-001_S28_Report.md | `55c338b8dca792e3b8e96092a7d378d216b3c7bd732c4bd22458cd4ac36c95c4` |
+| 08_Operations/Summaries/TKS-IMP-001/2026-12-26_TKS-IMP-001_S28_Summary.md | `1b2daac2e93916eed9aef762cbf347ee2960ffb7afd86613f874f77d860873d6` |
+| 08_Operations/Receipts/2026-12-26_031449_TKS-IMP-001_extension-foundation.md | `d426bbe517a7f86eb45141bdcf5e4aa7f9b3133a46cb9fe7732987a44ab7c5d8` |
 
 ## S27 — Broker defect fixed; real-Chrome evidence awaits Owner disposition
 
