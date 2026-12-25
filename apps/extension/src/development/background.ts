@@ -11,6 +11,8 @@ import type { Session } from './scope.ts';
 type Lease = { tabId: number; url: string; documentId: string; generation: number; sessionId: string; epoch: number };
 let lease: Lease | undefined;
 let epoch = 0;
+let granting: { tabId: number } | undefined; // a toolbar click whose lease is not set yet
+const holder = () => lease?.tabId ?? granting?.tabId;
 let preview: FieldPreview | null = null;
 let pendingEffect = false;
 let pickerQueue: Promise<unknown> = Promise.resolve();
@@ -32,10 +34,10 @@ function cancel() {
     }
 }
 chrome.tabs.onUpdated.addListener((id, changes) => {
-    if (lease?.tabId === id && (changes.status === 'loading' || changes.url)) cancel();
+    if (holder() === id && (changes.status === 'loading' || changes.url)) cancel();
 });
-chrome.tabs.onActivated.addListener(({ tabId }) => { if (lease && lease.tabId !== tabId) cancel(); });
-chrome.tabs.onRemoved.addListener(tabId => { if (lease?.tabId === tabId) cancel(); });
+chrome.tabs.onActivated.addListener(({ tabId }) => { if (holder() !== undefined && holder() !== tabId) cancel(); });
+chrome.tabs.onRemoved.addListener(tabId => { if (holder() === tabId) cancel(); });
 chrome.permissions.onRemoved.addListener(cancel);
 
 async function sourceAccess(expected: Lease) {
@@ -51,13 +53,14 @@ chrome.action.onClicked.addListener(tab => {
     void chrome.sidePanel.open({ tabId }).catch(() => undefined);
     cancel();
     const requestedEpoch = epoch;
+    const grant = granting = { tabId };
     void (async () => {
         const currentTab = await chrome.tabs.get(tabId);
         const scope = await readSession();
         if (epoch !== requestedEpoch || !currentTab.active || !currentTab.url || tab.url !== currentTab.url || !fixturePath(currentTab.url))
             return;
         lease = { tabId, url: currentTab.url, documentId: '', generation: 0, sessionId: scope.sessionId, epoch };
-    })().catch(() => undefined);
+    })().catch(() => undefined).finally(() => { if (granting === grant) granting = undefined; });
 });
 
 async function picker(request: RequestMessage) {

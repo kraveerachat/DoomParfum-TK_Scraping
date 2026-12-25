@@ -215,3 +215,51 @@ test('S27 R13.08 a storage fault while denying a source is retried instead of le
         assert.equal(b.store['lease:1'], undefined);
     } finally { b.restore(); }
 });
+const settle = () => new Promise(resolve => setTimeout(resolve, 20));
+test('R13.08 a permission removal during a toolbar click revokes the authorization being granted', async () => {
+    const b = await broker();
+    try {
+        b.listeners.action({ ...b.tab });
+        b.listeners.permissions();
+        await settle();
+        assert.equal(b.store['lease:1'], undefined);
+        b.listeners.action({ ...b.tab }); // positive control: a later click still authorizes
+        await settle();
+        assert.equal(b.store['lease:1']?.tabId, 1);
+    } finally { b.restore(); }
+});
+test('R13.08 a tab switch during a toolbar click revokes the authorization being granted', async () => {
+    const b = await broker();
+    try {
+        b.listeners.action({ ...b.tab });
+        b.listeners.activated({ tabId: 2, windowId: 10 });
+        await settle();
+        assert.equal(b.store['lease:1'], undefined);
+        b.listeners.action({ ...b.tab });
+        b.listeners.activated({ tabId: 1, windowId: 10 }); // the clicked tab's own activation is not a switch
+        await settle();
+        assert.equal(b.store['lease:1']?.tabId, 1);
+    } finally { b.restore(); }
+});
+test('R13.08 a revocation that met a storage fault never leaves usable authority', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.failRemove();
+        b.listeners.activated({ tabId: 2, windowId: 10 });
+        await settle();
+        assert.equal((await b.send(b.request({ action: 'STATUS' }))).error?.code, 'DENIED');
+        assert.equal(b.store['lease:1'], undefined);
+        b.listeners.action({ ...b.tab });
+        await settle();
+        assert.equal((await b.send(b.request({ action: 'STATUS' }))).ok, true);
+    } finally { b.restore(); }
+});
+test('R13.08 one storage fault does not stop the revocation of other tabs', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.store['lease:3'] = { ...b.store['lease:1'], tabId: 3 }; b.failRemove();
+        b.listeners.permissions();
+        await settle();
+        assert.equal(b.store['lease:3'], undefined);
+    } finally { b.restore(); }
+});

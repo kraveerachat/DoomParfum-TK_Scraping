@@ -34,6 +34,12 @@ const epoch = (tabId: number) => epochs.get(tabId) || 0;
 // Chrome may never settle a message to a document that is navigating away.
 // Revocation releases that wait so it cannot hold the tab's command queue.
 const inFlight = new Map<number, (reason: Error) => void>();
+// A toolbar click has no stored lease until its checks finish. Listing it here
+// lets a permission removal or tab switch revoke it in that gap.
+const granting = new Set<{ tabId: number }>();
+// Tabs whose lease could not be removed from storage. The next command retries
+// before it can use what was left behind; a worker restart clears all leases.
+const unremoved = new Set<number>();
 async function storedLease(tabId: number): Promise<Lease | undefined> {
     const parsed = LeaseSchema.safeParse((await chrome.storage.session.get(key(tabId)))[key(tabId)]);
     return parsed.success && parsed.data.tabId === tabId ? parsed.data : undefined;
@@ -42,10 +48,22 @@ async function revoke(tabId: number) {
     epochs.set(tabId, epoch(tabId) + 1);
     inFlight.get(tabId)?.(new Error('SUPERSEDED'));
     // Old revisions can be used only for targeted cleanup, never as authority.
-    const current = await storedLease(tabId);
-    await chrome.storage.session.remove(key(tabId));
+    let current: Lease | undefined;
+    try {
+        current = await storedLease(tabId);
+        await chrome.storage.session.remove(key(tabId));
+        unremoved.delete(tabId);
+    } catch (error) {
+        unremoved.add(tabId);
+        throw error;
+    }
     if (current?.documentId)
         void chrome.tabs.sendMessage(tabId, { channel: 'tks-broker', ...message('CANCEL', current) }, { documentId: current.documentId }).catch(() => undefined); // may never settle; never wait for it
+}
+async function leasedTabs() {
+    const pending = [...granting].map(grant => grant.tabId); // before waiting: a grant that finishes meanwhile is then in storage
+    const saved = await chrome.storage.session.get(null);
+    return new Set([...pending, ...Object.keys(saved).filter(name => name.startsWith('lease:')).map(name => Number(name.slice(6)))]);
 }
 function message(action: RequestMessage['action'], current: Lease): RequestMessage { return { v: 1, requestId: crypto.randomUUID(), action, tabId: current.tabId, documentId: current.documentId, generation: current.generation }; }
 // Recovery is deliberately fail-closed. A worker restart resets previous leases;
@@ -66,7 +84,9 @@ chrome.action.onClicked.addListener(tab => {
         if (popup?.id !== undefined)
             await chrome.storage.session.set({ [`fallback:${popup.id}`]: tabId });
     });
+    const grant = { tabId };
     void ready.then(async () => {
+        granting.add(grant);
         const revoked = revoke(tabId);
         const activationEpoch = epoch(tabId); // read before waiting, so a later revocation is always noticed
         await revoked;
@@ -76,26 +96,21 @@ chrome.action.onClicked.addListener(tab => {
             await chrome.storage.session.set({ [key(tabId)]: { tabId, url: active.url, documentId: '', generation: 0, grantStamp: permit.stamp } });
             if (epoch(tabId) !== activationEpoch || !stillCurrent(permit, active.url)) await revoke(tabId);
         }
-    });
+    }).finally(() => granting.delete(grant));
 });
 chrome.tabs.onActivated.addListener(({ tabId, windowId }) => {
     void ready.then(async () => {
-        const saved = await chrome.storage.session.get(null);
-        for (const name of Object.keys(saved).filter(name => name.startsWith('lease:'))) {
-            const other = Number(name.slice(6));
-            if (other === tabId)
-                continue;
+        await Promise.allSettled([...await leasedTabs()].filter(other => other !== tabId).map(async other => {
             const tab = await chrome.tabs.get(other).catch(() => null);
             if (!tab || tab.windowId === windowId)
                 await revoke(other);
-        }
+        }));
     });
 });
 chrome.tabs.onUpdated.addListener((tabId, change) => { if (change.status === 'loading' || change.url)
-    void ready.then(() => revoke(tabId)); });
-chrome.tabs.onRemoved.addListener(tabId => { void ready.then(() => revoke(tabId)); });
-chrome.permissions.onRemoved.addListener(() => { void ready.then(async () => { const saved = await chrome.storage.session.get(null); for (const name of Object.keys(saved).filter(name => name.startsWith('lease:')))
-    await revoke(Number(name.slice(6))); }); });
+    void ready.then(() => revoke(tabId)).catch(() => undefined); }); // recorded in unremoved
+chrome.tabs.onRemoved.addListener(tabId => { void ready.then(() => revoke(tabId)).catch(() => undefined); });
+chrome.permissions.onRemoved.addListener(() => { void ready.then(async () => { await Promise.allSettled([...await leasedTabs()].map(revoke)); }); });
 const queues = new Map<number, Promise<unknown>>();
 chrome.runtime.onMessage.addListener((raw, sender, respond) => {
     if (!panelSender(sender, chrome.runtime.id))
@@ -117,6 +132,10 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
     const requestEpoch = epoch(request.tabId);
     const fail = (code: NonNullable<ReplyMessage['error']>['code'], text: string): ReplyMessage => ({ requestId: request.requestId, ok: false, error: { code, message: text, retryable: code === 'UNAVAILABLE' } });
     try {
+        if (unremoved.has(request.tabId)) {
+            await revoke(request.tabId);
+            return fail('DENIED', 'Click the extension toolbar on this fixture to authorize its current tab.');
+        }
         const tab = await chrome.tabs.get(request.tabId);
         const permit = tab.active && tab.url ? await inspection(tab.url) : null;
         if (!permit) {
