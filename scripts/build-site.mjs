@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 // OWNER_SITE build (PLAN-007). It shares the picker and panel code, but no fixture, development or protected-v2 authority.
@@ -17,9 +17,11 @@ for (const name of ['background', 'content', 'sidepanel', 'workspace', 'approval
     const foreign = graph[name].find(path => /source-policy|\/development\/|src\/background\//.test(path));
     if (foreign) throw Error(`Another profile's authority reached the site build: ${foreign}`);
 }
-for (const file of ['manifest.json', 'sidepanel.html', 'approval.html', 'workspace.html', 'site.css', 'workspace.css']) await copyFile(`${src}/${file}`, `${out}/${file}`);
-await copyFile('apps/extension/src/sidepanel/sidepanel.css', `${out}/sidepanel.css`);
-await copyFile('node_modules/zod/LICENSE', `${out}/THIRD_PARTY_NOTICES.txt`);
+// LF everywhere, so that a Windows checkout and Git give the same hashes.
+const copy = async (from, to) => writeFile(`${out}/${to}`, (await readFile(from, 'utf8')).replaceAll('\r\n', '\n'));
+for (const file of ['manifest.json', 'sidepanel.html', 'approval.html', 'workspace.html', 'site.css', 'workspace.css']) await copy(`${src}/${file}`, file);
+await copy('apps/extension/src/sidepanel/sidepanel.css', 'sidepanel.css');
+await copy('node_modules/zod/LICENSE', 'THIRD_PARTY_NOTICES.txt');
 const files = [...Object.keys(graph).map(name => `${name}.js`), 'manifest.json', 'sidepanel.html', 'approval.html', 'workspace.html', 'site.css', 'workspace.css', 'sidepanel.css', 'THIRD_PARTY_NOTICES.txt'].sort();
 const hashes = {};
 for (const file of files) hashes[file] = createHash('sha256').update(await readFile(`${out}/${file}`)).digest('hex');
