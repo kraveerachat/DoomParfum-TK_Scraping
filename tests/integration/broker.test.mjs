@@ -15,7 +15,7 @@ async function broker() {
     const store = {};
     const forwarded = [];
     const tab = { id: 1, active: true, windowId: 10, url: 'http://127.0.0.1:4173/fixtures/catalogue' };
-    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false, departed = false;
+    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false, departed = false, failRemove = false;
     const event = name => ({ addListener(fn) { listeners[name] = fn; } });
     const previous = globalThis.chrome;
     globalThis.chrome = {
@@ -26,7 +26,7 @@ async function broker() {
         storage: { session: {
             async get(key) { return structuredClone(key === null ? store : { [key]: store[key] }); },
             async set(values) { Object.assign(store, structuredClone(values)); },
-            async remove(key) { delete store[key]; }
+            async remove(key) { if (failRemove) { failRemove = false; throw new Error('storage fault'); } delete store[key]; }
         } },
         tabs: {
             onActivated: event('activated'), onUpdated: event('updated'), onRemoved: event('removed'),
@@ -49,7 +49,7 @@ async function broker() {
         const keep = listeners.message(raw, sender, reply => { replied = true; resolve(reply); });
         if (!keep && !replied) resolve(undefined);
     });
-    return { store, forwarded, tab, grant, request, send, listeners, depart: () => { departed = true; },
+    return { store, forwarded, tab, grant, request, send, listeners, depart: () => { departed = true; }, failRemove: () => { failRemove = true; },
         counts: () => ({ gets, injections }), mismatch: () => { mismatch = true; }, wrongDocument: () => { mismatchDocument = true; },
         restore: () => { globalThis.chrome = previous; } };
 }
@@ -150,6 +150,25 @@ test('S27 EXT-10 an unanswered document with no newer authorization still times 
         b.grant(); b.depart();
         const reply = await within(b.send(b.request({ action: 'STATUS' })), 5500);
         assert.equal(reply.error?.code, 'TIMEOUT');
+        assert.equal(b.store['lease:1'], undefined);
+    } finally { b.restore(); }
+});
+test('S27 R13.08 permission removal after a toolbar click revokes even when the old document never answers', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.depart();
+        b.listeners.action({ ...b.tab });
+        await new Promise(resolve => setTimeout(resolve, 200));
+        b.listeners.permissions();
+        await new Promise(resolve => setTimeout(resolve, 1300));
+        assert.equal(b.store['lease:1'], undefined);
+    } finally { b.restore(); }
+});
+test('S27 R13.08 a storage fault while denying a source is retried instead of leaving the lease', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.tab.url = 'https://example.invalid/'; b.failRemove();
+        assert.equal((await b.send(b.request({ action: 'STATUS' }))).ok, false);
         assert.equal(b.store['lease:1'], undefined);
     } finally { b.restore(); }
 });

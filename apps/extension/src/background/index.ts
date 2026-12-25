@@ -23,7 +23,7 @@ async function revoke(tabId: number) {
     const current = await lease(tabId);
     await chrome.storage.session.remove(key(tabId));
     if (current?.documentId)
-        await timeout(chrome.tabs.sendMessage(tabId, { channel: 'tks-broker', ...message('CANCEL', current) }, { documentId: current.documentId }), 1000).catch(() => undefined);
+        void chrome.tabs.sendMessage(tabId, { channel: 'tks-broker', ...message('CANCEL', current) }, { documentId: current.documentId }).catch(() => undefined); // may never settle; never wait for it
 }
 function message(action: RequestMessage['action'], current: Lease): RequestMessage { return { v: 1, requestId: crypto.randomUUID(), action, tabId: current.tabId, documentId: current.documentId, generation: current.generation }; }
 // Recovery is deliberately fail-closed. A worker restart resets previous leases;
@@ -45,8 +45,9 @@ chrome.action.onClicked.addListener(tab => {
             await chrome.storage.session.set({ [`fallback:${popup.id}`]: tabId });
     });
     void ready.then(async () => {
-        await revoke(tabId);
-        const activationEpoch = epoch(tabId);
+        const revoked = revoke(tabId);
+        const activationEpoch = epoch(tabId); // read before waiting, so a later revocation is always noticed
+        await revoked;
         const active = await chrome.tabs.get(tabId).catch(() => null);
         if (active?.active && active.url === tab.url && authorize(tab.url || '').allowed && epoch(tabId) === activationEpoch) {
             await chrome.storage.session.set({ [key(tabId)]: { tabId, url: tab.url, documentId: '', generation: 0 } });
@@ -145,7 +146,7 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
     catch (error) {
         // The authorization this request used is already revoked. Revoking again
         // would discard a newer toolbar authorization for the same tab.
-        if (epoch(request.tabId) !== requestEpoch)
+        if (error instanceof Error && error.message === 'SUPERSEDED')
             return fail('STALE_DOCUMENT', 'Authorization changed. Activate the toolbar again.');
         await revoke(request.tabId);
         return fail(error instanceof Error && error.message === 'TIMEOUT' ? 'TIMEOUT' : 'UNAVAILABLE', 'Page connection lost. Click the toolbar and start again.');
