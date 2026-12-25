@@ -53,5 +53,22 @@ export const review = {
     late: cards(Array.from({ length: 40 }, (_, i) => `<h2>T ${i}</h2>${i === 35 ? '<div class="award">Prize</div>' : ''}`)),
     wide: cards([1, 2].map(n => Array.from({ length: 20 }, (_, i) => `<div class="col${String.fromCharCode(97 + i)}">v${n}${i}</div>`).join(''))),
     swap: cards([1, 2].map(n => `<h2>W ${n}</h2><span class="now">฿${n}00</span><span class="was">฿${n}99</span>`)),
-    brands: cards([1, 2, 3].map(n => `<a class="house" href="/brands/orr">Orr</a><h2><a href="/perfume/${n}">B ${n}</a></h2>`))
+    brands: cards([1, 2, 3].map(n => `<a class="house" href="/brands/orr">Orr</a><h2><a href="/perfume/${n}">B ${n}</a></h2>`)),
+    // Second review: specification tables, more ways to glue text, and off-page text on ordinary pages.
+    spec: cards([[['Year', '2018'], ['Brand', 'Orr']], [['Gender', 'Women'], ['Brand', 'Vale']], [['Year', '2011'], ['Gender', 'Men']]].map((pairs, i) => `<h2>S ${i}</h2><table>${pairs.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>`)),
+    unlabelled: cards([['2018', 'x'], ['Women', 'y'], ['2011', 'z']].map(([a, b], i) => `<h2>U ${i}</h2><table><tr><td>${a}</td></tr><tr><td>${b}</td></tr></table>`)),
+    pairs: cards([[['Brand', 'Orr'], ['Year', '2018'], ['Size', '50 ml'], ['Nose', 'J. Vale']], [['Year', '2011'], ['Brand', 'Vale'], ['Nose', 'A. Orr'], ['Gender', 'Women']]].map((p, i) => `<h2>P ${i}</h2><table>${[p.slice(0, 2), p.slice(2)].map(row => `<tr>${row.map(([k, v]) => `<th>${k}</th><td>${v}</td>`).join('')}</tr>`).join('')}</table>`)),
+    prices: cards(['<h2>A</h2><div class="price"><s>฿3,400</s><b>฿2,720</b></div>', '<h2>B</h2><div class="price"><span>3,400 ฿</span><span>2,720 ฿</span></div>', '<h2>C</h2><div class="price"><span>฿</span><span>2,720</span><span>.50</span></div>',
+        '<h2><span>Hollow Oak</span><span>Eau de Parfum</span><span>50</span><span>ml</span></h2><div class="price">฿10<b>฿8</b></div>']),
+    offpage: '<h2>Seen</h2><p class="year">2001<span style="position:absolute;left:-9999px">HIDDEN-1</span></p><p class="size" style="text-indent:-9999px">HIDDEN-2</p><span class="stock" style="position:absolute;top:-9999px">HIDDEN-3</span><i class="sale" style="filter:opacity(0)">HIDDEN-4</i>',
+    anchors: cards([1, 2, 3].map(n => `<div><h3>First ${n}</h3></div><div><h3>Second ${n}</h3></div>`)),
+    microdata: cards([1, 2, 3].map(n => `<span itemprop="name">I ${n}</span>${n === 2 ? '' : `<span itemprop="brand">Orr</span>`}<span itemprop="price">${n}00</span>`)),
+    captions: cards(['Extrait', '2016', '', 'Women'].map((line, i) => `<h2>C ${i}</h2>${line && `<span class="type-caption">${line}</span>`}`)),
+    hover: cards([1, 2, 3].map(n => `<h2>V ${n}</h2><div class="price"><span class="shown">฿${n}00</span><span class="swap">Add</span></div>`), '.swap{display:none}.card:hover .swap{display:inline}.card:hover .shown{display:none}'),
+    // Markup of a widely used shop system: sale prices carry aria-hidden although everybody sees them.
+    sale: cards([0, 1].map(i => `<h2>Q ${i}</h2><span class="price">${i ? `<del aria-hidden="true"><span class="Price-amount amount"><bdi><span class="Price-symbol">฿</span>3,400</bdi></span></del> <span class="sr">HIDDEN</span><ins aria-hidden="true"><span class="Price-amount amount"><bdi><span class="Price-symbol">฿</span>2,720</bdi></span></ins>` : '<span class="Price-amount amount"><bdi><span class="Price-symbol">฿</span>900</bdi></span>'}</span>`)),
+    styled: cards(['<h2>M<span>c</span>Queen <em>N<sup>o</sup>5</em></h2>', '<h2><span>L</span><span>o</span><span>w</span></h2>', '<h2>Kite</h2>']),
+    slides: document('Slides', `<div style="width:400px;overflow:hidden"><div id="list" style="display:flex;transform:translateX(-2000px)">${Array.from({ length: 12 }, (_, i) => `<article class="card" style="flex:0 0 380px"><h2>Slide ${i}</h2></article>`).join('')}</div></div>`),
+    shared: cards([1, 2].map(n => `<h2>H ${n}</h2><dl><dt>Brand</dt><dt>House</dt><dd>Orr ${n}</dd></dl>`))
 };
+export const offpage = style => cards([review.offpage, '<h2>Seen too</h2>'], style);

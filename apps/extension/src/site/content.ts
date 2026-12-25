@@ -38,6 +38,7 @@ function initialize() {
     const recheck = () => {
         if (!selection || changed || Date.now() < nextCheck) return;
         const started = Date.now(), { nodes, plan, values } = selection;
+        if (nodes.some(node => node.matches(':hover'))) return; // cards often swap text under the mouse; saving always compares
         const steady = plan.flatMap((column, i) => column.image ? [] : [i]); // late images change their address all the time
         try {
             const now = snapshot(nodes, steady.map(i => plan[i]!), started + 1500);
@@ -46,7 +47,8 @@ function initialize() {
         nextCheck = Date.now() + Math.max(1500, (Date.now() - started) * 20);
     };
     const picker = install({
-        allowed: () => !changed && allowed(), recordKey, label: 'Tk-Web-Scraper', confirmedMessage: 'Group confirmed. Review the columns below, then save.',
+        allowed: () => !changed && allowed(),
+        stopReason: () => changed && allowed() ? 'The page changed a value you had reviewed, so the selection ended. Scroll through the page once, then select the group again.' : '', recordKey, label: 'Tk-Web-Scraper', confirmedMessage: 'Group confirmed. Review the columns below, then save.',
         // Sticky headers and late images change these all the time. Text, links and membership changes still end the selection.
         cosmetic: /^(class|style|src|srcset|sizes|width|height|loading|tabindex|data-(?!record-id$).*)$/,
         admitMessage({ permit: supplied, ...request }) {

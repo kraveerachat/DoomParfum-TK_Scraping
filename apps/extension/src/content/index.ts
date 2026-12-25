@@ -22,6 +22,8 @@ type PickerOptions = {
     label: string;
     /** Attribute names whose change alone does not end a selection that is still intact. */
     cosmetic?: RegExp;
+    /** Why `allowed` is false, when that is not about the site's authorization. */
+    stopReason?: () => string;
 };
 export function install(options?: PickerOptions) {
     let inspectionGrant: FixtureV2Inspection | null = null;
@@ -522,7 +524,7 @@ export function install(options?: PickerOptions) {
         heartbeat = Date.now();
         watchdog = setInterval(() => {
             if (!inspectAllowed() || selectionUrl !== location.href || Date.now() - heartbeat > 4500)
-                end('error', 'Authorization or panel connection ended. Start again.');
+                end('error', options?.stopReason?.() || 'Authorization or panel connection ended. Start again.');
             else if (!overlayIntact())
                 end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
         }, 1000);
@@ -554,8 +556,9 @@ export function install(options?: PickerOptions) {
         }
         if (request.action === 'START') inspectionGrant = grant;
         if (request.action !== 'CANCEL' && !inspectAllowed()) {
-            end('error', 'Source authorization ended.');
-            reply(false, { code: 'DENIED', message: 'Source denied.', retryable: false });
+            const reason = options?.stopReason?.();
+            end('error', reason || 'Source authorization ended.');
+            reply(false, { code: 'DENIED', message: reason || 'Source denied.', retryable: false });
             return false;
         }
         if (request.action !== 'CANCEL' && (view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {

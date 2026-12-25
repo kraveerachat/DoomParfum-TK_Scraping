@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { build } from 'esbuild';
-import { even, holdout, plain, query, review, shop, table, thousand } from './pages.mjs';
+import { even, holdout, offpage, plain, query, review, shop, table, thousand } from './pages.mjs';
 
 const bundle = (await build({ stdin: { contents: `import * as f from './apps/extension/src/site/fields.ts';
 globalThis.read = (selector, over = {}) => { const nodes = [...document.querySelectorAll(selector)], end = Date.now() + 4000, { plan, dropped } = f.discover(nodes, end);
@@ -97,4 +97,44 @@ test('review: late columns are found, and columns over the limit are counted', a
     const wide = await read(page, review.wide, '#list > article');
     expect(wide.plan).toHaveLength(16);
     expect(wide.dropped).toBe(4);
+});
+
+test('review 2.1: specification tables are read by their labels or marked', async ({ page }) => {
+    const spec = await read(page, review.spec, '#list > article');
+    expect(values(spec.column('Year'))).toEqual([2018, 'missing', 2011]);
+    expect(values(spec.column('Brand'))).toEqual(['Orr', 'Vale', 'missing']);
+    expect(values(spec.column('Gender'))).toEqual(['missing', 'Women', 'Men']);
+    expect(spec.plan.every(p => !p.doubt)).toBe(true);
+    const pairs = await read(page, review.pairs, '#list > article');
+    for (const [name, want] of Object.entries({ Brand: ['Orr', 'Vale'], Year: [2018, 2011], Size: ['50 ml', 'missing'], Nose: ['J. Vale', 'A. Orr'], Gender: ['missing', 'Women'] })) expect(values(pairs.column(name)), name).toEqual(want);
+    expect(pairs.plan).toHaveLength(6);
+    const bare = await read(page, review.unlabelled, '#list > article');
+    expect(doubt(bare, 'Women')).toEqual(['position']);
+    expect(values((await read(page, review.shared, '#list > article')).column('Brand / House'))).toEqual(['Orr 1', 'Orr 2']);
+});
+test('review 2.2: values in touching elements stay separate, and split prices stay whole', async ({ page }) => {
+    const out = await read(page, review.prices, '#list > article');
+    expect(values(out.column('Price'))).toEqual(['฿3,400 ฿2,720', '3,400 ฿ 2,720 ฿', '฿2,720.50', '฿10 ฿8']);
+    expect(values(out.column('Name'))[3]).toBe('Hollow Oak Eau de Parfum 50ml');
+});
+test('review 2.3: off-page text is skipped whatever the page scrolls', async ({ page }) => {
+    for (const style of ['', 'html{overflow-y:scroll}', 'body{overflow-x:hidden}', 'html,body{height:100%;overflow:auto}', '#list{overflow:auto;height:300px}']) {
+        const out = await read(page, offpage(style), '#list > article');
+        expect(JSON.stringify(out), style).not.toContain('HIDDEN');
+        expect(values(out.column('Year')), style).toEqual([2001, 'missing']);
+    }
+});
+test('review 2: named parts are trusted only when they are unique, and a mark cannot be removed', async ({ page }) => {
+    expect((await read(page, review.anchors, '#list > article')).plan.map(p => p.doubt)).toEqual(['position', 'position']);
+    const micro = await read(page, review.microdata, '#list > article');
+    expect(micro.plan.map(p => [p.label, p.doubt])).toEqual([['Name', ''], ['Brand', ''], ['Price', '']]);
+    expect(doubt(await read(page, review.captions, '#list > article'), '2016')).toEqual(['optional']);
+    await expect(read(page, review.anchors, '#list > article', { 'Name (check)': { uncertain: false } })).rejects.toThrow(/no longer matches/);
+});
+test('review 2: ordinary shop prices, styled words and slides outside the window are read', async ({ page }) => {
+    const sale = await read(page, review.sale, '#list > article');
+    expect(sale.plan.map(p => [p.label, p.doubt])).toEqual([['Name', ''], ['Price amount', ''], ['Price amount (old)', ''], ['Price amount (new)', '']]);
+    expect(sale.rows.map(row => row.cells.slice(1).map(c => c.value))).toEqual([['฿900', null, null], [null, '฿3,400', '฿2,720']]);
+    expect(values((await read(page, review.styled, '#list > article')).column('Name'))).toEqual(['McQueen No5', 'Low', 'Kite']);
+    expect(values((await read(page, review.slides, '#list > article')).column('Name'))).toEqual(Array.from({ length: 12 }, (_, i) => `Slide ${i}`));
 });

@@ -5,7 +5,7 @@ import * as pages from './pages.mjs';
 const site = 'https://shop.tks.test';
 const test = base.extend({
     run: async ({}, use) => {
-        const run = await launch({ '/shop': pages.shop, '/shop/more': pages.shop, '/shopping': pages.shop, '/query': pages.query, '/swap': pages.review.swap, '/brands-list': pages.review.brands, '/shifted': pages.review.shifted, '/lively': pages.lively, '/large': pages.large, '/thousand': pages.thousand, '/framed': pages.framed.replace('inner', 'shop') });
+        const run = await launch({ '/shop': pages.shop, '/shop/more': pages.shop, '/shopping': pages.shop, '/query': pages.query, '/swap': pages.review.swap, '/hover': pages.review.hover, '/brands-list': pages.review.brands, '/shifted': pages.review.shifted, '/lively': pages.lively, '/large': pages.large, '/thousand': pages.thousand, '/framed': pages.framed.replace('inner', 'shop') });
         await use(run);
         const external = [...run.external];
         await run.close();
@@ -216,9 +216,26 @@ test('review 3: a class change that alters a previewed value ends the selection,
     expect(await run.saved()).toHaveLength(0);
     await run.toolbar(page);
     await run.select(page, panel, '#list h2', 2);
+    await page.mouse.move(5, 5);
     await expect(panel.locator('#extract')).toBeEnabled();
     await swap();
     await expect(panel.locator('#state')).toHaveText('Stopped', { timeout: 8000 });
+    await expect(panel.locator('#message')).toContainText('changed a value you had reviewed');
+});
+test('review 2: moving the mouse over a card that swaps its text does not end the selection', async ({ run }) => {
+    const page = await run.open(`${site}/hover`);
+    const panel = await run.ready(page);
+    await run.select(page, panel, '#list h2', 3);
+    await page.mouse.move(5, 5);
+    await expect(panel.locator('#extract')).toBeEnabled();
+    await panel.locator('#refresh-preview').click();
+    await expect(panel.locator('#extract')).toBeEnabled();
+    await page.locator('#list .price').first().hover();
+    await page.waitForTimeout(4000);
+    await expect(panel.locator('#state')).toHaveText('Confirmed');
+    await page.mouse.move(5, 5);
+    await run.save(panel);
+    expect((await run.saved())[0].rows[0].cells.map(cell => cell.value)).toEqual(['V 1', '฿100']);
 });
 test('review 5: no link is chosen as the key for the Owner', async ({ run }) => {
     const page = await run.open(`${site}/brands-list`);

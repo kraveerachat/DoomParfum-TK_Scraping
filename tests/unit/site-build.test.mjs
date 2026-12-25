@@ -31,5 +31,5 @@ test('SITE-06/07 site source has no network call, sync storage, page storage, co
         const source = await readFile(`${src}/${file}`, 'utf8');
         assert.doesNotMatch(source, /\bfetch\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|RTCPeerConnection|storage\.sync|localStorage|sessionStorage|document\.cookie|innerHTML|outerHTML|insertAdjacentHTML|eval\(|onMessageExternal|onConnect/, file);
     }
-    for (const file of ['content.ts', 'fields.ts']) assert.doesNotMatch(await readFile(`${src}/${file}`, 'utf8'), /HTMLInputElement|HTMLTextAreaElement|\.click\(|dispatchEvent|scrollTo|scrollIntoView|location\.(assign|replace)/, file);
+    for (const file of ['content.ts', 'fields.ts']) assert.doesNotMatch(await readFile(`${src}/${file}`, 'utf8'), /HTMLInputElement|HTMLTextAreaElement|\.click\(|dispatchEvent|\bscroll(To|By)?\(|scroll(Top|Left)\s*[-+*/]?=[^=]|scrollIntoView|location\.(assign|replace)/, file);
 });

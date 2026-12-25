@@ -281,3 +281,14 @@ test('SITE-01 a full approval list refuses new approvals but still allows revoca
     assert.match((await b.approve({ op: 'create', form: form() })).error, /full/);
     assert.equal((await b.approve({ op: 'revoke', id: first.id })).ok, true);
 }));
+test('SITE-04 export permission is read again after the file is made', async () => {
+    db.dataset = (await save()).added[1][1];
+    await using({}, async b => {
+        let reads = 0;
+        b.onRead = () => { if (++reads === 2) b.store[KEY].revoked[b.store[KEY].approvals[0].id] = 1; };
+        const answer = await b.workspace({ op: 'export', id: db.dataset.id, request: { format: 'csv' } });
+        assert.equal(reads, 2);
+        assert.equal(answer.ok, false);
+        assert.equal(answer.text, undefined);
+    });
+});
