@@ -26,3 +26,4 @@
 .preview-scroll th, .preview-scroll td { padding: .4rem; text-align: left; border-bottom: 1px solid var(--line); max-width: 12rem; overflow-wrap: anywhere; vertical-align: top; }
 .preview-scroll caption { text-align: left; padding-block: .3rem; }
 #source { overflow-wrap: anywhere; }
+.field-card .value-warning { padding-left: .5rem; border-left: 3px solid #b3661e; }

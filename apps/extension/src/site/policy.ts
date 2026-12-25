@@ -22,7 +22,7 @@ const httpsAddress = z.string().max(1000).refine(raw => {
     const url = parse(raw);
     return url?.protocol === 'https:' && !url.username && !url.password;
 }, 'Enter the https address of the terms or licence.');
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(day => Number.isFinite(Date.parse(day)), 'Enter the date you read the terms.');
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(day => Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day), 'Enter the date you read the terms.');
 
 export const Approval = z.strictObject({
     schema: z.literal(1), id, siteId: id, revision: z.number().int().positive(),
@@ -57,13 +57,13 @@ export function blockedReason(raw: string): string {
     if (url.protocol !== 'https:') return 'Only secure https pages can be approved.';
     if (url.username || url.password) return 'Addresses that contain a user name or password are blocked.';
     if (host.startsWith('[') || /^\d+(\.\d+){3}$/.test(host)) return 'Numeric network addresses are blocked.';
-    if (!host.includes('.') || host.endsWith('.') || /\.(local|internal|localhost)$/.test(host)) return 'Local and private network names are blocked.';
+    if (!host.includes('.') || host.endsWith('.') || /\.(local|internal|localhost|lan|corp|home|intranet|private|home\.arpa)$/.test(host)) return 'Local and private network names are blocked.';
     if (host === 'chromewebstore.google.com' || (host === 'chrome.google.com' && url.pathname.startsWith('/webstore'))) return 'Extension stores are blocked.';
     return '';
 }
 export function covers(approval: Pick<Approval, 'origin' | 'pathPrefix'>, raw: string): boolean {
     const url = parse(raw);
-    if (!url || blockedReason(raw) || url.origin !== approval.origin) return false;
+    if (!url || blockedReason(raw) || url.origin !== approval.origin || /%(2f|5c)/i.test(url.pathname)) return false;
     const base = approval.pathPrefix.replace(/\/+$/, '');
     return url.pathname === base || url.pathname.startsWith(base + '/');
 }
@@ -75,10 +75,15 @@ export function pageAddress(approval: Pick<Approval, 'queryKeys'>, raw: string):
     url.hash = '';
     return url.href;
 }
-const readable = (records: unknown[]) => records.flatMap(record => { const parsed = Approval.safeParse(record); return parsed.success ? [parsed.data] : []; });
-/** One approval per origin: the newest revision replaces every earlier one, whatever its state. */
-export const newest = (records: unknown[], origin: string) => readable(records).filter(a => a.origin === origin)
-    .reduce<Approval | undefined>((best, a) => !best || a.revision > best.revision ? a : best, undefined);
+type Stored = Partial<Approval> | null;
+const stored = (records: unknown[], origin: string) => records.filter(record => (record as Stored)?.origin === origin);
+const revisionOf = (record: unknown) => { const { revision } = (record ?? {}) as Partial<Approval>; return Number.isSafeInteger(revision) ? revision! : 0; };
+const lastRevision = (records: unknown[]) => records.reduce<number>((top, record) => Math.max(top, revisionOf(record)), 0);
+/** One approval per origin: the newest record replaces every earlier one, whatever its state. A damaged newest record denies. */
+export function newest(records: unknown[], origin: string): Approval | undefined {
+    const own = stored(records, origin), last = Approval.safeParse(own.at(-1));
+    return last.success && last.data.revision === lastRevision(own) ? last.data : undefined;
+}
 
 export function live(approval: Approval, revoked: Revocations, now: number): boolean {
     return Number.isFinite(now) && !Object.hasOwn(revoked, approval.id) && approval.createdAt <= now && now < approval.expiresAt;
@@ -98,9 +103,9 @@ export function createApproval(input: unknown, existing: unknown[], now = Date.n
     if (!covers({ origin: url.origin, pathPrefix: form.pathPrefix }, form.url)) throw Error('The approved path must contain the page you opened.');
     if (Date.parse(form.termsReadOn) > now + DAY) throw Error('The date you read the terms cannot be in the future.');
     if (form.basis === 'written-permission' && !form.reference.trim()) throw Error('Describe the written permission.');
-    const previous = newest(existing, url.origin);
+    const own = stored(existing, url.origin), siteId = own.map(record => (record as Stored)?.siteId).filter(value => typeof value === 'string' && uuid.test(value)).at(-1);
     return Approval.parse({
-        schema: 1, id: crypto.randomUUID(), siteId: previous?.siteId ?? crypto.randomUUID(), revision: (previous?.revision ?? 0) + 1,
+        schema: 1, id: crypto.randomUUID(), siteId: siteId ?? crypto.randomUUID(), revision: lastRevision(own) + 1,
         origin: url.origin, pathPrefix: form.pathPrefix, queryKeys: form.queryKeys, termsUrl: form.termsUrl, termsReadOn: form.termsReadOn,
         basis: form.basis, reference: form.reference.trim(), actions: form.actions, createdAt: now, expiresAt: now + form.days * DAY
     });

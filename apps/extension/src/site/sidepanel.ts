@@ -38,6 +38,8 @@ async function showSite(tabId: number) {
     } catch { element('site-reason').textContent = 'The extension is not answering. Reload the page and click the toolbar button.'; }
     finally { checking = false; }
 }
+const doubts = { position: 'Matched by position. Check that every record shows the same kind of value here', repeated: 'Some records have several values here, so the others may not be the same kind',
+    optional: 'This part has no name on the page and is missing in some records, so its values may be of different kinds', mixed: 'Numbers and words share this column' };
 const recipe = () => Recipe.safeParse({ id: preview?.recipeId, revision, fields });
 function updateButtons() {
     const checked = preview ? recipe() : undefined;
@@ -105,6 +107,12 @@ function editor() {
         card.append(legend, name, type, check('Include', field.included, value => { field.included = value; }), check('Required', field.required, value => { field.required = value; }));
         if (suggestion.type === 'link' && suggestion.trimmed) card.append(check('Keep the part after “?” in this link. It can contain private codes', field.keepQuery, value => { field.keepQuery = value; }));
         card.append(note);
+        if (suggestion.doubt) {
+            const warning = document.createElement('small');
+            warning.className = 'value-warning';
+            warning.textContent = `${doubts[suggestion.doubt]}. Look at the preview before you include it.`;
+            card.append(warning);
+        }
         list.append(card);
     }
     fillPreview();
@@ -122,10 +130,12 @@ async function requestPreview() {
         if (snapshot !== key || !answer.preview) return;
         preview = answer.preview;
         // Images and long descriptions are often protected works, so the Owner adds them on purpose.
-        fields = preview.suggestions.map(({ id, label, type, image }) => ({ id, sourceId: id, label, type, required: false, included: !image && !/^description/i.test(label), keepQuery: false }));
+        fields = preview.suggestions.map(({ id, label, type, image, doubt }) => ({ id, sourceId: id, label, type, required: false, included: !image && !doubt && !/^description/i.test(label), keepQuery: false, uncertain: !!doubt }));
         if (!fields.some(field => field.included)) fields[0]!.included = true;
         revision = 0;
-        element('field-status').textContent = `${fields.length} columns found. Rename or untick them, then save.`;
+        element('field-status').textContent = [`${fields.length} columns found. Rename or untick them, then save.`, preview.suggestions.some(entry => entry.doubt) && 'Columns marked (check) are not included until you tick them.',
+            preview.dropped && `${preview.dropped} more columns were left out. Choose a smaller box to see them.`,
+            preview.limited && 'These records are very large, so some parts were not searched for columns.'].filter(Boolean).join(' ');
         editor();
     } catch (error) { element('field-status').textContent = (error as Error).message; }
     finally { pending = false; updateButtons(); }

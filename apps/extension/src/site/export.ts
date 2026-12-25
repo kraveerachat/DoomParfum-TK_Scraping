@@ -16,5 +16,9 @@ export function serialize(data: Dataset, request: ExportRequest): string {
     const rows = ids ? data.rows.filter(row => ids.has(row.id)) : data.rows;
     if (!rows.length || (ids && rows.length !== ids.size)) throw Error('The selected rows changed. Select them again.');
     if (request.format === 'json') return JSON.stringify({ schema: 'tks.owner-site-export.v1', dataset: { ...data, rows }, totalRows: data.rows.length }, null, 2) + '\n';
-    return forExcel(csvLines([fields.map(field => text(field.label)), ...rows.map(row => row.cells.map(cell => text(cell.value)))]));
+    // An empty cell means the page shows nothing. A value that is there but could not be read is named in its own column.
+    const unread = rows.map(row => row.cells.flatMap((cell, i) => cell.state === 'ambiguous' || cell.state === 'invalid' ? [fields[i]!.label] : []).join('; '));
+    const extra = unread.some(Boolean);
+    return forExcel(csvLines([[...fields.map(field => text(field.label)), ...(extra ? ['Needs checking'] : [])],
+        ...rows.map((row, n) => [...row.cells.map(cell => text(cell.value)), ...(extra ? [text(unread[n]!)] : [])])]));
 }

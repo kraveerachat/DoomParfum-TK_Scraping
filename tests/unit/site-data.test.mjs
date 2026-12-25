@@ -9,7 +9,7 @@ import { Dataset } from '../../apps/extension/src/site/contracts.ts';
 const ok = value => ({ raw: String(value), value, state: 'ok', trimmed: false });
 const link = (value, trimmed = false) => ({ raw: value, value, state: 'ok', trimmed });
 const none = state => ({ raw: null, value: null, state, trimmed: false });
-const field = (id, label, type = 'text', over = {}) => ({ id, sourceId: id, label, type, required: false, included: true, keepQuery: false, ...over });
+const field = (id, label, type = 'text', over = {}) => ({ id, sourceId: id, label, type, required: false, included: true, keepQuery: false, uncertain: false, ...over });
 function dataset(fields, rows, sourceIds = []) {
     return Dataset.parse({ schema: 1, id: randomUUID(), name: 'shop.tks.test · brands', createdAt: Date.parse('2026-12-26T01:02:03.004Z'), profile: 'OWNER_SITE',
         approval: { id: randomUUID(), siteId: randomUUID(), revision: 1, origin: 'https://shop.tks.test', termsUrl: 'https://shop.tks.test/terms', basis: 'own-site' },
@@ -93,4 +93,10 @@ test('SITE-09 repeated or reserved column labels cannot replace fixed columns', 
     assert.equal(new Set(head).size, head.length);
     assert(head.includes('raw_brand_name') && head.includes('raw_formula_escaped'));
     assert.throws(() => doomParfum(data, map({ perfume_name: 9 })));
+});
+test('DATA-08/SITE-09 values that could not be read are named in the files, not left as plain blanks', () => {
+    const data = dataset([field('f1', 'Name'), field('f2', 'Notes'), field('f3', 'Year', 'text', { uncertain: true })], [[ok('A'), none('ambiguous'), ok('2019')], [ok('B'), ok('x'), none('missing')]], ['a', 'b']);
+    assert.deepEqual(parse(serialize(data, { format: 'csv' }).slice(1)), [['Name', 'Notes', 'Year', 'Needs checking'], ['A', '', '2019', 'Notes'], ['B', 'x', '', '']]);
+    const rows = objects(doomParfum(data, map({ perfume_name: 0, release_year: 2, brandText: 'M' })).csv);
+    assert.deepEqual(rows.map(r => r.row_status), ['check release_year raw_Notes', 'complete']);
 });

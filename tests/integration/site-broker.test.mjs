@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createApproval } from '../../apps/extension/src/site/policy.ts';
+import { storeDataset } from '../../apps/extension/src/site/store.ts';
 
 // The OWNER_SITE broker with browser APIs mocked at their boundary. No page, network or real site.
 const PANEL = 'chrome-extension://ext/sidepanel.html', APPROVAL = 'chrome-extension://ext/approval.html', WORKSPACE = 'chrome-extension://ext/workspace.html';
@@ -155,7 +156,7 @@ test('SITE-01 reading values needs the extract permission and saving needs store
         await using({ approvals: [createApproval(form({ actions }), [])] }, async b => {
             const ids = { id: randomUUID(), leaseId: randomUUID(), recipe: randomUUID() };
             b.document = message => ({ ok: true, preview: { selection: { id: ids.id, leaseId: message.permit.leaseId, tabId: 1, documentId: 'doc', generation: 1, candidateRevision: 1, count: 1 },
-                recipeId: ids.recipe, suggestions: [{ id: 'field-1', label: 'Name', path: 'h3', type: 'text', image: false, available: 1, missing: 0, ambiguous: 0, trimmed: 0 }], rows: [] } });
+                recipeId: ids.recipe, suggestions: [{ id: 'field-1', label: 'Name', path: 'h3', type: 'text', image: false, available: 1, missing: 0, ambiguous: 0, trimmed: 0, doubt: '' }], rows: [], dropped: 0 } });
             await b.click();
             await b.pick('START');
             const shown = await b.panel({ op: 'preview', tabId: 1, documentId: 'doc' });
@@ -163,7 +164,7 @@ test('SITE-01 reading values needs the extract permission and saving needs store
             assert.equal(shown.ok, true, shown.error);
             const before = b.sent.length;
             const saved = await b.panel({ op: 'extract', selection: shown.preview.selection, recipe: { id: ids.recipe, revision: 0,
-                fields: [{ id: 'field-1', sourceId: 'field-1', label: 'Name', type: 'text', required: false, included: true, keepQuery: false }] } });
+                fields: [{ id: 'field-1', sourceId: 'field-1', label: 'Name', type: 'text', required: false, included: true, keepQuery: false, uncertain: false }] } });
             assert.equal(saved.ok, false);
             assert.match(saved.error, /permission|approval/i);
             assert.equal(b.sent.length, before, 'no page read without the store permission');
@@ -176,16 +177,107 @@ test('SITE-04 revocation or navigation while the page is being read discards the
             const rows = [{ id: randomUUID(), sourceRecordId: null, cells: [cell] }];
             b.document = message => {
                 if (message.command.op === 'extract') { interrupt(b); return { ok: true, rows }; }
-                return { ok: true, preview: { selection: { id: selectionId, leaseId: message.permit.leaseId, tabId: 1, documentId: 'doc', generation: 1, candidateRevision: 1, count: 1 }, recipeId, rows,
-                    suggestions: [{ id: 'field-1', label: 'Name', path: 'h3', type: 'text', image: false, available: 1, missing: 0, ambiguous: 0, trimmed: 0 }] } };
+                return { ok: true, preview: { selection: { id: selectionId, leaseId: message.permit.leaseId, tabId: 1, documentId: 'doc', generation: 1, candidateRevision: 1, count: 1 }, recipeId, rows, dropped: 0,
+                    suggestions: [{ id: 'field-1', label: 'Name', path: 'h3', type: 'text', image: false, available: 1, missing: 0, ambiguous: 0, trimmed: 0, doubt: '' }] } };
             };
             await b.click();
             await b.pick('START');
             const shown = await b.panel({ op: 'preview', tabId: 1, documentId: 'doc' });
             assert.equal(shown.ok, true, shown.error);
             const saved = await b.panel({ op: 'extract', selection: shown.preview.selection, recipe: { id: recipeId, revision: 0,
-                fields: [{ id: 'field-1', sourceId: 'field-1', label: 'Name', type: 'text', required: false, included: true, keepQuery: false }] } });
+                fields: [{ id: 'field-1', sourceId: 'field-1', label: 'Name', type: 'text', required: false, included: true, keepQuery: false, uncertain: false }] } });
             assert.equal(saved.ok, false);
             assert.match(saved.error, /Access to this page ended/);
         });
 });
+
+// The smallest IndexedDB that store.ts needs. store.ts keeps its connection, so all tests share this one.
+// `onList` runs when the write transaction has read its headers.
+const db = { added: [], dataset: undefined, onList() {} };
+const answer = result => { const request = { result }; setTimeout(() => { db.onList(); request.onsuccess?.(); }); return request; };
+globalThis.indexedDB = { open() {
+    const request = { result: { transaction() {
+        const pending = [];
+        let aborted = false;
+        const tx = { objectStore: name => ({ getAll: () => answer([]), get: () => answer(db.dataset), add: value => { pending.push([name, value]); } }),
+            abort() { aborted = true; setTimeout(() => tx.onabort()); } };
+        setTimeout(() => { if (!aborted) { db.added.push(...pending); tx.oncomplete(); } }, 5);
+        return tx;
+    } } };
+    setTimeout(() => request.onsuccess());
+    return request;
+} };
+async function save(interrupt = {}, over = {}) {
+    Object.assign(db, { added: [], onList() {} });
+    try {
+        return await new Promise((resolve, reject) => using({}, async b => {
+            const text = over.text ?? 'A', recipeId = randomUUID(), selectionId = randomUUID(), rows = [{ id: randomUUID(), sourceRecordId: null, cells: [{ raw: text, value: text, state: 'ok', trimmed: false }] }];
+            const ops = [];
+            b.document = message => {
+                const { op } = message.command;
+                ops.push(op);
+                interrupt[op]?.(b);
+                if (op !== 'preview') return op === 'validate' ? { ok: true } : { ok: true, rows: over.rows ? over.rows(rows) : rows };
+                return { ok: true, preview: { selection: { id: selectionId, leaseId: message.permit.leaseId, tabId: 1, documentId: 'doc', generation: 1, candidateRevision: 1, count: 1 }, recipeId, rows: [], dropped: 0,
+                    suggestions: [{ id: 'field-1', label: 'Name', path: 'h3', type: 'text', image: false, available: 1, missing: 0, ambiguous: 0, trimmed: 0, doubt: '' }] } };
+            };
+            db.onList = () => interrupt.list?.(b);
+            await b.click();
+            await b.pick('START');
+            const { preview } = await b.panel({ op: 'preview', tabId: 1, documentId: 'doc' });
+            const command = { op: 'extract', selection: preview.selection, recipe: { id: recipeId, revision: 0, fields: [{ id: 'field-1', sourceId: 'field-1', label: 'Name', type: 'text', required: false, included: true, keepQuery: false, uncertain: false }] } };
+            const first = await b.panel(command);
+            resolve({ first, again: await b.panel(command), ops, added: db.added, b });
+        }).catch(reject));
+    } finally { db.onList = () => {}; }
+}
+test('SITE-04 access is checked again between reading and storing, up to the write itself', async () => {
+    const good = await save();
+    assert.equal(good.first.ok, true, good.first.error);
+    assert.deepEqual(good.added.map(([name]) => name), ['headers', 'datasets']);
+    assert.equal(good.again.ok, false, 'one reviewed preview gives one save');
+    assert.deepEqual(good.ops, ['preview', 'extract', 'validate']);
+    const revoke = b => { b.store[KEY].revoked[b.store[KEY].approvals[0].id] = 1; };
+    for (const [name, interrupt] of [['revoked after reading', { validate: revoke }], ['storage fault after reading', { validate: b => { b.fail = true; } }],
+        ['navigation after reading', { validate: b => b.listeners.updated(1, { status: 'loading' }) }], ['navigation inside the write', { list: b => b.listeners.updated(1, { status: 'loading' }) }]]) {
+        const { first, added } = await save(interrupt);
+        assert.equal(first.ok, false, name);
+        assert.deepEqual(added, [], name);
+    }
+});
+test('SITE-04 the store permission is read again after the page was read', async () => {
+    const { first, added } = await save({ validate: b => { let reads = 0; b.onRead = () => { if (++reads === 2) b.store[KEY].revoked[b.store[KEY].approvals[0].id] = 1; }; } });
+    assert.equal(first.ok, false);
+    assert.deepEqual(added, []);
+});
+test('SITE-07 the broker refuses a wrong record count and a field over 4 KiB', async () => {
+    for (const over of [{ rows: rows => [...rows, { ...rows[0], id: randomUUID() }] }, { text: 'x'.repeat(4097) }]) {
+        const { first, added } = await save({}, over);
+        assert.equal(first.ok, false);
+        assert.deepEqual(added, []);
+    }
+});
+test('SITE-01/04 export needs its own live permission', async () => {
+    const good = await save(), dataset = good.added[1][1];
+    db.dataset = dataset;
+    const actions = { inspect: true, extract: true, store: true, export: false };
+    for (const [name, approvals, revoked, allowed] of [['allowed', [first], {}, true], ['no permission', [createApproval(form({ actions }), [])], {}, false], ['revoked', [first], { [first.id]: 1 }, false], ['none', [], {}, false]])
+        await using({ approvals, revoked }, async b => {
+            const answer = await b.workspace({ op: 'export', id: dataset.id, request: { format: 'csv' } });
+            assert.equal(answer.ok, allowed, name);
+            assert.equal(typeof answer.text, allowed ? 'string' : 'undefined', name);
+        });
+});
+test('SITE-07 a dataset over 8 MiB is refused, and nothing is written when access ended', async () => {
+    const good = await save(), dataset = good.added[1][1];
+    const wide = { ...dataset, id: randomUUID(), recipe: { ...dataset.recipe, fields: [1, 2, 3].map(n => ({ ...dataset.recipe.fields[0], id: `field-${n}`, sourceId: `field-${n}`, label: `N${n}` })) },
+        rows: Array.from({ length: 1000 }, () => ({ id: randomUUID(), sourceRecordId: null, cells: Array(3).fill({ raw: 'x'.repeat(2000), value: 'x'.repeat(2000), state: 'ok', trimmed: false }) })) };
+    db.added = [];
+    await assert.rejects(storeDataset(wide, async () => {}, () => true), /larger than 8 MB/);
+    await assert.rejects(storeDataset(dataset, async () => {}, () => false), /Access ended/);
+    assert.deepEqual(db.added, []);
+});
+test('SITE-01 a full approval list refuses new approvals but still allows revocation', () => using({ approvals: Array.from({ length: 2000 }, () => first) }, async b => {
+    assert.match((await b.approve({ op: 'create', form: form() })).error, /full/);
+    assert.equal((await b.approve({ op: 'revoke', id: first.id })).ok, true);
+}));

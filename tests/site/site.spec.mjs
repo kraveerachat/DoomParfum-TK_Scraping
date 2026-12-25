@@ -5,7 +5,7 @@ import * as pages from './pages.mjs';
 const site = 'https://shop.tks.test';
 const test = base.extend({
     run: async ({}, use) => {
-        const run = await launch({ '/shop': pages.shop, '/shop/more': pages.shop, '/shopping': pages.shop, '/query': pages.query, '/lively': pages.lively, '/large': pages.large, '/thousand': pages.thousand, '/framed': pages.framed.replace('inner', 'shop') });
+        const run = await launch({ '/shop': pages.shop, '/shop/more': pages.shop, '/shopping': pages.shop, '/query': pages.query, '/swap': pages.review.swap, '/brands-list': pages.review.brands, '/shifted': pages.review.shifted, '/lively': pages.lively, '/large': pages.large, '/thousand': pages.thousand, '/framed': pages.framed.replace('inner', 'shop') });
         await use(run);
         const external = [...run.external];
         await run.close();
@@ -79,6 +79,8 @@ test('SITE-07/09 keeping a link query is a choice for one column, and gives each
     const data = await run.workspace();
     await data.getByRole('button', { name: 'DoomParfum CSV' }).click();
     await data.locator('#brand-text').fill('Maison Typed');
+    await expect(data.locator('#map-link')).toHaveValue('');
+    await data.locator('#map-link').selectOption({ index: 1 });
     await expect(data.locator('#mapping-result')).toContainText('3 of 3 rows are complete');
     expect((await run.file(data, '#doomparfum-csv')).text).toContain(`"${site}/item?id=3&sid=x"`);
 });
@@ -201,4 +203,46 @@ test('SITE-01 a permission that was not given is refused', async ({ run }) => {
     await panel.locator('#extract').click();
     await expect(panel.locator('#result')).toContainText('no permission to store');
     expect(await run.saved()).toHaveLength(0);
+});
+test('review 3: a class change that alters a previewed value ends the selection, and nothing different is saved', async ({ run }) => {
+    const page = await run.open(`${site}/swap`);
+    const panel = await run.ready(page);
+    const swap = () => page.evaluate(() => { for (const el of document.querySelectorAll('.now,.was')) el.className = el.className === 'now' ? 'was' : 'now'; });
+    await run.select(page, panel, '#list h2', 2);
+    await expect(panel.locator('#extract')).toBeEnabled();
+    await swap();
+    await panel.locator('#extract').click();
+    await expect(panel.locator('#state')).toHaveText('Stopped');
+    expect(await run.saved()).toHaveLength(0);
+    await run.toolbar(page);
+    await run.select(page, panel, '#list h2', 2);
+    await expect(panel.locator('#extract')).toBeEnabled();
+    await swap();
+    await expect(panel.locator('#state')).toHaveText('Stopped', { timeout: 8000 });
+});
+test('review 5: no link is chosen as the key for the Owner', async ({ run }) => {
+    const page = await run.open(`${site}/brands-list`);
+    const panel = await run.ready(page);
+    await run.select(page, panel, '#list h2', 3);
+    await run.save(panel);
+    const data = await run.workspace();
+    await data.getByRole('button', { name: 'DoomParfum CSV' }).click();
+    await expect(data.locator('#map-link')).toHaveValue('');
+    await expect(data.locator('#mapping-result')).toContainText('0 of 3 rows are complete');
+    await expect(data.locator('#map-link')).toContainText('/brands/orr');
+});
+test('review 1: a doubtful column starts unticked and keeps its mark in every file', async ({ run }) => {
+    const page = await run.open(`${site}/shifted`);
+    const panel = await run.ready(page);
+    await run.select(page, panel, '#list h2', 3);
+    const card = panel.locator('.field-card', { hasText: 'Matched by position' }).nth(1);
+    await expect(card.getByLabel('Include')).not.toBeChecked();
+    await card.getByLabel('Include').check();
+    await run.save(panel);
+    await expect(panel.locator('#result')).toContainText('need checking');
+    const data = await run.workspace();
+    expect((await run.file(data, '#csv')).text).toContain('(check)');
+    await data.getByRole('button', { name: 'DoomParfum CSV' }).click();
+    await data.locator('#map-release_year').selectOption({ index: 2 });
+    expect((await run.file(data, '#doomparfum-csv')).text).toContain('check release_year');
 });

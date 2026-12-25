@@ -188,7 +188,7 @@ async function panel(raw: unknown) {
         const data = Dataset.parse({ schema: 1, id: crypto.randomUUID(), name: `${url.hostname} · ${url.pathname.split('/').filter(Boolean).at(-1) ?? 'home'}`.slice(0, 400),
             createdAt: Date.now(), profile: PROFILE, source: pageAddress(approval, expected.url), recipe, rows,
             approval: { id: approval.id, siteId: approval.siteId, revision: approval.revision, origin: approval.origin, termsUrl: approval.termsUrl, basis: approval.basis },
-            status: rows.some(row => row.cells.some((cell, i) => cell.state !== 'ok' && (fields[i]?.required || cell.state !== 'missing'))) ? 'partial' : 'complete' });
+            status: rows.some(row => row.cells.some((cell, i) => cell.state === 'ok' ? fields[i]?.uncertain : fields[i]?.required || cell.state !== 'missing')) ? 'partial' : 'complete' });
         await storeDataset(data, async () => {
             await documentRequest(expected, { op: 'validate', selection, recipe, deadline }, 'extract');
             await access(expected, 'store');

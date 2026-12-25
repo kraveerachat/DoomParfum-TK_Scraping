@@ -3,7 +3,8 @@ import { createApproval, currentApproval, newest } from './policy.ts';
 import type { Approval, Revocations } from './policy.ts';
 
 const KEY = 'tks-site-approvals';
-const State = z.strictObject({ approvals: z.array(z.unknown()).max(2000), revoked: z.record(z.string(), z.number()) });
+const MAX_RECORDS = 2000;
+const State = z.strictObject({ approvals: z.array(z.unknown()).max(MAX_RECORDS), revoked: z.record(z.string(), z.number()) });
 type State = { approvals: unknown[]; revoked: Revocations };
 
 // Content scripts run beside page code, so they must never read or write approvals.
@@ -35,6 +36,8 @@ function update<T>(change: (state: State) => T): Promise<T> {
 }
 export const approve = (form: unknown) => update(state => {
     const approval = createApproval(form, state.approvals);
+    // One record more would make the stored state unreadable and block revocation too.
+    if (state.approvals.length >= MAX_RECORDS) throw Error('The approval list is full.');
     state.approvals.push(approval);
     return approval;
 });

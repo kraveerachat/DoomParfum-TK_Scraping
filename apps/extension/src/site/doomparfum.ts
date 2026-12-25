@@ -32,7 +32,7 @@ export function doomParfum(data: Dataset, mapping: Mapping) {
         .filter(extra => !chosen.includes(extra.index) || extra.index === mapping.release_year);
     const externalKeys = keys(data, mapping);
     const incomplete: { row: number; missing: string[] }[] = [];
-    let unclearYears = 0;
+    let unclearYears = 0, unchecked = 0, complete = 0;
     const body = data.rows.map((row, index) => {
         const pageBrand = shown(row, mapping.brand_name);
         const brand = pageBrand || mapping.brandText;
@@ -47,10 +47,19 @@ export function doomParfum(data: Dataset, mapping: Mapping) {
         };
         const missing = ['brand_name', 'perfume_name', 'external_key'].filter(name => !values[name]);
         if (missing.length) incomplete.push({ row: index + 1, missing });
-        values.row_status = missing.length ? `missing ${missing.join(' ')}` : 'complete';
+        // Values that could not be read, and values from a column marked as doubtful.
+        const doubtful = (index: number | null) => {
+            const cell = index === null ? undefined : row.cells[index];
+            return !!cell && (cell.state === 'ambiguous' || cell.state === 'invalid' || (cell.state === 'ok' && fields[index!]!.uncertain));
+        };
+        const check = [...mapped.filter(name => doubtful(mapping[name])).map(name => name === 'link' ? 'external_key' : name),
+            ...extras.filter(extra => !chosen.includes(extra.index) && doubtful(extra.index)).map(extra => extra.label)];
+        if (check.length) unchecked++;
+        if (!missing.length && !check.length) complete++;
+        values.row_status = [missing.length && `missing ${missing.join(' ')}`, check.length && `check ${check.join(' ')}`].filter(Boolean).join('; ') || 'complete';
         const cells = [...COLUMNS.map(name => ({ name: name as string, value: values[name]! })), ...extras.map(extra => ({ name: extra.label, value: shown(row, extra.index) }))]
             .map(cell => ({ name: cell.name, ...escapeFormula(cell.value) }));
         return [...cells.map(cell => cell.text), cells.filter(cell => cell.escaped).map(cell => cell.name).join(';')];
     });
-    return { csv: csvLines([[...COLUMNS, ...extras.map(extra => extra.label), 'formula_escaped'], ...body]), incomplete, unclearYears };
+    return { csv: csvLines([[...COLUMNS, ...extras.map(extra => extra.label), 'formula_escaped'], ...body]), incomplete, unclearYears, unchecked, complete };
 }

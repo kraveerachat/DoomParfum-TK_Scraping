@@ -9,8 +9,9 @@ const Text = z.string().refine(value => bytes(value) <= LIMITS.fieldBytes);
 const address = z.string().max(4000).refine(value => !blockedReason(value));
 
 export const fieldTypes = ['text', 'number', 'link'] as const;
+/** `uncertain` marks a column whose values may belong to different things. The page reader sets it and a save must repeat it. */
 export const Field = z.strictObject({ id: fieldKey, sourceId: fieldKey, label: name, type: z.enum(fieldTypes),
-    required: z.boolean(), included: z.boolean(), keepQuery: z.boolean() });
+    required: z.boolean(), included: z.boolean(), keepQuery: z.boolean(), uncertain: z.boolean() });
 export type Field = z.infer<typeof Field>;
 export const Recipe = z.strictObject({ id, revision: count, fields: z.array(Field).min(1).max(LIMITS.fields) })
     .refine(recipe => {
@@ -20,7 +21,7 @@ export const Recipe = z.strictObject({ id, revision: count, fields: z.array(Fiel
     }, 'Include a column and give every column its own name.');
 export type Recipe = z.infer<typeof Recipe>;
 export const Suggestion = z.strictObject({ id: fieldKey, label: name, path: z.string().min(1).max(600), type: z.enum(fieldTypes), image: z.boolean(),
-    available: count, missing: count, ambiguous: count, trimmed: count });
+    available: count, missing: count, ambiguous: count, trimmed: count, doubt: z.enum(['', 'position', 'repeated', 'optional', 'mixed']) });
 export type Suggestion = z.infer<typeof Suggestion>;
 /** `trimmed` records that a query or fragment was removed, so no key may be derived from the link. */
 export const Cell = z.strictObject({ raw: Text.nullable(), value: z.union([Text, z.number(), z.null()]),
@@ -31,7 +32,8 @@ export type Row = z.infer<typeof Row>;
 export const SelectionRef = z.strictObject({ id, leaseId: id, tabId: count, documentId: z.string().min(1).max(128), generation: count,
     candidateRevision: count, count: z.number().int().min(1).max(LIMITS.rows) });
 export type SelectionRef = z.infer<typeof SelectionRef>;
-export const Preview = z.strictObject({ selection: SelectionRef, recipeId: id, suggestions: z.array(Suggestion).min(1).max(LIMITS.fields), rows: z.array(Row).max(5) });
+export const Preview = z.strictObject({ selection: SelectionRef, recipeId: id, suggestions: z.array(Suggestion).min(1).max(LIMITS.fields), rows: z.array(Row).max(5),
+    dropped: count, limited: z.boolean().default(false) });
 export type Preview = z.infer<typeof Preview>;
 export const Dataset = z.strictObject({
     schema: z.literal(1), id, name: z.string().min(1).max(400), createdAt: count, profile: z.literal(PROFILE),

@@ -119,15 +119,20 @@ function renderSummary() {
 const targets: [Exclude<keyof Mapping, 'brandText'>, string, RegExp][] = [
     ['brand_name', 'Brand (required)', /brand|house|maker|designer|แบรนด์|ยี่ห้อ/i], ['perfume_name', 'Perfume name (required)', /^(name|title|perfume.*|product( name| title)?|ชื่อ.*)$/i],
     ['edition_label', 'Edition', /edition/i], ['concentration_code', 'Concentration', /concentration/i], ['gender_label', 'Gender', /gender|เพศ/i], ['release_year', 'Release year', /year|ปี/i],
-    ['external_key', 'ID column, if the page shows one', /^(sku|id|product (id|code))$/i], ['link', 'Link to the perfume page', /./]];
+    ['external_key', 'ID column, if the page shows one', /^(sku|id|product (id|code))$/i], ['link', 'Link to the page of this one perfume, used as its key', /./]];
 function buildMapping() {
     const fields = columns(data!), used = new Set<number>();
+    const example = (index: number) => {
+        const cell = data!.rows.map(row => row.cells[index]!).find(cell => cell.state === 'ok');
+        return cell ? ` · ${String(cell.value).slice(0, 60)}` : '';
+    };
     el('mapping').replaceChildren(...targets.map(([name, text, hint]) => {
         const label = document.createElement('label'), select = document.createElement('select');
         select.id = `map-${name}`;
         select.add(new Option('Not in this data', ''));
-        fields.forEach((field, i) => { if (name !== 'link' || field.type === 'link') select.add(new Option(field.label, String(i))); });
-        const match = fields.findIndex((field, i) => !used.has(i) && hint.test(field.label) && (field.type === 'link') === (name === 'link') && !/^image/i.test(field.label));
+        fields.forEach((field, i) => { if (name !== 'link' || field.type === 'link') select.add(new Option(field.label + example(i), String(i))); });
+        // A link is never chosen here: the first one is often the brand's, and it would become the key.
+        const match = name === 'link' ? -1 : fields.findIndex((field, i) => !used.has(i) && !field.uncertain && hint.test(field.label) && field.type !== 'link' && !/^image/i.test(field.label));
         if (match >= 0) { select.value = String(match); used.add(match); }
         label.append(text, select);
         return label;
@@ -144,11 +149,11 @@ function mapping(): Mapping {
 }
 function renderMapping() {
     if (!data) return;
-    const { incomplete, unclearYears } = doomParfum(data, mapping());
-    el('mapping-result').textContent = `${data.rows.length - incomplete.length} of ${data.rows.length} rows are complete.${unclearYears ? ` ${unclearYears} years were unclear and are left empty.` : ''}`;
+    const { incomplete, unclearYears, unchecked, complete } = doomParfum(data, mapping());
+    el('mapping-result').textContent = `${complete} of ${data.rows.length} rows are complete.${unchecked ? ` ${unchecked} rows have values that need checking.` : ''}${unclearYears ? ` ${unclearYears} years were unclear and are left empty.` : ''}`;
     const reasons = { brand_name: 'no brand', perfume_name: 'no perfume name', external_key: 'no key of their own' };
     const advice = { brand_name: 'Choose a brand column or type the brand.', perfume_name: 'Choose the name column.',
-        external_key: 'Choose an ID column, or save the page again and keep the link part after “?”.' };
+        external_key: 'Choose an ID column or the link to each perfume. If that link was shortened, save the page again and keep the link part after “?”.' };
     el('incomplete').replaceChildren(...(['brand_name', 'perfume_name', 'external_key'] as const).flatMap(name => {
         const rows = incomplete.filter(entry => entry.missing.includes(name)).map(entry => entry.row);
         if (!rows.length) return [];

@@ -35,3 +35,23 @@ export const holdout = {
     nested: { html: document('Nested', `<main><div class="results" id="list">${[1, 2, 3].map(n => `<article class="tile_x9f"><div><div class="tile_brand__a1">Brand ${n}</div><div class="tile_title__b2"><span>Nested ${n}</span></div></div><div class="meta"><span class="ml">50 ml</span><span class="price">฿ ${n},900</span></div></article>`).join('')}</div></main>`),
         item: '#list > article', count: 3, values: ['Brand 1', 'Nested 1', '50 ml', '฿ 1,900'] }
 };
+
+const cards = (rows, style) => document('Cards', `<div class="grid" id="list">${rows.map(row => `<article class="card">${row}</article>`).join('')}</div>`, style);
+/** Regressions from the first independent review. */
+export const review = {
+    // The same number of unnamed parts, but not the same parts.
+    shifted: cards([['Orr', '2018', 'Women'], ['Orr', 'Men', 'A. Nose'], ['Vale', '2020', 'Men']].map(parts => `<h2>N ${parts[1]}</h2>` + parts.map(part => `<p>${part}</p>`).join(''))),
+    // Look-alike optional lines that share one class.
+    lookalike: cards([['Extrait', '2021'], ['2022'], ['Extrait']].map((lines, i) => `<h2>L ${i}</h2>` + lines.map(line => `<span class="meta">${line}</span>`).join(''))),
+    optional: cards(['<h2>O 1</h2><p>2021</p>', '<h2>O 2</h2>', '<h2>O 3</h2><p>Women</p>']),
+    mixed: cards(['<h2>M 1</h2><p class="line">2021</p>', '<h2>M 2</h2><p class="line">Women</p>']),
+    terms: cards([[['Brand', 'Orr'], ['Year', '2018']], [['Year', '2020'], ['Gender', 'Women']], [['Gender', 'Men'], ['Brand', 'Vale']]].map((pairs, i) => `<h2>D ${i}</h2><dl>${pairs.map(([k, v]) => `<dt>${k}:</dt><dd>${v}</dd>`).join('')}</dl>`)),
+    rows: cards([[['Brand', 'Orr'], ['Year', '2018']], [['Year', '2020'], ['Brand', 'Vale']]].map((pairs, i) => `<h2>R ${i}</h2><table><tbody>${pairs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`)),
+    glued: cards(['<h2>Hollow Oak<br>Eau de Parfum</h2><p>Note<b>s</b><del>฿3,400</del><ins>฿2,720</ins></p>', '<h2>Low <i>Tide</i></h2><p>x<span style="margin-left:8px">y</span><span style="display:block">z</span></p>']),
+    hidden: cards(['<h2>Seen</h2><details><summary>More</summary><p class="a">HIDDEN-1</p></details><div style="max-height:0;overflow:hidden"><p class="b">HIDDEN-2</p></div><p class="c" style="clip-path:inset(100%)">HIDDEN-3</p><p class="d" style="position:absolute;left:-9999px">HIDDEN-4</p><p class="e" style="font-size:0">HIDDEN-5</p><p class="f" style="text-indent:-9999px">HIDDEN-6</p><p class="g" style="color:transparent">HIDDEN-7</p><p class="h">Shown<span style="font-size:0">HIDDEN-8</span></p><div class="i" style="font-size:0"><span style="font-size:16px">Reset</span></div>', '<h2>Seen too</h2>']),
+    scroller: document('Scroller', `<div style="height:300px;overflow:hidden"><div style="height:300px;overflow:auto" id="list">${Array.from({ length: 30 }, (_, i) => `<article class="card"><h2>S ${i}</h2></article>`).join('')}</div></div>`),
+    late: cards(Array.from({ length: 40 }, (_, i) => `<h2>T ${i}</h2>${i === 35 ? '<div class="award">Prize</div>' : ''}`)),
+    wide: cards([1, 2].map(n => Array.from({ length: 20 }, (_, i) => `<div class="col${String.fromCharCode(97 + i)}">v${n}${i}</div>`).join(''))),
+    swap: cards([1, 2].map(n => `<h2>W ${n}</h2><span class="now">฿${n}00</span><span class="was">฿${n}99</span>`)),
+    brands: cards([1, 2, 3].map(n => `<a class="house" href="/brands/orr">Orr</a><h2><a href="/perfume/${n}">B ${n}</a></h2>`))
+};
