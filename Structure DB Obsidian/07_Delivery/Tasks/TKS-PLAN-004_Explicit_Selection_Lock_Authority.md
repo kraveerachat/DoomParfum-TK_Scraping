@@ -2,10 +2,14 @@
 id: TKS-PLAN-004
 project: DoomParfum-TK_Scraping
 type: task
-status: publication-prepared
+status: merged-effective
 classification: PUBLIC_SAFE
-updated: 2026-12-03
+updated: 2026-12-04
 ---
+
+## S23 implementation integration event — approved and effective
+Owner merged PR5 at `57c0c304ac85fb9b891024d4c00e286b9ebfef26` on2026-12-03T15:38:49Z. Codex verified remote metadata and integrated into existing001 through normal merge `1937ae67099325b5b8db15dcb6c012bb84113f65`, preserving five normative payloads. Separate planning worktree checkpoint `469569de32cbad2167b4c595f39d4cb66158225e`/93 files unchanged. This event updates only this integrated living copy, not separate planning evidence/worktree. Actual final planning PASS/mandatory0 retained; current runtime review target `2ca0d8b31fa02504675d10afebd96658cf71773f` still PENDING independent approval. No planning republication, source grant or acceptance inferred. [[2026-12-04_TKS-IMP-001_S23_Report]].
+
 # TKS-PLAN-004 — S3 current publication state
 ## Current Task
 Codex Class C, same branch `plan/tks-plan-004-explicit-selection-lock-authority`, reviewed start `532c178db04a843b98a594d147fa8db64b4f2946`, approved main `070897caf11adac378d9b74434bcd1e085634136`.

@@ -1,0 +1,20 @@
+KILLED M01 content revision check off | S4 M01 real pointer travel preserves a locked reviewed group 2 passed (10.6s)
+KILLED M01 untrusted pointermove accepted | S4 M01 synthetic pointer and programmatic focus cannot steer 2 passed (11.0s)
+KILLED M01 focus gate off | S4 M01 synthetic pointer and programmatic focus cannot steer 2 passed (11.2s)
+KILLED M01 pointer ignores lock | S4 M01 real pointer travel preserves a locked reviewed group ;; S4 M01/L06 trusted singleton lock survives pointer travel an 1 passed (44.0s)
+SURVIVED M01 CONFIRM not requiring lock (content) |  34 passed (1.4m)
+SURVIVED M01 panel uses live view not snapshot |  12 passed (43.0s)
+KILLED M02 preventDefault off | S4 M02 singleton link locks without navigation; cancellation 
+SURVIVED L01 intact ignores selector membership |  4 passed (8.7s)
+KILLED L01 old re-anchor | S4 L01 ALG-01/05 mixed optional children retain the exact sc 
+KILLED L02 lastFocusedWindow | S4 L02 two host windows keep independent panel targets acros 
+KILLED L04 host tamper ignored | S4 L04 overlay is closed and host hiding/removal invalidates 1 passed (9.3s)
+KILLED L04 invalidate on any mutation | S4 L04 ALG-05 unrelated mutation preserves selection; select 1 passed (7.3s)
+KILLED L04 open root | S4 L04 overlay is closed and host hiding/removal invalidates 1 passed (7.8s)
+SURVIVED L06 history kept |  1 passed (5.0s)
+KILLED L03 broker document/gen check off | EXT-09 real broker rejects wrong document and stale generati 
+KILLED L03 broker doc check only off | EXT-09 real broker rejects wrong document and stale generati 
+KILLED L03 reply id check off | EXT-09 real broker rejects mismatched reply request ID after 
+SURVIVED L03 reply document check off |  
+KILLED L03 sender gate off | SEC-01 actual broker listener rejects content-script sender  ;; S4 L03 SEC-01 actual content-script message reaches and is r 
+KILLED L05 revoke off | SEC-18 URL mismatch immediately revokes and cancels through  

@@ -1,3 +1,11 @@
+> Current implementation status — 2026-11-28: Owner merged Class C PR #3 at
+> `cde0623efd2288d768bd3c2c68841b22a8303705`; Google Chrome on Windows is the sole
+> mandatory browser target. P1a runtime exists and its reviewed source/build are unchanged;
+> native acceptance remains pending. The approved planning payload below is retained verbatim;
+> its proposal-era tense is historical. No source grant or future implementation is authorized.
+> See [current implementation usage and preserved README context](Structure%20DB%20Obsidian/06_Engineering/P1a_S15_Implementation_Context.md)
+> and [current task/evidence](Structure%20DB%20Obsidian/07_Delivery/Tasks/TKS-IMP-001_Extension_Foundation.md).
+
 # DoomParfum TK Scraping | Tk-Web-Scraper
 Local-first visual and agent-assisted extraction toolkit for DoomParfum By TK. Independent repository; manual operation remains useful without AI. Windows, Google Chrome on Windows first. No required paid scraping service.
 **Status:** PROPOSED / planning only. No runtime, verified extraction, deployment or source permission exists.

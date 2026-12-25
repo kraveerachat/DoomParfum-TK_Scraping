@@ -1,0 +1,106 @@
+// S27 evidence probe: UNMODIFIED reviewed production build in installed Google Chrome,
+// real toolbar action (CDP Extensions.triggerAction) and real Side Panel target.
+// Input is CDP-injected, not a human hand. Record that modality; never relabel it.
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const ROOT = process.cwd(), DIST = path.join(ROOT, 'apps/extension/dist'), OUT = path.join(ROOT, '.runtime/s27/out');
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', ORIGIN = 'http://127.0.0.1:4173';
+rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
+const profile = mkdtempSync(path.join(os.tmpdir(), 'tks-s27-'));
+const sha = b => createHash('sha256').update(b).digest('hex');
+const hashes = () => Object.fromEntries(readdirSync(DIST).sort().map(f => [f, sha(readFileSync(path.join(DIST, f)))]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const journal = []; const log = (id, data) => { journal.push({ utc: new Date().toISOString(), id, ...data }); console.log(id, JSON.stringify(data)); };
+const server = spawn(process.execPath, ['scripts/fixture-server.mjs'], { cwd: ROOT, stdio: 'ignore' });
+let chrome, failed;
+const result = { task: 'TKS-IMP-001/S27', started: new Date().toISOString(), modality: 'installed Google Chrome, unmodified production build, real Side Panel, CDP-injected trusted input', distBefore: hashes() };
+try {
+  for (let i = 0; ; i++) { try { if ((await fetch(`${ORIGIN}/fixtures/catalogue`)).ok) break; } catch {} if (i > 50) throw Error('fixture server'); await sleep(100); }
+  chrome = spawn(CHROME, [`--user-data-dir=${profile}`, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-default-apps', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--window-size=1500,950', '--window-position=40,20', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  let seq = 0, buf = ''; const waits = new Map(), listeners = new Set();
+  chrome.stdio[4].on('data', d => { buf += d; let i; while ((i = buf.indexOf('\0')) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (m.id) { const w = waits.get(m.id); waits.delete(m.id); m.error ? w.rej(Error(`${w.method}: ${m.error.message}`)) : w.res(m.result); } else listeners.forEach(l => l(m)); } });
+  const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waits.set(id, { res, rej, method }); chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0'); });
+  const targets = async () => (await send('Target.getTargets', { filter: [{}] })).targetInfos;
+  const attach = async id => (await send('Target.attachToTarget', { targetId: id, flatten: true })).sessionId;
+  const js = async (s, expression) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, s); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+  const until = async (what, fn, ms = 9000) => { const end = Date.now() + ms; let last; while (Date.now() < end) { last = await fn(); if (last) return last; await sleep(100); } throw Error(`timeout: ${what}`); };
+  result.browser = await send('Browser.getVersion');
+  const { id: ext } = await send('Extensions.loadUnpacked', { path: DIST }); result.extensionId = ext;
+  const page = (await targets()).find(t => t.type === 'page'); const tabTarget = (await targets()).find(t => t.type === 'tab'); const P = await attach(page.targetId); await send('Page.enable', {}, P);
+  const goto = async name => { await send('Page.navigate', { url: `${ORIGIN}/fixtures/${name}` }, P); await until(`load ${name}`, () => js(P, `document.readyState==='complete' && location.pathname==='/fixtures/${name}'`)); };
+  let S; const panelUrl = `chrome-extension://${ext}/sidepanel.html`;
+  const toolbar = async () => { await send('Extensions.triggerAction', { id: ext, targetId: tabTarget.targetId }); const t = await until('side panel target', async () => (await targets()).find(t => t.url === panelUrl)); if (!S) { S = await attach(t.targetId); result.panelTarget = { type: t.type, url: t.url }; } await until('panel layout', () => js(S, 'innerWidth > 200 && innerHeight > 200')); await sleep(300); await until('authorized', async () => (await view()).message.startsWith('Fixture authorized')); };
+  const view = () => js(S, `(()=>{const t=i=>document.getElementById(i).textContent.trim(),d=i=>document.getElementById(i).disabled;return{state:t('state'),count:+t('count'),scope:t('scope'),message:t('message'),options:[...document.querySelectorAll('#record option')].map(o=>o.textContent),childDisabled:d('child'),confirmDisabled:d('confirm'),focus:document.activeElement?.id||''}})()`);
+  const mouse = (s, type, x, y, o = {}) => send('Input.dispatchMouseEvent', { type, x, y, pointerType: 'mouse', ...o }, s);
+  const click = async (s, x, y) => { await mouse(s, 'mouseMoved', x, y); await mouse(s, 'mousePressed', x, y, { button: 'left', buttons: 1, clickCount: 1 }); await mouse(s, 'mouseReleased', x, y, { button: 'left', clickCount: 1 }); };
+  const box = (s, e) => js(s, `(()=>{const e=${e};e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}})()`);
+  const press = async id => { await until(`${id} enabled`, () => js(S, `!document.getElementById('${id}').disabled`)); const b = await box(S, `document.getElementById('${id}')`); await click(S, b.x + b.w / 2, b.y + b.h / 2); };
+  const travel = async (a, b, n = 30) => { for (let i = 0; i <= n; i++) { await mouse(P, 'mouseMoved', a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n); await sleep(8); } };
+  const key = async (s, k, code, vk, modifiers = 0, text) => { await send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', key: k, code, windowsVirtualKeyCode: vk, modifiers, text }, s); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk, modifiers }, s); };
+  const tab = shift => key(S, 'Tab', 'Tab', 9, shift ? 8 : 0), space = () => key(S, ' ', 'Space', 32, 0, ' ');
+  const shot = async (s, name) => { const f = `${name}.png`, b = Buffer.from((await send('Page.captureScreenshot', { format: 'png' }, s)).data, 'base64'); writeFileSync(path.join(OUT, f), b); return { file: f, sha256: sha(b) }; };
+  const shots = async name => [await shot(P, `${name}-page`), await shot(S, `${name}-panel`)];
+  const settle = async pred => { await until('panel state', async () => pred(await view())); await sleep(1200); return view(); };
+  const ok = (c, m) => { if (!c) throw Error(`ASSERT ${m}`); };
+  const LI = n => `document.querySelectorAll('#catalogue article')[${n}].querySelector('li')`;
+
+  await sleep(1500); // extension worker activation after loadUnpacked
+  // R01: three fresh approach origins
+  for (const origin of ['card-edge', 'card-heading', 'left-page-edge']) {
+    await goto('nested'); await toolbar(); if (!result.manifest) { result.manifest = await js(S, 'chrome.runtime.getManifest()'); result.panelContext = await js(S, `Promise.all([chrome.windows.getCurrent(),chrome.runtime.getContexts({contextTypes:['SIDE_PANEL']})]).then(([w,c])=>({windowType:w.type,innerWidth,contexts:c.map(x=>x.contextType)}))`); }
+    await press('start'); await until('selecting', async () => (await view()).state === 'selecting');
+    const li = await box(P, LI(0)), end = { x: li.x + 14, y: li.y + li.h / 2 };
+    const art = await box(P, `document.querySelector('#catalogue article')`), h = await box(P, `document.querySelector('#catalogue h2 a')`);
+    const start = origin === 'card-edge' ? { x: art.x + 3, y: art.y + 3 } : origin === 'card-heading' ? { x: h.x + 8, y: h.y + h.h / 2 } : { x: 2, y: end.y };
+    await mouse(P, 'mouseMoved', start.x, start.y); await sleep(250);
+    const startElement = await js(P, `(()=>{const e=document.elementFromPoint(${start.x},${start.y});return e.tagName+(e.closest('article')?' in '+e.closest('article').dataset.recordId:'')})()`);
+    const atStart = await view();
+    await travel(start, end); const arrived = await settle(v => v.count === 20 && !v.childDisabled);
+    ok(arrived.state === 'selecting' && arrived.confirmDisabled, `${origin} arrived`);
+    const image = await shots(`R01-${origin}-arrived`);
+    await press('child'); const child = await settle(v => v.count === 3);
+    ok(child.state === 'selecting' && child.scope === 'ul > li' && child.confirmDisabled && child.options.join() === 'note-a,note-b,note-c', `${origin} child`);
+    log(`R01-${origin}`, { start, startElement, atStart, end, arrived, child, image });
+  }
+  // R06: changed target while Selecting, Undo pre-focused in the panel
+  await goto('nested'); await toolbar(); await press('start'); await until('selecting', async () => (await view()).state === 'selecting');
+  { const li = await box(P, LI(0)); await travel({ x: 2, y: li.y + 8 }, { x: li.x + 14, y: li.y + li.h / 2 }); await settle(v => v.count === 20 && !v.childDisabled); await press('child'); await settle(v => v.count === 3);
+    await js(S, `document.querySelector('details').open || document.querySelector('summary').scrollIntoView()`); const sm = await box(S, `document.querySelector('summary')`); await click(S, sm.x + 20, sm.y + sm.h / 2);
+    await js(S, `document.getElementById('record').value='note-a'`); await press('exclude'); const excluded = await settle(v => v.count === 2);
+    ok(excluded.state === 'selecting' && excluded.options.includes('note-a (excluded)'), 'excluded');
+    await press('parent'); const parent = await settle(v => v.count === 20); ok(parent.state === 'selecting', 'parent selecting');
+    for (let i = 0; i < 6 && (await view()).focus !== 'undo'; i++) await tab(); const focused = await view(); ok(focused.focus === 'undo', `undo focus, got ${focused.focus}`);
+    const q = await box(P, LI(1)); await travel({ x: li.x + 14, y: li.y + li.h / 2 }, { x: q.x + 14, y: q.y + q.h / 2 }); const hovered = await settle(v => v.count === 20 && !v.childDisabled);
+    ok(hovered.state === 'selecting' && hovered.focus === 'undo', 'hover keeps selecting and focus');
+    await space(); await sleep(400); const undone = await settle(v => v.count === 20); ok(undone.state === 'selecting' && undone.confirmDisabled, 'undo no-op'); const image1 = await shots('R06-after-undo');
+    for (let i = 0; i < 3 && (await view()).focus !== 'child'; i++) await tab(true); ok((await view()).focus === 'child', 'child focus');
+    await space(); const quiet = await settle(v => v.count === 3); ok(quiet.state === 'selecting' && quiet.scope === 'ul > li' && quiet.confirmDisabled && quiet.options.join() === 'note-a,note-b,note-c', 'quiet child');
+    log('R06', { excluded, parent, focused, hovered, undone, quiet, image: [...image1, ...await shots('R06-quiet-child3')] }); }
+  // R09: worker stopped with a live confirmed selection; no tab switch, inspector, toolbar or Start before the observation
+  await goto('catalogue'); await toolbar(); await press('start'); await until('selecting', async () => (await view()).state === 'selecting');
+  { const lockGroup = async () => { const h = await box(P, `document.querySelector('#catalogue h2 a')`); await travel({ x: h.x + 40, y: h.y - 30 }, { x: h.x + 8, y: h.y + h.h / 2 }, 10); await settle(v => v.count === 20); await click(P, h.x + 8, h.y + h.h / 2); await settle(v => v.state === 'locked'); await press('confirm'); return settle(v => /confirmed/i.test(v.message)); };
+    const context = () => js(S, `chrome.windows.getCurrent().then(w=>chrome.tabs.query({active:true,windowId:w.id})).then(([t])=>({tabId:t.id,windowId:t.windowId,url:t.url}))`);
+    const lease = () => js(S, `chrome.storage.session.get(null)`), loader = async () => (await send('Page.getFrameTree', {}, P)).frameTree.frame.loaderId;
+    const before = { view: await lockGroup(), tab: await context(), loaderId: await loader(), lease: await lease() }; ok(before.view.count === 20 && Object.keys(before.lease).length === 1, 'live before');
+    const image = await shots('R09-before-stop'); const saved = Object.values(before.lease)[0];
+    const worker = []; const listen = m => { if (m.method === 'ServiceWorker.workerVersionUpdated') for (const v of m.params.versions) if (v.scriptURL.startsWith(`chrome-extension://${ext}/`)) worker.push({ utc: new Date().toISOString(), versionId: v.versionId, runningStatus: v.runningStatus, status: v.status }); }; listeners.add(listen);
+    await send('ServiceWorker.enable', {}, S); await until('worker version', () => worker.at(-1)?.versionId);
+    await send('ServiceWorker.stopWorker', { versionId: worker.at(-1).versionId }, S);
+    await until('stopped', () => worker.some(v => v.runningStatus === 'stopped')); await until('restarted by panel poll', () => worker.at(-1).runningStatus === 'running');
+    const after = { view: await settle(v => v.confirmDisabled && v.count === 0), tab: await context(), loaderId: await loader(), lease: await lease() };
+    const replay = await js(S, `chrome.runtime.sendMessage({v:1,requestId:crypto.randomUUID(),action:'CONFIRM',tabId:${saved.tabId},documentId:${JSON.stringify(saved.documentId)},generation:${saved.generation}})`);
+    ok(before.loaderId === after.loaderId && before.tab.tabId === after.tab.tabId, 'same document and active tab'); ok(!Object.keys(after.lease).length && replay.ok === false && replay.error.code === 'DENIED', 'old authority denied');
+    const image2 = await shots('R09-after-restart'); await toolbar(); await press('start'); await until('selecting', async () => (await view()).state === 'selecting'); const recovered = await lockGroup();
+    ok(recovered.count === 20, 'recovered'); log('R09', { before, worker, after, replay, recovered, image: [...image, ...image2, ...await shots('R09-recovered')] }); }
+  await send('Browser.close').catch(() => {});
+} catch (e) { failed = e; result.failure = String(e.stack || e); console.error(e); }
+finally {
+  if (chrome && chrome.exitCode === null) { await Promise.race([new Promise(r => chrome.once('exit', r)), sleep(5000)]); if (chrome.exitCode === null) chrome.kill(); }
+  server.kill(); await sleep(800);
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); result.profileRemoved = true; } catch (e) { result.profileRemoved = String(e); }
+  result.distAfter = hashes(); result.finished = new Date().toISOString(); result.journal = journal; result.probeSHA256 = sha(readFileSync(process.argv[1]));
+  writeFileSync(path.join(OUT, 'result.json'), JSON.stringify(result, null, 2)); process.exitCode = failed ? 1 : 0;
+}

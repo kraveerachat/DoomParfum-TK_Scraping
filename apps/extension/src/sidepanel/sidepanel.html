@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tk-Web-Scraper</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body><header><span class="mark" aria-hidden="true">tk</span><div><h1>Tk-Web-Scraper</h1><p>YOUR LOCAL WORKBENCH</p></div><span class="phase">P1a</span></header>
+<nav aria-label="Workspace"><button aria-current="page">Tools</button><button disabled title="Not implemented">Recipes</button><button disabled title="Not implemented">Data</button><button disabled title="Not implemented">Jobs</button><button disabled title="Not implemented">Settings</button></nav>
+<main><section class="source"><span class="eyebrow">CURRENT SOURCE</span><p id="source">Checking active tab…</p><small>Local only · Daemon and AI not implemented</small></section>
+<section><div class="heading"><span class="eyebrow">01 / VISUAL PICKER</span><span id="state" class="badge">Idle</span></div><h2>Find the repeating pattern.</h2><p class="intro">Choose a group on your owned fixture. Review its scope before you confirm.</p>
+<button id="start" class="primary">Start Selection <span aria-hidden="true">↗</span></button>
+<p id="message" role="status" aria-live="polite">Click the toolbar on a fixture to begin.</p>
+<div class="metrics"><div><span class="eyebrow">DETECTED GROUP COUNT</span><strong id="count">0</strong></div><div><span class="eyebrow">CANDIDATE CONFIDENCE</span><strong id="confidence" class="confidence">None</strong></div></div>
+<dl><dt>Current scope</dt><dd id="scope">No group selected</dd></dl>
+<div class="row"><button id="parent">↑ Parent candidate</button><button id="child">↓ Child candidate</button></div>
+<div class="row"><button id="manual">Manual singleton</button><button id="undo">Undo change</button></div>
+<details><summary>Reproducible include / exclude</summary><label for="record">Stable record ID</label><select id="record"><option value="">No stable IDs</option></select><div class="row"><button id="exclude">Exclude</button><button id="include">Include again</button></div><small>Only unique, scoped record IDs can be filtered. Positional exclusions are unavailable.</small></details>
+<button id="confirm" class="primary secondary">Confirm Selection</button><div class="row"><button id="reselect">Reselect</button><button id="cancel" class="danger">Cancel Selection</button></div>
+<p class="hint">On page: Tab to an item · Enter to lock<br>Alt + ↑ / ↓ changes scope · Esc cancels</p></section>
+<section class="next"><span class="eyebrow">COMING IN LATER PHASES</span><p>Field extraction, recipes, exports and jobs are not implemented.</p></section></main><footer>Owned fixtures only <span>NO LIVE EXTRACTION</span></footer><script type="module" src="sidepanel.js"></script></body></html>

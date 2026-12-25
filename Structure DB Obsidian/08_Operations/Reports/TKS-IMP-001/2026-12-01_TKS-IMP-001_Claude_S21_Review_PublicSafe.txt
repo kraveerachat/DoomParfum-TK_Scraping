@@ -1,0 +1,78 @@
+I ran the tests and probes myself in a scratch copy of the code, and the fix does not pass review yet. The original race (S20-F01) is fixed, but there is one required finding: if the pointer moves from a list item onto an iframe, Enter still locks that item.
+
+## Verdict
+```
+R04 REMEDIATION REVIEW: FAIL
+S20-F01 SOURCE REMEDIATION VERIFIED: PARTIAL — the original race is fixed; one variant of it is still open
+SECURITY/LIFECYCLE REGRESSION: NONE FOUND (nothing that used to work is broken)
+MANDATORY FINDINGS: 1
+REVIEWED_RUNTIME_SHA: ba89970e5fe49ae3deb0eb784487cc7a5907b504
+READY FOR NATIVE POST-FIX VERIFICATION: NO — fix F1 first; a native run now would test a build that will change
+```
+
+## Finding F1 — MEDIUM, mandatory: the pointer position goes stale when the pointer enters a same-origin iframe
+- **Where:** [apps/extension/src/content/index.ts:217-220](apps/extension/src/content/index.ts:217) (`lockFromEnter`) and the `pointermove`/`pointerout` handlers at [index.ts:314-334](apps/extension/src/content/index.ts:314).
+- **Cause:** `lastPointer` is only updated by `pointermove`. When the pointer moves onto a same-process iframe, the page gets `pointerout`/`pointerover` with `relatedTarget = IFRAME`, not `null`. So pointer authority never expires and the coordinates stay where the pointer last was in the page. `elementFromPoint` then returns the old item, not the iframe.
+- **Reproduction:** retained Child scope with note-a excluded (count 2). Pointer rests on note-b, then moves to the centre of a fixed same-origin `srcdoc` iframe, then trusted Enter.
+  - At Enter time the real hit-test is the iframe (`probe-frame`), but the result is `state: locked`, scope note-b/note-c.
+  - This happened in **both** the rapid case and the case where the pointer rested on the iframe for 300 ms plus two frames. It is not a timing race; it happens every time.
+  - The pre-fix build behaves the same, so this is a gap left by the fix, not something the fix introduced.
+- **Why it's mandatory:** it breaks two of the required properties: "Enter cannot authorize a stale hover target" and "pointer locking validates the actual current hit-test target". It is also handoff question 1, the pointer entering another control.
+- **Why MEDIUM rather than HIGH:** it needs a same-process frame. The lock stays inside the reviewed scope with filters intact, Confirm is still needed, and the overlay still visibly shows the stale item.
+- **Minimal fix:** on trusted `pointerover`/`pointerout` with a non-null `relatedTarget`, set `lastPointer` from the boundary event's coordinates. Alternatively, expire pointer authority when `relatedTarget` is a frame element. The hit-test would then land on the iframe, which `@tks/picker` already rejects (`iframe,object,embed`), so Enter fails safely.
+- **Tests to add:** same-origin iframe, rapid and rested cases. Assert Selecting, count 2, `['note-a']` still excluded, Confirm disabled, and that a real lock still works after moving back onto the list.
+- **Not tested:** cross-origin (out-of-process) iframes, because the test harness blocks non-fixture hosts.
+
+## Low observation (not mandatory)
+- If Enter is pressed while no target is available (e.g. the pointer has just left the page), the hover is cleared. Moving back onto the same item then clears Undo history. Undo is lost, but history is never wrong.
+- After a real Tab the extension doesn't accept, Enter locks whatever is under the pointer at that moment. That item matches the visible preview, so it isn't stale authority.
+
+## Checks that passed
+- **Keyboard:** the focused element must match `activeElement` and the event target. Page-script `focus()` gives no authority (the redirect test is RED on the old build, GREEN on the new).
+- **Switching between pointer and keyboard:** pointer movement out of scope after a keyboard focus is rejected.
+- **Document checks:** URL, document identity and `isConnected` are checked; a `pushState` URL change followed by Enter shuts the picker down (overlay removed).
+- **Pending frames:** they are cancelled on Enter, focus, exit and cleanup, and the callback checks the input mode.
+- **Timing:** no delay or timeout is used as a workaround, and a trusted event alone doesn't authorize a lock.
+- **Legitimate locks still work:** Enter while hovering inside the scope, mouse click, and keyboard Tab+Enter.
+
+## Undo / exclusions
+- The draft's Undo side effect is fixed: Undo survives leaving and returning to the same item.
+- After a rejected out-of-scope Enter, exclusions keep `['note-a']`.
+- Undo's history indexes still match the candidate list, and the history code is unchanged.
+
+## R06 disposition
+R06 stays **PARTIAL**: this was a mismatch in the test procedure, not a history-integrity defect.
+- The Owner's run saw Locked → Parent/Undo/Child return Amber Child2. That matches the design: discovery stops in the Locked state (`pointerFrame` and `choose` are gated on `selecting`), and UNDO indexes the same frozen candidate list.
+- This change doesn't touch the history or UNDO code. Its only effect is to cancel pending frames on exit, which leaves history and candidates consistent.
+- What's still missing is native evidence for the natural changed-target case in Selecting, so R06 can't be marked PASS.
+
+## Native evidence gaps (all carried forward)
+- **R04 post-fix native:** NOT RUN. The Owner's FAIL on the old build stays on record.
+- **R01/R09:** native limitations kept as is.
+- **R06:** native natural-history subcase still missing.
+- **Also still open:** native subcases for R02/R05/R08 under the ledger, EXT-12 PARTIAL, and the six carry-forward items.
+- Automated PASS does not satisfy mandatory native acceptance.
+
+## IMP-001 acceptance blockers
+1. Fix F1, add its regression tests, and get it re-reviewed at the new SHA.
+2. Run R04 natively on the final build.
+3. Native evidence for R01/R06/R09 (and the other ledger subcases).
+4. Owner acceptance and merge; publishing authorization; a receipt. All absent.
+
+## What I verified myself vs. what comes from Codex
+**I ran these myself**, from a scratch copy of the exact commits (repo untouched):
+- **Code changed:** only two files changed (`content/index.ts` and `extension.spec.mjs`), and the hashes match the handoff. The docs-only head eef4e25 adds no runtime change.
+- **Build:** all 7 handoff hashes reproduce byte-for-byte, twice. The pre-fix `content.js` is `0a0413…`. Only `content.js` changed; the manifest and permissions are identical.
+- **New tests on the fix:** all 11 new cases pass.
+- **New tests on the pre-fix build:** 5 of 11 fail with `locked` instead of `selecting` (heading ×3, other-group ×3, document-exit, page-control, focus-redirect). The other 6 are preservation cases that pass on both builds.
+- **Full suites:** browser 78/78 (68 in `extension.spec.mjs` + 10 in `picker.spec.mjs`), unit/integration 13/13, security subset 9/9, lint 0, typecheck 0.
+- **Probes:** two iframe probes that fail (F1), an aside baseline that passes, the pushState check (fails safely), keyboard-then-pointer passes, and a legitimate pointer lock passes.
+
+**From the Codex report only:** the original native outcome, the draft-Undo story, run JSON and log digests, and its RED 3/3 for the heading case. My own RED run matches that last one.
+
+## Tool report
+- **Tool decision:** TKS-IMP-001 S21 review, Class D read-only, Claude Code.
+- **Tools used:** Git (read), Node, Playwright 1.65.1 (installed, verified), ESLint, tsc, esbuild.
+- **Writes:** no Git writes, no Obsidian writes, no repo edits, nothing to production. No Computer Use, Brave, external scraping or new installs.
+- **Scratch:** `git archive` copies plus probe files in `[PRIVATE_LOCAL_SCRATCH]`. I reused the fixture server already running on 4173.
+- **Final state:** HEAD is `eef4e25`, working tree clean. No push, PR, merge or receipt.

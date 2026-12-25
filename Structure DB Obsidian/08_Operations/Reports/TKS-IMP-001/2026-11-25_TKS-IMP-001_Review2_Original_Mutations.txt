@@ -1,0 +1,32 @@
+import fs from 'node:fs'; import { spawnSync } from 'node:child_process';
+const C='apps/extension/src/content/index.ts',B='apps/extension/src/background/index.ts',P='apps/extension/src/sidepanel/index.ts',K='packages/picker/src/index.ts';
+const M=[
+['M01 content revision check off',C,"request.candidateRevision !== view.candidateRevision","false",'S4 M01'],
+['M01 untrusted pointermove accepted',C,"if (!event.isTrusted || view.state !== 'selecting')\n                return;\n            lastPointer","if (view.state !== 'selecting')\n                return;\n            lastPointer",'S4 M01'],
+['M01 focus gate off',C,"event.isTrusted && keyboardFocusPending && ","",'S4 M01'],
+['M01 pointer ignores lock',C,[["if (!event.isTrusted || view.state !== 'selecting')\n                return;\n            lastPointer","if (!event.isTrusted)\n                return;\n            lastPointer"],["view.state === 'selecting' && lastPointer &&","lastPointer &&"]],null,'S4 M01'],
+['M01 CONFIRM not requiring lock (content)',C,"if (view.state !== 'locked' || !selected ||","if (!selected ||",'.'],
+['M01 panel uses live view not snapshot',P,[["documentId: snapshot.documentId, generation: snapshot.generation, candidateRevision: snapshot.candidateRevision","documentId: view.documentId, generation: view.generation, candidateRevision: view.candidateRevision"]],null,'S4 |EXT-06'],
+['M02 preventDefault off',C,"event.preventDefault();\n            event.stopImmediatePropagation();\n            if (view.state === 'selecting')\n                lock(target);","if (view.state === 'selecting')\n                lock(target);",'S4 M02'],
+['L01 intact ignores selector membership',K,"return matches.length === candidate.items.length && matches.every((el, i) => el === candidate.items[i]);","return true;",'L01|ALG-05'],
+['L01 old re-anchor',K,"Array.from(candidate.root.querySelectorAll(candidate.selector)).filter(eligible);\n    return","Array.from(candidate.root.children).filter(el => eligible(el) && similarity(signature(candidate.items[0]!), signature(el)) >= 0.66);\n    return",'L01'],
+['L02 lastFocusedWindow',P,"{ active: true, windowId: window.id }","{ active: true, lastFocusedWindow: true }",'S4 L02'],
+['L04 host tamper ignored',C,"!host?.isConnected || records.some(record => record.target === host)","false",'S4 L04'],
+['L04 invalidate on any mutation',C,"root.contains(record.target) ||","true ||",'S4 L04'],
+['L04 open root',C,"mode: 'closed'","mode: 'open'",'S4 L04'],
+['L06 history kept',C,"excluded.clear();\n                history = [];\n                view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false","excluded.clear();\n                view = { ...view, candidateRevision: view.candidateRevision + 1, manualAvailable: false",'L06'],
+['L03 broker document/gen check off',B,"(request.documentId !== current.documentId || request.generation !== current.generation)","false",'UNIT'],
+['L03 broker doc check only off',B,"request.documentId !== current.documentId || ","",'UNIT'],
+['L03 reply id check off',B,"reply.requestId !== request.requestId || ","",'UNIT'],
+['L03 reply document check off',B," || reply.view.documentId !== current.documentId)",")",'UNIT'],
+['L03 sender gate off',B,"!panelSender(sender, chrome.runtime.id)","false",'UNIT+SEC'],
+['L05 revoke off',B,"if (current)\n                await revoke(request.tabId);","",'UNIT'],
+];
+const pw='node_modules/@playwright/test/cli.js';
+for (const [name,f,a,b,g] of M){ const o=fs.readFileSync(f,'utf8').replace(/\r/g,''); let s=o; for(const [x,y] of Array.isArray(a)?a:[[a,b]]){ if(!s.includes(x)) {console.log('NOAPPLY',name);} s=s.split(x).join(y);} fs.writeFileSync(f,s);
+ let out; if(g.startsWith('UNIT')) out=spawnSync('node',['--test','tests/integration/broker.test.mjs'],{encoding:'utf8'});
+ let o2; if(!g.startsWith('UNIT')||g==='UNIT+SEC'){ const bl=spawnSync('node',['scripts/build.mjs'],{encoding:'utf8'}); if(bl.status) console.log('BUILDFAIL',bl.stderr.slice(0,300)); o2=spawnSync('node',[pw,'test','extension.spec','picker.spec','--grep',g==='UNIT+SEC'?'S4 L03':g],{encoding:'utf8'}); }
+ const fails=[...(out?.stdout||'').matchAll(/^✖ (.*?) \(/gm)].map(m=>m[1]).concat([...(o2?.stdout||'').matchAll(/^\s+x\s+\d+ .*?› (.*)$/gm)].map(m=>m[1]));
+ console.log(fails.length?'KILLED':'SURVIVED',name,'|',[...new Set(fails)].map(x=>x.slice(0,60)).join(' ;; '), (o2?.stdout||'').match(/\d+ passed.*/)?.[0]||'');
+ fs.writeFileSync(f,o); }
+spawnSync('node',['scripts/build.mjs']);

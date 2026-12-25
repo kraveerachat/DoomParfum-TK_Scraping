@@ -1,0 +1,3392 @@
+{
+  "task": "TKS-IMP-001/S23",
+  "date": "2026-12-04",
+  "timezone": "Asia/Bangkok",
+  "classification": "PUBLIC_SAFE",
+  "sourceOfEvidence": "Author-executed automated synthetic tests; no new native or independent runtime review",
+  "startHead": "096d35a4629a58e0c0a5334162bdd58ad2ac4ec6",
+  "approvedMain": "57c0c304ac85fb9b891024d4c00e286b9ebfef26",
+  "integration": {
+    "mergeSHA": "1937ae67099325b5b8db15dcb6c012bb84113f65",
+    "parents": [
+      "096d35a4629a58e0c0a5334162bdd58ad2ac4ec6",
+      "57c0c304ac85fb9b891024d4c00e286b9ebfef26"
+    ],
+    "runtime32Unchanged": true,
+    "build7Unchanged": true,
+    "planning469Preserved": true
+  },
+  "reviewTarget": "2ca0d8b31fa02504675d10afebd96658cf71773f",
+  "implementationCheckpoint": "a8a5a60b39cabbac265ad04d41d585af83ad0206",
+  "independentRuntimeReview": "PENDING",
+  "nativePostFix": "NOT RUN",
+  "versions": {
+    "node": "v24.22.3",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "mode": "automated headless only; physical Chrome/pen/touch not executed"
+  },
+  "sourceConfigInventory": [
+    {
+      "path": ".gitattributes",
+      "beforeSha256": "66dbcd6867437bb88128ee8a9553ab8c08a02b11741fe8fe581a61bc57a3251d",
+      "afterSha256": "66dbcd6867437bb88128ee8a9553ab8c08a02b11741fe8fe581a61bc57a3251d",
+      "changed": false
+    },
+    {
+      "path": ".gitignore",
+      "beforeSha256": "07a3b7842f0408a215a07bc480c8ec90bbadecf499b8fdcf81964b69b1038c91",
+      "afterSha256": "07a3b7842f0408a215a07bc480c8ec90bbadecf499b8fdcf81964b69b1038c91",
+      "changed": false
+    },
+    {
+      "path": ".npmrc",
+      "beforeSha256": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108",
+      "afterSha256": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/manifest.json",
+      "beforeSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "afterSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/package.json",
+      "beforeSha256": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496",
+      "afterSha256": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/src/background/guards.ts",
+      "beforeSha256": "61ce6663c838eb9e95efb4b6a2c1e52f855f6bc39d104c2d4587ec56de4f53dc",
+      "afterSha256": "61ce6663c838eb9e95efb4b6a2c1e52f855f6bc39d104c2d4587ec56de4f53dc",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/src/background/index.ts",
+      "beforeSha256": "77b139a26c198aba8071f132a125573539db48126929d82cb7e76f54eba0eb79",
+      "afterSha256": "77b139a26c198aba8071f132a125573539db48126929d82cb7e76f54eba0eb79",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/src/content/index.ts",
+      "beforeSha256": "076a2d38e6cac9c667a3730601fee19541872348ca1fb4053e19cdc6595ff450",
+      "afterSha256": "f7ea8098fb1fa9ce05a59872759eda87098ca687e7be30d496f98e83021b9b9f",
+      "changed": true
+    },
+    {
+      "path": "apps/extension/src/sidepanel/index.ts",
+      "beforeSha256": "4e484ca0fec82d95eb07152882565bf75da6d7a6b3ae9e1d6636bc66507f50d4",
+      "afterSha256": "4e484ca0fec82d95eb07152882565bf75da6d7a6b3ae9e1d6636bc66507f50d4",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/src/sidepanel/sidepanel.css",
+      "beforeSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "afterSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/src/sidepanel/sidepanel.html",
+      "beforeSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "afterSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "changed": false
+    },
+    {
+      "path": "eslint.config.mjs",
+      "beforeSha256": "e15b9e3471478cd4b9af1b20495e8a4424975f147e5868d5314a91866ec782cb",
+      "afterSha256": "e15b9e3471478cd4b9af1b20495e8a4424975f147e5868d5314a91866ec782cb",
+      "changed": false
+    },
+    {
+      "path": "package-lock.json",
+      "beforeSha256": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3",
+      "afterSha256": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3",
+      "changed": false
+    },
+    {
+      "path": "package.json",
+      "beforeSha256": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd",
+      "afterSha256": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd",
+      "changed": false
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "beforeSha256": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2",
+      "afterSha256": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2",
+      "changed": false
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "beforeSha256": "bf9baacf64f22e64ea9c83a1a6aaf791e3324255f1364cbede26a392f5a9b0d4",
+      "afterSha256": "bf9baacf64f22e64ea9c83a1a6aaf791e3324255f1364cbede26a392f5a9b0d4",
+      "changed": false
+    },
+    {
+      "path": "packages/picker/package.json",
+      "beforeSha256": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8",
+      "afterSha256": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8",
+      "changed": false
+    },
+    {
+      "path": "packages/picker/src/index.ts",
+      "beforeSha256": "4c2db3d7963556868a26a257486ae6fdedaa7f50176c27dec157c4e10e4754ab",
+      "afterSha256": "4c2db3d7963556868a26a257486ae6fdedaa7f50176c27dec157c4e10e4754ab",
+      "changed": false
+    },
+    {
+      "path": "packages/source-policy/package.json",
+      "beforeSha256": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31",
+      "afterSha256": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31",
+      "changed": false
+    },
+    {
+      "path": "packages/source-policy/src/index.ts",
+      "beforeSha256": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9",
+      "afterSha256": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9",
+      "changed": false
+    },
+    {
+      "path": "playwright.config.mjs",
+      "beforeSha256": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5",
+      "afterSha256": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5",
+      "changed": false
+    },
+    {
+      "path": "scripts/build.mjs",
+      "beforeSha256": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8",
+      "afterSha256": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8",
+      "changed": false
+    },
+    {
+      "path": "scripts/fixture-server.mjs",
+      "beforeSha256": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+      "afterSha256": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+      "changed": false
+    },
+    {
+      "path": "scripts/verify-targeted-mutations.mjs",
+      "beforeSha256": "6ffa271a831e04cce1b31989ac432042fb70af5b93892976c0725f58409e54d6",
+      "afterSha256": "6ffa271a831e04cce1b31989ac432042fb70af5b93892976c0725f58409e54d6",
+      "changed": false
+    },
+    {
+      "path": "tests/e2e/extension.spec.mjs",
+      "beforeSha256": "af2f049d3065c7e5e8c07995ed46041f6ac7969894c6bfd801369ecc6272e508",
+      "afterSha256": "af191a439fb8841d3d0c29e4547c1d8fc92a6c4f66f837de2c10235cb21907f0",
+      "changed": true
+    },
+    {
+      "path": "tests/e2e/picker.spec.mjs",
+      "beforeSha256": "238840197ffab3921f65b67773ef19ab6ff8947c0dd88bc17eacd0c7b82526a7",
+      "afterSha256": "238840197ffab3921f65b67773ef19ab6ff8947c0dd88bc17eacd0c7b82526a7",
+      "changed": false
+    },
+    {
+      "path": "tests/fixtures/expected.mjs",
+      "beforeSha256": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272",
+      "afterSha256": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272",
+      "changed": false
+    },
+    {
+      "path": "tests/fixtures/site.mjs",
+      "beforeSha256": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32",
+      "afterSha256": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32",
+      "changed": false
+    },
+    {
+      "path": "tests/integration/broker.test.mjs",
+      "beforeSha256": "c8d2b93305c0d4ac6a8cc7f53b86c17f9f317835a8576faeff96e8b70f00b63f",
+      "afterSha256": "c8d2b93305c0d4ac6a8cc7f53b86c17f9f317835a8576faeff96e8b70f00b63f",
+      "changed": false
+    },
+    {
+      "path": "tests/unit/build-security.test.mjs",
+      "beforeSha256": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840",
+      "afterSha256": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840",
+      "changed": false
+    },
+    {
+      "path": "tests/unit/security.test.mjs",
+      "beforeSha256": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0",
+      "afterSha256": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0",
+      "changed": false
+    },
+    {
+      "path": "tsconfig.json",
+      "beforeSha256": "bde1e6ec162632b3b558817d6d7d6b0696f529af5624c1b6a9f885ceb333d408",
+      "afterSha256": "bde1e6ec162632b3b558817d6d7d6b0696f529af5624c1b6a9f885ceb333d408",
+      "changed": false
+    }
+  ],
+  "buildHashes": [
+    {
+      "path": "apps/extension/dist/background.js",
+      "beforeSha256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "afterSha256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/content.js",
+      "beforeSha256": "621fd812e760c09c62b678c7bc7077588412b42bfd5a340ca2578f9912f6bc7d",
+      "afterSha256": "206f36629d00485937296ae4a44080f53424b66838bfbad0b15cf36ffbc533dd",
+      "changed": true
+    },
+    {
+      "path": "apps/extension/dist/manifest.json",
+      "beforeSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "afterSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.css",
+      "beforeSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "afterSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.html",
+      "beforeSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "afterSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.js",
+      "beforeSha256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "afterSha256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/THIRD_PARTY_NOTICES.txt",
+      "beforeSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "afterSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "changed": false
+    }
+  ],
+  "buildReproducibility": {
+    "status": "PASS",
+    "baseGitTree": "1937ae67099325b5b8db15dcb6c012bb84113f65",
+    "overlayWorkingSourceSHA256": {
+      "apps/extension/src/content/index.ts": "f7ea8098fb1fa9ce05a59872759eda87098ca687e7be30d496f98e83021b9b9f",
+      "tests/e2e/extension.spec.mjs": "af191a439fb8841d3d0c29e4547c1d8fc92a6c4f66f837de2c10235cb21907f0"
+    },
+    "method": "raw LF archive with exact final two-file source overlay, physical third-party dependency copy and four scratch-local workspace junctions; no installation or hooks",
+    "workspaceResolution": [
+      {
+        "package": "@tks/extension",
+        "target": "apps/extension",
+        "scratchLocal": true
+      },
+      {
+        "package": "@tks/contracts",
+        "target": "packages/contracts",
+        "scratchLocal": true
+      },
+      {
+        "package": "@tks/picker",
+        "target": "packages/picker",
+        "scratchLocal": true
+      },
+      {
+        "package": "@tks/source-policy",
+        "target": "packages/source-policy",
+        "scratchLocal": true
+      }
+    ],
+    "sourceConfig32ByteIdentical": true,
+    "buildCommand": "node scripts/build.mjs",
+    "buildExit": 0,
+    "identical": true,
+    "files": 7,
+    "originalBuild": {
+      "background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "content.js": "206f36629d00485937296ae4a44080f53424b66838bfbad0b15cf36ffbc533dd",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "scratchBuild": {
+      "background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "content.js": "206f36629d00485937296ae4a44080f53424b66838bfbad0b15cf36ffbc533dd",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "logSHA256": "70fa676067843dc176c910ae90ff183d57ae18c8ec8f342b7895ce8a37e0f1af",
+    "finalTestSynchronization": "Wait for legitimate reselect hover preview before masked-click identity comparison",
+    "runtimeReviewTarget": "2ca0d8b31fa02504675d10afebd96658cf71773f"
+  },
+  "runs": [
+    {
+      "run": "red",
+      "reason": "Preserved b4 runtime: F1 four shadow and F2 two OOPIF plus A1 two generated-click failures; OOPIF stepped and no-listener control already pass.",
+      "stats": {
+        "startTime": "2026-12-03T16:58:18.623Z",
+        "duration": 42415.352,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 8,
+        "flaky": 0
+      },
+      "exit": 1,
+      "globalErrors": 0,
+      "reportSHA256": "cb587f753b4a75ca8e6fd55923dba9106c9de9746eb9f5c9579af95b1d5e417b",
+      "logSHA256": "f342a4285e676fb65f7752e689bb697ba80e86b9d1d8ef097a5e804badec4e62"
+    },
+    {
+      "run": "device-baseline",
+      "reason": "Preserved b4 trusted mouse/pen/touch down/up/click baseline, three positives.",
+      "stats": {
+        "startTime": "2026-12-03T17:01:47.258Z",
+        "duration": 10993.751999999999,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "exit": 0,
+      "globalErrors": 0,
+      "reportSHA256": "3cc7db2575195d6628b62f917b2e5c6f84c0e984b671123e061965c60e8ca299",
+      "logSHA256": "57928d2b51dda87d5406949a769bd81b245cfeb1be9b63eb729b4a88c81729e4"
+    },
+    {
+      "run": "targeted",
+      "reason": "25 pass/2 fail: Confirm assertions read before asynchronous panel reply; synchronized confirmed state instead.",
+      "stats": {
+        "startTime": "2026-12-03T17:06:09.763Z",
+        "duration": 116123.89199999999,
+        "expected": 25,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "exit": 1,
+      "globalErrors": 0,
+      "reportSHA256": "868044506213d0ffe1c811fa49a3faac110a8489068dd0f8fb7d80cd7c93fc3e",
+      "logSHA256": "5866d180e33c1de01278f34e3502e9d74a37d3c40096a8c973e737bf475fd685"
+    },
+    {
+      "run": "focused",
+      "reason": "11 pass/2 fail: broker correctly DENIED URL/source change without view; assert denial, no overlay and disabled Confirm.",
+      "stats": {
+        "startTime": "2026-12-03T17:12:05.170Z",
+        "duration": 58458.857,
+        "expected": 11,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "exit": 1,
+      "globalErrors": 0,
+      "reportSHA256": "f196cba6d8140ac63f6974c50e2821739ba51f39421f6e9eb1c8393870b5acc5",
+      "logSHA256": "c46dbd181ee4c07037f2931518442d5bb6b2646ec6277beb6a4453c11e3aa57b"
+    },
+    {
+      "run": "full",
+      "reason": "120 pass/2 fail: old message and script-steered focus positive incompatible with effective PLAN-004; exact identities retained under negative/fresh-authority tests.",
+      "stats": {
+        "startTime": "2026-12-03T17:15:50.417Z",
+        "duration": 482884.87600000005,
+        "expected": 120,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "exit": 1,
+      "globalErrors": 0,
+      "reportSHA256": "4ebc9ef933736b8064b15cc0fafd8eb39898fdafbc7d84647f2cb433279a0ce1",
+      "logSHA256": "2c7e4df766d31ac2528d3dab61e0ec7aff8d84724c14ec576ea751f1eb8d5497"
+    },
+    {
+      "run": "full-confirmed",
+      "reason": "120 pass/2 fail: genuine pen compatibility-boundary false negative; consumed-proof test compared across unsettled Reselect hover frame. Fixed pointer-ID correlation and synchronized legitimate preview.",
+      "stats": {
+        "startTime": "2026-12-03T17:25:42.227Z",
+        "duration": 468195.49600000004,
+        "expected": 120,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "exit": 1,
+      "globalErrors": 0,
+      "reportSHA256": "f1244aa63a58fd00cced294c080a0a0d302e9a05246c98139870a0aba08c9523",
+      "logSHA256": "b72e1fa15edb0b116e7bfa51e1ce0c02056fe62a69fd8b7bfbd1f4116765f1a8"
+    },
+    {
+      "run": "pen-fixed",
+      "reason": "Four device/press-only tests pass after pen fix; matching actual idle-mouse compatibility boundary asserted.",
+      "stats": {
+        "startTime": "2026-12-03T17:36:17.944Z",
+        "duration": 15494.731000000002,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "exit": 0,
+      "globalErrors": 0,
+      "reportSHA256": "d06d018ab3723d19455d3debe7f696ddd337ebd05aec66e34ca0213b9a37c463",
+      "logSHA256": "56bfc83ebbd79e322f180e23e4c89c4c1f3a4dfbaae2d995b35688655a21b146"
+    },
+    {
+      "run": "pen-red",
+      "reason": "Deliberate one-test FAIL using preserved pre-pen-fix candidate; expected selecting instead of locked.",
+      "stats": {
+        "startTime": "2026-12-03T17:38:37.669Z",
+        "duration": 4381.4890000000005,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "exit": 1,
+      "globalErrors": 0,
+      "reportSHA256": "eafadbfd99bc829bc90c53c84849900413bdab198ed42ee7d7c3fdabdb2d9eec",
+      "logSHA256": "ed44fb178a9c318375ece844bcd58110db0c68907f7212d6a90352629900b4ac"
+    },
+    {
+      "run": "final-suite",
+      "reason": "123 pass/0 fail before discovering unresolved preview-timing flake in historical consumed-proof run; retained rather than discarded.",
+      "stats": {
+        "startTime": "2026-12-03T17:38:24.867Z",
+        "duration": 474616.061,
+        "expected": 123,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "exit": 0,
+      "globalErrors": 0,
+      "reportSHA256": "b8e3174a2c0e7b539b3101854df74de734f7015b3e2d26985483e9b495df6d0e",
+      "logSHA256": "1fcbff2af5a883a85db50e5ef03cc1d44d939b74d5760f95c9ec507307d2945d"
+    },
+    {
+      "run": "final-stable",
+      "reason": "Authoritative frozen committed source/test suite after preview synchronization; 123 pass/0 fail/0 skipped/0 flaky/0 global errors.",
+      "stats": {
+        "startTime": "2026-12-03T17:51:48.695Z",
+        "duration": 477707.817,
+        "expected": 123,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "exit": 0,
+      "globalErrors": 0,
+      "reportSHA256": "130d5fa79fd0267f57d7f9e9e152cb222764c456f0096b7fb780e176eb41e970",
+      "logSHA256": "90f69b34c3f1ab6c0223b9216ad81e8675364d8c3f37443a259e3d24692777d1"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+      "exit": 0,
+      "pass": null,
+      "fail": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0,
+      "pass": null,
+      "fail": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+      "exit": 0,
+      "pass": 13,
+      "fail": 0,
+      "logSHA256": "5df1b2755fb3b4b5605a5ed6eabc3c02dc1e7a620bbeb67cab5e086cd5a06e06"
+    },
+    {
+      "command": "node --test tests/unit/security.test.mjs tests/integration/broker.test.mjs",
+      "exit": 0,
+      "pass": 9,
+      "fail": 0,
+      "logSHA256": "839d6c3a7f6ce2fcd63aacccc6d94bd9008992aa9349cf498f3a5c0b8c7ecf81"
+    },
+    {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "pass": null,
+      "fail": 0,
+      "logSHA256": "c02aa461429924aa81d0ea7f22ab65f06338813261cb788979bd83ca9480b1ff"
+    }
+  ],
+  "finalCases": [
+    {
+      "title": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+      "file": "extension.spec.mjs",
+      "line": 69,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 M01/L06 trusted singleton lock survives pointer travel and Manual clears prior history",
+      "file": "extension.spec.mjs",
+      "line": 87,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 stepped article to li discovers Child and preserves its trusted lock",
+      "file": "extension.spec.mjs",
+      "line": 157,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 stepped heading to li discovers Child and preserves its trusted lock",
+      "file": "extension.spec.mjs",
+      "line": 157,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 stepped page to li discovers Child and preserves its trusted lock",
+      "file": "extension.spec.mjs",
+      "line": 157,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions",
+      "file": "extension.spec.mjs",
+      "line": 172,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 refresh preserves valid exclusions and clears positional Undo history",
+      "file": "extension.spec.mjs",
+      "line": 192,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+      "file": "extension.spec.mjs",
+      "line": 205,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+      "file": "extension.spec.mjs",
+      "line": 224,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+      "file": "extension.spec.mjs",
+      "line": 240,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+      "file": "extension.spec.mjs",
+      "line": 364,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 rapid other-group Enter rejects stale Child authority",
+      "file": "extension.spec.mjs",
+      "line": 364,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 document-exit Enter has no stale target",
+      "file": "extension.spec.mjs",
+      "line": 392,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 page-control Enter has no stale target",
+      "file": "extension.spec.mjs",
+      "line": 392,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 rapid inside-scope hover Enter rejects; mouse lock retains exact Child filters",
+      "file": "extension.spec.mjs",
+      "line": 403,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 trusted keyboard scope wins over outside pointer",
+      "file": "extension.spec.mjs",
+      "line": 418,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 trusted keyboard scope rejects redirected focus",
+      "file": "extension.spec.mjs",
+      "line": 418,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 remove during pending input invalidates without stale lock",
+      "file": "extension.spec.mjs",
+      "line": 435,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 hide during pending input invalidates without stale lock",
+      "file": "extension.spec.mjs",
+      "line": 435,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it",
+      "file": "extension.spec.mjs",
+      "line": 449,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S21 R04 document exit preserves same-target Undo history",
+      "file": "extension.spec.mjs",
+      "line": 461,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 same-origin iframe rapid entry rejects stale Enter",
+      "file": "extension.spec.mjs",
+      "line": 496,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 same-origin iframe rested entry rejects stale Enter",
+      "file": "extension.spec.mjs",
+      "line": 496,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 return from iframe to valid LI permits a fresh legitimate lock",
+      "file": "extension.spec.mjs",
+      "line": 511,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 keyboard-before-frame respects latest trusted modality",
+      "file": "extension.spec.mjs",
+      "line": 525,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 keyboard-after-frame respects latest trusted modality",
+      "file": "extension.spec.mjs",
+      "line": 525,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 iframe boundary cleanup cannot restore old authority after Escape",
+      "file": "extension.spec.mjs",
+      "line": 545,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S22 F1 unloaded object surface fails closed without child access",
+      "file": "extension.spec.mjs",
+      "line": 554,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 discovery refresh rejects old revision instead of confirming another scope",
+      "file": "extension.spec.mjs",
+      "line": 561,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 refreshed candidate membership still invalidates replaced items",
+      "file": "extension.spec.mjs",
+      "line": 576,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S6 D01 locking after stepped travel preserves reachable Child and Parent alternatives",
+      "file": "extension.spec.mjs",
+      "line": 583,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N01 reviewed child scope survives click and same-target pointer movement",
+      "file": "extension.spec.mjs",
+      "line": 593,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N01 reviewed child scope survives Enter and same-target pointer movement",
+      "file": "extension.spec.mjs",
+      "line": 593,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N01 deliberate parent remains twenty and invalidated child fails closed",
+      "file": "extension.spec.mjs",
+      "line": 607,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N01b pointer-hover Enter rejects unrelated body focus",
+      "file": "extension.spec.mjs",
+      "line": 619,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N01b pointer-hover Enter rejects unrelated nav focus",
+      "file": "extension.spec.mjs",
+      "line": 619,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 M02-R eligible nested link icon cannot navigate or open a tab",
+      "file": "extension.spec.mjs",
+      "line": 631,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 M02-R eligible nested link Control cannot navigate or open a tab",
+      "file": "extension.spec.mjs",
+      "line": 631,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 M02-R eligible nested link middle cannot navigate or open a tab",
+      "file": "extension.spec.mjs",
+      "line": 631,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 L04-R relocated overlay cannot survive or confirm inside a hidden container",
+      "file": "extension.spec.mjs",
+      "line": 642,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N02.2 CONFIRM without lock is explicitly rejected by content boundary",
+      "file": "extension.spec.mjs",
+      "line": 650,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N02.3 queued panel action retains reviewed snapshot across delayed STATUS",
+      "file": "extension.spec.mjs",
+      "line": 656,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 focus steering during real Tab cannot replace the reviewed preview",
+      "file": "extension.spec.mjs",
+      "line": 683,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 M01 focus gate rejects script focus after the genuine Tab window expires",
+      "file": "extension.spec.mjs",
+      "line": 697,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 EXT-12 keyboard-only table fixture record is reachable",
+      "file": "extension.spec.mjs",
+      "line": 708,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 EXT-12 keyboard-only single fixture record is reachable",
+      "file": "extension.spec.mjs",
+      "line": 708,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 L04 overlay host attribute tampering cleans in the mutation microtask",
+      "file": "extension.spec.mjs",
+      "line": 724,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 alternative scope is revalidated before exposing a stale count",
+      "file": "extension.spec.mjs",
+      "line": 733,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 eligible link pointerdown handlers cannot navigate before picker capture",
+      "file": "extension.spec.mjs",
+      "line": 741,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 CSSOM root hiding prevents confirmation even without an attribute mutation",
+      "file": "extension.spec.mjs",
+      "line": 748,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 L04 valid overlay with reserved scrollbar gutter remains selectable and confirmable",
+      "file": "extension.spec.mjs",
+      "line": 755,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 popup mapping delay fails closed and recovers only its explicit source target",
+      "file": "extension.spec.mjs",
+      "line": 764,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 M01 synthetic pointer and programmatic focus cannot steer the preview",
+      "file": "extension.spec.mjs",
+      "line": 772,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 M02 singleton link locks without navigation; cancellation restores normal link behavior",
+      "file": "extension.spec.mjs",
+      "line": 787,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 L03 SEC-01 actual content-script message reaches and is rejected by the broker sender boundary",
+      "file": "extension.spec.mjs",
+      "line": 799,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 L04 overlay is closed and host hiding/removal invalidates safely",
+      "file": "extension.spec.mjs",
+      "line": 827,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 L04 ALG-05 unrelated mutation preserves selection; selected subtree mutation invalidates",
+      "file": "extension.spec.mjs",
+      "line": 837,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+      "file": "extension.spec.mjs",
+      "line": 853,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 L02 two host windows keep independent panel targets across focus changes",
+      "file": "extension.spec.mjs",
+      "line": 886,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+      "file": "extension.spec.mjs",
+      "line": 921,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-04 overlays track scroll/resize without layout shift",
+      "file": "extension.spec.mjs",
+      "line": 936,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-06/08 stable include/exclude, undo and reselect",
+      "file": "extension.spec.mjs",
+      "line": 947,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-09 navigation revokes consent and rejects stale commands",
+      "file": "extension.spec.mjs",
+      "line": 960,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-09 tab switch cleans old selection and never injects next tab",
+      "file": "extension.spec.mjs",
+      "line": 968,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+      "file": "extension.spec.mjs",
+      "line": 976,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-05 DOM mutation invalidates selected scope",
+      "file": "extension.spec.mjs",
+      "line": 985,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "SEC-01/04 page messages cannot activate picker or UI script",
+      "file": "extension.spec.mjs",
+      "line": 991,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-12 keyboard lock/cancel and panel at narrow light/dark widths",
+      "file": "extension.spec.mjs",
+      "line": 995,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-06 parent/child candidates and manual singleton",
+      "file": "extension.spec.mjs",
+      "line": 1013,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-10 worker stop recovers by revoking old lease",
+      "file": "extension.spec.mjs",
+      "line": 1038,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+      "file": "extension.spec.mjs",
+      "line": 1064,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-11/SEC-18 unauthorized local path denied before injection",
+      "file": "extension.spec.mjs",
+      "line": 1080,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-04 hovering a singleton clears old group outlines and outlines the hovered element",
+      "file": "extension.spec.mjs",
+      "line": 1089,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "EXT-07/SEC-02 hovering a page control clears the old candidate and preserves its normal click",
+      "file": "extension.spec.mjs",
+      "line": 1099,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "SEC-01 page-dispatched input cannot lock a group on behalf of the user",
+      "file": "extension.spec.mjs",
+      "line": 1116,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 shadow-open rapid pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 shadow-open rested pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 shadow-closed rapid pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 shadow-closed rested pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 oopif rapid pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 oopif rested pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 oopif stepped pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 object rapid pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 object rested pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 embed rapid pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 embed rested pointer Enter has no lock authority",
+      "file": "extension.spec.mjs",
+      "line": 1201,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 shadow-closed return requires fresh pointer activation",
+      "file": "extension.spec.mjs",
+      "line": 1212,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F1/F2 oopif return requires fresh pointer activation",
+      "file": "extension.spec.mjs",
+      "line": 1212,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 A1 script focus intercepted Enter generated click",
+      "file": "extension.spec.mjs",
+      "line": 1224,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 A1 redirected focus intercepted Enter generated click",
+      "file": "extension.spec.mjs",
+      "line": 1224,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 A1 verified focus intercepted Enter generated click",
+      "file": "extension.spec.mjs",
+      "line": 1224,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 A1 script focus without interceptor remains denied",
+      "file": "extension.spec.mjs",
+      "line": 1243,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 keyboard direct Enter and generated click consume one compatible activation",
+      "file": "extension.spec.mjs",
+      "line": 1251,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 keyboard minor pointer movement invalidates and fresh Tab restores authority",
+      "file": "extension.spec.mjs",
+      "line": 1262,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer mouse matched press activation locks exact filtered scope",
+      "file": "extension.spec.mjs",
+      "line": 1273,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer pen matched press activation locks exact filtered scope",
+      "file": "extension.spec.mjs",
+      "line": 1273,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer touch matched press activation locks exact filtered scope",
+      "file": "extension.spec.mjs",
+      "line": 1273,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer mismatched press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer incomplete press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer reset press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer detached press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer escape press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer cancel press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer navigate press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer denied press cannot authorize activation",
+      "file": "extension.spec.mjs",
+      "line": 1305,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer cancelled touch and stale press cannot authorize later keyboard click",
+      "file": "extension.spec.mjs",
+      "line": 1337,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer none proof cannot authorize a masked new interaction",
+      "file": "extension.spec.mjs",
+      "line": 1346,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer unconsumed proof cannot authorize a masked new interaction",
+      "file": "extension.spec.mjs",
+      "line": 1346,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer consumed proof cannot authorize a masked new interaction",
+      "file": "extension.spec.mjs",
+      "line": 1346,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 pointer actual outside-retained-scope activation rejects without losing exclusions",
+      "file": "extension.spec.mjs",
+      "line": 1377,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 keyboard script-controlled Tab focus cannot establish authority",
+      "file": "extension.spec.mjs",
+      "line": 1384,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 F2 independently verified keyboard focus needs no unobservable frame-entry event",
+      "file": "extension.spec.mjs",
+      "line": 1399,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S23 keyboard pointer press without movement revokes focus authority until fresh Tab",
+      "file": "extension.spec.mjs",
+      "line": 1411,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-01 / EXT-05 exact independent catalogue keys, no sidebar",
+      "file": "picker.spec.mjs",
+      "line": 11,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-02 singleton never becomes repeating group",
+      "file": "picker.spec.mjs",
+      "line": 16,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-03 table excludes header and footer",
+      "file": "picker.spec.mjs",
+      "line": 19,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-04 nested groups remain independent",
+      "file": "picker.spec.mjs",
+      "line": 24,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-01 variable card count and field changes do not hardcode gold selector",
+      "file": "picker.spec.mjs",
+      "line": 29,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "SEC-02 password, hidden fields, scripts and forms are ineligible",
+      "file": "picker.spec.mjs",
+      "line": 45,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "ALG-05 locked match-set revalidation rejects replacement",
+      "file": "picker.spec.mjs",
+      "line": 50,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S5 N02.4 ALG-05 revalidation rejects an added eligible member outside the stored identities",
+      "file": "picker.spec.mjs",
+      "line": 54,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership",
+      "file": "picker.spec.mjs",
+      "line": 66,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    },
+    {
+      "title": "bounded grouping supports 100 and 1000 cards; reports measured p95",
+      "file": "picker.spec.mjs",
+      "line": 88,
+      "status": "expected",
+      "results": [
+        "passed"
+      ]
+    }
+  ],
+  "observedAssertionSummaries": [
+    {
+      "run": "red",
+      "label": "oopif-stepped",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "shadow-open-rapid",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "shadow-open-rested",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "shadow-closed-rapid",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "shadow-closed-rested",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "oopif-rapid",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "oopif-rested",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "oopif-stepped",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "object-rapid",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "object-rested",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "embed-rapid",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "embed-rested",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "shadow-closed-before-return",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "shadow-closed-return-hover",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "oopif-before-return",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "oopif-return-hover",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "minor-motion",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "focusin",
+        "keydown",
+        "keyup",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": "mouse",
+      "prior": null,
+      "state": "locked",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": "pen",
+      "prior": null,
+      "state": "locked",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "pen",
+          "pointerId": 2,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": "touch",
+      "prior": null,
+      "state": "locked",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "touch",
+          "pointerId": 2,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "mismatched",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "mismatched",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "incomplete",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "incomplete",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "reset",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 0,
+      "scope": "No group selected",
+      "recordIds": [],
+      "excludedIds": [],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "detached",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "error",
+      "count": 0,
+      "scope": "No group selected",
+      "recordIds": [],
+      "excludedIds": [],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "escape",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "idle",
+      "count": 0,
+      "scope": "No group selected",
+      "recordIds": [],
+      "excludedIds": [],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "keydown",
+        "keyup",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "cancel",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "idle",
+      "count": 0,
+      "scope": "No group selected",
+      "recordIds": [],
+      "excludedIds": [],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "navigate",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": null,
+      "count": null,
+      "scope": null,
+      "recordIds": null,
+      "excludedIds": null,
+      "confirmed": null,
+      "trustedClickPackets": [],
+      "eventTypes": []
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": "denied",
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": null,
+      "count": null,
+      "scope": null,
+      "recordIds": null,
+      "excludedIds": null,
+      "confirmed": null,
+      "trustedClickPackets": [],
+      "eventTypes": []
+    },
+    {
+      "run": "final-stable",
+      "label": "cancelled-touch",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": [
+        "keydown",
+        "keyup",
+        "pointercancel",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": "none",
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "release-with-hidden-click",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": "unconsumed",
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": "consumed",
+      "state": "selecting",
+      "count": 20,
+      "scope": "section > article",
+      "recordIds": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20"
+      ],
+      "excludedIds": [],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": "outside-pointer-activation",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "final-stable",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "locked",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [],
+      "eventTypes": []
+    },
+    {
+      "run": "final-stable",
+      "label": "press-only-invalidates-keyboard",
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": null,
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "mouse",
+          "pointerId": 1,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "keydown",
+        "keyup",
+        "pointerdown",
+        "pointerup"
+      ]
+    },
+    {
+      "run": "pen-red",
+      "label": null,
+      "kind": null,
+      "mode": null,
+      "focus": null,
+      "pointerType": "pen",
+      "prior": null,
+      "state": "selecting",
+      "count": 2,
+      "scope": "ul > li",
+      "recordIds": [
+        "note-b",
+        "note-c"
+      ],
+      "excludedIds": [
+        "note-a"
+      ],
+      "confirmed": false,
+      "trustedClickPackets": [
+        {
+          "pointerType": "pen",
+          "pointerId": 2,
+          "button": 0,
+          "detail": 1,
+          "trusted": true
+        }
+      ],
+      "eventTypes": [
+        "click",
+        "pointerdown",
+        "pointermove",
+        "pointerout",
+        "pointerover",
+        "pointerup"
+      ]
+    }
+  ],
+  "semanticTestMigration": [
+    {
+      "test": "for (const origin of",
+      "old": "    if (origin === 'heading') await w.source.keyboard.press('Enter'); else await w.source.mouse.click(point.x, point.y);",
+      "new": "    // PLAN-004: pointer preview does not grant Enter authority.\n    await w.source.mouse.click(point.x, point.y);",
+      "reason": "All physical-travel routes retain exact group assertions and lock with current pointer interaction"
+    },
+    {
+      "test": "test('S6 D01 refresh preserves valid exclusions",
+      "old": "await w.source.keyboard.press('Enter');",
+      "new": "await w.source.locator('li').nth(1).click();",
+      "reason": "Exclusion/Undo assertions unchanged; fresh pointer lock replaces hover Enter"
+    },
+    {
+      "test": "test('S6 D01 absent explicit scope",
+      "old": "await w.source.keyboard.press('Enter'); await expect(w.panel.locator('#state')).toHaveText('locked');",
+      "new": "await w.source.locator('#catalogue h2 a').first().click(); await expect(w.panel.locator('#state')).toHaveText('locked');",
+      "reason": "Deliberate Parent keeps exact scope but does not mint keyboard proof"
+    },
+    {
+      "test": "test('S21 R04 rapid inside-scope Enter",
+      "old": "expect(view.state).toBe('locked'); expect(view.count).toBe(2); expect(view.recordIds).toEqual(['note-b', 'note-c']);",
+      "new": "expect(view.state).toBe('selecting'); expect(view.count).toBe(2); expect(view.recordIds).toEqual(['note-b', 'note-c']);\n    await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeDisabled();\n    await w.source.locator('#catalogue article li').nth(1).click();\n    expect((await live(w)).view.state).toBe('locked');",
+      "reason": "Approved pointer-Enter negative plus real pointer positive; no assertion weakened"
+    },
+    {
+      "old": "test('S21 R04 rapid inside-scope Enter and mouse lock retain exact Child filters'",
+      "new": "test('S21 R04 rapid inside-scope hover Enter rejects; mouse lock retains exact Child filters'",
+      "reason": "Name records approved semantic change"
+    },
+    {
+      "test": "test('S22 F1 return from iframe",
+      "old": "    const view = (await live(w)).view;",
+      "new": "    await r22Retained(w, 'return-hover-no-authority');\n    await w.source.mouse.click(item.x + 10, item.y + 8);\n    const view = (await live(w)).view;",
+      "reason": "Return still rejects hover Enter and allows fresh actual pointer activation"
+    },
+    {
+      "test": "test('S6 D01 discovery refresh rejects",
+      "old": "await w.source.keyboard.press('Enter');",
+      "new": "await w.source.locator('li').first().click();",
+      "reason": "Stale revision assertion unchanged; correct lock authority in setup"
+    },
+    {
+      "old": "async function nestedChild(w) {\n    await w.source.goto('http://127.0.0.1:4173/fixtures/nested'); await w.grant(); await w.action('start');",
+      "new": "async function nestedChild(w, { focusable = false } = {}) {\n    await w.source.goto('http://127.0.0.1:4173/fixtures/nested');\n    if (focusable) await w.source.locator('li').evaluateAll(items => items.forEach(item => { item.tabIndex = 0; }));\n    await w.grant(); await w.action('start');",
+      "reason": "Owned fixture focusable LI prepared before picker starts"
+    },
+    {
+      "test": "for (const method of ['click', 'Enter'])",
+      "old": "await nestedChild(w);",
+      "new": "await nestedChild(w, { focusable: method === 'Enter' });",
+      "reason": "Preserve keyboard positive with real focusable target"
+    },
+    {
+      "test": "for (const method of ['click', 'Enter'])",
+      "old": "if (method === 'click') await w.source.locator('li').first().click(); else await w.source.keyboard.press('Enter');",
+      "new": "if (method === 'click') await w.source.locator('li').first().click();\n    else { await s23TabTo(w, '#catalogue article:first-child li:first-child'); await w.source.keyboard.press('Enter'); }",
+      "reason": "Verified Tab establishes keyboard authority; all exact identity/Confirm assertions retained"
+    },
+    {
+      "test": "for (const focus of ['body', 'nav'])",
+      "old": "await expect(w.panel.locator('#state')).toHaveText('locked');",
+      "new": "await expect(w.panel.locator('#state')).toHaveText('selecting');\n    expect((await live(w)).view.confirmed).toBe(false);\n    await syncPanel(w); await expect(w.panel.locator('#confirm')).toBeDisabled();\n    await expect(w.source).toHaveURL('http://127.0.0.1:4173/fixtures/catalogue');",
+      "reason": "Old unsafe unrelated-focus hover Enter characterization becomes required negative"
+    },
+    {
+      "old": "S5 N01b Enter freezes displayed catalogue with unrelated ${focus} focus",
+      "new": "S5 N01b pointer-hover Enter rejects unrelated ${focus} focus",
+      "reason": "Title records new negative"
+    },
+    {
+      "test": "test('S5 N02.3 queued panel action",
+      "old": "await w.source.keyboard.press('Enter');",
+      "new": "await w.source.locator('li').first().click();",
+      "reason": "Delayed panel-snapshot regression keeps assertions, uses valid setup click"
+    },
+    {
+      "test": "for (const kind of ['shadow-closed', 'oopif'])",
+      "old": "    await w.action('confirm'); expect((await live(w)).view.confirmed).toBe(true);",
+      "new": "    await syncPanel(w); await w.action('confirm');\n    await expect(w.panel.locator('#message')).toContainText('Selection confirmed');\n    expect((await live(w)).view.confirmed).toBe(true);",
+      "reason": "Wait for actual Confirm UI reply before checking; initial failure was immediate async read"
+    },
+    {
+      "old": "            const point = await s23Frame(w, kind);\n            if (mode === 'rapid')",
+      "new": "            const point = await s23Frame(w, kind);\n            await w.source.evaluate(() => { window.s23Input = []; window.r04Input = []; });\n            if (mode === 'rapid')",
+      "reason": "Trace actual stimulus separately from setup"
+    },
+    {
+      "old": "for (const mode of ['mismatched', 'incomplete', 'reset', 'detached'])",
+      "new": "for (const mode of ['mismatched', 'incomplete', 'reset', 'detached', 'escape', 'cancel', 'navigate', 'denied'])",
+      "reason": "Additional pending-press cancellation/navigation/source-denial cases"
+    },
+    {
+      "test": "for (const mode of ['mismatched', 'incomplete', 'reset', 'detached',",
+      "old": "    if (mode === 'detached') await w.source.locator('#catalogue article li').nth(1).evaluate(el => el.remove());",
+      "new": "    if (mode === 'detached') await w.source.locator('#catalogue article li').nth(1).evaluate(el => el.remove());\n    if (mode === 'escape') await w.source.keyboard.press('Escape');\n    if (mode === 'cancel') await live(w, 'CANCEL');\n    if (mode === 'navigate' || mode === 'denied') await w.source.evaluate(mode => history.pushState({}, '', mode === 'navigate' ? '/fixtures/catalogue/alternate' : '/not-authorized'), mode);",
+      "reason": "Owned synthetic same-document navigation while press pending; no Console or external access"
+    },
+    {
+      "test": "for (const mode of ['mismatched', 'incomplete', 'reset', 'detached',",
+      "old": "    if (mode === 'detached') { expect(view.state).toBe('error'); expect(view.count).toBe(0); }",
+      "new": "    if (mode === 'detached') { expect(view.state).toBe('error'); expect(view.count).toBe(0); }\n    if (['escape', 'cancel', 'navigate', 'denied'].includes(mode)) { expect(view.count).toBe(0); await expect(w.source.locator('[data-tks-overlay]')).toHaveCount(0); }",
+      "reason": "Explicit stale authority cleanup after lifecycle invalidation"
+    },
+    {
+      "old": "expect(rejected.message).toContain('Point inside the reviewed scope');",
+      "new": "expect(rejected.message).toContain('Hover is preview only.');",
+      "reason": "New explicit-authority instruction for pointer-hover Enter denial"
+    },
+    {
+      "test": "S5 focus steering during real Tab",
+      "reason": "Script-steered focus cannot establish authority; count20 retained and no approval/navigation asserted"
+    }
+  ],
+  "preservation": {
+    "originalImmutableReportSummaryFiles": 78,
+    "originalEvidenceFiles": 20,
+    "hashMismatches": 0,
+    "originalImmutableAndEvidenceHashes": {
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/Evidence_Register.md": "c3231b12ae56fc13d725cf09f7f5d8c54d5524d452e4cacc2e78b88e4dec3cff",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/Native_Assertions.jsonl": "87bda08213f5e3baab3a88572486e966a2b53a6809afbc1d34f26070b9d82746",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/cancel_cleanup_no_overlay.jpg": "e41db2df884a7dc743eaab8cdd1fe77e2620f7da35056d4c5a94e522ebd9c320",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/cancel_focus_restored_start.jpg": "3ea731a943f59376b89c2419d3c7291967ecb54fa593b6ed584f8c4180fcc6b8",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/catalogue_locked20.jpg": "33c944d48482c4c4b12448e688b58dd04dd78692c82f1eebc510c308de33904e",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/catalogue_scrolled_resized_confirmed.jpg": "d9aa8fd527e93e2b75501c37d834d56e9cd5e43b79f2b1340865c6da837153b4",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/mutation_stale_confirm_rejected.jpg": "7418d61a477568e5b6b7db24cd1f89f84a8a3e1d067abb96c0c501cf94bd1966",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/nested_exclude_note_a_two.jpg": "95764442de6ba8bc0abd097776bbade7830079b22c1d1573a284b8e0d76b3190",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/nested_parent20_confirmed.jpg": "78d803fb99c9e23e14a39412821b4048b0d7b9a67aab229b45e8a774f0e36ecb",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/panel_closed_settled_cleanup.jpg": "554c5fae91796839a9915237e636afa1f7961f919809b18ea6d8ae59b3f80bad",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/singleton_article_keyboard_confirmed.jpg": "b9639994b20677149876bf13ab88326d323fd74f858a0031d48b18d81fd6d557",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/source_denied_local_path.jpg": "21e76f18a7235a378140698a5a47cc46777589d0a2c3803c622f79dfeb9cd6f9",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/table_keyboard_confirmed.jpg": "56fd6137f3ad376da48463a4fb40ae5118a9d4bfa5aff352739a0c8309540021",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/unactivated_tab_start_denied.jpg": "2bc2eac57186a3b60e00205d5e6c3d32d61bb6f3a20111abca3d491e6250c9d2",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S16_r2/windowB_table4_isolated.jpg": "cedabcec3ef5d0ece215c82aa18e942141023f5d73a211aec468c1aa2f323e87",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S19/Automated_Assertions.json": "9e66b023840ed001dad0812e27dcf6609493bc50b9ee83fbdb9866df65c4d8a0",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S20/Assertions_and_Triage.json": "f14933bca4b558df757d35567e1f25b358762bbf83e3a7eaeb71c4df81f6c0ff",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S20/Diagnostic_Source.md": "7980f54a499e094075ae308c11064c464cc1143db67a346602562a513cd96472",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S21/Remediation_Verification.json": "8d207d3a8d2027fe1e42a4bcdb83e432d1149656f1c448a4abb8e34869f11772",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-001/S22/Verification_and_Review_Provenance.json": "cd3cd2fabf31ca7c259945f6d3a747b7b73369a97a2aaddb2c61ff518d9ada1e",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-GOV-001/2026-11-25_TKS-GOV-001_S1_Report.md": "fd49cde94a469bfb3cd0c3c2d09a4e795939ffade7958b073cb85f757b7671ad",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Claude_Review2_Original.md": "24052f30e877f79c14f2cb643b527fc750ba2bdadc66294e4a9f5985b5785cfe",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Claude_Review3_Original.md": "2ea98019dec378bd07354307f4dd54f910525ecbcd792baeb0c806412e9ec3ae",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Claude_Review_Addendum.md": "f1f0eacc7ac7b760578a80b86bd5b31f0ca249ba0651956431dbf47f807af95c",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Claude_Review_Original.md": "1ad8a6dfe50b0e5869dbc9f0f001d4e69f702d0a4548b891d57d604e53ebdcc3",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Review2_Original_Mutation_Results.txt": "b73bd3ce42d8ce1d53a238c801d49b54677ee8c394dc284fde78e83c958c25f4",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_Review2_Original_Mutations.txt": "881518a7bed5fed53efd2908b86292f0ffb09a9d336d22c76afb370d5d23a911",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S1_Report.md": "a9fc4b6dc8dd5f9494a80b3122d7c0e5a2453ad03baaa714800cd3a8af32ac07",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S2_Report.md": "96a382482fbde077374c5bea525b5ebdd5fdc81e9941b3e6ffc79655784ccf91",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S3_Report.md": "4f720292ce813d5c31ef7f9b2912e11554d544ee75294da6fa752f201d4ea4fa",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S4_Automated_Evidence.md": "c66ce99fd1c44a78ea6235a2b7d135e1c0ba6a338e0ddc7bd8ea83ab22bf986a",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S4_Report.md": "7122ece620a3ba1eb3db3975bfb0d6fcef7697470d3d4c42c3a07d910e929be1",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Automated_Evidence.md": "8e266e112fd7e587a869873314db061c7554d9c753f839fd3fbfc34558bba5bf",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Mutation_Evidence.md": "350efc9c702f19a604c31dfcccb09fd795179c0a7d98f349a6195a7e9bec06e7",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Report.md": "7ada94665fce85ebc49e6c2485a0e889798bdf225d68f01597ba7966cb5a41be",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Automated_Evidence.md": "3f068daf29d494bfddd27019b9dba2ed340e227829fcb95b9375984202accf75",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Mutation_Evidence.md": "d13bb26b602d8e7556acf851236b54c520a1cc1d7e7d37de77809cb1eee0d36a",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Report.md": "a1d699266423c917be9080ac78c0d618c5649eea04f7f59564d18a65c13c9416",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_Review4_Original.md": "3161dba5a8ee045eeaf8999a8a7641fe923aa3e54b068aa9fea4253d8d45b8a6",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_Claude_S10_Architecture_Review_Original.md": "8cece7ce900a9bb57590913a2f4adca3f7bf299c6c624ca085ddde46259d2762",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S10_Report.md": "14b2504db099507c7c5b6c9b74b64a1eac365d6948dcf25af7d406b2dc8a1013",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S11_Report.md": "32ee1f8b2f458ff2fc1e8f0724c89033a15ecaad5c87238462b7143ea2eda047",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Report.md": "be28f6b44ad255d3987748a38d71c57c5aa8b1baaf0dfdd30b214515be594742",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S8_Report.md": "72432ae0e3b9352165cbc8d1cf648f7028bd1e48d061b39c89420f7e4353e485",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_Report.md": "5f9f8fdb75c81d111c7ff53e227a925d44287b1225da9aa7fb4b397f246149d3",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_r2_Report.md": "4bd93b302f1f19453a7b96db27835fe1d1f9a824c16f93b8146f06f3b120229a",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-27_TKS-IMP-001_Claude_S11_Architecture_Delta_Review_Original.md": "a1bc8b3a647055392ccec20e66520db5b3a9dc7fa0f1ab659466e2a90abbbdc0",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-27_TKS-IMP-001_S12_Report.md": "b8cca4a50cc247c3b0d8d6819ba586650d92afc87a0ebc36cb5a2904637033ea",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_Claude_S13_Class_C_Delta_Review_Original.md": "a46e97bb2f2649dbb4dd22e72b79a0ccd25a484b9b21875f0a572103bc6d95b9",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S13_Report.md": "7b2a786e798984e30091fbbadfb295d530f5512e161f73d640e04610276d7866",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S14_Report.md": "67402742a550f49e65858cd391a406a3eef200b7d5c90de73a8a468d3f032fe9",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S15_Report.md": "cf275846006c89825ad376d07cc32c945801da9ecba0d916ad4b9b20a1d35043",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_Report.md": "1c8bd3cc3c32f129e6388af5e178a7001079e60585b070049425355777cdf4fc",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_r2_Report.md": "cc0581a9f18c33ba966a9928837f170b5b40f34f02f28dc188cc81176c5d229f",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-28_TKS-IMP-001_S17_Report.md": "833830b58b63265e5eda693b819c64049c69671b09f5989c5cb1e28183e54396",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-29_TKS-IMP-001_S17_r2_Report.md": "69672bfe57bb3243410df8bf1ac3cfb5b8e13cf119269e8f7a2f464ec539f335",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S18_Report.md": "931c6b34c7b0341dd25a25841bf118ceea1d73ebe9b142f304a03105e522f67e",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S19_Report.md": "13bdfea728c92b81b549fffc7ae5fd8efc7b27e158b6bc30c7dedd9c3df2ee65",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S20_Report.md": "515f21a5c40c7f9482291e8e6cd87f125dc59a5e33a8d3a1ae475381e3375e12",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-30_TKS-IMP-001_S21_Report.md": "8cfd4093adbef3ccce72273f4753eedbe17d995339a9b46eccb9b973365e1c1b",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-12-01_TKS-IMP-001_Claude_S21_Review_PublicSafe.txt": "ced429401c6bf6757d5fe34b9f18cd1888767c8b94e51e4ff5e21086900995ce",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-12-01_TKS-IMP-001_S22_Report.md": "af7397a38107e3f361f92d05a1e766b1017ca755bdd25f7ff380a272557e07a1",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S1_Report.md": "a48c59a16943a146a9210344e7514a6510b45da194efc4a93d2f5174d0d105ea",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S2_Report.md": "10b6179c884d1d47e82e647288ddcce55a7e10a1c303b394edccf434641e5f72",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S3_Report.md": "22988cc4225abb1187f8a0ca56cb7f192d5611b15d7618e72b6d9470a4eaa1b7",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-002/2026-11-28_TKS-PLAN-002_S1_Report.md": "043008e3f0b7ebb0b92e3a77b52a1f3614e7356974cad205d32fd8045fca03bc",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-003/2026-11-28_TKS-PLAN-003_S1_Report.md": "378984aff07e0e8ce7dda27f3c28dd51b281271087d551568e5fad1b0ad08bb7",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-GOV-001/2026-11-25_TKS-GOV-001_S1_Summary.md": "f53f211a60fe8f9d7e4fab15a24aafafa5ddc83b2109883568fbfe80eb97f815",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S1_Summary.md": "cd478ec0601ba9f65a09c06adbbf588ffb315d99b6f0d58adcf9df523e86e584",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S2_Summary.md": "901973112c4b03d46fa1cf4e232e4d15eb83309a527a842dc2e43473b63279d9",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S3_Summary.md": "4130f7b711aa08683965692dae5447666fc37c01f25cfd300136f9d5cfddc4c0",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S4_Summary.md": "16e4925350c96f19318e86c11544d172e149bb66157c401b7a2043607f239b7e",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S5_Summary.md": "aaee37969465c2586405b72851dc7014e0fecb9dff652221551e277081da40e9",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S6_Summary.md": "c17fa81e217e5a3803316fea6574a8417eb5e6ef1011a43427cdb23538bc8ad2",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S10_Summary.md": "02de2146f888476b082e279df433b837c7ed5552f41a625bba0964d090fe8654",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S11_Summary.md": "4a6a771efafcb993fca029e19fe07fba06caf4cf22a41f436a12a30e9f80633e",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S7_Summary.md": "b7030b37eef3f45b7f05cb619f800f99c30050146fa43b141c52676725e000d0",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S8_Summary.md": "06806464ec1abf966ef4a3779c81f7d3031743e81c0f8ad76aa5021b16548448",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_Summary.md": "ff0be2255d4a7b627ac222b9f1502f94d1767ea667265ee8973bcff68a5441cf",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-26_TKS-IMP-001_S9_r2_Summary.md": "48ca6f7054282e1c074270d980683289cbcd542a9b95186864d0e4e262026b5c",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-27_TKS-IMP-001_S12_Summary.md": "1a6f354d6481d1a40a07cb56b26bce0fe0a8cefe3a36a1095cfcf6d005f72d1a",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S13_Summary.md": "de25c7733e9e80f42e888e902062382e05c0b69ebf5ceb155bd3c58890337ae2",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S14_Summary.md": "439334423e15837be7b3aa2403d5a3ed5b7270133ccf46723582e62fc382ef7d",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S15_Summary.md": "b20ae80e226b3a03f35657636f5983d763e33dbc943f5a523c44cff55aa2936f",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_Summary.md": "906b5bce802e4b3f8eb456a7618a4eec254f0d987c7d9e28176f0b9c83a851ba",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S16_r2_Summary.md": "bbc91fe73b3be97ae0539bf9d8f1ae9624ad27ce866705ed7bc19077e6d3cfae",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-28_TKS-IMP-001_S17_Summary.md": "bc2b0a75d4cd297c749fc80aaa5545c423c0971a8a09f86f47690f12bddc3212",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-29_TKS-IMP-001_S17_r2_Summary.md": "33a082bd7889e7711a626ff5e0c238747b873b8b3cd2e2e68fc35aff1d47dce2",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S18_Summary.md": "49074ee29d9f022253be5ae2eafcd09a103ba65bfa9435d0ec9d4a6012feb46e",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S19_Summary.md": "e87a46473785483c4f704b371071559eb645fd593ba59a4482d68e162c5d7157",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S20_Summary.md": "f20f47f451aa23fc2b71ea32c4127765230c909f0e1fd273d53dbf453ebf1d60",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-30_TKS-IMP-001_S21_Summary.md": "ed96c4e04731fb680098aeba2d79fa31fe85ec6af9f04b141a961715d5a43010",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-12-01_TKS-IMP-001_S22_Summary.md": "df18468cafa31a19b1f97cf63e97973f3005eaee43efee37405f86a5f292f187",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S1_Summary.md": "6c06bd9b464018b52e78c92d359e66cd4135f77814fcbb821e0c2bc3a43e2936",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S2_Summary.md": "555deef1c14dbe00277f5270b26da9445a654d6ce8603c7f036d0b7f28b4c844",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S3_Summary.md": "6c7d3eb2ffcde77a494e01e8994e24ec26a83fd38d7e8492fd06e420ec5f3328",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-002/2026-11-28_TKS-PLAN-002_S1_Summary.md": "f20dba0003251dfaffef3296c35f5e1e10385af37d808df28b83d9c9503d5668",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-003/2026-11-28_TKS-PLAN-003_S1_Summary.md": "45ab12f77006d6eb11fccd7e74cd42bcffe6a7304aae313a66e4e60ce49f7f01"
+    },
+    "planningCheckpoint": "469569de32cbad2167b4c595f39d4cb66158225e",
+    "planningFiles": 93,
+    "planningHashes": {
+      "AGENTS.md": "471463a881b179afadbbe461ee2bce1278c394e099fa347886b57d5d243c075e",
+      "DEVELOPMENT_WORKFLOW.md": "60e2631b996b3a2539781709327228f1339b7123a3f76b08e744c619bca2e22b",
+      "GOVERNANCE.md": "689b2c431ad57f9460f128db4197a095964ca83f75063dacf874ebd30a514a81",
+      "README.md": "78406c1c5c1f548831a127624bbe8bd4801e3858b87ace22d826cf3557cf4b56",
+      "Structure DB Obsidian/00_Home/Master_Specification.md": "a590425e702a6d750e7acbc527d8dbb1c50dbf0f15b38031cd0e52522ca96471",
+      "Structure DB Obsidian/00_Home/Project_Index.md": "0f6b7633baa4effedf32c1acc1ca81b27497defa9fa70e06f14a051348fc5b07",
+      "Structure DB Obsidian/00_Home/Project_Status.md": "2e447a19386dfe9dd0ac6a15bc210a778dadbda3cd76fc18001c0fb38a393ef5",
+      "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md": "2f2b4aa00674d3e87b7fcf3acdac64fe4bd8f0f852aac085d3cf9dbd05f9c15b",
+      "Structure DB Obsidian/01_Product/Requirements_Register.md": "cf5ce29789527574ef2d28091e5fdd34a33fb7892ff59baffa3d0c91267b609b",
+      "Structure DB Obsidian/03_Data/Perfume_Data_Contract.md": "a11f67e44fa43ce0e6b556a349b81ec2073d274891b5b3e2bfdcb4d86d15072d",
+      "Structure DB Obsidian/03_Data/Perfume_Data_and_Parent_Handoff_Spec.md": "16193c1693ac551eb77f58afb41537132819f33cda4e8b7e0e0103de8bc986f4",
+      "Structure DB Obsidian/03_Data/Recipe_Schema_Specification.md": "3e0dfd1ff0471ad662c1a493764858bd3aad5e6c7c9081b4c011b2f771f00c2d",
+      "Structure DB Obsidian/03_Data/Recipe_and_Extraction_Contract.md": "1f2ab517896e138d47590abd74b216a911005db4bce87447a01e34a18b29770c",
+      "Structure DB Obsidian/03_Data/Source_Registry.md": "4b80bb56dd4f326c044a57718232531e913f49047d35a5d870e60c8610c326e8",
+      "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md": "528d7df36d6ea802d83050801c08a136d6d884100268429c35afd6ca807a416a",
+      "Structure DB Obsidian/05_UX/Visual_Workbench.md": "e4b0cfe5a76e7e79a5e0db2cd1ae2ba96c52d535d54266fbef1d2607ccf135c7",
+      "Structure DB Obsidian/06_Engineering/Agent_and_Local_AI.md": "37a46d6f83783a07bf484cb85199db06f4d05c4ef181b22362dff5fd0964546e",
+      "Structure DB Obsidian/06_Engineering/Architecture_Decisions_and_Open_Items.md": "5190d2b6a39422b699310376176ab728ce412b890914adf8001d70855c5b2318",
+      "Structure DB Obsidian/06_Engineering/Architecture_Implementation_Spec.md": "fd1cec4e9147b73573ca00b03cbf8882f03981a102348fd85ba4c3a5ba9409f3",
+      "Structure DB Obsidian/06_Engineering/Daemon_Storage_and_Job_Spec.md": "6d3ebd564348a4a6c36fec9997071c7dd607539ce1759ed23f2c5581b76f0f08",
+      "Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/Prompt_and_Handoff_Templates.md": "d62ee25044b938954a2af0f57dc01ea0ad143afcb0de2b4a76bc46eeed801d1d",
+      "Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/WORKFLOW.md": "f6e593c31425ea1185b3bbfcc786ed58ce27c8d92a98bf2fd60704c19721525f",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/AGENTS.md": "7968d788948824ac2bdb59e265debb0e3362aaf21778681fb4b2a9b36f9756f3",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Git_PR_Lifecycle.md": "dae2967b4a9e2259b9fd6d91488d3a034e6542856fe07c95a7ca18d131e299e0",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Obsidian_Protocol.md": "72ef999ef791d21f6fe7ff7ef48cf23bf36a9183dd9fb5efd1485caf1abffbf7",
+      "Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Session_Record_Templates.md": "329c77bfa1186929b2a969ec1e2770d5f2f91c849d304f8a9430e92eafcb0d39",
+      "Structure DB Obsidian/06_Engineering/Governance/Governance_Status.md": "79480e39bb29fc15b8dcd95ec6a502ea84ccad238f5458587a30d6eced672373",
+      "Structure DB Obsidian/06_Engineering/Governance/Source_Adaptation.md": "d7537390f260c649f391b76b55b731005889eeb5fff1a9ec46e0223096421f77",
+      "Structure DB Obsidian/06_Engineering/Local_AI_Provider_Spec.md": "b5a8f34e3621e73bbb045e1f0dac1686ee0c5eb2f6ed9e2347e612aff6b5d6c7",
+      "Structure DB Obsidian/06_Engineering/MCP_and_Agent_Integration_Spec.md": "7291954d32f93c1ca14946045b8f41426aa0c6ac0b57780e4ff1d7b9ed7decf7",
+      "Structure DB Obsidian/06_Engineering/Picker_and_Extraction_Algorithms.md": "d614684c9651e83e61584ff3d15f59341bdf26bcedd2d56f3d186c8848349225",
+      "Structure DB Obsidian/06_Engineering/Security_and_Source_Policy_Spec.md": "a249e759c05ee0e4e70c5a345ebc8826c7d0811e044fb5ae3c4fbea03ff50043",
+      "Structure DB Obsidian/06_Engineering/Skill_Packaging_and_Usage_Modes.md": "8c85657e89961f3f7f4f3c52057c69ca606c91dc2cfc61ae198fef04cc40cac2",
+      "Structure DB Obsidian/06_Engineering/System_Architecture.md": "3f311193ca30632babc4c413bea3360bd0f52279880ad93a0bcf1429aa223f05",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_002_S1_Review_Provenance.md": "ce62107127b049dab33f6fc6624ffdfd2331c02e7271ded8939c7d26bbe94012",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_003_Review_Provenance.md": "6e3db6787d0e13ffe56520dbfbadb4d93055033d6542682f6d2c36b103788d30",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S1_Amendment_Review_Provenance.md": "5d85b4f8a6ba60d7be24c116612dd06fe806211878af08e5b6b93665454c91fa",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S22_ReReview_Provenance.md": "811d8b275cbc3760c66b7cf476a7610d0f2e3433c52f0f4b298ef77631b4f806",
+      "Structure DB Obsidian/06_Engineering/TKS_PLAN_004_S2_ReReview_Provenance.md": "c0384e2a0a3cf27c770be48024907d52846760ac113c683859dc4da067a77f0b",
+      "Structure DB Obsidian/06_Engineering/Threat_Model_and_Test_Plan.md": "045a67e51afa78878c9de9ca2799f545aa53189396e19cca0483d5b87e5a449d",
+      "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md": "ae0c940797c716502a0b0b66b7b59b70be8dcbdbd82cd332bff266b6673f50f9",
+      "Structure DB Obsidian/07_Delivery/Owner_and_Agent_Review_Checklist.md": "d79c1124b5d8e74788e04d18e8d956eaae365758b8c0df219b729a861e780a4a",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/Explicit_Selection_Lock_Authority_Decision_Package.md": "1afc81ca13e29471fa0c04e7f2c281e3f74182426618bec018d8345134518120",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_Explicit_Lock_Authority.patch": "db83ff64296e3ef4cf9c19c232f8055eb1d939642289b2add11c5402973b24e7",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/Proposals/TKS_PLAN_004_S2_Explicit_Lock_Authority.patch": "c861f5331268ca1061dff5a36dc7c0897f3cb35f6f53126496e84bcb962b3819",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md": "466edf98209985282e01e30b4fb1555ef7212f93ed5e0a471dae1dfa9c3893c6",
+      "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md": "266f11a48175f3193ddaae7ccd7c0b23a5ed8710b7f35102040687b228b58a7f",
+      "Structure DB Obsidian/07_Delivery/Roadmap_and_Backlog.md": "3106462a4d74303341bfe1b30903f2d627e35421dd469b6995eb0f51fa22d7a0",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-GOV-001_Workflow_and_Reporting.md": "d6ec5ccd2ac4acc43fbc051943206880995d303f96406bb0dad2c77bd4257681",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-001_System_Blueprint.md": "f30e1b32fb239bae1825f27994b8b1e124dc65c78377d0822a3994e757836f57",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-002_Chrome_Generic_Compatibility_Amendment.md": "c4022ffd99caf16d033a90a35f1641354f13a45e46df9124322566bd35add7dd",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-003_P1a_Acceptance_Timing.md": "d81a0978b032f00d287ed67dc4889b2ff3466c5cf01af1eff96c5079df0d06d8",
+      "Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-004_Explicit_Selection_Lock_Authority.md": "ec3f64fa2548e37b725ada42e4b84ee21682488628003d0c1d8e5fc68d58ae46",
+      "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md": "8a2d07c054866d43f000de4ce313244cb03b87f965cfd3cf2f1adfeb3f07df62",
+      "Structure DB Obsidian/08_Operations/Agent_Run_Log.md": "6e64c026b00ab9eddd1db7ace246cb1dd7a70c43c3d160625708c28da5741a63",
+      "Structure DB Obsidian/08_Operations/Agent_Tool_Registry.md": "d760d813fddd0c76eb4d69aaddd0d11d1a9765b06c22e7ca2dc69c9e80c3ce4d",
+      "Structure DB Obsidian/08_Operations/Change_Log.md": "b693e2eb6bf3f134af2d5d27ecc5736d3f0d14764790c5ed0ef8af8b32995345",
+      "Structure DB Obsidian/08_Operations/Decision_Log.md": "6c3f48c3e0cb3eb71d47e2878572054f7359d88de7c14d25689a68e32f618122",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S1/Delta_and_Review_Manifest.json": "4f697735cb7042b98bed0d063eb3ffda284f980c44bc5ac31cc6971be0f119c0",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S2/Correction_and_Review_Manifest.json": "ca277c14d173b38006eee5669722d74a03862e27d09c7b0b2e2f210a3b33b4b9",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Preflight.json": "f9ace38c3e16efd8106b4be8c7e5c8f5b54e1b13c817c55e3a1bac65cdf5449f",
+      "Structure DB Obsidian/08_Operations/Evidence/TKS-PLAN-004/S3/Publication_Result.json": "ab4ac9993c1b93c672d95218182319f50c475ca25a18503838fe44c64bcfa8f8",
+      "Structure DB Obsidian/08_Operations/Handoffs/TKS-GOV-001_Chat_and_Agent_Continuity.md": "59a3d94a2355603d125ecce49a51d96f9a9cc391a3e6e67100c26fbdeb9ebddc",
+      "Structure DB Obsidian/08_Operations/Release_and_Operations_Plan.md": "4b545f67de9e0642dc15a7bfb6c12230b24bc0bbd907a5c558e27f92b717a178",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-GOV-001/2026-11-25_TKS-GOV-001_S1_Report.md": "fd49cde94a469bfb3cd0c3c2d09a4e795939ffade7958b073cb85f757b7671ad",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S1_Report.md": "a48c59a16943a146a9210344e7514a6510b45da194efc4a93d2f5174d0d105ea",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S2_Report.md": "10b6179c884d1d47e82e647288ddcce55a7e10a1c303b394edccf434641e5f72",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S3_Report.md": "22988cc4225abb1187f8a0ca56cb7f192d5611b15d7618e72b6d9470a4eaa1b7",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-002/2026-11-28_TKS-PLAN-002_S1_Report.md": "0435c2335cebd7e86f810355a24248e2fa7a8bc57bc7f3ec4a524881b3a37965",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-003/2026-11-28_TKS-PLAN-003_S1_Report.md": "e0861481ee72b3d7d839d3bdb69c9b661d93ac83d44e40d45a91cb9cdb2c4486",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_Claude_S22_ReReview_Original.txt": "21b364f162fe40be13fa303d53836626b7da8087e00d88bb5ccc5eaf8c9465c7",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Report.md": "58c07ae4311178b08e61f4d8bb5a48fafa0416c6be281b3d3bf0413f2b38e588",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_Claude_S1_Amendment_Review_Original.txt": "77c8c2490da510b7211229e1b34ebeb02186167b024499267b90e17aaf673699",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Report.md": "8b5960fa76b51b828e87b94cd8c4c16bca56fba6bcc4375d4cfbbabd152c0a88",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_Claude_S2_ReReview_Original.txt": "365b1fdb6279cb5ca166f02d15467612497a8c98d672bbe8924cdcfc3b5cc42d",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Report.md": "749f7d6f8b9e2abdde49cdb14df865122d0652b3a81e272556980ea7de78e4d7",
+      "Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_r2_Publication_Report.md": "c3b3365ee21ad018d25adb6eb6c1068740a051d54d1e4b1453df487a73d214b2",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-GOV-001/2026-11-25_TKS-GOV-001_S1_Summary.md": "f53f211a60fe8f9d7e4fab15a24aafafa5ddc83b2109883568fbfe80eb97f815",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S1_Summary.md": "6c06bd9b464018b52e78c92d359e66cd4135f77814fcbb821e0c2bc3a43e2936",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S2_Summary.md": "555deef1c14dbe00277f5270b26da9445a654d6ce8603c7f036d0b7f28b4c844",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S3_Summary.md": "6c7d3eb2ffcde77a494e01e8994e24ec26a83fd38d7e8492fd06e420ec5f3328",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-002/2026-11-28_TKS-PLAN-002_S1_Summary.md": "513368b36d00962302b97ef7bb9b37f23fd2fd71b3d2495a831ce1662bac14cf",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-003/2026-11-28_TKS-PLAN-003_S1_Summary.md": "68a0fe8f09dd857bb6cc0da677c2749dbf37758e1c196665b4236faeb7244358",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-01_TKS-PLAN-004_S1_Summary.md": "84622150aa1fa29f06dc007ec5f352b9c06c5047d3a2cfd044d58622d5531127",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-02_TKS-PLAN-004_S2_Summary.md": "7681b8de1a3926f93bd580f024118572935ebb8b92f1531a1b0f3986c2c607c1",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_Summary.md": "c48e99766bc883e86701fcfd3f5314ecd7050b0c38c287bff2c549b29927177a",
+      "Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-004/2026-12-03_TKS-PLAN-004_S3_r2_Publication_Summary.md": "78d89b045b2de209c3f6dbe7e47feab4c5762c818ea03b605f65a9d6c1445056",
+      "Structure DB Obsidian/08_Operations/TKS_PLAN_004_Targeted_Review_Handoff.md": "70073c6a23c441c4a5a60ef79673ca5b98b14b79444cd274b9e86f3671428ed9",
+      "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md": "21290b968b0f259e4b9beda28fdef150855bca7f3531fab1da67043166787f0e",
+      "Structure DB Obsidian/09_References/Browser_Support_Policy.md": "ff56073fe8217212acb2e3f107791935e1e575bd0cbecf16add7689a91e85c0e",
+      "Structure DB Obsidian/09_References/Dependency_and_Platform_Plan.md": "9418142d56efc794399868f3d8ce3bbb05e19f685559a8184b02822ae606c2ff",
+      "Structure DB Obsidian/09_References/External_Tool_Registry.md": "37ac7113ef42e65f9c170d9df0e0e32680584cc6ac19ed64ce9b913bbafb5242",
+      "Structure DB Obsidian/README.md": "7cf79a51675c3f99c991f778a46c528e262a20cab13388d8b8f733350bef6283"
+    },
+    "backupFiles": 135,
+    "migrationManifestFiles": 129,
+    "backupHashes": {
+      "file-manifest.json": "1b4f3b784fceaa417791207a0fe81a0a1f2343cf6016464f8f706acdb5053b86",
+      "scraper-history.bundle": "200c4c82cb4c722838d1fede79acd079ec848925bd86b11a9eb6c7726d3ed1e7",
+      "source-commits.txt": "d9f171a989992faa93a535fdf7d1864ea7db7f17091af0dfd7c16ffe2639b134",
+      "source-status.txt": "2aac8cdf6d544a27233e890b0e6fedd4fa2d6f9db6b277fab815ef687b4401ef",
+      "staged.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uncommitted.patch": "019814aedb9316445f122a2162be52b42f48d4da58f25b3f277dabbe0ad4679f",
+      "files/.gitattributes": "dcd0ce95edf19156c869b24cef22ffbc46d994be13e906303e9a5552cf7d57a3",
+      "files/.gitignore": "07a3b7842f0408a215a07bc480c8ec90bbadecf499b8fdcf81964b69b1038c91",
+      "files/.npmrc": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108",
+      "files/AGENTS.md": "39cd9168c42252cb9a27f9417f4b5505aa56fb5264f28baefd4c6a4936397e31",
+      "files/DEVELOPMENT_WORKFLOW.md": "ee5bbffdfe1e855ba46b6d930053cb08a117ba06480393f1af1726a36d2934f8",
+      "files/eslint.config.mjs": "e15b9e3471478cd4b9af1b20495e8a4424975f147e5868d5314a91866ec782cb",
+      "files/GOVERNANCE.md": "52860d32029daba75497e3ddc87455f8a9a4169015c106ed74086c85853d5295",
+      "files/package-lock.json": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3",
+      "files/package.json": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd",
+      "files/playwright.config.mjs": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5",
+      "files/README.md": "98b069e0f9318c0f00e3137efad98e8a18a43bb9b2c3c8ce5735c6c0d89c3843",
+      "files/tsconfig.json": "bde1e6ec162632b3b558817d6d7d6b0696f529af5624c1b6a9f885ceb333d408",
+      "files/.runtime/build.json": "c57056fe2022a4aaa20f7a33cb8c2d14afa8fd904e1c20fe792761da962df145",
+      "files/.runtime/build.log": "274faa25ce6ee240bf421e3b49515488d796b06ebaa998bdf03529e95c72840e",
+      "files/.runtime/check-public.mjs": "86b03947a8a55c436ca0ff7de82977265476a1404c05ad36518fcd81db7001bf",
+      "files/.runtime/ci.log": "81f0ae8752a745b104a6f64e7223ea6a1e16335fde7d8a8c10ad0791b726b7c7",
+      "files/.runtime/e2e-debug.log": "50de88ce77d5df6ba68f2e95bc32bc4afe7574077c1820de80666808f2daad42",
+      "files/.runtime/e2e-debug2.log": "3f104d6a62e6d5471577e710f22bb9430ec14341b77b05e88df60cf188035d19",
+      "files/.runtime/e2e-debug3.log": "343f455a422a1464dadef5f5a99bc4c988529ba7fc3dd7241bc51f36222a735c",
+      "files/.runtime/e2e-final.log": "cefa4a4424a0aa58126dbe74b5613b4c09e1bae9bf92e7de7d1e8bc22c219633",
+      "files/.runtime/e2e-first.log": "230c7c3ab1dd19d672874359dd21775bdf76c94d956525876897ea4c2f9ca7d4",
+      "files/.runtime/e2e-permission.log": "1e1295e16d5a8c1a7587cfa6791779314b65d07b8ac055f7faa74376143b1754",
+      "files/.runtime/e2e-results.json": "70afc6a96558a40c24d57d1abd288f913804071c0275182a1d6b335dfb5f3dfd",
+      "files/.runtime/e2e-second.log": "9c378802f084abba71d85aa5e7584a7394530617b051e96db1dce8c6b69d537b",
+      "files/.runtime/e2e-third.log": "53fc95420e6a9f6c635ab20934c58b8543d1c588806d9945995b45db12373fd3",
+      "files/.runtime/format.mjs": "9e9e60abc231476a620c886e8f49d99c71b9f9d9711412eeede3ef64367a2fc3",
+      "files/.runtime/lint.log": "714c4aa1fae334468df6874370119650f8253067e4d617f10ea3d7ed939d8adf",
+      "files/.runtime/npm-audit.json": "3e19fe46f816f86c9c5b2f1d2733d034bbfca3b1d59dfd6588904d9fccd14dc7",
+      "files/.runtime/panel-dark.png": "0303bda5a4a03874f3c93f80b7a766b926309e7476cc3a76eb650afd610f809c",
+      "files/.runtime/picker.js": "ef7b4c1475e455042672effea6e3ac0d569b951adba0ebcbed69f67839a5b80f",
+      "files/.runtime/PR.md": "29b3ded54dbd3c39d85d8406c62561642df6715827a8c747a343087bd1db5635",
+      "files/.runtime/reconcile.mjs": "105123bbbb1cb9440bcc27bc0337b4dd74ffdbda6769c4d8f616963a743216a3",
+      "files/.runtime/record-session.mjs": "fb1596b02cdc91ddd857323e4fa605eedc6eab6ca82231a338b544e9a634b132",
+      "files/.runtime/security.log": "5d48182822d0fd917994a100899433baf7e6ecd6845f54947affead53949b3a5",
+      "files/.runtime/typecheck.log": "294da92397eb020c0542f03780c87aa144323a0721b1d4eb6620679882a449b0",
+      "files/.runtime/unit.log": "33a5dda136db17a8b1de8b004e8afcedca08b2385ec960bb2036d7b9f99d069d",
+      "files/apps/extension/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "files/apps/extension/package.json": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496",
+      "files/apps/extension/dist/background.js": "04bff13508ed9ad8f23f0a1fffeb72434333e492de98a55642aee85129867949",
+      "files/apps/extension/dist/content.js": "d880f4bf2bc4c59cc00e90167cb2a1b82da1e9ce6cbee52537fd5f98b50bafec",
+      "files/apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "files/apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "files/apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "files/apps/extension/dist/sidepanel.js": "a5da70701ec1e3b8fbf9df17de5e865fed955c0b35542f207991991a41c44021",
+      "files/apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "files/apps/extension/src/background/guards.ts": "2933c81e149e3a4ccc6ea84c2bc78fe285550255bcd9913c00789a65d57a4c20",
+      "files/apps/extension/src/background/index.ts": "693457195d8486d11cc4d903a3b6d71a4bfa656bb024fa23606cd140e15bcbd7",
+      "files/apps/extension/src/content/index.ts": "2bca405959b5ef7cdf6578b9b09cebd2c223f214aa72a7e234f726ca44eacee6",
+      "files/apps/extension/src/sidepanel/index.ts": "e244409604becc00959db8047894fc45553acd9a45de6cd418bc3fd08f30af04",
+      "files/apps/extension/src/sidepanel/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "files/apps/extension/src/sidepanel/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "files/packages/contracts/package.json": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2",
+      "files/packages/contracts/src/index.ts": "a1c80e60196fdecf3ce973913aa2eb2f94f5e149baf9a372f8bf8f2d81047674",
+      "files/packages/picker/package.json": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8",
+      "files/packages/picker/src/index.ts": "4406d1470d76b1446d6210c8076c4587db5e9a8d4480f88654fd49892e8bf2be",
+      "files/packages/source-policy/package.json": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31",
+      "files/packages/source-policy/src/index.ts": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9",
+      "files/scripts/build.mjs": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8",
+      "files/scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+      "files/Structure DB Obsidian/README.md": "bd94bb915dd84bdbda0bab35c2ddc9bc01239d82fd8eb297812cc634a82e5043",
+      "files/Structure DB Obsidian/00_Home/Master_Specification.md": "d9d2a390262bfe14b44d27a0bcf2105ce645cd59e980e0e36ef28475dd2e20de",
+      "files/Structure DB Obsidian/00_Home/Project_Index.md": "fd1cdbdf84948a081853c821b53506e8148fbf9e5ecb3c35d43b758eb2915c68",
+      "files/Structure DB Obsidian/00_Home/Project_Status.md": "889cad7d28f582792b060747dc5b5578bda16362de23f2013f8acac621a51158",
+      "files/Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md": "ef6d7c7679b9242e5ba1eaf796f0101e9b08d983f780d64471126af9fd3b6662",
+      "files/Structure DB Obsidian/01_Product/Requirements_Register.md": "26de995b960bd34297d3767d51168b01eb6fc8f85e08a8ac2c3ead1b2f757bef",
+      "files/Structure DB Obsidian/03_Data/Perfume_Data_and_Parent_Handoff_Spec.md": "16193c1693ac551eb77f58afb41537132819f33cda4e8b7e0e0103de8bc986f4",
+      "files/Structure DB Obsidian/03_Data/Perfume_Data_Contract.md": "a11f67e44fa43ce0e6b556a349b81ec2073d274891b5b3e2bfdcb4d86d15072d",
+      "files/Structure DB Obsidian/03_Data/Recipe_and_Extraction_Contract.md": "1f2ab517896e138d47590abd74b216a911005db4bce87447a01e34a18b29770c",
+      "files/Structure DB Obsidian/03_Data/Recipe_Schema_Specification.md": "d32c05f8f190db82e1a57599d11949ccd8e052ec160ebbd28ff1b981f661980e",
+      "files/Structure DB Obsidian/03_Data/Source_Registry.md": "9caa7470b35aa3fa656f454d22fa2c6981007533b33f15c15af1c64994b09a46",
+      "files/Structure DB Obsidian/05_UX/UX_Interaction_Specification.md": "0db164192e014289ff98e5c1d5142f54c43db5d5dfba7d0d91a0f21444a6b36c",
+      "files/Structure DB Obsidian/05_UX/Visual_Workbench.md": "e4b0cfe5a76e7e79a5e0db2cd1ae2ba96c52d535d54266fbef1d2607ccf135c7",
+      "files/Structure DB Obsidian/06_Engineering/Agent_and_Local_AI.md": "37a46d6f83783a07bf484cb85199db06f4d05c4ef181b22362dff5fd0964546e",
+      "files/Structure DB Obsidian/06_Engineering/Architecture_Decisions_and_Open_Items.md": "84e1121d9e5fdaddf51ebb3018b4a4994ba38fee52f90fe5b29d730dcf457d20",
+      "files/Structure DB Obsidian/06_Engineering/Architecture_Implementation_Spec.md": "92a0cb50b4954f8fb1757b150fefc6e34ab8b9829dcf396841becd6d043a1710",
+      "files/Structure DB Obsidian/06_Engineering/Daemon_Storage_and_Job_Spec.md": "eec5dc17fec59df901d934adc9b3a654ca7d850f586594ddeb2acc03db5b2528",
+      "files/Structure DB Obsidian/06_Engineering/Local_AI_Provider_Spec.md": "06848472972775102ab3228cd131531bd468797151ebf925714cbc6e06153c47",
+      "files/Structure DB Obsidian/06_Engineering/MCP_and_Agent_Integration_Spec.md": "65fa62bd75625ba5df82c720bca45ee6f7670908abb71b3ccad72870cb68258b",
+      "files/Structure DB Obsidian/06_Engineering/P1a_Implementation_Notes.md": "2a53481da77788cfca796a5cf5f93fa5a773fbb3415b5a455cd5457352edcf37",
+      "files/Structure DB Obsidian/06_Engineering/Picker_and_Extraction_Algorithms.md": "ef4f486dc51c7deb35dc2d1c77366832774e405c73c965b80d7b143fabaedf2e",
+      "files/Structure DB Obsidian/06_Engineering/Security_and_Source_Policy_Spec.md": "e9ca18738ee5dccf03efad33b7d6b126937e4a44555bbef7648b525e2f22d524",
+      "files/Structure DB Obsidian/06_Engineering/Skill_Packaging_and_Usage_Modes.md": "f77191427faac8adb49ba045dfc9664366b837405bd221e422dd543619056699",
+      "files/Structure DB Obsidian/06_Engineering/System_Architecture.md": "fa821e3283bfff57edee21b34ab5ccca069442e5080a3ab6a1173ef75fba97c2",
+      "files/Structure DB Obsidian/06_Engineering/Threat_Model_and_Test_Plan.md": "af6525dbdfbe4c5459646c3511beca0e1b0b28d5ae195fea3ecdc391168ecf4c",
+      "files/Structure DB Obsidian/06_Engineering/Governance/Governance_Status.md": "79480e39bb29fc15b8dcd95ec6a502ea84ccad238f5458587a30d6eced672373",
+      "files/Structure DB Obsidian/06_Engineering/Governance/Source_Adaptation.md": "d7537390f260c649f391b76b55b731005889eeb5fff1a9ec46e0223096421f77",
+      "files/Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/Prompt_and_Handoff_Templates.md": "d62ee25044b938954a2af0f57dc01ea0ad143afcb0de2b4a76bc46eeed801d1d",
+      "files/Structure DB Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/WORKFLOW.md": "f6e593c31425ea1185b3bbfcc786ed58ce27c8d92a98bf2fd60704c19721525f",
+      "files/Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/AGENTS.md": "7968d788948824ac2bdb59e265debb0e3362aaf21778681fb4b2a9b36f9756f3",
+      "files/Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Git_PR_Lifecycle.md": "dae2967b4a9e2259b9fd6d91488d3a034e6542856fe07c95a7ca18d131e299e0",
+      "files/Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Obsidian_Protocol.md": "72ef999ef791d21f6fe7ff7ef48cf23bf36a9183dd9fb5efd1485caf1abffbf7",
+      "files/Structure DB Obsidian/06_Engineering/Governance/02_Coding_Agent_Workflow/Session_Record_Templates.md": "329c77bfa1186929b2a969ec1e2770d5f2f91c849d304f8a9430e92eafcb0d39",
+      "files/Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md": "fe9e7fb100ac4ee933d9aa8dafe4a11f32bf06461ca6b0acc6a2ba7f7553c151",
+      "files/Structure DB Obsidian/07_Delivery/Owner_and_Agent_Review_Checklist.md": "0470f690d08d25c27390d689de4da05f8277ae1117a2695a73410fc149218b9b",
+      "files/Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md": "a9e8752b36232ce3cec0f7f3d90c9e9437e9a41dd13490fca605c78dffe94a74",
+      "files/Structure DB Obsidian/07_Delivery/Roadmap_and_Backlog.md": "3bf74712a429d893e81056016cb84ee1eb234e494ef3bc43926939525f0338c7",
+      "files/Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md": "bcc6b754a8a2d0addceb65eea3b9a0786eeb5df4f9e7650ff0335bb0161bb964",
+      "files/Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md": "178f781bc125943ee7d148d958039e5098f5bd1bf8ed42d2c73ce6fdf050c750",
+      "files/Structure DB Obsidian/07_Delivery/Tasks/TKS-GOV-001_Workflow_and_Reporting.md": "d6ec5ccd2ac4acc43fbc051943206880995d303f96406bb0dad2c77bd4257681",
+      "files/Structure DB Obsidian/07_Delivery/Tasks/TKS-IMP-001_Extension_Foundation.md": "0120602fae9a69869d48d76a2718045e7770ce0de7b03b93e5a15c076442a2a8",
+      "files/Structure DB Obsidian/07_Delivery/Tasks/TKS-PLAN-001_System_Blueprint.md": "f30e1b32fb239bae1825f27994b8b1e124dc65c78377d0822a3994e757836f57",
+      "files/Structure DB Obsidian/08_Operations/Agent_Run_Log.md": "bf29043452a2b9012f1a3fee20993b3ad331d36edb0dc517248b85bfaefe050a",
+      "files/Structure DB Obsidian/08_Operations/Agent_Tool_Registry.md": "a9b152bedbf3f45cf7e4fcb6a164b272ea34923865eac0350492b42dd75f7601",
+      "files/Structure DB Obsidian/08_Operations/Change_Log.md": "26056a489c873ecb9086c95a0bf02e2fd2570ba9d4cbd6f299e98d5eaae69898",
+      "files/Structure DB Obsidian/08_Operations/Decision_Log.md": "135269c54fde38c53c22089f40791fb3e66f2c06eaa9679d7716ef0fea151917",
+      "files/Structure DB Obsidian/08_Operations/P1a_Install_and_Verify.md": "a024197e9fd5656d5b8a98ebe474d86789cf832ac65a21bfcfadc26d207fe7e0",
+      "files/Structure DB Obsidian/08_Operations/Release_and_Operations_Plan.md": "a93b65430fdd65f063bee2172f16eda565cb8966fe41bffc66e9c75217b83e0a",
+      "files/Structure DB Obsidian/08_Operations/Tool_Usage_Log.md": "de0ca163466823a7d32951aef7e4a9e42a2d8a0a42bddec44d994934d41b39e5",
+      "files/Structure DB Obsidian/08_Operations/Handoffs/TKS-GOV-001_Chat_and_Agent_Continuity.md": "59a3d94a2355603d125ecce49a51d96f9a9cc391a3e6e67100c26fbdeb9ebddc",
+      "files/Structure DB Obsidian/08_Operations/Reports/TKS-GOV-001/2026-11-25_TKS-GOV-001_S1_Report.md": "fd49cde94a469bfb3cd0c3c2d09a4e795939ffade7958b073cb85f757b7671ad",
+      "files/Structure DB Obsidian/08_Operations/Reports/TKS-IMP-001/2026-11-25_TKS-IMP-001_S1_Report.md": "a9fc4b6dc8dd5f9494a80b3122d7c0e5a2453ad03baaa714800cd3a8af32ac07",
+      "files/Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S1_Report.md": "a48c59a16943a146a9210344e7514a6510b45da194efc4a93d2f5174d0d105ea",
+      "files/Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S2_Report.md": "10b6179c884d1d47e82e647288ddcce55a7e10a1c303b394edccf434641e5f72",
+      "files/Structure DB Obsidian/08_Operations/Reports/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S3_Report.md": "22988cc4225abb1187f8a0ca56cb7f192d5611b15d7618e72b6d9470a4eaa1b7",
+      "files/Structure DB Obsidian/08_Operations/Summaries/TKS-GOV-001/2026-11-25_TKS-GOV-001_S1_Summary.md": "f53f211a60fe8f9d7e4fab15a24aafafa5ddc83b2109883568fbfe80eb97f815",
+      "files/Structure DB Obsidian/08_Operations/Summaries/TKS-IMP-001/2026-11-25_TKS-IMP-001_S1_Summary.md": "cd478ec0601ba9f65a09c06adbbf588ffb315d99b6f0d58adcf9df523e86e584",
+      "files/Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S1_Summary.md": "6c06bd9b464018b52e78c92d359e66cd4135f77814fcbb821e0c2bc3a43e2936",
+      "files/Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S2_Summary.md": "555deef1c14dbe00277f5270b26da9445a654d6ce8603c7f036d0b7f28b4c844",
+      "files/Structure DB Obsidian/08_Operations/Summaries/TKS-PLAN-001/2026-11-25_TKS-PLAN-001_S3_Summary.md": "6c7d3eb2ffcde77a494e01e8994e24ec26a83fd38d7e8492fd06e420ec5f3328",
+      "files/Structure DB Obsidian/09_References/Dependency_and_Platform_Plan.md": "0b39286236305d3013a016ac520495cdd486936a8972d0b5c08582b536a0af6d",
+      "files/Structure DB Obsidian/09_References/External_Tool_Registry.md": "37ac7113ef42e65f9c170d9df0e0e32680584cc6ac19ed64ce9b913bbafb5242",
+      "files/Structure DB Obsidian/09_References/P1a_Dependency_Review.md": "8ce964c089d31cdd3eaae660aca5439923aa81f7ad281915ee1767c4eb43d9d6",
+      "files/tests/e2e/extension.spec.mjs": "2c18f076dae1f575f6e3f4142b56f3005e6d6fc863dfe37469f6e3c8a28ba12a",
+      "files/tests/e2e/picker.spec.mjs": "82db8a5b4a55c0a5b6c68dfc05db977a1c67a332780da463b0c489036bc25bc2",
+      "files/tests/fixtures/expected.mjs": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272",
+      "files/tests/fixtures/site.mjs": "a92916126772d9377d862a4b7ea157a62c5bf399248f9cac072874606034b784",
+      "files/tests/integration/broker.test.mjs": "7a73619a441f2028e227bca7ccd26a14a6553a9e374c0345d3ab64a274ef7987",
+      "files/tests/unit/build-security.test.mjs": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840",
+      "files/tests/unit/security.test.mjs": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0"
+    },
+    "imported20GitPayloads": "Exact merged LF Git bytes; CRLF checkout normalization only",
+    "priorPanelDarkScreenshotPreserved": true
+  },
+  "normativeFive": [
+    {
+      "path": "Structure DB Obsidian/01_Product/Functional_Requirements_Detail.md",
+      "gitBlobExact": true,
+      "rawLFAfter": "2f2b4aa00674d3e87b7fcf3acdac64fe4bd8f0f852aac085d3cf9dbd05f9c15b",
+      "checkoutCRLFNormalized": true
+    },
+    {
+      "path": "Structure DB Obsidian/05_UX/UX_Interaction_Specification.md",
+      "gitBlobExact": true,
+      "rawLFAfter": "528d7df36d6ea802d83050801c08a136d6d884100268429c35afd6ca807a416a",
+      "checkoutCRLFNormalized": true
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Verification_and_Acceptance_Matrix.md",
+      "gitBlobExact": true,
+      "rawLFAfter": "8a2d07c054866d43f000de4ce313244cb03b87f965cfd3cf2f1adfeb3f07df62",
+      "checkoutCRLFNormalized": true
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Implementation_Master_Task_Map.md",
+      "gitBlobExact": true,
+      "rawLFAfter": "ae0c940797c716502a0b0b66b7b59b70be8dcbdbd82cd332bff266b6673f50f9",
+      "checkoutCRLFNormalized": true
+    },
+    {
+      "path": "Structure DB Obsidian/07_Delivery/Requirement_Traceability_Matrix.md",
+      "gitBlobExact": true,
+      "rawLFAfter": "266f11a48175f3193ddaae7ccd7c0b23a5ed8710b7f35102040687b228b58a7f",
+      "checkoutCRLFNormalized": true
+    }
+  ],
+  "carryRows": [
+    "| R03 | N09/C07; R02.04/EXT-12 positive-input subcase | Additional positive fresh nested Enter-lock/Confirm | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| Remaining R10 | N20/C16; R02.04/EXT-12 | Remaining non-security keyboard-only control reachability | PENDING | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R11 | N20/C17; R02.04/EXT-12 | Actual reader/version/control/status announcements | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R12 | N20/C17; R02.04/EXT-12 | Zoom80/100/125% usability | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R13 | N20/C17; R02.04/EXT-12 | Measured panel-width usability | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |",
+    "| R14 | N20/C17; R02.04/EXT-12 | Light/dark measured contrast | NOT RUN | DEFERRED — effective PR4 | 002.08, before002 acceptance/affected pilot |"
+  ],
+  "registry": {
+    "majorTasks": 10,
+    "requirements": 75,
+    "subtasks": 91,
+    "cases": 210,
+    "IMP002": 13,
+    "IMP003": 11,
+    "addedCases": 28,
+    "addedStatus": "NOT RUN"
+  },
+  "native": {
+    "R01": "PARTIAL",
+    "R02": "PASS preserved",
+    "R04": "NOT RUN post-fix; historical failure preserved",
+    "R05": "PASS preserved",
+    "R06": "PARTIAL",
+    "R07": "Owner PASS preserved",
+    "R08": "Owner PASS preserved",
+    "R09": "PARTIAL",
+    "R15": "Owner PASS preserved",
+    "R16": "conditional N/A preserved"
+  },
+  "remoteActions": {
+    "push": false,
+    "prCreated": false,
+    "prUpdated": false,
+    "agentRemoteMerge": false,
+    "directMainWrite": false,
+    "productionMutation": false,
+    "sourceGrant": false
+  },
+  "rawEvidenceRetention": "Private ignored session artifacts retained in place; only digests and sanitized assertion summaries copied here; PRIVATE_RETENTION_NOT_CONFIGURED",
+  "documentationValidation": {
+    "status": "PASS",
+    "reviewTarget": "2ca0d8b31fa02504675d10afebd96658cf71773f",
+    "documentationPaths": 16,
+    "links": {
+      "baselineUnresolved": 3,
+      "currentUnresolved": 3,
+      "introduced": 0,
+      "currentStats": null
+    },
+    "normativeInventory": 25,
+    "exactAmendedLFBlobs": 5,
+    "counts": [
+      10,
+      75,
+      91,
+      210,
+      13,
+      11
+    ],
+    "added28": "NOT RUN",
+    "immutable78AndEvidence20": "UNCHANGED",
+    "backup135": "UNCHANGED",
+    "planning93": "UNCHANGED",
+    "source32Changed": 2,
+    "build7Changed": 1,
+    "artifactDigests": 5,
+    "privacy": "PASS",
+    "whitespace": "PASS"
+  }
+}

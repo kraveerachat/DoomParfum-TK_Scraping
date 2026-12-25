@@ -1,0 +1,3371 @@
+{
+  "classification": "PUBLIC_SAFE_SYNTHETIC_AUTOMATED_ONLY",
+  "date": "2026-11-30",
+  "task": "TKS-IMP-001",
+  "session": "S21",
+  "baseline": "cab14a88cfddd53bcf9b9b59b4e868a106e93ce2",
+  "approvedMain": "070897caf11adac378d9b74434bcd1e085634136",
+  "historicalReviewedRuntime": "1496b73cf063806c4d728bac1fa696f9feb46c53",
+  "runtimeReviewTarget": "ba89970e5fe49ae3deb0eb784487cc7a5907b504",
+  "independentReview": "PENDING",
+  "nativePostFixTests": "NOT RUN",
+  "nativeAgentTests": 0,
+  "sourceAndTestHashes": [
+    {
+      "path": "apps/extension/src/content/index.ts",
+      "beforeSha256": "f20fb176bc0af757c9f58526d03659f525945d6007d045411a1a2f7b559ef61e",
+      "afterSha256": "70681c2e6c14a895dadf64470997798c1728a2473db407dd87f39850148ba3ae"
+    },
+    {
+      "path": "tests/e2e/extension.spec.mjs",
+      "beforeSha256": "cd4d271aecf245a9fb4aa98572510e6f6ec88b24faa4073f4b2fa1e7fbdc272b",
+      "afterSha256": "22692548c13be3b7a3a3566a49fd151e981f0dd5a191a80b6c5b446b6345b5e5"
+    }
+  ],
+  "buildHashes": [
+    {
+      "path": "apps/extension/dist/background.js",
+      "beforeSha256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "afterSha256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "size": 766877,
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/content.js",
+      "beforeSha256": "0a0413fc5ca781c806512183dfd38ab73dac0b4bd835f1d50c25eccccb89b77c",
+      "afterSha256": "2dd19817a0b47e058685d5f47e07507c98d913db97a7da41318a70d776c94338",
+      "size": 825024,
+      "changed": true
+    },
+    {
+      "path": "apps/extension/dist/manifest.json",
+      "beforeSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "afterSha256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "size": 558,
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.css",
+      "beforeSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "afterSha256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "size": 3576,
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.html",
+      "beforeSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "afterSha256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "size": 2823,
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.js",
+      "beforeSha256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "afterSha256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "size": 762130,
+      "changed": false
+    },
+    {
+      "path": "apps/extension/dist/THIRD_PARTY_NOTICES.txt",
+      "beforeSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "afterSha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "size": 1072,
+      "changed": false
+    }
+  ],
+  "buildReproducibility": {
+    "identical": true,
+    "files": 7,
+    "command": "node scripts/build.mjs",
+    "before": {
+      "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "apps/extension/dist/content.js": "2dd19817a0b47e058685d5f47e07507c98d913db97a7da41318a70d776c94338",
+      "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "after": {
+      "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "apps/extension/dist/content.js": "2dd19817a0b47e058685d5f47e07507c98d913db97a7da41318a70d776c94338",
+      "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "logSha256": "c02aa461429924aa81d0ea7f22ab65f06338813261cb788979bd83ca9480b1ff"
+  },
+  "runs": [
+    {
+      "run": "red-run",
+      "command": "node node_modules/@playwright/test/cli.js test tests/e2e/extension.spec.mjs --config .runtime/s21/playwright-red.config.mjs --grep 'S21 R04 rapid heading'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T14:48:00.740Z",
+        "duration": 9871.445,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+          "status": "unexpected",
+          "attempts": [
+            "failed"
+          ]
+        }
+      ],
+      "logSha256": "a4d30b5dd6e149555c128e90da7d056dbf6b65518d8e68a2114a74f4f7ad70c1",
+      "resultsSha256": "9343620817881141bbb55cf308da7c43f5c0cb00be7aac1d4aa824adddcee77b"
+    },
+    {
+      "run": "red-final-tests",
+      "command": "node node_modules/@playwright/test/cli.js test old-build.spec.mjs --config .runtime/s21/playwright-old-build.config.mjs --grep 'S21 R04 rapid heading'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T14:58:27.654Z",
+        "duration": 10246.002,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+          "status": "unexpected",
+          "attempts": [
+            "failed"
+          ]
+        }
+      ],
+      "logSha256": "e189d3b6f38b708b45adbe64be24f50c9237030241cbc8e70320f7a450533b66",
+      "resultsSha256": "afd3d284f8f80447c793a44bb6ac35f3cdf1fc1b269254177d5559af7353a0cc"
+    },
+    {
+      "run": "green-targeted-1",
+      "command": "node node_modules/@playwright/test/cli.js test tests/e2e/extension.spec.mjs --config .runtime/s21/playwright-targeted.config.mjs --grep 'S21 R04'",
+      "exit": 0,
+      "stats": {
+        "startTime": "2026-11-30T14:50:21.274Z",
+        "duration": 48800.839,
+        "expected": 10,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid other-group Enter rejects stale Child authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 document-exit Enter has no stale target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 page-control Enter has no stale target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid inside-scope Enter and mouse lock retain exact Child filters",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 trusted keyboard scope wins over outside pointer",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 trusted keyboard scope rejects redirected focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 remove during pending input invalidates without stale lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 hide during pending input invalidates without stale lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "logSha256": "fd956fb0e3c7444872e97df9c8e2be4ca7711be71ddebfce3203a577c72faf8e",
+      "resultsSha256": "84a5b2dc178e17b479292ddac62fdc98a665f2ff1c0529f95a40598dd0f08b03"
+    },
+    {
+      "run": "full-run",
+      "command": "node node_modules/@playwright/test/cli.js test --config .runtime/s21/playwright-full.config.mjs",
+      "exit": 0,
+      "stats": {
+        "startTime": "2026-11-30T14:52:24.950Z",
+        "duration": 289676.15400000004,
+        "expected": 77,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 M01/L06 trusted singleton lock survives pointer travel and Manual clears prior history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 stepped article to li discovers Child and preserves its trusted lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 stepped heading to li discovers Child and preserves its trusted lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 stepped page to li discovers Child and preserves its trusted lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 refresh preserves valid exclusions and clears positional Undo history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid other-group Enter rejects stale Child authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 document-exit Enter has no stale target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 page-control Enter has no stale target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid inside-scope Enter and mouse lock retain exact Child filters",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 trusted keyboard scope wins over outside pointer",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 trusted keyboard scope rejects redirected focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 remove during pending input invalidates without stale lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 hide during pending input invalidates without stale lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 discovery refresh rejects old revision instead of confirming another scope",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 refreshed candidate membership still invalidates replaced items",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 locking after stepped travel preserves reachable Child and Parent alternatives",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01 reviewed child scope survives click and same-target pointer movement",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01 reviewed child scope survives Enter and same-target pointer movement",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01 deliberate parent remains twenty and invalidated child fails closed",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01b Enter freezes displayed catalogue with unrelated body focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01b Enter freezes displayed catalogue with unrelated nav focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M02-R eligible nested link icon cannot navigate or open a tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M02-R eligible nested link Control cannot navigate or open a tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M02-R eligible nested link middle cannot navigate or open a tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 L04-R relocated overlay cannot survive or confirm inside a hidden container",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N02.2 CONFIRM without lock is explicitly rejected by content boundary",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N02.3 queued panel action retains reviewed snapshot across delayed STATUS",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 focus steering during real Tab cannot replace the reviewed preview",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M01 focus gate rejects script focus after the genuine Tab window expires",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 EXT-12 keyboard-only table fixture record is reachable",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 EXT-12 keyboard-only single fixture record is reachable",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 L04 overlay host attribute tampering cleans in the mutation microtask",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 alternative scope is revalidated before exposing a stale count",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 eligible link pointerdown handlers cannot navigate before picker capture",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 CSSOM root hiding prevents confirmation even without an attribute mutation",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 L04 valid overlay with reserved scrollbar gutter remains selectable and confirmable",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 popup mapping delay fails closed and recovers only its explicit source target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 M01 synthetic pointer and programmatic focus cannot steer the preview",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 M02 singleton link locks without navigation; cancellation restores normal link behavior",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L03 SEC-01 actual content-script message reaches and is rejected by the broker sender boundary",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L04 overlay is closed and host hiding/removal invalidates safely",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L04 ALG-05 unrelated mutation preserves selection; selected subtree mutation invalidates",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L02 two host windows keep independent panel targets across focus changes",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-04 overlays track scroll/resize without layout shift",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-06/08 stable include/exclude, undo and reselect",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-09 navigation revokes consent and rejects stale commands",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-09 tab switch cleans old selection and never injects next tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-05 DOM mutation invalidates selected scope",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "SEC-01/04 page messages cannot activate picker or UI script",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-12 keyboard lock/cancel and panel at narrow light/dark widths",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-06 parent/child candidates and manual singleton",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-10 worker stop recovers by revoking old lease",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-11/SEC-18 unauthorized local path denied before injection",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-04 hovering a singleton clears old group outlines and outlines the hovered element",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-07/SEC-02 hovering a page control clears the old candidate and preserves its normal click",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "SEC-01 page-dispatched input cannot lock a group on behalf of the user",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-01 / EXT-05 exact independent catalogue keys, no sidebar",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-02 singleton never becomes repeating group",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-03 table excludes header and footer",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-04 nested groups remain independent",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-01 variable card count and field changes do not hardcode gold selector",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "SEC-02 password, hidden fields, scripts and forms are ineligible",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-05 locked match-set revalidation rejects replacement",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N02.4 ALG-05 revalidation rejects an added eligible member outside the stored identities",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "bounded grouping supports 100 and 1000 cards; reports measured p95",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "logSha256": "ced9e54b98d1602d8c3c8eb1a2af721690bdab534ed6922312328d5f020ac5ba",
+      "resultsSha256": "a184b9b03ab98aba6c9405278759601c5a3d99f431b1ef8b8b7fd5e237621bc4"
+    },
+    {
+      "run": "history-probe",
+      "command": "node node_modules/@playwright/test/cli.js test history-probe.spec.mjs --config .runtime/s21/playwright-history-probe.config.mjs --grep 'preservation probe'",
+      "exit": 1,
+      "stats": {
+        "startTime": "2026-11-30T14:55:50.885Z",
+        "duration": 6143.697,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S21 preservation probe document exit keeps same-target Undo",
+          "status": "unexpected",
+          "attempts": [
+            "failed"
+          ]
+        }
+      ],
+      "logSha256": "47c088a7a856689f04e677740dddd58277618d98876f3b7923dfbd09ca1fb2f3",
+      "resultsSha256": "c589c5111d994ce8119f065dc75f6055edb1a61146589c91455a9cb917a7bcc8"
+    },
+    {
+      "run": "full-final",
+      "command": "node node_modules/@playwright/test/cli.js test --config .runtime/s21/playwright-final.config.mjs",
+      "exit": 0,
+      "stats": {
+        "startTime": "2026-11-30T14:58:26.949Z",
+        "duration": 289843.504,
+        "expected": 78,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "title": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 M01/L06 trusted singleton lock survives pointer travel and Manual clears prior history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 stepped article to li discovers Child and preserves its trusted lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 stepped heading to li discovers Child and preserves its trusted lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 stepped page to li discovers Child and preserves its trusted lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 refresh preserves valid exclusions and clears positional Undo history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid other-group Enter rejects stale Child authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 document-exit Enter has no stale target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 page-control Enter has no stale target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 rapid inside-scope Enter and mouse lock retain exact Child filters",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 trusted keyboard scope wins over outside pointer",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 trusted keyboard scope rejects redirected focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 remove during pending input invalidates without stale lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 hide during pending input invalidates without stale lock",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S21 R04 document exit preserves same-target Undo history",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 discovery refresh rejects old revision instead of confirming another scope",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 refreshed candidate membership still invalidates replaced items",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S6 D01 locking after stepped travel preserves reachable Child and Parent alternatives",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01 reviewed child scope survives click and same-target pointer movement",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01 reviewed child scope survives Enter and same-target pointer movement",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01 deliberate parent remains twenty and invalidated child fails closed",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01b Enter freezes displayed catalogue with unrelated body focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N01b Enter freezes displayed catalogue with unrelated nav focus",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M02-R eligible nested link icon cannot navigate or open a tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M02-R eligible nested link Control cannot navigate or open a tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M02-R eligible nested link middle cannot navigate or open a tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 L04-R relocated overlay cannot survive or confirm inside a hidden container",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N02.2 CONFIRM without lock is explicitly rejected by content boundary",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N02.3 queued panel action retains reviewed snapshot across delayed STATUS",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 focus steering during real Tab cannot replace the reviewed preview",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 M01 focus gate rejects script focus after the genuine Tab window expires",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 EXT-12 keyboard-only table fixture record is reachable",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 EXT-12 keyboard-only single fixture record is reachable",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 L04 overlay host attribute tampering cleans in the mutation microtask",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 alternative scope is revalidated before exposing a stale count",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 eligible link pointerdown handlers cannot navigate before picker capture",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 CSSOM root hiding prevents confirmation even without an attribute mutation",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 L04 valid overlay with reserved scrollbar gutter remains selectable and confirmable",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 popup mapping delay fails closed and recovers only its explicit source target",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 M01 synthetic pointer and programmatic focus cannot steer the preview",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 M02 singleton link locks without navigation; cancellation restores normal link behavior",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L03 SEC-01 actual content-script message reaches and is rejected by the broker sender boundary",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L04 overlay is closed and host hiding/removal invalidates safely",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L04 ALG-05 unrelated mutation preserves selection; selected subtree mutation invalidates",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L02 two host windows keep independent panel targets across focus changes",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-04 overlays track scroll/resize without layout shift",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-06/08 stable include/exclude, undo and reselect",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-09 navigation revokes consent and rejects stale commands",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-09 tab switch cleans old selection and never injects next tab",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-05 DOM mutation invalidates selected scope",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "SEC-01/04 page messages cannot activate picker or UI script",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-12 keyboard lock/cancel and panel at narrow light/dark widths",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-06 parent/child candidates and manual singleton",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-10 worker stop recovers by revoking old lease",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-11/SEC-18 unauthorized local path denied before injection",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-04 hovering a singleton clears old group outlines and outlines the hovered element",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "EXT-07/SEC-02 hovering a page control clears the old candidate and preserves its normal click",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "SEC-01 page-dispatched input cannot lock a group on behalf of the user",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-01 / EXT-05 exact independent catalogue keys, no sidebar",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-02 singleton never becomes repeating group",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-03 table excludes header and footer",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-04 nested groups remain independent",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-01 variable card count and field changes do not hardcode gold selector",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "SEC-02 password, hidden fields, scripts and forms are ineligible",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "ALG-05 locked match-set revalidation rejects replacement",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S5 N02.4 ALG-05 revalidation rejects an added eligible member outside the stored identities",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        },
+        {
+          "title": "bounded grouping supports 100 and 1000 cards; reports measured p95",
+          "status": "expected",
+          "attempts": [
+            "passed"
+          ]
+        }
+      ],
+      "logSha256": "98f60a3d0f618f2d472217120e5d600071607700d98aaa764df5e59f565c26fb",
+      "resultsSha256": "bbe5e7b93bf95a2f52e055cc3f641b08af675e84134b7f1557990969612ae94e"
+    }
+  ],
+  "observations": {
+    "S21_R04_RACE": [
+      {
+        "run": "red-run",
+        "actual": {
+          "destination": "heading",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 693116843,
+            "documentId": "F456132E61B81CBF524D46DC8873A97E",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "red-run",
+        "actual": {
+          "destination": "heading",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 693116843,
+            "documentId": "7BA89579F661C0DCB6D9FA840D1D12C1",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "red-run",
+        "actual": {
+          "destination": "heading",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 693116843,
+            "documentId": "36E44EF39E8351B23C4B87713EC66EAB",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "red-final-tests",
+        "actual": {
+          "destination": "heading",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1616707192,
+            "documentId": "39924382DBD306AE667E54650E1A3C1E",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "red-final-tests",
+        "actual": {
+          "destination": "heading",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1616707192,
+            "documentId": "D01807E9D1B98935B8BDF545A53CECB2",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "red-final-tests",
+        "actual": {
+          "destination": "heading",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1616707192,
+            "documentId": "31BBEEC2A63473C722F2506FC43C44AE",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "heading",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1674253271,
+            "documentId": "451EE2D51F72E3ED3BE3C9D76D0C2D01",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "heading",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1674253271,
+            "documentId": "5D55EF2DA1C4BAF6CD44458E7564BAD1",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "heading",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1674253271,
+            "documentId": "292A72F6A0BD397D6BEBCB0C82D8C297",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1660681082,
+            "documentId": "ABD1631911E20352E417248848A93327",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1660681082,
+            "documentId": "372926937359D9BAFC86CD179F16C7B8",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1660681082,
+            "documentId": "84C47C34B1391E123F547FAE1A9E1C95",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "heading",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 231702956,
+            "documentId": "75957597DC56D1D59D4CCF81CF2600F4",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "heading",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 231702956,
+            "documentId": "DF8560734D2C69C283B0A6AA6A876D08",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "heading",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 231702956,
+            "documentId": "354884F13C369C3312AEED28206914A3",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1884164023,
+            "documentId": "A3C35804F4EE0656F833AD1D00454F52",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1884164023,
+            "documentId": "91327C823724B9433AD87DEACF3B5B35",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 1884164023,
+            "documentId": "52D855994D2819E3571BEA65E39A730F",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "heading",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 17830216,
+            "documentId": "901C1D8C12B8EE5FB30EEC2086895170",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "heading",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 17830216,
+            "documentId": "A7EC66ACBB9B6EB07DF47F8B00658983",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "heading",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 17830216,
+            "documentId": "C18C5684B93B23F7F3962E34E63C1DFB",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "A",
+              "record": "p01",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 0,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 594726261,
+            "documentId": "C36CF73D899D2D4D4F84B6E0F25981F1",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 1,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 594726261,
+            "documentId": "364E949DB1557EE0D0C87AB0B606A09D",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "other-group",
+          "attempt": 2,
+          "before": {
+            "state": "selecting",
+            "revision": 3
+          },
+          "after": {
+            "tabId": 594726261,
+            "documentId": "46E4C7F3795032FE1247A50391802F96",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 2,
+            "candidateTotal": 3,
+            "confirmed": false,
+            "message": "Point inside the reviewed scope to lock it, or use Parent/Child or Reselect.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      }
+    ],
+    "S21_R04_INVALID": [
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "document-exit",
+          "after": {
+            "tabId": 1415964279,
+            "documentId": "6B231F3AF8E78BB94788464EE87D44BE",
+            "generation": 1,
+            "candidateRevision": 3,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Target unavailable. Hover or Tab to an item before locking.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": true
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "destination": "page-control",
+          "after": {
+            "tabId": 1134173833,
+            "documentId": "412D15E1C022012412B5C5F6DB0013A2",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 0,
+            "candidateTotal": 1,
+            "confirmed": false,
+            "message": "This target is not selectable. Hover or Tab to a visible item.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "BUTTON",
+              "record": null,
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "document-exit",
+          "after": {
+            "tabId": 1425295990,
+            "documentId": "D5B29B28DE74A0BA2CE14280266A1F24",
+            "generation": 1,
+            "candidateRevision": 3,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Target unavailable. Hover or Tab to an item before locking.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": true
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "destination": "page-control",
+          "after": {
+            "tabId": 791632430,
+            "documentId": "045871D48DA3035202CDF64A57D69CC2",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 0,
+            "candidateTotal": 1,
+            "confirmed": false,
+            "message": "This target is not selectable. Hover or Tab to a visible item.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "BUTTON",
+              "record": null,
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "document-exit",
+          "after": {
+            "tabId": 1710784001,
+            "documentId": "05C1F5A401EE40373ED2E1248D87F7A9",
+            "generation": 1,
+            "candidateRevision": 3,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Target unavailable. Hover or Tab to an item before locking.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": true
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "destination": "page-control",
+          "after": {
+            "tabId": 1774678235,
+            "documentId": "D0F2476B648F9755D7B3341AE4F3F351",
+            "generation": 1,
+            "candidateRevision": 4,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 0,
+            "candidateTotal": 1,
+            "confirmed": false,
+            "message": "This target is not selectable. Hover or Tab to a visible item.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          },
+          "events": [
+            {
+              "type": "pointerout",
+              "key": null,
+              "trusted": true,
+              "tag": "LI",
+              "record": "note-a",
+              "outsideDocument": false
+            },
+            {
+              "type": "pointermove",
+              "key": null,
+              "trusted": true,
+              "tag": "BUTTON",
+              "record": null,
+              "outsideDocument": false
+            },
+            {
+              "type": "keydown",
+              "key": "Enter",
+              "trusted": true,
+              "tag": "BODY",
+              "record": null,
+              "outsideDocument": false
+            }
+          ]
+        }
+      }
+    ],
+    "S21_R04_KEYBOARD": [
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "redirect": false,
+          "view": {
+            "tabId": 2003621709,
+            "documentId": "E6A26B9A29503BDEB36C66ADEF356807",
+            "generation": 1,
+            "candidateRevision": 16,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          }
+        }
+      },
+      {
+        "run": "green-targeted-1",
+        "actual": {
+          "redirect": true,
+          "view": {
+            "tabId": 1596008005,
+            "documentId": "33527B96262DFFB4DEDEB5C189076399",
+            "generation": 1,
+            "candidateRevision": 15,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Target unavailable. Hover or Tab to an item before locking.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          }
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "redirect": false,
+          "view": {
+            "tabId": 1200641269,
+            "documentId": "71E90E1C83135DE29392679F05D7F019",
+            "generation": 1,
+            "candidateRevision": 16,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          }
+        }
+      },
+      {
+        "run": "full-run",
+        "actual": {
+          "redirect": true,
+          "view": {
+            "tabId": 1315036530,
+            "documentId": "C6C70FBAEE4D3602244FF1343DD288C5",
+            "generation": 1,
+            "candidateRevision": 15,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Target unavailable. Hover or Tab to an item before locking.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          }
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "redirect": false,
+          "view": {
+            "tabId": 349934661,
+            "documentId": "1F839D9C1D280C83AD27AD940E0C4EEE",
+            "generation": 1,
+            "candidateRevision": 16,
+            "manualAvailable": true,
+            "state": "locked",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Group locked. Review scope and Confirm Selection.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          }
+        }
+      },
+      {
+        "run": "full-final",
+        "actual": {
+          "redirect": true,
+          "view": {
+            "tabId": 1128624704,
+            "documentId": "9BD1A6EEE005B6F1BADF74979026D4B5",
+            "generation": 1,
+            "candidateRevision": 15,
+            "manualAvailable": false,
+            "state": "selecting",
+            "count": 2,
+            "scope": "ul > li",
+            "confidence": "high",
+            "candidateIndex": 1,
+            "candidateTotal": 2,
+            "confirmed": false,
+            "message": "Target unavailable. Hover or Tab to an item before locking.",
+            "recordIds": [
+              "note-b",
+              "note-c"
+            ],
+            "excludedIds": [
+              "note-a"
+            ]
+          }
+        }
+      }
+    ],
+    "S21_UNDO_PRESERVATION": [
+      {
+        "run": "history-probe",
+        "actual": {
+          "tabId": 1960203939,
+          "documentId": "54BB45CEF1669A4745380AC6356A55F3",
+          "generation": 1,
+          "candidateRevision": 6,
+          "manualAvailable": false,
+          "state": "selecting",
+          "count": 2,
+          "scope": "ul > li",
+          "confidence": "high",
+          "candidateIndex": 1,
+          "candidateTotal": 2,
+          "confirmed": false,
+          "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.",
+          "recordIds": [
+            "note-b",
+            "note-c"
+          ],
+          "excludedIds": [
+            "note-a"
+          ]
+        }
+      }
+    ]
+  },
+  "unitIntegration": {
+    "command": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+    "exit": 0,
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "skip": 0,
+    "logSha256": "66acaeddfc8f1e2c75bb8373f3b52e13d7d15ef16c066fa602d0cfb699ce8ad4"
+  },
+  "securitySubset": {
+    "command": "node --test tests/unit/security.test.mjs tests/integration/broker.test.mjs",
+    "exit": 0,
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skip": 0,
+    "logSha256": "4ce6ae25356f48b6956ffed46afacef6d2250273d94da80a4ac9789fa1db2a7d"
+  },
+  "checks": {
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build": {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "logSha256": "c02aa461429924aa81d0ea7f22ab65f06338813261cb788979bd83ca9480b1ff"
+    },
+    "npmAttempts": "NOT RUN: npm unavailable in current shell; stale LASTEXITCODE output ignored. Direct installed Node CLI equivalents executed successfully."
+  },
+  "initialDraftBuildHashes": {
+    "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+    "apps/extension/dist/content.js": "e314812682168a181f2dc04d37da7dc2fe7e1a07c471f87c579ae667ce14dd5e",
+    "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+    "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+  },
+  "redFinalHarness": {
+    "onlyChange": "cp source: apps/extension/dist -> .runtime/s21/prior-build; assertions unchanged",
+    "sha256": "b4b19ab5d0acf9a4ff99d9806c58235710ce75959f9a4c479dd90a43b9b5d69c",
+    "preFixBuildHashes": {
+      "apps/extension/dist/background.js": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "apps/extension/dist/content.js": "0a0413fc5ca781c806512183dfd38ab73dac0b4bd835f1d50c25eccccb89b77c",
+      "apps/extension/dist/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "apps/extension/dist/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "apps/extension/dist/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "apps/extension/dist/sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "apps/extension/dist/THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  },
+  "priorImmutableCount": 73,
+  "priorEvidenceCount": 18,
+  "receiptCreated": false,
+  "remoteWrites": false,
+  "recordValidation": {
+    "status": "PASS",
+    "markdownFiles": 184,
+    "resolvedLocalReferences": 1110,
+    "introducedBrokenReferences": 0,
+    "existingImmutablePortabilityIssues": 3,
+    "privacySecretsWhitespace": "PASS",
+    "approvedNormativePayloadsPreserved": 25,
+    "carryRowsPreserved": 6
+  }
+}

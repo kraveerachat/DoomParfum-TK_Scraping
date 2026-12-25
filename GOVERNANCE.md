@@ -1,5 +1,5 @@
 # Tk-Web-Scraper — governance entry point
-Status: PROPOSED, TKS-GOV-001. This standalone docs-only governance proposal is separate from the Master Plan PR #1. Neither draft is an approved implementation plan.
+Status: APPROVED via Owner merge PR #2 `ffb9468dad7e383232fa7144e9cbfdbde58835ac`. Master Plan PR #1 subsequently merged at `ca385cb07d64df2e71303df7a003990d4d7bee0f`. Root/vault pointers were reconciled in planning S3 and verified on combined main for TKS-IMP-001. Historical proposal wording below describes the original gate sequence; current merged governance controls.
 
 ## Read first
 - [ChatGPT workflow](Structure%20DB%20Obsidian/06_Engineering/Governance/01_ChatGPT_Workflow/WORKFLOW.md) — Owner dialogue, planning, PR routing, prompts, independent review, continuity.

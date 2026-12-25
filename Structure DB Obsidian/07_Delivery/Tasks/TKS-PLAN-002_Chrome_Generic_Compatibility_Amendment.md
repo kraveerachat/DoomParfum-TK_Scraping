@@ -2,16 +2,35 @@
 id: TKS-PLAN-002
 project: DoomParfum-TK_Scraping
 type: class-c-planning-amendment
-status: local-preparation-complete-publication-blocked
+status: merged
 classification: PUBLIC_SAFE
 updated: 2026-11-28
 requirements: [R01.01, R01.05, R02.06, R02.07, R02.08, R03.05, R06.04, R13.06, R13.07, R13.08, R16.04]
-planning_pr: null
+planning_pr: 3
 implementation_authorized: false
 publication_authorized: false
 ---
 # TKS-PLAN-002 — Chrome-only and generic compatibility amendment
 
+## Current Task — S15 post-merge event reconciliation
+
+TKS-PLAN-002 is MERGED via [PR #3](https://github.com/kraveerachat/DoomParfum-TK_Scraping/pull/3).
+Owner `kraveerachat` merged at `cde0623efd2288d768bd3c2c68841b22a8303705`; approved head `3723244a49a9d9aa07913db52f6d7ad85f11472f`.
+Scope36 Markdown paths:25 normative/11 supporting. The original S1 immutable report/summary
+remain unchanged; their publication-blocked snapshot is historical, not the current state.
+S2 push was interrupted before local confirmation. Owner S15 instruction reports ChatGPT's
+remote readback and Draft PR creation under the bounded exception; actual PR head/files and
+timeline corroborate publication and a subsequent Draft-to-ready event. GitHub metadata does
+not attribute the human/agent behind the shared account. Ready2026-11-27T20:13:01Z;
+closed/reopened20:16:22Z/20:16:28Z; Owner merge20:20:33Z. S15 creates no remote event.
+
+Main is protected; Ruleset-X01 active/no bypass/required PR/deletion/non-fast-forward;
+Owner-Only-Merge active/restricted updates/admin bypass `pull_request`; auto-merge false.
+The TKS-PLAN-002 publishing exception EXPIRED at its task boundary and cannot authorize001.
+Owner separately authorizes only local history-preserving001 integration in S15. Future002
+implementation/source approvals remain NO. See [[2026-11-28_TKS-IMP-001_S15_Report]] and [[2026-11-28_TKS-IMP-001_S15_Summary]].
+
+## Historical S1 task snapshot — preserved
 ## Current Task
 
 Codex / Class C / LOCAL_ONLY / S1 / 2026-11-28 Asia/Bangkok.
@@ -104,3 +123,9 @@ Local checkpoint is the commit containing S1 records; use `git log -1` on this p
 or the final handoff for its exact SHA. No PR URL; no push/PR/merge. Preserve implementation
 checkpoint `901463aa11f2ac33f0339547927e85f672006845`. Owner resolves publishing gates and separately authorizes future publication,
 then reviews and merges the amendment before any authorized IMP-001 integration or scope acceptance.
+
+
+## S15 post-merge register
+| Session | Result | Effective checkpoint | Evidence |
+|---|---|---|---|
+| IMP-001 S15 | PLAN-002 MERGED; bounded publication exception EXPIRED | cde0623efd2288d768bd3c2c68841b22a8303705 | [[2026-11-28_TKS-IMP-001_S15_Report]] |

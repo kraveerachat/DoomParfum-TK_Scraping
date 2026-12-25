@@ -1,0 +1,10 @@
+{
+  "manifest_version":3,"name":"Tk-Web-Scraper · Fixture Workbench","version":"0.1.0",
+  "description":"Local visual group picker for owned synthetic fixtures. No live extraction.",
+  "minimum_chrome_version":"116",
+  "permissions":["activeTab","scripting","sidePanel","storage"],
+  "action":{"default_title":"Open Tk-Web-Scraper"},
+  "background":{"service_worker":"background.js","type":"module"},
+  "side_panel":{"default_path":"sidepanel.html"},
+  "content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; base-uri 'none'"}
+}
