@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { build } from 'esbuild';
-import { cards as page_, even, holdout, offpage, plain, query, review, shop, table, thousand } from './pages.mjs';
+import { cards as page_, even, holdout, offpage, plain, query, review, shop, styledLine, table, thousand } from './pages.mjs';
 
 const bundle = (await build({ stdin: { contents: `import * as f from './apps/extension/src/site/fields.ts';
 globalThis.read = (selector, over = {}) => { const nodes = [...document.querySelectorAll(selector)], end = Date.now() + 4000, { plan, dropped } = f.discover(nodes, end);
@@ -178,4 +178,38 @@ test('review 3: text before the start of a scrolling box or far beside its recor
     const moved = left => `<h2>Seen</h2><p style="position:absolute;left:${left}px">HIDDEN</p>`;
     for (const [left, style] of [[-300, '#list{overflow:auto;position:relative;margin-left:600px}'], [5000, 'body{overflow-x:hidden}']])
         expect(JSON.stringify(await read(page, page_([moved(left), moved(left)], style), '#list > article')), style).not.toContain('HIDDEN');
+});
+
+test('review 4.1: classes that describe only the look never vouch for a value', async ({ page }) => {
+    for (const cls of ['ml-2 small', 'ml-auto', 'is-size-6', 'size-4', 'a-size-base', 'u-type-small', 'link-dark', 'img-caption', 'badge-sale', 'info-title', 'text-title', 'mt-2'])
+        expect(doubt(await read(page, styledLine(cls), '#list > article'), '2016'), cls).toEqual(['optional']);
+    for (const cls of ['size', 'bottle-size', 'product__year', 'tile_brand__a1', 'releaseYear', 'link-dark year', 'year link-dark']) expect(doubt(await read(page, styledLine(cls), '#list > article'), '2016'), cls).toEqual(['']);
+});
+test('review 4.2: a value that is also a label word is read, or its column is marked', async ({ page }) => {
+    const heads = await read(page, review.typed('th'), '#list > article');
+    expect(values(heads.column('Type'))).toEqual(['Perfume', 'Body mist', 'Year', 'Hair mist']);
+    const plain = await read(page, review.typed('td', 'Fragrance'), '#list > article');
+    expect(values(plain.column('Type (check)'))).toEqual(['Perfume', 'Body mist', 'Fragrance', 'Hair mist']);
+    // A stronger label word may be a row of headings, so every value stays in a marked column without a name.
+    const strong = await read(page, review.typed('td'), '#list > article');
+    expect(values(strong.column('Column 2 (check)'))).toEqual(['Perfume', 'Body mist', 'Year', 'Hair mist']);
+    expect(plain.plan.find(p => p.label === 'Brand').doubt).toBe('');
+    const colons = await read(page, review.colons, '#list > article');
+    expect(values(colons.column('Sold by'))).toEqual(['Shop 1', 'Shop 2']);
+    expect(values(colons.column('Edition'))).toEqual(['Year', 'Year']);
+});
+test('review 4: currencies stay with their number, and invisible characters and icon names are dropped', async ({ page }) => {
+    const out = await read(page, review.currencies, '#list > article');
+    expect(values(out.column('Price'))).toEqual(['$29', '€31', '฿900']);
+    expect(values(out.column('Note'))).toEqual(['x0 2020 softly', 'x1 2020 softly', 'x2 2020 softly']);
+    const splits = await read(page, review.splits, '#list > article');
+    expect(values(splits.column('Price'))).toEqual(['฿2,900.00', '$29 99', '1,200 ฿', '฿3,400 ฿2,720', '$29 35']);
+    expect(values(splits.column('Price (new)'))[3]).toBe('฿2,720');
+    expect(values(splits.column('Price (old)')).slice(3)).toEqual(['฿3,400', '35']);
+    const reduced = await read(page, review.reduced, '#list > article');
+    expect(reduced.plan.map(p => [p.label, p.doubt])).toEqual([['Name', ''], ['Price', ''], ['Price (old)', ''], ['Price 2', '']]);
+    const uneven = await read(page, review.uneven, '#list > tr');
+    expect(uneven.plan.filter(p => !p.doubt).map(p => p.label)).toEqual(['Name', 'Kind', 'Year']);
+    expect(values(uneven.column('Kind'))).toEqual(['EDP', 'missing', 'ambiguous', 'EDT']);
+    expect(doubt(uneven, '2020')).toEqual(['position']);
 });

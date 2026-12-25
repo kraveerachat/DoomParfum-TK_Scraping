@@ -5,7 +5,7 @@ type Step = { tag: string; cls?: string; cell?: number; of?: number; prop?: stri
 type Path = { steps: Step[]; attribute: 'text' | 'href' | 'src' };
 export type Plan = Suggestion & { locator: Path };
 const excluded = 'script,style,noscript,template,iframe,object,embed,svg,canvas,video,audio,form,input,textarea,select,datalist,button,' +
-    '[contenteditable]:not([contenteditable="false"]),[role="textbox"],[hidden],[inert],[aria-hidden="true"]:not(del,ins),[data-tks-overlay]';
+    '[contenteditable]:not([contenteditable="false"]),[role="textbox"],[hidden],[inert],[aria-hidden="true"]:not(del,ins),[data-tks-overlay],[class*="material-icons"],[class*="material-symbols"]';
 const maxDepth = 24;
 const maxNodes = 400;
 const tables = new Set(['td', 'th']);
@@ -14,7 +14,13 @@ const semantic = /^(h[1-6]|img|del|ins|s|time)$/;
 /** Words in a class name that say what the value is. Other names, such as text-sm or meta, only describe its look. */
 const meaning = /(^|[^a-z])(brand|house|maker|designer|manufacturer|name|title|year|date|gender|sex|price|cost|sale|amount|size|volume|ml|type|category|family|concentration|edition|notes?|accords?|rating|score|reviews?|sku|code|id|perfumer|nose|stock|award|country|origin|desc|description|link|photo|image|img)([^a-z]|$)/;
 const spaced = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
-const meaningful = (name: string) => !/^(text|font|type|fs|fw)-/.test(name) && meaning.test(spaced(name));
+/** Names of layout tools that contain such a word by accident, such as ml-2 for a left margin or size-4. */
+const look = /^(text|font|type|fs|fw|is|has|u)-|font-size|(^|-)ml-|(^|-)(size|type|title)-(\w*\d\w*|[a-z]|auto|base|full|fit|min|max|px|[xs]s|sm|md|lg|xl|mini|micro|tiny|small|medium|large|normal|regular|bold|thumbnail)(-|$)|(^|-)origin-(top|bottom|left|right|center)/;
+const meaningful = (name: string) => !look.test(name) && meaning.test(spaced(name));
+/** Words that can name a column but are also common in names for its look, so they do not prove what a value is. */
+const loose = /(^|[^a-z])(title|link|photo|image|img|sale|id|note)(?=[^a-z]|$)/g;
+const vouches = (name: string) => meaningful(name) && (/(product|item|perfume|fragrance)[-_ ]*title/.test(spaced(name)) || meaning.test(spaced(name).replace(loose, '$1')));
+const worth = (name: string) => vouches(name) ? 2 : meaningful(name) ? 1 : 0;
 
 // Page layout cannot change during one synchronous read, so each node is measured once per read.
 let measured = new WeakMap<Node, boolean>();
@@ -111,7 +117,7 @@ function gaps(el: Element): [boolean, boolean] {
 /** Whether two texts in touching elements are separate values, such as an old and a new price, and not one value in two styles. */
 function apart(left: string, right: string, siblings: boolean) {
     const ends = (a: RegExp, b: RegExp) => a.test(left) && b.test(right);
-    if (ends(/[\d%)\p{Ll}\p{Lo}]$/u, /^\p{Sc}/u) || ends(/\d\s*\p{Sc}$/u, /^[\d\p{L}]/u) || ends(/\d$/, /^([-\u2212+]?\d|\p{Lu}|\()/u) || ends(/[\p{Ll}\p{Lo}]$/u, /^[\d(]/u) || ends(/[%)]$/, /^[\p{L}\d]/u)) return true;
+    if (ends(/[\d%)\p{Ll}\p{Lo}]$/u, /^\p{Sc}/u) || ends(/^[^\p{Sc}]*\d\s*\p{Sc}$/u, /^[\d\p{L}]/u) || ends(/\d$/, /^([-\u2212+]?\d|\p{Lu}|\()/u) || ends(/[\p{Ll}\p{Lo}]$/u, /^[\d(]/u) || ends(/[%)]$/, /^[\p{L}\d]/u)) return true;
     // One word can change its style half-way, as in McQueen, so letters are split only between two neighbouring elements.
     return siblings && (ends(/\p{Lu}$/u, /^[\d(]/) || ends(/\p{Ll}$/u, /^\p{Lu}/u) || ends(/\p{Lu}{2}$/u, /^\p{Lu}\p{Ll}/u) || ends(/\p{Lo}$/u, /^\p{Script=Latin}/u) || ends(/\p{Script=Latin}$/u, /^\p{Lo}/u));
 }
@@ -120,7 +126,8 @@ function safeText(el: Element): string | null {
     const visit = (node: Node, parent: Element | null): boolean => {
         if (++nodes > maxNodes) return false;
         if (node.nodeType === Node.TEXT_NODE && parent && node.nodeValue) {
-            const added = !node.nodeValue.trim() ? ' ' : textShown(node, parent) ? node.nodeValue : '';
+            const value = node.nodeValue.replace(/[\u00ad\u200b\u200e\u200f\u2060\ufeff]/g, ''); // these are never seen
+            const added = !value.trim() ? value && ' ' : textShown(node, parent) ? value : '';
             if (added) { text += (edge && (edge === 'script' ? /\d$/.test(text) && /^\d/.test(added) : apart(text.slice(-20), added.slice(0, 20), edge === 'siblings')) ? ' ' : '') + added; edge = ''; }
         }
         if (!(node instanceof Element)) return true;
@@ -153,19 +160,30 @@ function keyOf(el: Element): string {
 }
 const isKey = (el: Element) => (el.localName === 'dt' && !!el.parentElement?.querySelector(':scope > dd')) ||
     (el.getAttribute('itemprop') === 'name' && !!el.parentElement?.closest('[itemprop="additionalProperty"]') && !!keyOf(el.parentElement.closest('[itemprop="additionalProperty"]')!));
-const saysLabel = (cell: Element) => labelWords.test(labelText(cell)) || /[:：]\s*$/.test(visible(cell) ? safeText(cell) ?? '' : '');
+const colon = (cell: Element) => /[:：]\s*$/.test(visible(cell) ? safeText(cell) ?? '' : '');
+const saysLabel = (cell: Element) => labelWords.test(labelText(cell)) || colon(cell);
+/** Whether a plain first cell and its neighbour could both be labels, so that the pair may be a row of headings. */
+const unsure = (head: Element, value: Element) => head.localName !== 'th' && (colon(value) || (!colon(head) && saysLabel(value)));
 /** The labelled cells of a specification row inside a record: label, value, and perhaps label, value again. */
 function labelled(row: Element): [string, Element][] {
     if (!(row instanceof HTMLTableRowElement) || boundaries.has(row) || row.parentElement?.localName === 'thead' || !row.cells.length || row.cells.length % 2) return [];
     const cells = [...row.cells], pairs: [string, Element][] = [];
     for (let i = 0; i < cells.length; i += 2) {
         const head = cells[i]!, text = labelText(head), value = cells[i + 1]!;
-        if (!text || value.localName !== 'td' || (head.localName !== 'th' && !saysLabel(head)) || saysLabel(value)) return [];
-        pairs.push([text, cells[i + 1]!]);
+        if (!text || value.localName !== 'td' || (head.localName !== 'th' && !saysLabel(head))) return [];
+        // "Type | Perfume" is a label with its value; "Name | Year" is a row of headings.
+        if (unsure(head, value) && !/^(perfume|fragrance)$/i.test(labelText(value))) return [];
+        pairs.push([text, value]);
     }
     return pairs;
 }
 const hasOwnText = (el: Element) => [...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && !!node.nodeValue && !/^[\s\p{Sc}]*$/u.test(node.nodeValue) && textShown(node, el));
+/** One price whose currency, number and cents are separate parts. It is read whole, because a number without its currency is a different price. */
+function splitPrice(el: Element): boolean {
+    if (!el.children.length || el.children.length > 4 || el.querySelector('a,img,del,ins,s,strike,[itemprop]')) return false;
+    const text = safeText(el) ?? '';
+    return /^(\p{Sc} ?\d[\d.,]*( \d\d)?|\d[\d.,]*( \d\d)? ?\p{Sc})$/u.test(text) && ![...el.children].some(child => visible(child) && safeText(child) === text);
+}
 const fits = (el: Element, { tag, cls, prop, key }: Step) => el.localName === tag && (!cls || el.classList.contains(cls)) && (!prop || el.getAttribute('itemprop') === prop) && (!key || keyOf(el) === key);
 const children = (parent: Element, step: Step) => step.row
     ? [...parent.children].flatMap(row => visible(row) ? labelled(row).flatMap(([key, cell]) => key === step.key && visible(cell) ? [cell] : []) : [])
@@ -218,7 +236,7 @@ function stepTo(child: Element, uses: Map<string, number>, samples: number): Ste
     if (!tables.has(tag)) {
         const cls = [...child.classList]
             .filter(name => /^[A-Za-z_-][\w-]{0,79}$/.test(name) && ((uses.get(`${tag}.${name}`) ?? 0) > 1 || samples < 3 || (!/\d/.test(name) && meaningful(name))) && same.filter(el => el.classList.contains(name)).length === 1)
-            .reduce<string | undefined>((best, name) => best && (meaningful(best) !== meaningful(name) ? meaningful(best) : uses.get(`${tag}.${best}`)! >= uses.get(`${tag}.${name}`)!) ? best : name, undefined);
+            .reduce<string | undefined>((best, name) => best && (worth(best) !== worth(name) ? worth(best) > worth(name) : uses.get(`${tag}.${best}`)! >= uses.get(`${tag}.${name}`)!) ? best : name, undefined);
         if (cls) return { tag, cls };
         if (same.length === 1) return { tag };
     }
@@ -266,6 +284,7 @@ function pathsIn(record: Element, uses: Map<string, number>, samples: number): {
         if (!visible(el) || isKey(el) || (el.localName === 'thead' && el !== record)) return;
         if (++visited > maxNodes || steps.length > maxDepth) { limited = true; return; }
         if (el.localName === 'img') { if (rawValue(el, 'src')) add({ steps, attribute: 'src' }, el); return; }
+        if (el !== record && splitPrice(el)) { add({ steps, attribute: 'text' }, el); return; }
         if (hasOwnText(el)) add({ steps, attribute: 'text' }, el);
         if (el.localName === 'a' && rawValue(el, 'href')) add({ steps, attribute: 'href' }, el);
         for (const child of el.children) {
@@ -281,9 +300,9 @@ function pathsIn(record: Element, uses: Map<string, number>, samples: number): {
 const expired = (deadline: number) => { if (Date.now() >= deadline) throw Error('Reading this page took too long. Choose a smaller group.'); };
 
 /** A step that names its value: a label, a heading or price tag, or a class that says what it holds. */
-const named = (step: Step) => !!step.key || (!!step.prop && !/^(value|additionalProperty)$/.test(step.prop)) || semantic.test(step.tag) || (!!step.cls && meaningful(step.cls));
+const named = (step: Step) => !!step.key || (!!step.prop && !/^(value|additionalProperty)$/.test(step.prop)) || semantic.test(step.tag) || (!!step.cls && vouches(step.cls));
 /** Set when the values of one column may belong to different things. The Owner must check it, and it is never included by default. */
-function doubtOf(records: Element[], path: Path, hits: (Element | undefined)[], values: string[], ambiguous: number): Suggestion['doubt'] {
+function doubtOf(records: Element[], path: Path, hits: (Element | undefined)[], values: string[]): Suggestion['doubt'] {
     const { steps, attribute } = path;
     const lastWhere = (test: (step: Step) => boolean) => steps.reduce((found, step, i) => test(step) ? i : found, -1);
     // When the records are table rows, the place of a cell is its column. Lines inside the cell are judged like any others.
@@ -295,10 +314,15 @@ function doubtOf(records: Element[], path: Path, hits: (Element | undefined)[], 
         const alike = (record: Element) => anchor!.row ? [...record.querySelectorAll('tr')].flatMap(labelled).filter(([key]) => key === anchor!.key) : [...record.querySelectorAll(anchor!.tag)].filter(el => fits(el, anchor!));
         if (!anchor || records.some(record => alike(record).length > 1)) return 'position';
     }
+    // Rows with another number of cells have columns of their own, whose places need not mean the same.
+    const cell = steps[0];
+    if (cell && column(cell) && records.filter(record => record.querySelectorAll(`:scope > ${cell.tag}`).length === cell.of).length * 2 <= records.length) return 'position';
+    const labels = steps.filter(step => step.row).map(step => step.key);
+    if (labels.length && records.some(record => [...record.querySelectorAll('tr')].some(row => [...row.cells].some((head, i) => i % 2 === 0 && !!row.cells[i + 1] && labels.includes(labelText(head)) && unsure(head, row.cells[i + 1]!))))) return 'mixed';
     if (steps.some(step => step.prop === 'additionalProperty')) return 'mixed'; // a property whose own label could not be read
-    if (ambiguous && last < steps.length - 1) return 'repeated';
+    if (last < steps.length - 1 && records.some(record => (resolve(record, path)?.length ?? 0) > 1)) return 'repeated';
     const container: Path = { steps: steps.slice(0, last + 1), attribute: 'text' };
-    if (last < steps.length - 1 && values.length && values.length < records.length && records.some((record, i) => !hits[i] && resolve(record, container)?.length)) return 'optional';
+    if (last < steps.length - 1 && values.length && values.length < records.length && records.some((record, i) => !hits[i] && resolve(record, container)?.some(el => safeText(el) !== ''))) return 'optional';
     if (last < steps.length - 1 && attribute === 'text' && values.some(value => /^[\d.,\s]+$/.test(value)) && values.some(value => !/\d/.test(value))) return 'mixed';
     return '';
 }
@@ -368,7 +392,7 @@ export function discover(records: Element[], deadline: number): Discovery {
         numbers.set(entry, n);
     }
     const plan = kept.map((entry, i): Plan => {
-        const doubt = doubtOf(records, entry.path, entry.hits, entry.values, entry.ambiguous);
+        const doubt = doubtOf(records, entry.path, entry.hits, entry.values);
         const n = numbers.get(entry)!;
         const numeric = entry.path.attribute === 'text' && entry.values.length > 0 && entry.values.every(value => value.length < 16 && String(Number(value)) === value);
         return { id: `field-${i + 1}`, label: (n === 1 ? entry.name : `${entry.name.slice(0, 66)} ${n}`).slice(0, 70) + (doubt && ' (check)'), path: describe(entry.path).slice(0, 600), locator: entry.path,

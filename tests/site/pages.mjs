@@ -83,6 +83,15 @@ export const review = {
     holes: document('Holes', `<table><thead><tr><th>Name</th><th>Year</th></tr></thead><tbody id="list">${['2018', '', '2020'].map((year, i) => `<tr><td>N ${i}</td><td>${year}</td></tr>`).join('')}</tbody></table>`),
     onerow: cards(['2018', 'Women', '2011'].map((a, i) => `<h2>O ${i}</h2><table><tr><td>${a}</td><td>z</td></tr></table>`)),
     wordy: cards(['Women', 'Woody', 'Men'].map((v, i) => `<h2>Y ${i}</h2><div itemprop="additionalProperty" itemscope><span itemprop="value">${v}</span></div>${i ? `<span itemprop="value">w${i}</span>` : ''}`)),
+    // Fourth review: values that are label words, currencies outside the number, and rows of different length.
+    typed: (head, third = 'Year') => cards(['Perfume', 'Body mist', third, 'Hair mist'].map((type, i) => `<h2>T ${i}</h2><table><tr><${head}>Type</${head}><td>${type}</td></tr><tr><${head}>Brand</${head}><td>Orr</td></tr></table>`)),
+    colons: cards([1, 2].map(i => `<h2>C ${i}</h2><table><tr><td>Sold by:</td><td>Shop ${i}</td></tr><tr><td>Edition:</td><td>Year</td></tr></table>`)),
+    currencies: cards(['$29', '€31', '฿900'].map((price, i) => `<h2>M ${i}</h2><div class="price">${price[0]}<b>${price.slice(1)}</b></div><p class="note">x<sup>${i}</sup>2020 so\u00adft\u200bly <i class="material-icons">star</i></p>`)),
+    splits: cards(['<span>฿</span><b>2,900</b><sup>.00</sup>', '<b>$29</b><sup>99</sup>', '<span>1,200</span> <span>฿</span>', '<del>฿3,400</del><ins>฿<b>2,720</b></ins>', '$29 <del>35</del>'].map((price, i) => `<h2>P ${i}</h2><div class="price">${price}</div>`)),
+    reduced: cards(['29', '19'].map((price, i) => `<h2>Q ${i}</h2><div class="price">$${price} <del>${price - 5}</del></div><p>$<b itemprop="price">${price}</b></p>`)),
+    uneven: document('Uneven', `<table><thead><tr><th>Name</th><th>Kind</th><th>Year</th></tr></thead><tbody id="list"><tr><td>A</td><td><span>EDP</span></td><td>2018</td></tr><tr><td>B</td><td></td><td>2019</td></tr><tr><td>C</td><td colspan="2">2020</td></tr><tr><td>D</td><td><span>EDT</span></td><td>2021</td></tr></tbody></table>`),
     shared: cards([1, 2].map(n => `<h2>H ${n}</h2><dl><dt>Brand</dt><dt>House</dt><dd>Orr ${n}</dd></dl>`))
 };
 export const offpage = style => cards([review.offpage, '<h2>Seen too</h2>'], style);
+/** One optional line whose class describes only its look. */
+export const styledLine = cls => cards(['Extrait', '2016', '', 'Women', '2020'].map((line, i) => `<h3>Z ${i}</h3>${line && `<p class="${cls}">${line}</p>`}`));

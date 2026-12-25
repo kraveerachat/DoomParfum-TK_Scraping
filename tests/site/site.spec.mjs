@@ -255,11 +255,13 @@ test('review 1: a doubtful column starts unticked and keeps its mark in every fi
     const card = panel.locator('.field-card', { hasText: 'Matched by position' }).nth(1);
     await expect(card.getByLabel('Include')).not.toBeChecked();
     await card.getByLabel('Include').check();
+    await card.getByLabel(/^Column name/).fill('Year (check)');
     await run.save(panel);
     await expect(panel.locator('#result')).toContainText('need checking');
     const data = await run.workspace();
     expect((await run.file(data, '#csv')).text).toContain('(check)');
     await data.getByRole('button', { name: 'DoomParfum CSV' }).click();
+    await expect(data.locator('#map-release_year')).toHaveValue('');
     await data.locator('#map-release_year').selectOption({ index: 2 });
     expect((await run.file(data, '#doomparfum-csv')).text).toContain('check release_year');
 });
