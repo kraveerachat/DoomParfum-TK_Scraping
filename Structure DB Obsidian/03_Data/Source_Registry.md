@@ -167,3 +167,9 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## PLAN-007 — Owner-approved site records
+
+Effective with TKS-PLAN-007. [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]] defines a per-site approval that the Owner creates in the installed extension. Those records stay in the Owner's browser and are not copied here. This registry still governs repository tests, recipes and any automated source. Fragrantica stays NO-GO in both.
+
+DoomParfum already holds one perfume file from `Scento-com/perfume-dataset`, recorded there as CC BY 4.0. Its use is governed by that repository. This entry approves no source here.

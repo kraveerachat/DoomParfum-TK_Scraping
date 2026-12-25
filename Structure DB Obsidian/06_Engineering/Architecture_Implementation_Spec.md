@@ -310,6 +310,9 @@ browser/computer-use capabilities against this boundary. If isolation is not dem
 block affected approval/agent exposure. AUTH-10 plus SEC-18 and AGENT-05/07 carry this constraint.
 Fixturev2 AI-ingestion denial is not implicitly broadened to make agent demos pass.
 
+For manual use in the `OWNER_SITE` profile, [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]] defines the approval form and records the accepted risk. The ban above still applies to agents.
+
+
 ### 6.2 Wall-clock expiry at every operation — LOW-4
 
 Evaluate current wall clock against valid expiresAt/status/revision for every applicable

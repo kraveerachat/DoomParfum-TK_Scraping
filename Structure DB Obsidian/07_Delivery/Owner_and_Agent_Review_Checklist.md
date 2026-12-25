@@ -37,7 +37,7 @@ After verifying PR #1 is Owner-merged: Codex TKS-IMP-001, P1a. Read master and l
 ## Class C compatibility amendment — approval packet pending
 This exact documentation payload is PROPOSED, not implementation or source authorization. S11 independent architecture/security review PASS applies to its reviewed design; LOW-5 protected issuance requires the affected-clause check and Owner decision. All28 added cases are NOT RUN. Approved status changes only through Owner merge of the separately authorized Class C unit.
 
-- [ ] Verify75 requirements,91 subtasks,210 cases and28 additions NOT RUN; no orphan references/cycles.
+- [ ] Before PLAN-007, verify75 requirements,91 subtasks,210 cases and28 additions NOT RUN; no orphan references/cycles.
 - [ ] Separate membership SelectionRef from extraction values; strict identity/capability/lifecycle rejection retained.
 - [ ] Verify protected Fixture v2 and protected pilot configuration issuance/anti-shadowing; no agent grant administration.
 - [ ] Independently check LOW-5 affected Security/Registry/architecture/002.09/13/AUTH-04/09/10 clauses, without repeating completed unchanged architecture/source review.
@@ -54,3 +54,10 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## PLAN-007 — Owner-approved sites
+
+- [ ] Verify 78 requirements, 94 subtasks and 219 cases, with SITE-01–09 traced both ways.
+- [ ] The Owner has read and accepts the remaining risk in [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]].
+- [ ] The reviewed build hashes match the installed build. No host permission is present.
+- [ ] No agent opened a real site with the `OWNER_SITE` build.
