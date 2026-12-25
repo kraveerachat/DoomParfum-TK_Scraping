@@ -31,17 +31,21 @@ async function inspection(url: string): Promise<Inspection | null> {
 const key = (tabId: number) => `lease:${tabId}`;
 const epochs = new Map<number, number>();
 const epoch = (tabId: number) => epochs.get(tabId) || 0;
+// Chrome may never settle a message to a document that is navigating away.
+// Revocation releases that wait so it cannot hold the tab's command queue.
+const inFlight = new Map<number, (reason: Error) => void>();
 async function storedLease(tabId: number): Promise<Lease | undefined> {
     const parsed = LeaseSchema.safeParse((await chrome.storage.session.get(key(tabId)))[key(tabId)]);
     return parsed.success && parsed.data.tabId === tabId ? parsed.data : undefined;
 }
 async function revoke(tabId: number) {
     epochs.set(tabId, epoch(tabId) + 1);
+    inFlight.get(tabId)?.(new Error('SUPERSEDED'));
     // Old revisions can be used only for targeted cleanup, never as authority.
     const current = await storedLease(tabId);
     await chrome.storage.session.remove(key(tabId));
     if (current?.documentId)
-        await chrome.tabs.sendMessage(tabId, { channel: 'tks-broker', ...message('CANCEL', current) }, { documentId: current.documentId }).catch(() => undefined);
+        void chrome.tabs.sendMessage(tabId, { channel: 'tks-broker', ...message('CANCEL', current) }, { documentId: current.documentId }).catch(() => undefined); // may never settle; never wait for it
 }
 function message(action: RequestMessage['action'], current: Lease): RequestMessage { return { v: 1, requestId: crypto.randomUUID(), action, tabId: current.tabId, documentId: current.documentId, generation: current.generation }; }
 // Recovery is deliberately fail-closed. A worker restart resets previous leases;
@@ -63,8 +67,9 @@ chrome.action.onClicked.addListener(tab => {
             await chrome.storage.session.set({ [`fallback:${popup.id}`]: tabId });
     });
     void ready.then(async () => {
-        await revoke(tabId);
-        const activationEpoch = epoch(tabId);
+        const revoked = revoke(tabId);
+        const activationEpoch = epoch(tabId); // read before waiting, so a later revocation is always noticed
+        await revoked;
         const active = await chrome.tabs.get(tabId).catch(() => null);
         const permit = active?.active && active.url && active.url === tab.url ? await inspection(active.url) : null;
         if (permit && active?.url && stillCurrent(permit, active.url) && epoch(tabId) === activationEpoch) {
@@ -153,7 +158,8 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
             return fail('STALE_DOCUMENT', 'Selection changed. Refresh and reselect.');
         const command = { ...request, documentId: current.documentId, generation: current.generation, channel: 'tks-broker',
             ...(permit.grant ? { fixtureInspection: permit.grant } : {}) };
-        const reply = Reply.parse(await timeout(chrome.tabs.sendMessage(request.tabId, command, { documentId: current.documentId })));
+        const superseded = new Promise<never>((_, reject) => { inFlight.set(request.tabId, reject); });
+        const reply = Reply.parse(await Promise.race([timeout(chrome.tabs.sendMessage(request.tabId, command, { documentId: current.documentId })), superseded]).finally(() => inFlight.delete(request.tabId)));
         if (reply.requestId !== request.requestId || (reply.view && (reply.view.tabId !== current.tabId || reply.view.documentId !== current.documentId)))
             return fail('STALE_DOCUMENT', 'Mismatched document response.');
         const latest = await storedLease(request.tabId);
@@ -174,6 +180,10 @@ async function handle(request: RequestMessage): Promise<ReplyMessage> {
         return reply;
     }
     catch (error) {
+        // The authorization this request used is already revoked. Revoking again
+        // would discard a newer toolbar authorization for the same tab.
+        if (error instanceof Error && error.message === 'SUPERSEDED')
+            return fail('STALE_DOCUMENT', 'Authorization changed. Activate the toolbar again.');
         await revoke(request.tabId);
         return fail(error instanceof Error && error.message === 'TIMEOUT' ? 'TIMEOUT' : 'UNAVAILABLE', 'Page connection lost. Click the toolbar and start again.');
     }

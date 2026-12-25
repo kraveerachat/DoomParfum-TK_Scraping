@@ -1,0 +1,182 @@
+{
+  "task": "TKS-IMP-001/S27",
+  "timezone": "Asia/Bangkok",
+  "date": "2026-12-26",
+  "start": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+  "approvedMain": "3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98",
+  "integrationMerge": "4f17a400699bfda176a96395f8bc9f062e145852",
+  "candidate": "a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4",
+  "previousReviewedRuntime": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+  "runtimeDelta": [
+    "AGENTS.md",
+    "DEVELOPMENT_WORKFLOW.md",
+    "apps/extension/src/background/index.ts",
+    "tests/integration/broker.test.mjs"
+  ],
+  "environment": {
+    "node": "24.22.3",
+    "playwright": "1.65.1",
+    "nativeBrowser": "Chrome/159.0.8154.113",
+    "extensionId": "cccbognjfglpdeedbdnnhbnhmokomfai",
+    "profile": "disposable, removed after each run"
+  },
+  "checks": {
+    "lint": "exit 0",
+    "typecheck": "exit 0",
+    "build": "exit 0",
+    "unitIntegration": {
+      "pass": 17,
+      "fail": 0
+    },
+    "securitySubset_overlapping": "9/9 at 4f17a40; the same files are inside the 17/17 run at the candidate",
+    "browserE2E": {
+      "shards": 7,
+      "expected": 127,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "harness": "Playwright Chromium, modified test manifest, popup stand-in",
+      "binding": "by timing: shards ran after this dist was written; the reporter output holds no build hash"
+    }
+  },
+  "redOnReviewedRuntime": [
+    "  AssertionError [ERR_ASSERTION]: fresh STATUS is queued behind the departed document",
+    "✖ S27 EXT-10 a request to the departed document cannot stall or revoke a fresh toolbar authorization (1080.76ms)",
+    "  + actual - expected",
+    "  + undefined",
+    "  - 'TIMEOUT'",
+    "  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+    "✖ S27 EXT-10 an unanswered document with no newer authorization still times out and is revoked (5518.4688ms)",
+    ""
+  ],
+  "nativeRuns": [
+    {
+      "run": 1,
+      "build": "e69d17d artifacts",
+      "result": "PASS",
+      "finished": "2026-12-25T19:34:53.513Z"
+    },
+    {
+      "run": 2,
+      "build": "e69d17d artifacts",
+      "result": "FAIL at R09 setup: Error: timeout: authorized",
+      "finished": "2026-12-25T19:39:32.430Z",
+      "passedBeforeFailure": [
+        "R01-card-edge",
+        "R01-card-heading",
+        "R01-left-page-edge",
+        "R06"
+      ],
+      "cause": "product defect, fixed in the candidate",
+      "evidence": "Native_Chrome_Result_Run2_FAILED.json"
+    },
+    {
+      "run": 3,
+      "build": "99bcdff artifacts",
+      "result": "PASS",
+      "finished": "2026-12-25T19:50:30.345Z"
+    },
+    {
+      "run": 4,
+      "build": "candidate artifacts",
+      "result": "PASS",
+      "ids": [
+        "R01-card-edge",
+        "R01-card-heading",
+        "R01-left-page-edge",
+        "R06",
+        "R09"
+      ],
+      "finished": "2026-12-25T20:04:51.288Z"
+    },
+    {
+      "run": 5,
+      "build": "candidate artifacts",
+      "result": "PASS",
+      "ids": [
+        "R01-card-edge",
+        "R01-card-heading",
+        "R01-left-page-edge",
+        "R06",
+        "R09"
+      ],
+      "finished": "2026-12-25T20:05:36.473Z"
+    }
+  ],
+  "navigationStress": {
+    "before": "authorization display lost in 3 of 3 stress runs that navigated away from an active selection; 24/24 without an active selection",
+    "firstFix": "27/27 at 99bcdff, console output only, log not saved",
+    "after": "27/27 at the candidate, navigation-stress.log.txt",
+    "binding": "navigation-stress.result.json records background.js and probe hashes; the stress probe instruments panel and worker at run time. No control log was saved for the old build."
+  },
+  "probeSetupErrorsCorrected": [
+    "page target used instead of tab target",
+    "action triggered before worker activation",
+    "another component extension worker stopped instead of ours",
+    "click before side panel layout"
+  ],
+  "distSHA256": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "b713e56df0c77f71f60e70d96efe987484a9170af8bf0dae191ea1f6b991c754",
+    "content.js": "1398138d8a4c9af0be608362857b116abf22257cb314af494ce6a6dc953910a0",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7"
+  },
+  "distUnchangedDuringRun": true,
+  "files": {
+    "Native_Chrome_Result.json": "fdbc73ff4f9fff92c235ba5e480338dd0b577f5abec571510f514dc839596c75",
+    "Native_Chrome_Result_Run2_FAILED.json": "74d479286631d1262385068332adfed99715ad5ddc6866c144b8c3cd3374f383",
+    "Native_Chrome_Result_Run4.json": "45a0919adff22bce3028d02970c4be1bcd89d6fb3e84f3cfd39469502ce4f633",
+    "R01-card-edge-arrived-page.png": "242ec989662077cddab2b656eac7f5a9a2a65bd9eb438372333b12892b80043b",
+    "R01-card-edge-arrived-panel.png": "a3598c00a5c6fafc7c0cf3dacffd4b77053ed1cc21a1fbabb50b398061e9b6de",
+    "R01-card-heading-arrived-page.png": "242ec989662077cddab2b656eac7f5a9a2a65bd9eb438372333b12892b80043b",
+    "R01-card-heading-arrived-panel.png": "7bcd2d0d4e533bca711583f046798682c21391c227705dc0c894bf4fc778ecad",
+    "R01-left-page-edge-arrived-page.png": "242ec989662077cddab2b656eac7f5a9a2a65bd9eb438372333b12892b80043b",
+    "R01-left-page-edge-arrived-panel.png": "7bcd2d0d4e533bca711583f046798682c21391c227705dc0c894bf4fc778ecad",
+    "R06-after-undo-page.png": "2876bf9a856f5fb55aae7aa9f4ab56baf17c678afe67a2c5708a32f403fbaecf",
+    "R06-after-undo-panel.png": "0201bca449bcd4a7b68a2835896be2add6aace30d0348ea190d8bc558b3e3b5b",
+    "R06-quiet-child3-page.png": "5c7f9a09b1b5a98142fb75c043a1974d04837f05ff2cf468ab2e48adfc391b45",
+    "R06-quiet-child3-panel.png": "7f9aae94d6d9330beb5712cf12f6e36de0ef43b6cddcb030d0d6879a52b32522",
+    "R09-after-restart-page.png": "271361503f1fcd959ff7865a17081f76484919096244f05eab68df1ab0226818",
+    "R09-after-restart-panel.png": "d788ccb8a1175cf8ccddabab115b2681e66dff61365445b9d29d186ff37d2913",
+    "R09-before-stop-page.png": "9bede3c19bf19097c2b12edc026c66458e3853d4f5bea5d725a5c87888534b76",
+    "R09-before-stop-panel.png": "503a25ccf7d34eb625bc535254478a734c38bed85702a6290a9c7712dd87d1a0",
+    "R09-recovered-page.png": "9bede3c19bf19097c2b12edc026c66458e3853d4f5bea5d725a5c87888534b76",
+    "R09-recovered-panel.png": "503a25ccf7d34eb625bc535254478a734c38bed85702a6290a9c7712dd87d1a0",
+    "native-chrome.probe.mjs.txt": "f60777d2941d143a09a78f6ce021c952d40e72c1509b9d4bf740591b6120b335",
+    "navigation-stress.log.txt": "bb7097f53f9ec5fca87df29797759166fb7f2d3fd18ea8f53ac63ea93be3b65f",
+    "navigation-stress.probe.mjs.txt": "1ed1f7c5a6c553ccd83b2b7a9e67ba21af91b3381519e5f33eda91466eaf8cc9",
+    "navigation-stress.result.json": "b1e98457ca27f3264a3cf34c8d7dcaa14f52228c7d24ab8bdeba834abafa1ef0"
+  },
+  "firstFixCommit": "99bcdff60598e195ccb492e966a3513ff3498c59",
+  "redOnFirstFix": [
+    "✖ S27 R13.08 permission removal after a toolbar click revokes even when the old document never answers (1535.0212ms)",
+    "✖ S27 R13.08 a storage fault while denying a source is retried instead of leaving the lease (15.3421ms)"
+  ],
+  "lineEndingDependentHashes": [
+    "manifest.json",
+    "sidepanel.css",
+    "sidepanel.html"
+  ],
+  "independentReview": {
+    "target": "e69d17d..a236ccd",
+    "verdict": "PASS",
+    "mandatory": 0,
+    "optionalLow": [
+      "R1",
+      "R2",
+      "R3",
+      "O3",
+      "O4",
+      "O5"
+    ],
+    "context": "separate read-only agent, same model family"
+  },
+  "committedBlobSHA256": {
+    "note": "The two probe scripts ran with CRLF line endings, which files and probeSHA256 record. Git stores them with LF; these are the digests of the stored bytes.",
+    "native-chrome.probe.mjs.txt": "9ae05feea4054eb63398247301fa7c33e4b3984dc59d845a3d3a77e302c426f1",
+    "navigation-stress.probe.mjs.txt": "0dc6ed2489a30d64e0e92ebc85d028b380dd2192c7c9cc003b2e8ed70be0290f"
+  }
+}

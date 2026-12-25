@@ -16,23 +16,25 @@ async function broker() {
     const store = {};
     const forwarded = [];
     const tab = { id: 1, active: true, windowId: 10, url: 'http://127.0.0.1:4173/fixtures/catalogue' };
-    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false, onSessionSet;
+    let gets = 0, injections = 0, mismatch = false, mismatchDocument = false, departed = false, failRemove = false, onSessionSet;
     const event = name => ({ addListener(fn) { listeners[name] = fn; } });
     const previous = globalThis.chrome;
     globalThis.chrome = {
         runtime: { id: 'ext', onMessage: event('message') },
         action: { onClicked: event('action') },
+        sidePanel: { async open() {} },
         permissions: { onRemoved: event('permissions') },
         storage: { session: {
             async get(key) { return structuredClone(key === null ? store : { [key]: store[key] }); },
             async set(values) { Object.assign(store, structuredClone(values)); onSessionSet?.(); },
-            async remove(key) { delete store[key]; }
+            async remove(key) { if (failRemove) { failRemove = false; throw new Error('storage fault'); } delete store[key]; }
         } },
         tabs: {
             onActivated: event('activated'), onUpdated: event('updated'), onRemoved: event('removed'),
             async get() { gets++; return { ...tab }; },
             async sendMessage(tabId, command, options) {
                 forwarded.push({ tabId, command, options });
+                if (departed) return new Promise(() => {}); // Chrome may never settle a message to a document being navigated away
                 return { requestId: mismatch ? 'wrong-request' : command.requestId, ok: true,
                     view: { ...emptyView(tabId), documentId: mismatchDocument ? 'wrong-doc' : 'doc-a', generation: 2, state: 'locked' } };
             }
@@ -48,7 +50,7 @@ async function broker() {
         const keep = listeners.message(raw, sender, reply => { replied = true; resolve(reply); });
         if (!keep && !replied) resolve(undefined);
     });
-    return { store, forwarded, tab, grant, request, send,
+    return { store, forwarded, tab, grant, request, send, listeners, depart: () => { departed = true; }, failRemove: () => { failRemove = true; },
         counts: () => ({ gets, injections }), mismatch: () => { mismatch = true; }, wrongDocument: () => { mismatchDocument = true; },
         onSessionSet: fn => { onSessionSet = fn; },
         restore: () => { globalThis.chrome = previous; } };
@@ -162,5 +164,54 @@ test('AUTH-04/10 ordinary panel commands cannot provision authority or restore a
         assert.equal((await b.send(b.request({ action: 'STATUS' }))).error.code, 'DENIED');
         assert.equal(b.store['lease:1'], undefined);
         assert.deepEqual(b.forwarded.map(x => x.command.action), ['CANCEL']);
+    } finally { b.restore(); }
+});
+const within = (promise, ms) => Promise.race([promise, new Promise(resolve => setTimeout(() => resolve('PENDING'), ms))]);
+test('S27 EXT-10 a request to the departed document cannot stall or revoke a fresh toolbar authorization', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.depart();
+        const old = b.send(b.request({ action: 'STATUS' }));
+        while (!b.forwarded.length) await new Promise(resolve => setImmediate(resolve));
+        b.tab.url = 'http://127.0.0.1:4173/fixtures/nested';
+        b.listeners.updated(1, { status: 'loading', url: b.tab.url });
+        await new Promise(resolve => setTimeout(resolve, 20));
+        b.listeners.action({ ...b.tab });
+        await new Promise(resolve => setTimeout(resolve, 20)); // the panel's next poll follows the click
+        const next = await within(b.send(b.request({ action: 'STATUS' })), 1000);
+        assert.notEqual(next, 'PENDING', 'fresh STATUS is queued behind the departed document');
+        assert.equal(next.ok, true);
+        assert.match(next.view.message, /^Fixture authorized/);
+        assert.equal((await old).ok, false);
+        await new Promise(resolve => setTimeout(resolve, 4200)); // past the departed request's own timeout
+        assert.deepEqual(b.store['lease:1'], { tabId: 1, url: b.tab.url, documentId: '', generation: 0, grantStamp: FIXTURE_V1_STAMP });
+    } finally { b.restore(); }
+});
+test('S27 EXT-10 an unanswered document with no newer authorization still times out and is revoked', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.depart();
+        const reply = await within(b.send(b.request({ action: 'STATUS' })), 5500);
+        assert.equal(reply.error?.code, 'TIMEOUT');
+        assert.equal(b.store['lease:1'], undefined);
+    } finally { b.restore(); }
+});
+test('S27 R13.08 permission removal after a toolbar click revokes even when the old document never answers', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.depart();
+        b.listeners.action({ ...b.tab });
+        await new Promise(resolve => setTimeout(resolve, 200));
+        b.listeners.permissions();
+        await new Promise(resolve => setTimeout(resolve, 1300));
+        assert.equal(b.store['lease:1'], undefined);
+    } finally { b.restore(); }
+});
+test('S27 R13.08 a storage fault while denying a source is retried instead of leaving the lease', async () => {
+    const b = await broker();
+    try {
+        b.grant(); b.tab.url = 'https://example.invalid/'; b.failRemove();
+        assert.equal((await b.send(b.request({ action: 'STATUS' }))).ok, false);
+        assert.equal(b.store['lease:1'], undefined);
     } finally { b.restore(); }
 });

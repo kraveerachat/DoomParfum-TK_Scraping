@@ -1,3 +1,13 @@
+## S28 — Owner disposition recorded; ready for review
+
+2026-12-26 Asia/Bangkok. The Owner accepted the installed-Chrome evidence of runs 4 and 5 as closing R01, R06 and R09 for TKS-IMP-001 at `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4` only, with the stated limit that input was injected and not by a human hand. The Owner separately authorized pushing `feat/tks-imp-001` and opening one Draft PR to main. No agent merge. 001.09 is complete and the receipt exists. The six 002.08 carries, full EXT-12 PARTIAL and the open LOW observations are unchanged. IMP-002 reconciliation waits for a verified merge. [[2026-12-26_TKS-IMP-001_S28_Report]], [[2026-12-26_TKS-IMP-001_S28_Summary]], [[2026-12-26_031449_TKS-IMP-001_extension-foundation]].
+
+## S27 — Broker defect fixed; real-Chrome evidence awaits Owner disposition
+
+2026-12-26 Asia/Bangkok. Class A, local only. Approved main `3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98` merged as `4f17a400699bfda176a96395f8bc9f062e145852`. Runtime candidate `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4`. A real-Chrome run on the earlier build failed and exposed a defect: a request to a departing document could cancel a fresh toolbar authorization. It was fixed test-first. Unit and integration 17/17, browser 127/127, navigation stress 27/27. Independent review of `e69d17d..a236ccd` PASS with zero mandatory findings; LOW observations R1, R2, R3, O3, O4 and O5 remain open.
+
+Real installed Chrome runs 4 and 5 on this build show the missing R01, R06 and R09 assertions with injected input, not a human hand. All three stay PARTIAL until the Owner records a disposition. The six 002.08 carries are unchanged. No receipt, push, Draft PR or merge. [[2026-12-26_TKS-IMP-001_S27_Report]], [[2026-12-26_TKS-IMP-001_S27_Summary]].
+
 ## TKS-IMP-002 S1 — local 002.09 review candidate, disabled v2
 
 Verified Owner-merged PLAN-005 at `f3315fdf1847b2d752b266bb1f45817facb02207` and explicit local prototype authorization. History-preserving integration `9cad48857538adee7556aaeb32e0786024766e5e`, reviewed 001 foundation was byte-exact before runtime changes. S1 candidate `1ddcb28f186511de0982053efefc9ebbcd5c4a36`, v2 config revision 2 SHA-256 `9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a`, PROPOSED/unapproved and no effects. v1 inspect-only. Automated 20 unit/integration, 16 overlapping security, 15 affected browser PASS; seven reproducible builds. Independent review and later explicit Owner issuance pending, 002.10 only after the gate. Original IMP-001/R01/R06/R09 statuses and six 002.08 carries retained. No runtime publication, pilot or receipt. [[TKS-IMP-002_Local_Fixture_Vertical_Slice]], [[2026-12-06_TKS-IMP-002_S1_Report]], [[TKS_IMP_002_S1_Fixture_V2_Independent_Review]].
@@ -39,6 +49,14 @@ No new native PASS, blanket waiver, Owner repeat campaign, receipt, push/PR/remo
 [[2026-12-04_TKS-IMP-001_S23_Report]], [[2026-12-04_TKS-IMP-001_S23_Summary]],
 [[P1a_S23_Explicit_Authority_Independent_Review_Handoff]], [[P1a_S23_Minimal_Native_Acceptance_Proposal]].
 TOOL EXECUTION REPORT: installed Node24.22.3/Playwright1.65.1 automated Chromium159.0.8154.6; Git/PowerShell/Python and Context Mode used. No tool installation/global configuration/new agents. Exact commands/results/hashes in S23 full report/evidence. Git/Obsidian local writes authorized; production NO.
+## TKS-PLAN-005 S2 — independent PASS and Owner publication approval
+
+Exact reviewed candidate `7119bf7ffb5651bf3f3c30e20351f5c515f5fe8d`, normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`, all 12 normative files unchanged. Claude Code independent PASS with zero mandatory findings and three optional observations. Owner explicitly authorizes the task-bounded planning-only `kraveerachat` exception. Preparation is current in the registered `.runtime/worktrees/tks-plan-005` worktree beneath the repository root. See [[TKS_PLAN_005_Independent_Review_Provenance]] and [[08_Operations/Evidence/TKS-PLAN-005/S2/Publication_Preflight.json]]. This entry precedes the normal planning push and Draft PR. No runtime, source grant, acceptance or merge is authorized.
+
+## TKS-PLAN-005 — 2026-12-05 preparation
+
+Separate Class C docs-only branch `plan/tks-plan-005-functional-prototype-first` from `57c0c304ac85fb9b891024d4c00e286b9ebfef26`. Targeted review and Owner merge required. Proposed exact local-only 002.01–12 fixture prototype, monitored by evidence and independent review; no acceptance or publication shortcut. Original S26 `6ae4b35daffe114badf0ca342a81b08afda7d463` and reviewed runtime `e69d17d12a8c8b2e49f437a58309b1cac1b133ba` preserved. R01/R06/R09 PARTIAL, six 002.08 carries intact. Normative patch `47ee4e3a79da95d11c2bac3fc0db66ec15be9876ef89b868b93f963fc593975f`. See [[TKS-PLAN-005_Functional_Prototype_First]], [[2026-12-05_TKS-PLAN-005_S1_Report]] and [[TKS_PLAN_005_Targeted_Independent_Review]].
+
 
 ## TKS-PLAN-004 S3 —2026-12-03, reviewed publication preparation
 Actual independent final S2 review PASS/mandatory0 at `532c178db04a843b98a594d147fa8db64b4f2946` recovered. A1/N1/N2
