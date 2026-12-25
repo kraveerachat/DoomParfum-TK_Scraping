@@ -1,3 +1,7 @@
+## TKS-PLAN-007 S2 — reviewed, Owner merge pending
+
+2026-12-26 Asia/Bangkok. Normative text `ae58711d1d9bc4703184835453697c8249f9d508` passed independent review with zero mandatory findings after two FAIL rounds. One Draft PR authorized. Not effective until Owner merge. All SITE cases NOT RUN. [[2026-12-26_TKS-PLAN-007_S2_Report]], [[2026-12-26_TKS-PLAN-007_S2_Summary]].
+
 ## TKS-PLAN-007 S1 — Owner-approved sites proposed
 
 2026-12-26 Asia/Bangkok. Draft route from the fixture-only prototype to an installable extension for sites the Owner approves. PROPOSED only: no review, merge, source authorization or code. Fragrantica stays blocked without written permission. [[TKS_PLAN_007_Owner_Approved_Sites_Decision]], [[2026-12-26_TKS-PLAN-007_S1_Report]].
