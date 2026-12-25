@@ -6,7 +6,7 @@ Classification: PUBLIC_SAFE. Class C planning amendment. **PROPOSED until indepe
 
 On 2026-12-26 the Owner asked for an extension that works in an ordinary browser on real sites: select a box, list the matching items, see how many there are of each kind, and save CSV. The Owner allowed a better route than the current plan if the result is usable. The Owner named a perfume reference site as the wanted source. The same day, after reading the choice, the Owner told the agent to choose the best route and continue, to finish quickly, and to make the result usable with DoomParfum. This draft is that choice.
 
-The picker, field preview, local table and CSV export already work on fixture pages. The approved plan has no practical route to a real site. Release needs an Owner signing key and an isolated machine, and the only external exception is one controlled pilot page.
+The picker, field preview, local table and CSV export already work on fixture pages. The approved plan has no practical route to a real site. Release needs an Owner signing key and an isolated machine, and the only external exception is a pilot on a few controlled pages.
 
 ## Proposed product
 
@@ -15,7 +15,7 @@ The picker, field preview, local table and CSV export already work on fixture pa
 3. **Collection.** One open page per click, up to 1,000 records. Select, lock, preview, confirm, save.
 4. **Value summary.** For a chosen column, the workspace lists each distinct value with its count and can export that list as CSV.
 5. **Method.** Ordinary code reads the page structure. No AI, MCP, API subscription or cloud service. Agent and MCP access stay in IMP-004 and IMP-007.
-6. **DoomParfum CSV.** A preset exports fixed columns that match the DoomParfum catalogue and provenance tables. TKS never writes to that database.
+6. **DoomParfum CSV.** A preset exports fixed columns that match the DoomParfum catalogue and provenance tables. TKS never writes to that database. An approval covers collection and local export only: DoomParfum may not show the data to users until its own rights assessment allows display.
 7. **Shorter order.** After IMP-003 the DoomParfum handoff comes next. The daemon, runner and AI tasks follow it.
 
 ## Limits kept
@@ -28,7 +28,7 @@ The picker, field preview, local table and CSV export already work on fixture pa
 
 ## Fragrantica
 
-Fragrantica stays blocked in the build, including its other-language domains. The approval page cannot unblock it. Unblocking needs written permission that covers the intended use, then a reviewed change that cites it.
+Fragrantica stays blocked in the build. The block covers every host whose name contains `fragrantica`. The approval page cannot unblock it. Unblocking needs written permission that covers the intended use, then a reviewed change that cites it.
 
 Evidence on 2026-12-26:
 
@@ -62,7 +62,7 @@ Alternative sources, none approved:
 
 ## Security cost
 
-This is weaker than the signed release it replaces. Software cannot prove that a person clicked Approve, so a program that controls the Owner's browser could create an approval. The Owner also becomes responsible for reading each site's terms. The limits that reduce the harm are manual single-page use, no permanent host access, the built-in block list and expiry.
+This is weaker than the signed release it replaces. Software cannot prove that a person clicked Approve, so a program that controls the Owner's browser could create an approval. The Owner also becomes responsible for reading each site's terms, noticing when they change, and not collecting personal data or pages behind a login. The limits that reduce the harm are manual single-page use, no permanent host access, the built-in block list and expiry.
 
 ## Delivery order
 

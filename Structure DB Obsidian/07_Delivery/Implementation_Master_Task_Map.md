@@ -68,7 +68,7 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 
 **Status:** NOT STARTED. **Recommended agent:** Codex. **Branch proposal:** feat/tks-imp-002. **Dependencies:** 001 accepted and Owner-merged for normal implementation and publication. Only the merged PLAN-005 local prototype entry below can start earlier.
 
-**Requirements:** R03.01–04, R04.01–05, R06.01, R13, R16; R01.05, R02.06–08, R03.05, R06.04, R13.06–08, R16.04.
+**Requirements:** R03.01–04, R04.01–05, R06.01, R13, R16; R01.05, R02.06–08, R03.05, R06.04, R13.06–08, R16.04. PLAN-007 adds R04.06, R12.05 and R13.09.
 
 **Goal:** Manual single-page workflow complete without backend: select group, suggest fields automatically with optional manual editing, preview, explicitly approve extraction, save locally, open a separate table, export JSON/CSV.
 
@@ -98,7 +98,7 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 
 ### Task-specific acceptance
 - [ ] Exact gold list output, valid exports, persistent table, manual offline mode and safe rendering/permission tests.
-- [ ] Test references: ALG-06–12, DATA-01–10, EXT-13–16, SEC-04/14/15/18/24; applicable COMP-01–13,AUTH-01–09,UX-01–04; AUTH-10 design/denial carry-forward to006/007. Execute applicable tests at exact reviewed SHA; mark not applicable with reason, not PASS by assumption.
+- [ ] Test references: ALG-06–12, DATA-01–10, EXT-13–16, SEC-04/14/15/18/24; applicable COMP-01–13,AUTH-01–09,UX-01–04; AUTH-10 design/denial carry-forward to006/007. Execute applicable tests at exact reviewed SHA; mark not applicable with reason, not PASS by assumption. PLAN-007 adds SITE-01–09.
 - [ ] Document actual changed paths, known limitations, independent review findings and owner gate.
 - [ ] Verify dependency before next task; no automatic merge, no source/production permission inferred.
 
@@ -289,7 +289,7 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 
 ## P7 — TKS-IMP-009: Perfume normalization, provenance and parent staging handoff
 
-**Status:** NOT STARTED. **Recommended agent:** Claude Code for mapping review; Codex bounded implementation. **Branch proposal:** feat/tks-imp-009. **Dependencies:** 008 merged; parent read-only inspection; source rights separately assessed.
+**Status:** NOT STARTED. **Recommended agent:** Claude Code for mapping review; Codex bounded implementation. **Branch proposal:** feat/tks-imp-009. **Dependencies:** 008 merged, except that 009.01–009.07 need only IMP-003 under [[#PLAN-007 — usable-first delivery]]; parent read-only inspection; source rights separately assessed.
 
 **Requirements:** R12.01–04, R14.01–03, R13.
 
@@ -385,12 +385,12 @@ This clause is effective only after independent review and Owner merge of the se
 
 Effective only after independent review and Owner merge of TKS-PLAN-007. Policy: [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]].
 
-**Order.** Finish IMP-002 with 002.14–16, then IMP-003, then 009.01–009.07 for the DoomParfum handoff. IMP-004–008, 009.08 and IMP-010 follow. Manual data needs no daemon, runner or AI, so 009.01–009.07 no longer wait for IMP-004–008. Any use of agents, automation or AI still waits for its own task and gate.
+**Order.** Finish IMP-002 with 002.14–16, then IMP-003, then 009.01–009.07 for the DoomParfum handoff. IMP-004–008, 009.08 and IMP-010 follow. Manual data needs no daemon, runner or AI, so 009.01–009.07 no longer wait for IMP-004–008. This replaces the earlier dependency graph and IMP-009 dependency line for those subtasks. Any use of agents, automation or AI still waits for its own task and gate.
 
 **IMP-002 acceptance.** Normal implementation continues on `feat/tks-imp-002`. For the `OWNER_SITE` deliverable:
 
 - Protected v2 stays disabled and its AUTH-06 signature route is not required. AUTH-06 expiry and revocation checks at each effect still apply through SITE-04.
-- 002.13 is met by independent holdout tests plus one page that the Owner collects on a site the Owner has approved. If no such site exists, live compatibility stays NOT VERIFIED and 002.13 stays open.
+- 002.13 is met by independent holdout tests plus one page that the Owner collects on a site the Owner has approved. If no such site exists, live compatibility stays NOT VERIFIED and 002.13 stays open. The Owner may still merge IMP-002 on that stated basis, and IMP-003 may then start.
 - Five 002.08 carry-forwards, namely nested Enter, keyboard only, zoom, width and contrast, may close on installed-Chrome evidence with injected input, repeated on the final build.
 - The screen-reader carry-forward moves to IMP-010 as an open limitation. It is not a PASS.
 - Independent security review of the exact build and Owner merge remain required.
