@@ -132,7 +132,9 @@ function buildMapping() {
         select.add(new Option('Not in this data', ''));
         fields.forEach((field, i) => { if (name !== 'link' || field.type === 'link') select.add(new Option(field.label + example(i), String(i))); });
         // A link is never chosen here: the first one is often the brand's, and it would become the key.
-        const match = name === 'link' ? -1 : fields.findIndex((field, i) => !used.has(i) && !field.uncertain && hint.test(field.label) && field.type !== 'link' && !/^image/i.test(field.label));
+        // Nor is any column when two or more could be meant.
+        const possible = name === 'link' ? [] : fields.flatMap((field, i) => !used.has(i) && hint.test(field.label.replace(/ \d+$/, '')) && field.type !== 'link' && !/^image/i.test(field.label) ? [i] : []);
+        const match = possible.length === 1 && !fields[possible[0]!]!.uncertain ? possible[0]! : -1;
         if (match >= 0) { select.value = String(match); used.add(match); }
         label.append(text, select);
         return label;

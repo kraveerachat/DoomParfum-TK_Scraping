@@ -5,7 +5,7 @@ import * as pages from './pages.mjs';
 const site = 'https://shop.tks.test';
 const test = base.extend({
     run: async ({}, use) => {
-        const run = await launch({ '/shop': pages.shop, '/shop/more': pages.shop, '/shopping': pages.shop, '/query': pages.query, '/swap': pages.review.swap, '/hover': pages.review.hover, '/brands-list': pages.review.brands, '/shifted': pages.review.shifted, '/lively': pages.lively, '/large': pages.large, '/thousand': pages.thousand, '/framed': pages.framed.replace('inner', 'shop') });
+        const run = await launch({ '/shop': pages.shop, '/shop/more': pages.shop, '/shopping': pages.shop, '/query': pages.query, '/swap': pages.review.swap, '/hover': pages.review.hover, '/twoheads': pages.review.twoheads, '/brands-list': pages.review.brands, '/shifted': pages.review.shifted, '/lively': pages.lively, '/large': pages.large, '/thousand': pages.thousand, '/framed': pages.framed.replace('inner', 'shop') });
         await use(run);
         const external = [...run.external];
         await run.close();
@@ -262,4 +262,14 @@ test('review 1: a doubtful column starts unticked and keeps its mark in every fi
     await data.getByRole('button', { name: 'DoomParfum CSV' }).click();
     await data.locator('#map-release_year').selectOption({ index: 2 });
     expect((await run.file(data, '#doomparfum-csv')).text).toContain('check release_year');
+});
+test('review 3: no perfume name is chosen when two columns could be it', async ({ run }) => {
+    const page = await run.open(`${site}/twoheads`);
+    const panel = await run.ready(page);
+    await run.select(page, panel, '#list h3', 3);
+    await run.save(panel);
+    const data = await run.workspace();
+    await data.getByRole('button', { name: 'DoomParfum CSV' }).click();
+    await expect(data.locator('#map-perfume_name')).toContainText('Orr 1');
+    await expect(data.locator('#map-perfume_name')).toHaveValue('');
 });

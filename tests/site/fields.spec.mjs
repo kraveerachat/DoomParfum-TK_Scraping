@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { build } from 'esbuild';
-import { even, holdout, offpage, plain, query, review, shop, table, thousand } from './pages.mjs';
+import { cards as page_, even, holdout, offpage, plain, query, review, shop, table, thousand } from './pages.mjs';
 
 const bundle = (await build({ stdin: { contents: `import * as f from './apps/extension/src/site/fields.ts';
 globalThis.read = (selector, over = {}) => { const nodes = [...document.querySelectorAll(selector)], end = Date.now() + 4000, { plan, dropped } = f.discover(nodes, end);
@@ -137,4 +137,45 @@ test('review 2: ordinary shop prices, styled words and slides outside the window
     expect(sale.rows.map(row => row.cells.slice(1).map(c => c.value))).toEqual([['฿900', null, null], [null, '฿3,400', '฿2,720']]);
     expect(values((await read(page, review.styled, '#list > article')).column('Name'))).toEqual(['McQueen No5', 'Low', 'Kite']);
     expect(values((await read(page, review.slides, '#list > article')).column('Name'))).toEqual(Array.from({ length: 12 }, (_, i) => `Slide ${i}`));
+});
+
+test('review 3.1: raised cents and struck words never join the number or word before them', async ({ page }) => {
+    const out = await read(page, review.raised, '#list > article');
+    expect(values(out.column('Price'))).toEqual(['$29 99', '$1,145.50', 'now then']);
+    expect(values(out.column('Name'))[2]).toBe('H2O');
+});
+test('review 3.2: lines inside a table cell are marked like lines anywhere else', async ({ page }) => {
+    const out = await read(page, review.stacked, '#list > tr');
+    expect(doubt(out, '2020')).toEqual(['repeated']);
+    expect(doubt(out, 'x1')).toEqual(['position']);
+    expect(out.plan[0]).toMatchObject({ label: 'Name', doubt: '' });
+    expect((await read(page, review.holes, '#list > tr')).plan.map(p => [p.label, p.doubt, p.missing])).toEqual([['Name', '', 0], ['Year', '', 1]]);
+    expect(doubt(await read(page, review.onerow, '#list > article'), 'Women')).toEqual(['position']);
+});
+test('review 3.3: schema.org names keep the meaning of the part they belong to', async ({ page }) => {
+    const props = await read(page, review.properties, '#list > article');
+    expect(props.plan.map(p => p.label)).toEqual(['Name', 'Year', 'Gender']);
+    expect(values(props.column('Year'))).toEqual([2018, 'missing', 2020]);
+    const unnamed = await read(page, review.properties.replaceAll('<span itemprop="name">', '<span>'), '#list > article');
+    expect(doubt(unnamed, 'Women')).toEqual(['mixed']);
+    const wordy = await read(page, review.wordy, '#list > article');
+    expect([doubt(wordy, 'Woody'), doubt(wordy, 'w1')]).toEqual([['mixed'], ['optional']]);
+    const schema = await read(page, review.schema, '#list > article');
+    expect(schema.plan.map(p => [p.label, p.doubt])).toEqual([['Brand', ''], ['Name', ''], ['Price', '']]);
+    expect((await read(page, review.headings, '#list > article')).plan.map(p => p.label)).toEqual(['Brand', 'Name']);
+});
+test('review 3.4: only words that are labels name a table row', async ({ page }) => {
+    const out = await read(page, review.values, '#list > article');
+    expect(out.rows.map(row => row.cells.map(c => c.value))).toEqual([['Orr', 'Kite', 'EDP', '50 ml'], ['Orr', 'Vane', 'EDP', '50 ml'], ['Wen', 'Plait', 'EDP', '50 ml'], ['Wen', 'Moss', 'EDP', '50 ml']]);
+    expect(out.plan.every(p => p.doubt === 'position')).toBe(true);
+    const titled = await read(page, review.titled, '#list > article');
+    expect(doubt(titled, 'Kite 1')).toEqual(['position']);
+    expect(doubt(titled, 'Year')).toEqual(['position']);
+    expect((await read(page, review.boxed, '#list > article')).plan.map(p => [p.label, p.doubt])).toEqual([['Name', ''], ['Brand', ''], ['Year', '']]);
+    expect((await read(page, review.twice, '#list > article')).plan.map(p => p.doubt)).toEqual(['', 'position', 'position']);
+});
+test('review 3: text before the start of a scrolling box or far beside its record is skipped', async ({ page }) => {
+    const moved = left => `<h2>Seen</h2><p style="position:absolute;left:${left}px">HIDDEN</p>`;
+    for (const [left, style] of [[-300, '#list{overflow:auto;position:relative;margin-left:600px}'], [5000, 'body{overflow-x:hidden}']])
+        expect(JSON.stringify(await read(page, page_([moved(left), moved(left)], style), '#list > article')), style).not.toContain('HIDDEN');
 });

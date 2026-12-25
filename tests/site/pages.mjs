@@ -36,7 +36,7 @@ export const holdout = {
         item: '#list > article', count: 3, values: ['Brand 1', 'Nested 1', '50 ml', '฿ 1,900'] }
 };
 
-const cards = (rows, style) => document('Cards', `<div class="grid" id="list">${rows.map(row => `<article class="card">${row}</article>`).join('')}</div>`, style);
+export const cards = (rows, style) => document('Cards', `<div class="grid" id="list">${rows.map(row => `<article class="card">${row}</article>`).join('')}</div>`, style);
 /** Regressions from the first independent review. */
 export const review = {
     // The same number of unnamed parts, but not the same parts.
@@ -48,7 +48,7 @@ export const review = {
     terms: cards([[['Brand', 'Orr'], ['Year', '2018']], [['Year', '2020'], ['Gender', 'Women']], [['Gender', 'Men'], ['Brand', 'Vale']]].map((pairs, i) => `<h2>D ${i}</h2><dl>${pairs.map(([k, v]) => `<dt>${k}:</dt><dd>${v}</dd>`).join('')}</dl>`)),
     rows: cards([[['Brand', 'Orr'], ['Year', '2018']], [['Year', '2020'], ['Brand', 'Vale']]].map((pairs, i) => `<h2>R ${i}</h2><table><tbody>${pairs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`)),
     glued: cards(['<h2>Hollow Oak<br>Eau de Parfum</h2><p>Note<b>s</b><del>฿3,400</del><ins>฿2,720</ins></p>', '<h2>Low <i>Tide</i></h2><p>x<span style="margin-left:8px">y</span><span style="display:block">z</span></p>']),
-    hidden: cards(['<h2>Seen</h2><details><summary>More</summary><p class="a">HIDDEN-1</p></details><div style="max-height:0;overflow:hidden"><p class="b">HIDDEN-2</p></div><p class="c" style="clip-path:inset(100%)">HIDDEN-3</p><p class="d" style="position:absolute;left:-9999px">HIDDEN-4</p><p class="e" style="font-size:0">HIDDEN-5</p><p class="f" style="text-indent:-9999px">HIDDEN-6</p><p class="g" style="color:transparent">HIDDEN-7</p><p class="h">Shown<span style="font-size:0">HIDDEN-8</span></p><div class="i" style="font-size:0"><span style="font-size:16px">Reset</span></div>', '<h2>Seen too</h2>']),
+    hidden: cards(['<h2>Seen</h2><details><summary>More</summary><p class="a">HIDDEN-1</p><div style="display:contents">HIDDEN-9</div>HIDDEN-10</details><div style="max-height:0;overflow:hidden"><p class="b">HIDDEN-2</p></div><p class="c" style="clip-path:inset(100%)">HIDDEN-3</p><p class="d" style="position:absolute;left:-9999px">HIDDEN-4</p><p class="e" style="font-size:0">HIDDEN-5</p><p class="f" style="text-indent:-9999px">HIDDEN-6</p><p class="g" style="color:transparent">HIDDEN-7</p><p class="h">Shown<span style="font-size:0">HIDDEN-8</span></p><div class="i" style="font-size:0"><span style="font-size:16px">Reset</span></div>', '<h2>Seen too</h2>']),
     scroller: document('Scroller', `<div style="height:300px;overflow:hidden"><div style="height:300px;overflow:auto" id="list">${Array.from({ length: 30 }, (_, i) => `<article class="card"><h2>S ${i}</h2></article>`).join('')}</div></div>`),
     late: cards(Array.from({ length: 40 }, (_, i) => `<h2>T ${i}</h2>${i === 35 ? '<div class="award">Prize</div>' : ''}`)),
     wide: cards([1, 2].map(n => Array.from({ length: 20 }, (_, i) => `<div class="col${String.fromCharCode(97 + i)}">v${n}${i}</div>`).join(''))),
@@ -69,6 +69,20 @@ export const review = {
     sale: cards([0, 1].map(i => `<h2>Q ${i}</h2><span class="price">${i ? `<del aria-hidden="true"><span class="Price-amount amount"><bdi><span class="Price-symbol">฿</span>3,400</bdi></span></del> <span class="sr">HIDDEN</span><ins aria-hidden="true"><span class="Price-amount amount"><bdi><span class="Price-symbol">฿</span>2,720</bdi></span></ins>` : '<span class="Price-amount amount"><bdi><span class="Price-symbol">฿</span>900</bdi></span>'}</span>`)),
     styled: cards(['<h2>M<span>c</span>Queen <em>N<sup>o</sup>5</em></h2>', '<h2><span>L</span><span>o</span><span>w</span></h2>', '<h2>Kite</h2>']),
     slides: document('Slides', `<div style="width:400px;overflow:hidden"><div id="list" style="display:flex;transform:translateX(-2000px)">${Array.from({ length: 12 }, (_, i) => `<article class="card" style="flex:0 0 380px"><h2>Slide ${i}</h2></article>`).join('')}</div></div>`),
+    // Third review: raised cents, stacked lines in a table cell, schema.org scopes, and tables whose first cells are values.
+    raised: cards(['<h2>A</h2><div class="price">$29<sup>99</sup></div>', '<h2>B</h2><div class="price">$1,145<sup>.50</sup></div>', '<h2>H<sub>2</sub>O</h2><div class="price">now<s>then</s></div>']),
+    stacked: document('Stacked', `<table><thead><tr><th>Name</th><th>Details</th><th>Pair</th></tr></thead><tbody id="list">${[['Extrait', '2018'], ['2020'], ['Eau de Parfum'], ['2011']].map((lines, i) => `<tr><td>T ${i}</td><td>${lines.map(line => `<div>${line}</div>`).join('')}</td><td><i>x${i}</i><i>y${i}</i></td></tr>`).join('')}</tbody></table>`),
+    properties: cards([['Year', '2018'], ['Gender', 'Women'], ['Year', '2020']].map(([k, v], i) => `<h2 itemprop="name">E ${i}</h2><div itemprop="additionalProperty" itemscope><span itemprop="name">${k}</span><span itemprop="value">${v}</span></div>`)),
+    schema: cards([1, 2, 3].map(i => `<div itemprop="brand" itemscope><span itemprop="name">Orr ${i}</span></div><h2 itemprop="name">F ${i}</h2><div itemprop="offers" itemscope><span itemprop="price">${i}00</span></div>`)),
+    headings: cards([1, 2, 3].map(i => `<h4 class="brand">Orr ${i}</h4><h3 class="product-title">G ${i}</h3>`)),
+    twoheads: cards([1, 2, 3].map(i => `<h4>Orr ${i}</h4><h3>J ${i}</h3>`)),
+    values: cards([['Orr', 'Kite'], ['Orr', 'Vane'], ['Wen', 'Plait'], ['Wen', 'Moss']].map(([a, b]) => `<table><tr><td>${a}</td><td>${b}</td></tr><tr><td>EDP</td><td>50 ml</td></tr></table>`)),
+    titled: cards([1, 2].map(i => `<h2>K ${i}</h2><table><tr><td>Name</td><td>Year</td></tr><tr><td>Kite ${i}</td><td>201${i}</td></tr></table>`)),
+    boxed: cards([1, 2].map(i => `<h2>L ${i}</h2><div><table><tr><th>Brand</th><td>Orr ${i}</td></tr></table></div><div><table><tr><th>Year</th><td>201${i}</td></tr></table></div>`)),
+    twice: cards([1, 2].map(i => `<h2>L ${i}</h2><div><table><tr><th>Brand</th><td>Orr ${i}</td></tr></table></div><div><table><tr><th>Brand</th><td>Wen ${i}</td></tr></table></div>`)),
+    holes: document('Holes', `<table><thead><tr><th>Name</th><th>Year</th></tr></thead><tbody id="list">${['2018', '', '2020'].map((year, i) => `<tr><td>N ${i}</td><td>${year}</td></tr>`).join('')}</tbody></table>`),
+    onerow: cards(['2018', 'Women', '2011'].map((a, i) => `<h2>O ${i}</h2><table><tr><td>${a}</td><td>z</td></tr></table>`)),
+    wordy: cards(['Women', 'Woody', 'Men'].map((v, i) => `<h2>Y ${i}</h2><div itemprop="additionalProperty" itemscope><span itemprop="value">${v}</span></div>${i ? `<span itemprop="value">w${i}</span>` : ''}`)),
     shared: cards([1, 2].map(n => `<h2>H ${n}</h2><dl><dt>Brand</dt><dt>House</dt><dd>Orr ${n}</dd></dl>`))
 };
 export const offpage = style => cards([review.offpage, '<h2>Seen too</h2>'], style);

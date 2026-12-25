@@ -39,7 +39,7 @@ async function showSite(tabId: number) {
     finally { checking = false; }
 }
 const doubts = { position: 'Matched by position. Check that every record shows the same kind of value here', repeated: 'Some records have several values here, so the others may not be the same kind',
-    optional: 'This part has no name on the page and is missing in some records, so its values may be of different kinds', mixed: 'Numbers and words share this column' };
+    optional: 'This part has no name on the page and is missing in some records, so its values may be of different kinds', mixed: 'This column seems to hold different kinds of values' };
 const recipe = () => Recipe.safeParse({ id: preview?.recipeId, revision, fields });
 function updateButtons() {
     const checked = preview ? recipe() : undefined;
