@@ -5,7 +5,7 @@ type Step = { tag: string; cls?: string; cell?: number; of?: number; prop?: stri
 type Path = { steps: Step[]; attribute: 'text' | 'href' | 'src' };
 export type Plan = Suggestion & { locator: Path };
 const excluded = 'script,style,noscript,template,iframe,object,embed,svg,canvas,video,audio,form,input,textarea,select,datalist,button,' +
-    '[contenteditable]:not([contenteditable="false"]),[role="textbox"],[hidden],[inert],[aria-hidden="true"]:not(del,ins),[data-tks-overlay],[class*="material-icons"],[class*="material-symbols"]';
+    '[contenteditable]:not([contenteditable="false"]),[role="textbox"],[hidden],[inert],[aria-hidden="true"]:not(del,ins),[data-tks-overlay],[class^="material-icons"],[class*=" material-icons"],[class^="material-symbols"],[class*=" material-symbols"]';
 const maxDepth = 24;
 const maxNodes = 400;
 const tables = new Set(['td', 'th']);
@@ -15,8 +15,11 @@ const semantic = /^(h[1-6]|img|del|ins|s|time)$/;
 const meaning = /(^|[^a-z])(brand|house|maker|designer|manufacturer|name|title|year|date|gender|sex|price|cost|sale|amount|size|volume|ml|type|category|family|concentration|edition|notes?|accords?|rating|score|reviews?|sku|code|id|perfumer|nose|stock|award|country|origin|desc|description|link|photo|image|img)([^a-z]|$)/;
 const spaced = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
 /** Names of layout tools that contain such a word by accident, such as ml-2 for a left margin or size-4. */
-const look = /^(text|font|type|fs|fw|is|has|u)-|font-size|(^|-)ml-|(^|-)(size|type|title)-(\w*\d\w*|[a-z]|auto|base|full|fit|min|max|px|[xs]s|sm|md|lg|xl|mini|micro|tiny|small|medium|large|normal|regular|bold|thumbnail)(-|$)|(^|-)origin-(top|bottom|left|right|center)/;
-const meaningful = (name: string) => !look.test(name) && meaning.test(spaced(name));
+const prefix = /^(text|font|type|fs|fw|is|has|u)-/;
+const look = /font-size|(^|-)ml-|(^|-)(size|type|title)-(\w*\d\w*|[a-z]|auto|base|full|fit|min|max|px|[xs]s|sm|md|lg|xl|mini|micro|tiny|small|medium|large|normal|regular|bold|thumbnail|body|caption|heading|display)(-|$)|(^|-)origin-(top|bottom|left|right|center)/;
+/** One spelling for the same name: ml2, sizeSmall and size_small become ml-2, size-small and size-small. */
+const hyphened = (name: string) => name.replace(/_/g, '-').replace(/([a-z])(?=[A-Z0-9])/g, '$1-').toLowerCase();
+const meaningful = (name: string) => !prefix.test(name) && !look.test(hyphened(name)) && meaning.test(spaced(name));
 /** Words that can name a column but are also common in names for its look, so they do not prove what a value is. */
 const loose = /(^|[^a-z])(title|link|photo|image|img|sale|id|note)(?=[^a-z]|$)/g;
 const vouches = (name: string) => meaningful(name) && (/(product|item|perfume|fragrance)[-_ ]*title/.test(spaced(name)) || meaning.test(spaced(name).replace(loose, '$1')));
@@ -117,7 +120,7 @@ function gaps(el: Element): [boolean, boolean] {
 /** Whether two texts in touching elements are separate values, such as an old and a new price, and not one value in two styles. */
 function apart(left: string, right: string, siblings: boolean) {
     const ends = (a: RegExp, b: RegExp) => a.test(left) && b.test(right);
-    if (ends(/[\d%)\p{Ll}\p{Lo}]$/u, /^\p{Sc}/u) || ends(/^[^\p{Sc}]*\d\s*\p{Sc}$/u, /^[\d\p{L}]/u) || ends(/\d$/, /^([-\u2212+]?\d|\p{Lu}|\()/u) || ends(/[\p{Ll}\p{Lo}]$/u, /^[\d(]/u) || ends(/[%)]$/, /^[\p{L}\d]/u)) return true;
+    if (ends(/[\d%)\p{Ll}\p{Lo}]$/u, /^\p{Sc}/u) || (ends(/\d\s*\p{Sc}$/u, /^[\d\p{L}]/u) && /^[^\p{Sc}]*\d\s*\p{Sc}/u.test(left)) || ends(/\d$/, /^([-\u2212+]?\d|\p{Lu}|\()/u) || ends(/[\p{Ll}\p{Lo}]$/u, /^[\d(]/u) || ends(/[%)]$/, /^[\p{L}\d]/u)) return true;
     // One word can change its style half-way, as in McQueen, so letters are split only between two neighbouring elements.
     return siblings && (ends(/\p{Lu}$/u, /^[\d(]/) || ends(/\p{Ll}$/u, /^\p{Lu}/u) || ends(/\p{Lu}{2}$/u, /^\p{Lu}\p{Ll}/u) || ends(/\p{Lo}$/u, /^\p{Script=Latin}/u) || ends(/\p{Script=Latin}$/u, /^\p{Lo}/u));
 }
@@ -178,11 +181,13 @@ function labelled(row: Element): [string, Element][] {
     return pairs;
 }
 const hasOwnText = (el: Element) => [...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && !!node.nodeValue && !/^[\s\p{Sc}]*$/u.test(node.nodeValue) && textShown(node, el));
-/** One price whose currency, number and cents are separate parts. It is read whole, because a number without its currency is a different price. */
+/** One price whose currency, number and raised cents are separate parts. It is read whole, because a number without its currency
+ *  is a different price. Any second number, such as a count of reviews, is another value and prevents this. */
 function splitPrice(el: Element): boolean {
-    if (!el.children.length || el.children.length > 4 || el.querySelector('a,img,del,ins,s,strike,[itemprop]')) return false;
-    const text = safeText(el) ?? '';
-    return /^(\p{Sc} ?\d[\d.,]*( \d\d)?|\d[\d.,]*( \d\d)? ?\p{Sc})$/u.test(text) && ![...el.children].some(child => visible(child) && safeText(child) === text);
+    if (!el.children.length || el.children.length > 4 || el.querySelector('a,img,del,ins,s,strike,[itemprop]')) return false; // four bounds the cost
+    const parts = [...el.children].filter(visible), text = safeText(el) ?? '';
+    const cents = parts.filter(part => part.localName === 'sup').map(part => safeText(part) ?? '').find(value => /^\d\d$/.test(value));
+    return /^(\p{Sc} ?\d[\d.,]*|\d[\d.,]* ?\p{Sc})$/u.test(cents ? text.replace(` ${cents}`, '') : text) && !parts.some(part => safeText(part) === text);
 }
 const fits = (el: Element, { tag, cls, prop, key }: Step) => el.localName === tag && (!cls || el.classList.contains(cls)) && (!prop || el.getAttribute('itemprop') === prop) && (!key || keyOf(el) === key);
 const children = (parent: Element, step: Step) => step.row

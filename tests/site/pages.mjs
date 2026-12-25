@@ -88,7 +88,12 @@ export const review = {
     colons: cards([1, 2].map(i => `<h2>C ${i}</h2><table><tr><td>Sold by:</td><td>Shop ${i}</td></tr><tr><td>Edition:</td><td>Year</td></tr></table>`)),
     currencies: cards(['$29', '€31', '฿900'].map((price, i) => `<h2>M ${i}</h2><div class="price">${price[0]}<b>${price.slice(1)}</b></div><p class="note">x<sup>${i}</sup>2020 so\u00adft\u200bly <i class="material-icons">star</i></p>`)),
     splits: cards(['<span>฿</span><b>2,900</b><sup>.00</sup>', '<b>$29</b><sup>99</sup>', '<span>1,200</span> <span>฿</span>', '<del>฿3,400</del><ins>฿<b>2,720</b></ins>', '$29 <del>35</del>'].map((price, i) => `<h2>P ${i}</h2><div class="price">${price}</div>`)),
-    reduced: cards(['29', '19'].map((price, i) => `<h2>Q ${i}</h2><div class="price">$${price} <del>${price - 5}</del></div><p>$<b itemprop="price">${price}</b></p>`)),
+    reduced: cards(['29', '19'].map((price, i) => `<h2>Q ${i}</h2><div class="price">$${price} <del>${price - 5}</del></div><p>$<b itemprop="price">${price}</b></p><p class="cost">฿<ins>${price}</ins></p>`)),
+    // Fifth review: a price beside another number, and cents that are really cents.
+    beside: (left, right) => cards([0, 1, 2].map(i => `<h2>V ${i}</h2><div class="meta"><span class="${left[0]}">${left[1 + i]}</span> <span class="${right[0]}">${right[1 + i]}</span></div>`)),
+    cents: cards(['$<b>29</b><sup>99</sup>', '<b>$145</b><sup>50</sup>', '<b>89</b><sup>31</sup> <i>€</i>'].map((price, i) => `<h2>U ${i}</h2><div class="price">${price}</div>`)),
+    trailing: cards(['3,400', '900'].map((price, i) => `<h2>W ${i}</h2><p class="line"><span>${price}฿</span> <span>2,720฿</span><b>50 ml</b></p><div class="uses-material-icons"><p class="brand">Orr ${i}</p></div>`)),
+    headrow: cards([1, 2].map(i => `<h2>X ${i}</h2><table><tr><td>Name:</td><td>Year:</td></tr><tr><td>Kite ${i}</td><td>201${i}</td></tr></table>`)),
     uneven: document('Uneven', `<table><thead><tr><th>Name</th><th>Kind</th><th>Year</th></tr></thead><tbody id="list"><tr><td>A</td><td><span>EDP</span></td><td>2018</td></tr><tr><td>B</td><td></td><td>2019</td></tr><tr><td>C</td><td colspan="2">2020</td></tr><tr><td>D</td><td><span>EDT</span></td><td>2021</td></tr></tbody></table>`),
     shared: cards([1, 2].map(n => `<h2>H ${n}</h2><dl><dt>Brand</dt><dt>House</dt><dd>Orr ${n}</dd></dl>`))
 };

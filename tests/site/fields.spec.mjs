@@ -181,9 +181,9 @@ test('review 3: text before the start of a scrolling box or far beside its recor
 });
 
 test('review 4.1: classes that describe only the look never vouch for a value', async ({ page }) => {
-    for (const cls of ['ml-2 small', 'ml-auto', 'is-size-6', 'size-4', 'a-size-base', 'u-type-small', 'link-dark', 'img-caption', 'badge-sale', 'info-title', 'text-title', 'mt-2'])
+    for (const cls of ['ml-2 small', 'ml-auto', 'is-size-6', 'size-4', 'a-size-base', 'u-type-small', 'link-dark', 'img-caption', 'badge-sale', 'info-title', 'text-title', 'mt-2', 'ml2', 'size14', 'fontSize14', 'text_size_sm', 'Text_sizeSmall__x1', 'Text_size-small__x1', 'Card_fontSize__x1', 'Typography_type_body__x1', 'origin-top', 'is-family-code', 'has-date'])
         expect(doubt(await read(page, styledLine(cls), '#list > article'), '2016'), cls).toEqual(['optional']);
-    for (const cls of ['size', 'bottle-size', 'product__year', 'tile_brand__a1', 'releaseYear', 'link-dark year', 'year link-dark']) expect(doubt(await read(page, styledLine(cls), '#list > article'), '2016'), cls).toEqual(['']);
+    for (const cls of ['size', 'bottle-size', 'product__year', 'tile_brand__a1', 'releaseYear', 'link-dark year', 'year link-dark', 'product-title', 'tile_size__4a']) expect(doubt(await read(page, styledLine(cls), '#list > article'), '2016'), cls).toEqual(['']);
 });
 test('review 4.2: a value that is also a label word is read, or its column is marked', async ({ page }) => {
     const heads = await read(page, review.typed('th'), '#list > article');
@@ -207,9 +207,30 @@ test('review 4: currencies stay with their number, and invisible characters and 
     expect(values(splits.column('Price (new)'))[3]).toBe('฿2,720');
     expect(values(splits.column('Price (old)')).slice(3)).toEqual(['฿3,400', '35']);
     const reduced = await read(page, review.reduced, '#list > article');
-    expect(reduced.plan.map(p => [p.label, p.doubt])).toEqual([['Name', ''], ['Price', ''], ['Price (old)', ''], ['Price 2', '']]);
+    expect(reduced.plan.map(p => [p.label, p.doubt])).toEqual([['Name', ''], ['Price', ''], ['Price (old)', ''], ['Price 2', ''], ['Cost (new)', '']]);
     const uneven = await read(page, review.uneven, '#list > tr');
     expect(uneven.plan.filter(p => !p.doubt).map(p => p.label)).toEqual(['Name', 'Kind', 'Year']);
     expect(values(uneven.column('Kind'))).toEqual(['EDP', 'missing', 'ambiguous', 'EDT']);
     expect(doubt(uneven, '2020')).toEqual(['position']);
+});
+
+test('review 5: a price is never joined with another number beside it', async ({ page }) => {
+    for (const [left, right] of [
+        [['price', '$29', '$145', '$89'], ['reviews', '12', '50', '31']], [['rating', '4.5', '3.9', '4.1'], ['price', '12 €', '18 €', '31 €']],
+        [['price', '฿1,900', '฿900', '฿700'], ['stock', '11', '51', '10']], [['a', '฿1,900', '฿900', '฿700'], ['b', '11', '51', '10']],
+    ]) {
+        const out = await read(page, review.beside(left, right), '#list > article');
+        const columns = out.rows[0].cells.map((_, i) => out.rows.map(row => String(row.cells[i].value)));
+        expect(columns).toContainEqual(left.slice(1));
+        expect(columns).toContainEqual(right.slice(1));
+        expect(columns).toHaveLength(3);
+    }
+    const cents = await read(page, review.cents, '#list > article');
+    expect(cents.plan.map(p => p.label)).toEqual(['Name', 'Price']);
+    expect(values(cents.column('Price'))).toEqual(['$29 99', '$145 50', '89 31 €']);
+    const trailing = await read(page, review.trailing, '#list > article');
+    expect(JSON.stringify(trailing.rows)).not.toContain('฿50');
+    expect(values(trailing.column('Brand'))).toEqual(['Orr 0', 'Orr 1']);
+    const headrow = await read(page, review.headrow, '#list > article');
+    expect([doubt(headrow, 'Kite 1'), doubt(headrow, 'Year:')]).toEqual([['position'], ['position']]);
 });
