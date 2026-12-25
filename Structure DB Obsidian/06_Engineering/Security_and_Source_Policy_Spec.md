@@ -338,7 +338,8 @@ Effective only after independent review and Owner merge of TKS-PLAN-007. It adds
 - the signature, isolated-environment and PG-MANUAL-1 conditions;
 - the block on dynamic approval of non-fixture sites, and the rule that a trusted click or the Sources UI cannot approve;
 - the DNS and IP egress condition in Control detail 3;
-- the limit to owned fixtures.
+- the limit to owned fixtures;
+- the denial of unknown query keys in Architecture section 6. Here they are ignored and removed.
 
 All other rules remain, including every ban on agents. Every other profile, the disabled protected v2 grant and the full TKS-IMP-006 gate for automated access are unchanged.
 
@@ -349,7 +350,7 @@ A separate entry point, output directory, extension identity and storage. It con
 Every site is denied until an approval exists. Only the approval form on the extension's own page can create one, and the person must type the host name. The record is immutable and holds:
 
 - exact HTTPS origin and a path prefix that matches whole path segments;
-- the query keys that are part of a page address on this site, such as a page number. Other query keys are ignored for access and are never saved;
+- the query keys that are part of a page address on this site, such as a page number. Other query keys in the page address do not affect access and are not saved. Saved record links follow Operation 4;
 - terms or licence URL and the date the Owner read it;
 - basis: own site, written permission with a reference, or terms or licence that allow this collection and storage;
 - allowed actions: inspect, extract, store and export, each separate;
@@ -380,4 +381,4 @@ The extension does not resolve DNS, so it cannot detect a public name that point
 Pages, imports, recipes, messages, MCP, daemons, AI and agents must not create, widen, renew or operate an approval, including by driving the browser. Software cannot prove that a person used the form, so a program that already controls the Owner's browser or Windows account could. The extension also cannot tell whether a page needs a login, whether terms have changed, or whether a page is a copy of a blocked site under an unrelated name, such as a web archive. The Owner must not approve such copies. A page that replaces its content without changing its address is caught only by the existing record-identity checks. Merging this amendment records that the Owner accepts these risks for manual use. AUTH-10 must be reassessed before IMP-007 exposes any agent workflow.
 
 ### Development and tests
-Merging this amendment also authorizes agents to test this build in disposable profiles, on repository-authored fictional pages. The harness answers every request itself under reserved `.test` names, and external traffic must be blocked and shown to be absent. As the sole exception to the ban above, that harness may create and operate approvals for `.test` origins in its own disposable profile. It must never use the Owner's profile or installed copy. Agents must not open, inspect or collect from a real site with this build. The live check is performed by the Owner.
+Merging this amendment also authorizes agents to test this build in disposable profiles, on repository-authored fictional pages. The harness answers every request itself under reserved `.test` names, and external traffic must be blocked and shown to be absent. As the sole exception to the bans above and in section 6.1, that harness may create and operate approvals for `.test` origins in its own disposable profile. It must never use the Owner's profile or installed copy. Agents must not open, inspect or collect from a real site with this build. The live check is performed by the Owner.
