@@ -1,3 +1,7 @@
+## TKS-PLAN-007 S1 — Owner-approved sites proposed
+
+2026-12-26 Asia/Bangkok. Draft route from the fixture-only prototype to an installable extension for sites the Owner approves. PROPOSED only: no review, merge, source authorization or code. Fragrantica stays blocked without written permission. [[TKS_PLAN_007_Owner_Approved_Sites_Decision]], [[2026-12-26_TKS-PLAN-007_S1_Report]].
+
 ## S28 — Owner disposition recorded; ready for review
 
 2026-12-26 Asia/Bangkok. The Owner accepted the installed-Chrome evidence of runs 4 and 5 as closing R01, R06 and R09 for TKS-IMP-001 at `a236ccdc8f96fc2a362ae87c4e87588ef0f9b3d4` only, with the stated limit that input was injected and not by a human hand. The Owner separately authorized pushing `feat/tks-imp-001` and opening one Draft PR to main. No agent merge. 001.09 is complete and the receipt exists. The six 002.08 carries, full EXT-12 PARTIAL and the open LOW observations are unchanged. IMP-002 reconciliation waits for a verified merge. [[2026-12-26_TKS-IMP-001_S28_Report]], [[2026-12-26_TKS-IMP-001_S28_Summary]], [[2026-12-26_031449_TKS-IMP-001_extension-foundation]].
