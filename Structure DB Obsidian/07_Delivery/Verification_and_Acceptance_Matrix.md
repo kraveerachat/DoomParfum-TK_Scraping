@@ -407,3 +407,19 @@ After effective PLAN-006 and separate Owner scope authorization, record `SYNTHET
 Apply only after separate review and Owner merge, and only under the [[Implementation_Master_Task_Map#PLAN-005 — bounded local P1b prototype entry]]. No new test ID, registry count, waiver or PASS. Run unit, integration, supported browser E2E and applicable regressions/security checks on the exact fixture-only candidate. Record actual outcomes, build SHA/hashes and modality, failures/skips/NOT RUN separately. Validate exact list and table gold rows, relative column inference and optional/missing/ambiguous cases (ALG-06–12, applicable COMP); deterministic extraction and source/document/session scope, stale exclusions/Undo and operation authorization (applicable AUTH/UX/SEC); IndexedDB reopen after source close, safe text rendering and no silent overwrites (EXT-13–16, applicable DATA); local JSON/CSV downloads and round-trip Thai/Unicode, commas, quotes, newlines and spreadsheet formula neutralization (applicable DATA, SEC-14/15). Recheck reproducible builds. These are existing tests and expected results for the future slice.
 
 Close defects before the short Owner demonstration: select a group, see the populated table, export and open CSV. Reuse established evidence; ask only for remaining applicable mandatory evidence. Keep browser harness results separate from actual native Chrome evidence. Do not repeat completed individual controls merely for a demo, treat automation as a waiver, record R01/R06/R09 PASS, change the six existing 002.08 carry rows or accelerate the pilot. The demonstration does not replace required native evidence. All publication, acceptance, security and external-source gates remain as defined in the task map and approved source policy.
+
+## PLAN-007 — Owner-approved site cases
+
+Effective with TKS-PLAN-007. Policy: [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]]. Acceptance: [[Implementation_Master_Task_Map#PLAN-007 — usable-first delivery]]. All cases are planned.
+
+| ID | Requirement | Subtask | Case | Status |
+|---|---|---|---|---|
+| SITE-01 | R13.09 | 002.14 | An unapproved, expired, revoked or superseded approval gives no injection and no read. A wrong typed host name or an expiry beyond 90 days is refused, and each action needs its own permission | NOT RUN |
+| SITE-02 | R13.09 | 002.14 | Wrong origin or path, redirect, in-page navigation out of scope, changed approved query key, partial path segment, HTTP, credentials, IP address, local name and frame are denied | NOT RUN |
+| SITE-03 | R13.09 | 002.14 | A host containing `fragrantica`, including `fragranticarabia.com` and a proxy form, cannot be approved, and a stored record for one is ignored | NOT RUN |
+| SITE-04 | R13.08, R13.09 | 002.14 | Expiry, revocation or a storage fault before read, store and export stops that effect, including N1. Revocation keeps saved data | NOT RUN |
+| SITE-05 | R13.07, R13.09 | 002.14 | Page, content-script, import and external messages cannot create, change or renew an approval, and content scripts cannot reach approval storage | NOT RUN |
+| SITE-06 | R13.06, R13.09 | 002.14 | Each build rejects the others' authority. The manifest has no host permission and disallows incognito. The extension sends no request and uses no sync storage | NOT RUN |
+| SITE-07 | R13.09 | 002.14 | Limits hold. Password, form and hidden values are absent, and saved links lose query and fragment by default. Replaced content at the same address invalidates the selection | NOT RUN |
+| SITE-08 | R04.06 | 002.15 | Value counts match a gold dataset with Thai, missing, duplicate and formula-like values | NOT RUN |
+| SITE-09 | R12.05 | 002.16 | The DoomParfum CSV matches a gold file. Missing brand or name is reported, not filled in. Links that differ only by query do not share a key, including across separate exports. Formula-like names can be restored exactly | NOT RUN |

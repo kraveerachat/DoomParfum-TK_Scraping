@@ -81,3 +81,7 @@ remain. Shared Chromium-compatible runtime is preserved. See [[Browser_Support_P
 The Class C unit is independent of001 acceptance and must become effective first; it is not
 blocked on001 acceptance/merge. Later integration into001 requires separate explicit authority,
 preserved history/source/build/evidence and then remaining mandatory Chrome acceptance.
+
+## PLAN-007 — usable-first scope
+
+Effective with TKS-PLAN-007. The first usable release is a manual Chrome extension for sites the Owner approves, with CSV for DoomParfum. Policy: [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]]. Order and acceptance: [[Implementation_Master_Task_Map#PLAN-007 — usable-first delivery]]. Totals become 78 detailed requirements, 94 subtasks and 219 planned cases. These replace the earlier totals in this document.

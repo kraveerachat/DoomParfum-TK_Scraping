@@ -101,3 +101,19 @@ Read-only inspect parent latest main, accepted schema/ADR, source registry, impo
 
 ## Data quality and acceptance
 Gold fixture expected output exact including Unicode, missing fields, nested arrays, ordinal, approximate count, two conflicting observations and duplicate source key. Validate JSON schema and referential integrity; no orphan notes/accords. Compare hash and row counts across manual/agent/local execution of same approved recipe; timestamps/job IDs ignored for semantic equality. Test invalid manifest, changed hash, unsupported version, revoked grant, parent mapping drift. Report measured counts and quarantine, not simply "import successful".
+
+## PLAN-007 — DoomParfum CSV
+
+Effective with TKS-PLAN-007. One UTF-8 CSV row per collected perfume. Column names follow the DoomParfum catalogue and provenance tables at `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`; 009.01 must check them again before import.
+
+| Column | Meaning | DoomParfum target |
+|---|---|---|
+| `brand_name` | Brand as shown, required | `brands.name` |
+| `perfume_name` | Perfume as shown, required | `perfumes.name` |
+| `edition_label`, `concentration_code`, `gender_label` | As shown, else empty | `perfumes`, same names |
+| `release_year` | Four digits when clearly shown, else empty | `perfumes.release_year` |
+| `external_key` | Source record ID, or a key derived from the saved link | `source_records.external_key` |
+| `source_url`, `retrieved_at` | Page address with only the approved query keys, UTC time | `source_records`, same names |
+| `terms_url` | From the site approval | `rights_assessments.terms_url` |
+
+If a query was removed from the link, no key is derived from it, even when the key looks unique in this file. No key is derived when there is no link, or when two rows would share one. Those rows are listed as incomplete, and the Owner keeps the identifying query key or chooses an ID column. The mapping never guesses a value. Rows without a brand or perfume name are listed as incomplete. Other chosen columns follow with the prefix `raw_`. Descriptions and images are excluded unless the Owner adds them. Notes by layer and accords arrive with IMP-003 as separate files, because one perfume has many. DoomParfum names note layers `top`, `heart`, `base` and `general`, so TKS `middle` maps to `heart` and `unknown` to `general`. The original layer label stays beside the mapped one. A cell that could run as a spreadsheet formula gets a leading apostrophe. The preset ends with a `formula_escaped` column that lists the affected columns, so an importer can remove it exactly. DoomParfum assigns its own IDs, slugs, review status and rights assessment.

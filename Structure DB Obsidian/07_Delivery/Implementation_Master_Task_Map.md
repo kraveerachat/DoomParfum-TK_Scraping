@@ -68,13 +68,13 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 
 **Status:** NOT STARTED. **Recommended agent:** Codex. **Branch proposal:** feat/tks-imp-002. **Dependencies:** 001 accepted and Owner-merged for normal implementation and publication. Only the merged PLAN-005 local prototype entry below can start earlier.
 
-**Requirements:** R03.01–04, R04.01–05, R06.01, R13, R16; R01.05, R02.06–08, R03.05, R06.04, R13.06–08, R16.04.
+**Requirements:** R03.01–04, R04.01–05, R06.01, R13, R16; R01.05, R02.06–08, R03.05, R06.04, R13.06–08, R16.04. PLAN-007 adds R04.06, R12.05 and R13.09.
 
 **Goal:** Manual single-page workflow complete without backend: select group, suggest fields automatically with optional manual editing, preview, explicitly approve extraction, save locally, open a separate table, export JSON/CSV.
 
 **Planned paths:** apps/extension/{content,sidepanel,data-page,background}; packages/{contracts,extractor,recipes,export}; tests; vault.
 
-**Out of scope:** Multi-page/automated navigation, nested detail workflow, daemon and external agent. The only external-origin exception is a separately approved bounded PG-MANUAL-1 pilot. Fixture extraction, storage and export require protected Fixture Grant v2 in `PROTECTED_RELEASE`. The local prototype may use the current explicitly Owner-authorized PLAN-006 `SYNTHETIC_DEVELOPMENT` scope for 002.01–002.12 only. 002.13 remains outside that development scope. No ordinary/agent source administration.
+**Out of scope:** Multi-page/automated navigation, nested detail workflow, daemon and external agent. The only external-origin exception is a separately approved bounded PG-MANUAL-1 pilot. Fixture extraction, storage and export require protected Fixture Grant v2 in `PROTECTED_RELEASE`. The local prototype may use the current explicitly Owner-authorized PLAN-006 `SYNTHETIC_DEVELOPMENT` scope for 002.01–002.12 only. 002.13 remains outside that development scope. No ordinary/agent source administration. [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]] adds the separate `OWNER_SITE` profile.
 
 ### Ordered subtasks
 | ID | Work item | Implementation detail | Required evidence |
@@ -92,10 +92,13 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 | 002.11 | Exclusion/Undo snapshot integrity and opt-in durable exclusion preview, no positional replay | After002.10; integrates existing002.03/05, before final extraction approval; requirements R02.08,R06.04 | COMP-04/06,AUTH-07/08,UX-04; stale/identical/replacement cases reject safely |
 | 002.12 | Seven-state readiness UX, including shared pre-authorization denial presentation, validated in Google Chrome on Windows; capability-specific disabled actions | After002.09/10 typed reasons; integrate before existing002.08 walkthrough; requirements R01.05 | UX-01–04,AUTH-01/03/05; missing/stale grants remain denied |
 | 002.13 | Independent holdouts and first dedicated approved HTTPS pilot only after PG-MANUAL-1; fixture-only fallback requires explicit reviewed Owner scope decision | After existing002.01–08 and002.09–12; exact implementation/source/network/Owner gate before pilot, not full006 completion; requirements R02.06,R03.05,R13.06,R16.04 | COMP-01–13 applicable,AUTH-01–09,UX-01–04; AUTH-10 actor boundary carried; failed pilot BLOCKED/NOT VERIFIED |
+| 002.14 | Owner-approved site profile and installable build under PLAN-007 | After 002.09–12 and Owner merge of PLAN-007; requirements R13.06–09 | SITE-01–07; build inventory shows no cross-profile authority |
+| 002.15 | Value summary: distinct values of a chosen column with record counts, sortable and exportable as CSV | After 002.06/07; requirement R04.06 | SITE-08; counts match the dataset, including missing and Unicode values |
+| 002.16 | DoomParfum CSV preset: map chosen columns to fixed names with provenance | After 002.07; requirement R12.05 | SITE-09; unmapped and missing values stay visible |
 
 ### Task-specific acceptance
 - [ ] Exact gold list output, valid exports, persistent table, manual offline mode and safe rendering/permission tests.
-- [ ] Test references: ALG-06–12, DATA-01–10, EXT-13–16, SEC-04/14/15/18/24; applicable COMP-01–13,AUTH-01–09,UX-01–04; AUTH-10 design/denial carry-forward to006/007. Execute applicable tests at exact reviewed SHA; mark not applicable with reason, not PASS by assumption.
+- [ ] Test references: ALG-06–12, DATA-01–10, EXT-13–16, SEC-04/14/15/18/24; applicable COMP-01–13,AUTH-01–09,UX-01–04; AUTH-10 design/denial carry-forward to006/007. Execute applicable tests at exact reviewed SHA; mark not applicable with reason, not PASS by assumption. PLAN-007 adds SITE-01–09.
 - [ ] Document actual changed paths, known limitations, independent review findings and owner gate.
 - [ ] Verify dependency before next task; no automatic merge, no source/production permission inferred.
 
@@ -286,7 +289,7 @@ Current same Draft PR #1, docs only. Review master plan, contracts, security, de
 
 ## P7 — TKS-IMP-009: Perfume normalization, provenance and parent staging handoff
 
-**Status:** NOT STARTED. **Recommended agent:** Claude Code for mapping review; Codex bounded implementation. **Branch proposal:** feat/tks-imp-009. **Dependencies:** 008 merged; parent read-only inspection; source rights separately assessed.
+**Status:** NOT STARTED. **Recommended agent:** Claude Code for mapping review; Codex bounded implementation. **Branch proposal:** feat/tks-imp-009. **Dependencies:** 008 merged, except that 009.01–009.07 need only IMP-003 under [[#PLAN-007 — usable-first delivery]]; parent read-only inspection; source rights separately assessed.
 
 **Requirements:** R12.01–04, R14.01–03, R13.
 
@@ -377,3 +380,23 @@ This clause is effective only after independent review and Owner merge of the se
 2. **Scope.** One local vertical slice covers existing 002.01–002.12 on the exact owned synthetic fixtures. Preserve explicit lock and separate Confirm, picker controls, source/tab/document/session and membership identity, filters/Undo and fail-closed predicates. Start with 002.09 and establish the two separate profiles in [[Security_and_Source_Policy_Spec#PLAN-006 — bounded synthetic development and protected release]]. After effective PLAN-006 and the separate exact Owner development authorization, agents may exercise the 002.04–07 workflow and tests in the dedicated development environment, with provenance and default denial. Until then, v1 inspection permissions alone apply to the current local prototype. Protected release retains the independently reviewed exact v2 implementation/metadata, Owner signature, build binding and isolated execution before any protected effect or effect test. The [[Source_Registry]] protected transition continues to apply. No external origins, asset fetching, automated navigation, daemon/MCP or model input. Exclude 002.13 and PG-MANUAL-1 from the local entry.
 3. **Dependency order.** 002.09 → 002.10 validated SelectionRef and generic live identity → 002.01/02 deterministic suggestions and shared contracts → 002.03 field preview/editor → 002.04 deterministic extraction → 002.05 local IndexedDB → 002.06 standalone safe data workspace → 002.07 JSON/CSV and scoped deletion. Implement 002.11 after 002.10, integrate with 002.03/05 and verify before extraction approval; implement 002.12 after 002.09/10, before the 002.08 walkthrough. Agents produce one usable offline slice and collect exact-gold, security, regression and reproducibility evidence under the existing IDs (see [[Verification_and_Acceptance_Matrix]]). 002.08 retains six carry-forward obligations and deadlines. Keep 002.13 and all external pilot/holdout acceptance gates under their normal prerequisites. Fixture regressions applicable to 002.10 and the local slice remain in scope.
 4. **Exit and publication.** Local execution and evidence remain profile-scoped. Protected-release verification and acceptance require their own applicable evidence. Verify absence and rejection of development authority in the protected release artifacts before normal implementation publication. Before any IMP-001 acceptance/publication, satisfy its applicable existing native/lifecycle/security evidence and authorization; R01/R06/R09 remain PARTIAL and no receipt is issued by this amendment. Before normal IMP-002 publication, verify actual IMP-001 acceptance and Owner merge. With separate Owner authorization, reconcile the local commits onto the normal implementation branch based on current approved main without rewriting history or reintroducing IMP-001 changes. Follow normal Gate I and separate publication authority. Before IMP-002 acceptance/merge, close every applicable IMP-002 verification gate including independent review at the exact candidate SHA and the six 002.08 carries. Any external pilot additionally needs its normal prerequisites, the separately approved PG-MANUAL-1 packet and source rights; close the six carries before an affected 002.13 pilot. If ancestry or branch conflicts cannot be reconciled safely, stop for bounded review. No implementation push, PR, merge or production mutation under the local exception.
+
+## PLAN-007 — usable-first delivery
+
+Effective only after independent review and Owner merge of TKS-PLAN-007. Policy: [[Security_and_Source_Policy_Spec#PLAN-007 — Owner-approved sites]].
+
+**Order.** Finish IMP-002 with 002.14–16, then IMP-003, then 009.01–009.07 for the DoomParfum handoff. IMP-004–008, 009.08 and IMP-010 follow. Manual data needs no daemon, runner or AI, so 009.01–009.07 no longer wait for IMP-004–008. This replaces the earlier dependency graph and IMP-009 dependency line for those subtasks. Any use of agents, automation or AI still waits for its own task and gate.
+
+**IMP-002 acceptance.** Normal implementation continues on `feat/tks-imp-002`. For the `OWNER_SITE` deliverable:
+
+- Protected v2 stays disabled and its AUTH-06 signature route is not required. AUTH-06 expiry and revocation checks at each effect still apply through SITE-04.
+- 002.13 is met by independent holdout tests plus one page that the Owner collects on a site the Owner has approved. If no such site exists, live compatibility stays NOT VERIFIED and 002.13 stays open. The Owner may still merge IMP-002 on that stated basis, and IMP-003 may then start.
+- Five 002.08 carry-forwards, namely nested Enter, keyboard only, zoom, width and contrast, may close on installed-Chrome evidence with injected input, repeated on the final build.
+- The screen-reader carry-forward moves to IMP-010 as an open limitation. It is not a PASS.
+- Independent security review of the exact build and Owner merge remain required.
+
+**IMP-003.** Fixture work proceeds as planned. 003.09 may use an Owner-approved site in place of the PG-MANUAL-1 pilot.
+
+**DoomParfum handoff.** TKS produces files. It never connects to or writes the DoomParfum database. Import, review and rights assessment belong to a separate change in that repository.
+
+Totals after this amendment: 78 detailed requirements, 94 subtasks and 219 planned cases.
