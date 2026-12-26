@@ -1,0 +1,188 @@
+{
+  "task": "TKS-IMP-002/S7",
+  "started": "2026-12-25T23:59:19.369Z",
+  "modality": "installed Google Chrome, unmodified OWNER_SITE build, real Side Panel, CDP-injected trusted input",
+  "distBefore": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "approval.html": "b5b5889f2442710a26eb66915664a59c274c986a97dccf82ef191d5347a0b6a0",
+    "approval.js": "67d83f1650c9be0b1e826b30b1b62ab5cf90477da3233daa6354cd08e01a2b04",
+    "background.js": "ba0c1178c11e9be1dd01f8356f23aa754a6d12956f345f7d7e4e37d526ff202b",
+    "content.js": "7d3c5443a690d8a8533a72de8218b58e45c4d9153a09d4fa9ac1de4556732f96",
+    "manifest.json": "db79d92c44ed2145e32f2f1a5f0e052635e1c07bcbe38d1e3be33f8dcbf155d9",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "a9d3628024dc12250fa2e35c73fe10859d84d829036091e93eda9f825ba4c477",
+    "sidepanel.js": "8426ebfaaa970b7c7336aeed2fcaa3daa5d68c2989c2ffd4053b0003c15c4772",
+    "site.css": "cbef50d5209feaa18da1d12f839dc64dac7344f882ecaf8d969104b8cf10ce4f",
+    "workspace.css": "34b2798db6f5c4c124568afcd14d81390ace1fa7c593acea8e86361006d9bc5d",
+    "workspace.html": "eb970f24b26603e123820171f056609891a26934ec2f770be90eae52fd28ac0e",
+    "workspace.js": "c9a1817d4acb9cf5c8adadfb37a900f730fad02c011520a77a5aff5dab5db772"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "extensionId": "lbkglklcbdppcbmamogjmkpmhdpdonnl",
+  "panelTarget": {
+    "type": "page",
+    "url": "chrome-extension://lbkglklcbdppcbmamogjmkpmhdpdonnl/sidepanel.html"
+  },
+  "approvalImage": [
+    {
+      "file": "approval-form.png",
+      "sha256": "87de295c0ba64b0d7aed3dbd8d81cb62e917fa579276addaecd8db0a9e3a0b5e"
+    }
+  ],
+  "failures": 0,
+  "external": [],
+  "profileRemoved": true,
+  "distAfter": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "approval.html": "b5b5889f2442710a26eb66915664a59c274c986a97dccf82ef191d5347a0b6a0",
+    "approval.js": "67d83f1650c9be0b1e826b30b1b62ab5cf90477da3233daa6354cd08e01a2b04",
+    "background.js": "ba0c1178c11e9be1dd01f8356f23aa754a6d12956f345f7d7e4e37d526ff202b",
+    "content.js": "7d3c5443a690d8a8533a72de8218b58e45c4d9153a09d4fa9ac1de4556732f96",
+    "manifest.json": "db79d92c44ed2145e32f2f1a5f0e052635e1c07bcbe38d1e3be33f8dcbf155d9",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "a9d3628024dc12250fa2e35c73fe10859d84d829036091e93eda9f825ba4c477",
+    "sidepanel.js": "8426ebfaaa970b7c7336aeed2fcaa3daa5d68c2989c2ffd4053b0003c15c4772",
+    "site.css": "cbef50d5209feaa18da1d12f839dc64dac7344f882ecaf8d969104b8cf10ce4f",
+    "workspace.css": "34b2798db6f5c4c124568afcd14d81390ace1fa7c593acea8e86361006d9bc5d",
+    "workspace.html": "eb970f24b26603e123820171f056609891a26934ec2f770be90eae52fd28ac0e",
+    "workspace.js": "c9a1817d4acb9cf5c8adadfb37a900f730fad02c011520a77a5aff5dab5db772"
+  },
+  "finished": "2026-12-25T23:59:38.382Z",
+  "journal": [
+    {
+      "utc": "2026-12-25T23:59:23.535Z",
+      "id": "SITE-01-approval-real-panel",
+      "outcome": "observed",
+      "before": "Not approved",
+      "returned": "Click toolbar",
+      "after": "Ready"
+    },
+    {
+      "utc": "2026-12-25T23:59:26.944Z",
+      "id": "R12-R13-zoom-width",
+      "outcome": "observed",
+      "levels": [
+        {
+          "zoom": 0.8,
+          "dpr": 1,
+          "innerWidth": 450,
+          "scrollWidth": 431,
+          "clientWidth": 431,
+          "bad": [],
+          "pageDpr": 1,
+          "image": [
+            {
+              "file": "R12-panel-80.png",
+              "sha256": "6e1fed3f38d4cd2333a7689be355e1baa4998b1d49e4c9d138b93b0608ae7410"
+            }
+          ]
+        },
+        {
+          "zoom": 1,
+          "dpr": 1.25,
+          "innerWidth": 360,
+          "scrollWidth": 345,
+          "clientWidth": 345,
+          "bad": [],
+          "pageDpr": 1.25,
+          "image": [
+            {
+              "file": "R12-panel-100.png",
+              "sha256": "37d88a02020a75ffe9a50fdfd849244ba20110939f8584e7400ed25a9c69bc4c"
+            }
+          ]
+        },
+        {
+          "zoom": 1.25,
+          "dpr": 1.5625,
+          "innerWidth": 288,
+          "scrollWidth": 276,
+          "clientWidth": 276,
+          "bad": [],
+          "pageDpr": 1.5625,
+          "image": [
+            {
+              "file": "R12-panel-125.png",
+              "sha256": "fa91478df019a44005c3ea3689d4d8d3858d9b1ad60d41a634e490d274b19204"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T23:59:36.794Z",
+      "id": "R12-page-selection",
+      "outcome": "observed",
+      "out": [
+        {
+          "zoom": 0.8,
+          "dpr": 1,
+          "hovered": "div > div",
+          "locked": 8,
+          "image": [
+            {
+              "file": "R12-page-80-page.png",
+              "sha256": "5d8a56eb41a86104fcabb6136ad2fc8bde01d6e96fcaa0f2bba93a865f7de368"
+            },
+            {
+              "file": "R12-page-80-panel.png",
+              "sha256": "b8859356e1337190221ecf1c292d2ffbea9d5df37a6d1a82c2f645e46eed64e4"
+            }
+          ]
+        },
+        {
+          "zoom": 1.25,
+          "dpr": 1.5625,
+          "hovered": "div > div",
+          "locked": 8,
+          "image": [
+            {
+              "file": "R12-page-125-page.png",
+              "sha256": "8bc34c30d41f9d32a66ac2dc5d1fba6c1736986587bc1a4850dc8583e5cfc80c"
+            },
+            {
+              "file": "R12-page-125-panel.png",
+              "sha256": "b8859356e1337190221ecf1c292d2ffbea9d5df37a6d1a82c2f645e46eed64e4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T23:59:37.367Z",
+      "id": "R14-contrast",
+      "outcome": "observed",
+      "light": {
+        "min": 5.14,
+        "below": [],
+        "ring": 3.61,
+        "n": 42,
+        "image": [
+          {
+            "file": "R14-light.png",
+            "sha256": "b8859356e1337190221ecf1c292d2ffbea9d5df37a6d1a82c2f645e46eed64e4"
+          }
+        ]
+      },
+      "dark": {
+        "min": 4.83,
+        "below": [],
+        "ring": 4.14,
+        "n": 42,
+        "image": [
+          {
+            "file": "R14-dark.png",
+            "sha256": "16915b0539992c3123d852b1fdf2be3229d6a07772e52e0f72a6d2403c0bafc5"
+          }
+        ]
+      }
+    }
+  ],
+  "probeSHA256": "9a582875bf464b65df1e4bf2a3cd56af3d4be4220919b36b82b85ed62d76d206"
+}

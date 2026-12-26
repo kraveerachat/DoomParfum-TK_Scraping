@@ -2,13 +2,27 @@
 id: TKS-IMP-002
 project: DoomParfum-TK_Scraping
 type: task
-status: in-progress-acceptance-gates-open
+status: site-build-reviewed-publication-pending
 classification: PUBLIC_SAFE
 updated: 2026-12-26
 planning_pr: 6
 development_amendment_pr: 7
+owner_site_plan_pr: 9
 implementation_pr: null
 ---
+
+## TKS-IMP-002 S7 — Owner-approved site build ready for publication decision
+
+2026-12-26 Asia/Bangkok. The Owner merged PR 9 as `7de680b2f499e2f49b4dbcdd252f5ef423f8de6b`, so TKS-PLAN-007 is in force. Subtasks 002.14, 002.15 and 002.16 are implemented on `feat/tks-imp-002`, reviewed head `a8ec0e220179fa9944359698ed7b28a5ba1054fa`. Unit and integration 92/92, site browser 44/44, protected browser 127/127, development browser 3/3, installed Chrome flows without failure. Independent review PASS with zero mandatory findings after 6 rounds.
+
+Five 002.08 carries are closed under PLAN-007 on this build. The screen reader moved to IMP-010 as an open limitation. Live compatibility is NOT VERIFIED until the Owner collects one page on an approved site. No receipt, push or PR. [[2026-12-26_TKS-IMP-002_S7_Report]], [[2026-12-26_TKS-IMP-002_S7_Summary]], [[TKS_IMP_002_S7_Owner_Install_and_Check]].
+
+| S7 artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-002/2026-12-26_TKS-IMP-002_S7_Report.md | `724d079e671942f5cf7021b76b0eff9a2b07f15399d74f45f6655db71d092f45` |
+| 08_Operations/Summaries/TKS-IMP-002/2026-12-26_TKS-IMP-002_S7_Summary.md | `451aad265de2968d7a30bb7f0cb6a5433cb0ba653468f2dab9d06b89e627da4f` |
+| 08_Operations/Evidence/TKS-IMP-002/S7/Verification.json | `ce7e68ece1e56faef08c44dea66b323d8f49984386fd4da0d936adac75b55e3a` |
+| 08_Operations/Handoffs/TKS_IMP_002_S7_Owner_Install_and_Check.md | `99ea73ea41f0a4f772cef01dec4a59cbd871e01a1de41b092fbe7fec9faa0686` |
 
 ## TKS-IMP-002 S6 — reconciled with merged IMP-001; acceptance gates open
 

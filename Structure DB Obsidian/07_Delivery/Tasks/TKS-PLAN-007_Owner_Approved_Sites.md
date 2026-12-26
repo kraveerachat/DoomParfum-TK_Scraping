@@ -3,11 +3,16 @@ id: TKS-PLAN-007
 project: DoomParfum-TK_Scraping
 type: task
 classification: PUBLIC_SAFE
-status: reviewed-owner-merge-pending
+status: merged-effective
 updated: 2026-12-26
 requirements: [R04.06, R12.05, R13.06, R13.07, R13.08, R13.09, R16.04]
-planning_pr: null
+planning_pr: 9
 ---
+
+## Post-merge event — PR 9
+
+The Owner merged PR 9 on 2026-12-26 04:23 Asia/Bangkok as `7de680b2f499e2f49b4dbcdd252f5ef423f8de6b`, from head `ba0ba371148cf0e9704dc1d26efc7acf753d89c5`. The merge and ancestry were verified on GitHub. Implementation continues in [[TKS-IMP-002_Local_Fixture_Vertical_Slice]].
+
 # TKS-PLAN-007 — Owner-approved sites
 
 Class C. Branch `plan/tks-plan-007-owner-approved-sites`. Decision draft: [[TKS_PLAN_007_Owner_Approved_Sites_Decision]].

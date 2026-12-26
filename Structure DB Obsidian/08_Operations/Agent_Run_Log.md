@@ -1,3 +1,9 @@
+## TKS-IMP-002 S7 — Owner-approved site build ready for publication decision
+
+2026-12-26 Asia/Bangkok. The Owner merged PR 9 as `7de680b2f499e2f49b4dbcdd252f5ef423f8de6b`, so TKS-PLAN-007 is in force. Subtasks 002.14, 002.15 and 002.16 are implemented on `feat/tks-imp-002`, reviewed head `a8ec0e220179fa9944359698ed7b28a5ba1054fa`. Unit and integration 92/92, site browser 44/44, protected browser 127/127, development browser 3/3, installed Chrome flows without failure. Independent review PASS with zero mandatory findings after 6 rounds.
+
+Five 002.08 carries are closed under PLAN-007 on this build. The screen reader moved to IMP-010 as an open limitation. Live compatibility is NOT VERIFIED until the Owner collects one page on an approved site. No receipt, push or PR. [[2026-12-26_TKS-IMP-002_S7_Report]], [[2026-12-26_TKS-IMP-002_S7_Summary]], [[TKS_IMP_002_S7_Owner_Install_and_Check]].
+
 ## TKS-IMP-002 S6 — reconciled with merged IMP-001; acceptance gates open
 
 2026-12-26 Asia/Bangkok. The Owner merged PR 8 as `9e463da00fb468800c312626221535195a071d46`, which closes TKS-IMP-001, and authorized local reconciliation. Merge `a0bdc724b441fc1d4fee3da54157a8f2f7497cc4`, broker fix `064055d1cf680406fe9f245cbb4a7190b608512a`, reviewed head `1b323c085ba35cf49035cd8965975da75e111390`. R1 is closed and R3 is closed for failed lease removal. Unit and integration 46/46, protected browser 127/127, development browser 3/3 after a harness fix. Independent review PASS with zero mandatory findings; LOW N1 to N4 open.
