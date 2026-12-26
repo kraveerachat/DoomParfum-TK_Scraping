@@ -1,17 +1,34 @@
 import { Request, emptyView } from '@tks/contracts';
 import type { PickerView, ReplyMessage, RequestMessage } from '@tks/contracts';
 import { authorize } from '@tks/source-policy';
+import { isCurrentFixtureInspection } from '@tks/source-policy/fixture-owner-authority';
+import type { FixtureV2Inspection } from '@tks/source-policy/fixture-owner-authority';
 import { detect, manual, intact, stableRecordId, eligible, LIMITS } from '@tks/picker';
 import type { Candidate } from '@tks/picker';
 // This marker belongs to the isolated world, not the host page's window.
 const isolated = globalThis as typeof globalThis & {
     __tksInstalled?: boolean;
 };
-if (!isolated.__tksInstalled && authorize(location.href).allowed) {
+declare const __TKS_DEV_PICKER__: boolean | undefined;
+if (typeof __TKS_DEV_PICKER__ === 'undefined' && !isolated.__tksInstalled && authorize(location.href).allowed) {
     isolated.__tksInstalled = true;
     install();
 }
-function install() {
+type PickerOptions = {
+    allowed: () => boolean;
+    admitMessage: (raw: Record<string, unknown>) => Record<string, unknown> | null;
+    recordKey: (el: Element, root: Element) => string | null;
+    confirmedMessage: string;
+    label: string;
+    /** Attribute names whose change alone does not end a selection that is still intact. */
+    cosmetic?: RegExp;
+    /** Why `allowed` is false, when that is not about the site's authorization. */
+    stopReason?: () => string;
+};
+export function install(options?: PickerOptions) {
+    let inspectionGrant: FixtureV2Inspection | null = null;
+    const inspectAllowed = options?.allowed ?? (() => inspectionGrant ? isCurrentFixtureInspection(inspectionGrant, location.href) : authorize(location.href).allowed);
+    const recordKey = options?.recordKey ?? stableRecordId;
     let view: PickerView = emptyView();
     let candidates: Candidate[] = [];
     let selected: Candidate | null = null;
@@ -38,6 +55,7 @@ function install() {
     let history: {
         index: number;
         excluded: string[];
+        liveScope?: Candidate;
     }[] = [];
     let lastPointer: {
         x: number;
@@ -54,7 +72,7 @@ function install() {
             proof.excluded.length === excluded.size && proof.excluded.every(id => excluded.has(id));
     }
     function validDocument() {
-        if (!view.documentId || view.tabId < 0 || !selectionUrl || selectionUrl !== location.href || !authorize(location.href).allowed) {
+        if (!view.documentId || view.tabId < 0 || !selectionUrl || selectionUrl !== location.href || !inspectAllowed()) {
             end('error', 'Document or authorization changed. Activate toolbar again.');
             return false;
         }
@@ -72,7 +90,14 @@ function install() {
         view = { ...view, message: 'Click an item, or Tab to it then Enter. Hover is preview only.' };
         schedule();
     }
-    function save() { history.push({ index: view.candidateIndex, excluded: [...excluded] }); if (history.length > 30)
+    /** Drops purely cosmetic changes, but only while they leave the selected records intact. */
+    function relevant(records: MutationRecord[]) {
+        const cosmetic = options?.cosmetic;
+        if (!cosmetic) return records;
+        const rest = records.filter(record => record.type !== 'attributes' || record.target === host || !cosmetic.test(record.attributeName || ''));
+        return rest.length === records.length || !selected || intact(selected) ? rest : records;
+    }
+    function save() { history.push({ index: view.candidateIndex, excluded: [...excluded], ...(options && selected ? { liveScope: selected } : {}) }); if (history.length > 30)
         history.shift(); }
     function cancelPointerFrame() {
         if (pointerFrame)
@@ -118,10 +143,10 @@ function install() {
             view = { ...view, count: 0, scope: view.state === 'locked' ? 'Item locked. Choose Manual singleton.' : 'No repeating group. Click an item, or Tab to it then Enter to lock.', confidence: 'none', recordIds: [], excludedIds: [] };
             return;
         }
-        const items = candidate.items.filter(el => !excluded.has(stableRecordId(el, candidate.root) || ''));
+        const items = candidate.items.filter(el => !excluded.has(recordKey(el, candidate.root) || ''));
         const root = candidate.root;
         // Scope contains structural labels only, never text or form values.
-        view = { ...view, count: items.length, scope: `${root.tagName.toLowerCase()} > ${candidate.items[0]?.tagName.toLowerCase() || 'element'}`, confidence: candidate.confidence, candidateTotal: candidates.length, recordIds: items.map(el => stableRecordId(el, root)).filter((id): id is string => id !== null), excludedIds: [...excluded] };
+        view = { ...view, count: items.length, scope: `${root.tagName.toLowerCase()} > ${candidate.items[0]?.tagName.toLowerCase() || 'element'}`, confidence: candidate.confidence, candidateTotal: candidates.length, recordIds: items.map(el => recordKey(el, root)).filter((id): id is string => id !== null), excludedIds: [...excluded] };
     }
     function box(element: Element, kind: string) {
         const rect = element.getBoundingClientRect();
@@ -140,7 +165,7 @@ function install() {
         shadow.querySelectorAll('div,output').forEach(el => el.remove());
         if (selected) {
             box(selected.root, 'group');
-            for (const item of selected.items.filter(el => !excluded.has(stableRecordId(el, selected!.root) || '')).slice(0, LIMITS.overlays))
+            for (const item of selected.items.filter(el => !excluded.has(recordKey(el, selected!.root) || '')).slice(0, LIMITS.overlays))
                 box(item, 'item');
         }
         if (hover && inputMode)
@@ -148,7 +173,7 @@ function install() {
         if (!selected && !hover)
             return;
         const label = document.createElement('output');
-        label.textContent = `${selected ? `${view.count} ${view.confidence === 'manual' ? 'manual item' : 'matched items'}` : 'No repeating group'} · ${view.state}${view.confirmed ? ' · confirmed' : ''} · Esc cancels${selected && selected.items.length > LIMITS.overlays ? ' · first 200 outlined' : ''}`;
+        label.textContent = `${options ? options.label + ' · ' : ''}${selected ? `${view.count} ${view.confidence === 'manual' ? 'manual item' : 'matched items'}` : 'No repeating group'} · ${view.state}${view.confirmed ? ' · confirmed' : ''} · Esc cancels${selected && selected.items.length > LIMITS.overlays ? ' · first 200 outlined' : ''}`;
         shadow.append(label);
     }
     function schedule() { if (!frame)
@@ -190,7 +215,7 @@ function install() {
             explicitScope = false;
         }
         else if (selected && excluded.size) {
-            const valid = new Set(selected.items.map(item => stableRecordId(item, selected!.root)).filter((id): id is string => id !== null));
+            const valid = new Set(selected.items.map(item => recordKey(item, selected!.root)).filter((id): id is string => id !== null));
             excluded = new Set([...excluded].filter(id => valid.has(id)));
         }
         // History stores candidate indexes. Every changed-target refresh clears
@@ -334,7 +359,7 @@ function install() {
         }
         document.addEventListener('pointermove', event => {
             if (!event.isTrusted || view.state !== 'selecting') return;
-            if (selectionUrl !== location.href || !authorize(location.href).allowed) { end('error', 'Document or authorization changed. Activate toolbar again.'); return; }
+            if (selectionUrl !== location.href || !inspectAllowed()) { end('error', 'Document or authorization changed. Activate toolbar again.'); return; }
             invalidateKeyboard(); // even minor observable motion ends keyboard authority
             rememberPointerPosition(event);
             if (pointerProof && (pointerProof.releasedStamp !== null || event.pointerId !== pointerProof.id ||
@@ -478,7 +503,8 @@ function install() {
         window.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
         window.addEventListener('resize', schedule, { passive: true, signal });
         window.addEventListener('pagehide', () => end('error', 'Document changed. Activate toolbar again.'), { signal });
-        observer = new MutationObserver(records => {
+        observer = new MutationObserver(all => {
+            const records = relevant(all);
             if (!host?.isConnected || records.some(record => record.target === host) || host.parentNode !== document.documentElement) {
                 end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
                 return;
@@ -497,8 +523,8 @@ function install() {
         observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
         heartbeat = Date.now();
         watchdog = setInterval(() => {
-            if (!authorize(location.href).allowed || selectionUrl !== location.href || Date.now() - heartbeat > 4500)
-                end('error', 'Authorization or panel connection ended. Start again.');
+            if (!inspectAllowed() || selectionUrl !== location.href || Date.now() - heartbeat > 4500)
+                end('error', options?.stopReason?.() || 'Authorization or panel connection ended. Start again.');
             else if (!overlayIntact())
                 end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
         }, 1000);
@@ -506,25 +532,38 @@ function install() {
     chrome.runtime.onMessage.addListener((raw, sender, respond) => {
         if (sender.id !== chrome.runtime.id || sender.tab || !raw || raw.channel !== 'tks-broker')
             return false;
-        const { channel: _channel, ...body } = raw;
+        const envelope = options ? options.admitMessage(raw) : raw;
+        if (!envelope) return false;
+        const { channel: _channel, fixtureInspection, ...body } = envelope;
         void _channel;
         const parsed = Request.safeParse(body);
         if (!parsed.success)
             return false;
         const request = parsed.data;
         const reply = (ok = true, error?: ReplyMessage['error']) => respond({ requestId: request.requestId, ok, view, error });
-        if (!authorize(location.href).allowed) {
-            end('error', 'Source authorization ended.');
-            reply(false, { code: 'DENIED', message: 'Source denied.', retryable: false });
-            return false;
-        }
-        if ((view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
-            end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
-            reply(false, { code: 'INVALID_SELECTION', message: 'Overlay integrity ended. Reselect.', retryable: false });
-            return false;
-        }
         if (view.documentId && (view.documentId !== request.documentId || view.tabId !== request.tabId)) {
             reply(false, { code: 'STALE_DOCUMENT', message: 'Document scope mismatch.', retryable: false });
+            return false;
+        }
+        const supplied: unknown = fixtureInspection;
+        const grant = isCurrentFixtureInspection(supplied, location.href) ? supplied : null;
+        if (request.action !== 'CANCEL' && (
+            (supplied !== undefined && !grant) ||
+            (request.action !== 'START' && inspectionGrant?.stamp !== grant?.stamp))) {
+            end('error', 'Inspection authorization changed. Activate toolbar again.');
+            reply(false, { code: 'DENIED', message: 'Inspection authorization changed.', retryable: false });
+            return false;
+        }
+        if (request.action === 'START') inspectionGrant = grant;
+        if (request.action !== 'CANCEL' && !inspectAllowed()) {
+            const reason = options?.stopReason?.();
+            end('error', reason || 'Source authorization ended.');
+            reply(false, { code: 'DENIED', message: reason || 'Source denied.', retryable: false });
+            return false;
+        }
+        if (request.action !== 'CANCEL' && (view.state === 'selecting' || view.state === 'locked') && !overlayIntact()) {
+            end('error', 'Overlay changed. Selection invalidated; reselect explicitly.');
+            reply(false, { code: 'INVALID_SELECTION', message: 'Overlay integrity ended. Reselect.', retryable: false });
             return false;
         }
         view = { ...view, documentId: request.documentId, tabId: request.tabId };
@@ -580,12 +619,12 @@ function install() {
                     end('error', 'Selection no longer matches. Reselect.');
                     return { code: 'INVALID_SELECTION', message: 'A valid locked selection is required.', retryable: false };
                 }
-                view = { ...view, state: 'locked', confirmed: true, message: 'Selection confirmed for this document. Extraction is not implemented in P1a.' };
+                view = { ...view, state: 'locked', confirmed: true, message: options?.confirmedMessage ?? 'Selection confirmed for this document. Extraction is not implemented in P1a.' };
                 schedule();
                 return;
             case 'EXCLUDE':
             case 'INCLUDE': {
-                if (!selected || !request.recordId || !selected.items.some(el => stableRecordId(el, selected!.root) === request.recordId))
+                if (!selected || !request.recordId || !selected.items.some(el => recordKey(el, selected!.root) === request.recordId))
                     return;
                 if (request.action === 'EXCLUDE' && view.count <= 1)
                     return;
@@ -604,6 +643,10 @@ function install() {
                 const previous = history.pop();
                 if (!previous)
                     return;
+                if (options && (!previous.liveScope || candidates[previous.index] !== previous.liveScope || !intact(previous.liveScope))) {
+                    end('error', 'Undo scope changed. Reselect the group.');
+                    return { code: 'STALE_DOCUMENT', message: 'Undo scope is no longer current.', retryable: false };
+                }
                 explicitScope = true;
                 selected = candidates[previous.index] || selected;
                 excluded = new Set(previous.excluded);
@@ -614,4 +657,16 @@ function install() {
             }
         }
     }
+    return {
+        confirmedSelection() {
+            if (!selected || view.state !== 'locked' || !view.confirmed || !validDocument()) return null;
+            if (relevant(observer?.takeRecords() ?? []).length) {
+                end('error', 'DOM changed. Selection invalidated; reselect explicitly.');
+                return null;
+            }
+            const candidate = selected;
+            const items = candidate.items.filter(el => !excluded.has(recordKey(el, candidate.root) || ''));
+            return { view, root: candidate.root, items };
+        }
+    };
 }

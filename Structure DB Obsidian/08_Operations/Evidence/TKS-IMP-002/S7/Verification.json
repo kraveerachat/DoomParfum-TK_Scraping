@@ -1,0 +1,123 @@
+{
+  "task": "TKS-IMP-002/S7",
+  "subtasks": [
+    "002.14",
+    "002.15",
+    "002.16"
+  ],
+  "date": "2026-12-26",
+  "timezone": "Asia/Bangkok",
+  "mergedMain": "7de680b2f499e2f49b4dbcdd252f5ef423f8de6b",
+  "start": "0a1fb2abe5066588d6ab7d529addd82b578d2819",
+  "reviewed": "a8ec0e220179fa9944359698ed7b28a5ba1054fa",
+  "checks": {
+    "lint": 0,
+    "typecheck": 0,
+    "unitIntegration": "92/92",
+    "siteBrowser": "44/44",
+    "protectedBrowser": {
+      "expected": 127,
+      "unexpected": 0,
+      "flaky": 0,
+      "skipped": 0,
+      "shards": 7
+    },
+    "developmentBrowser": "3/3",
+    "ruleBreaking": "49/49 caught. 43 ran just before the last small simplification and 6 after it; four needed an extra test or a simplification first"
+  },
+  "browser": "Chrome/159.0.8154.113",
+  "modality": "installed Google Chrome, real Side Panel, disposable profile, injected input, not a human hand; repository-authored fictional pages under .test; other traffic blocked",
+  "siteDist": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "approval.html": "b5b5889f2442710a26eb66915664a59c274c986a97dccf82ef191d5347a0b6a0",
+    "approval.js": "67d83f1650c9be0b1e826b30b1b62ab5cf90477da3233daa6354cd08e01a2b04",
+    "background.js": "ba0c1178c11e9be1dd01f8356f23aa754a6d12956f345f7d7e4e37d526ff202b",
+    "content.js": "7d3c5443a690d8a8533a72de8218b58e45c4d9153a09d4fa9ac1de4556732f96",
+    "manifest.json": "db79d92c44ed2145e32f2f1a5f0e052635e1c07bcbe38d1e3be33f8dcbf155d9",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "a9d3628024dc12250fa2e35c73fe10859d84d829036091e93eda9f825ba4c477",
+    "sidepanel.js": "8426ebfaaa970b7c7336aeed2fcaa3daa5d68c2989c2ffd4053b0003c15c4772",
+    "site.css": "cbef50d5209feaa18da1d12f839dc64dac7344f882ecaf8d969104b8cf10ce4f",
+    "workspace.css": "34b2798db6f5c4c124568afcd14d81390ace1fa7c593acea8e86361006d9bc5d",
+    "workspace.html": "eb970f24b26603e123820171f056609891a26934ec2f770be90eae52fd28ac0e",
+    "workspace.js": "c9a1817d4acb9cf5c8adadfb37a900f730fad02c011520a77a5aff5dab5db772"
+  },
+  "independentReview": {
+    "range": "0a1fb2a..a8ec0e2",
+    "rounds": [
+      {
+        "n": 1,
+        "sha": "30fc6e8",
+        "verdict": "FAIL",
+        "mandatory": 6,
+        "text": "positions trusted, glued text, save could differ from preview, hidden text read, brand link used as key, missing storage tests"
+      },
+      {
+        "n": 2,
+        "sha": "57f9ece",
+        "verdict": "FAIL",
+        "mandatory": 3,
+        "text": "specification tables read by position, struck price glued, off-page text read on scrolling pages"
+      },
+      {
+        "n": 3,
+        "sha": "183776e",
+        "verdict": "FAIL",
+        "mandatory": 4,
+        "text": "raised cents multiplied the price, stacked cell lines unmarked, schema.org names mixed up, brands lost as labels"
+      },
+      {
+        "n": 4,
+        "sha": "4d1a5b1",
+        "verdict": "FAIL",
+        "mandatory": 2,
+        "text": "layout class names taken for meaning, label-like values dropped"
+      },
+      {
+        "n": 5,
+        "sha": "2d61a5c",
+        "verdict": "FAIL",
+        "mandatory": 1,
+        "text": "price joined with a review count"
+      },
+      {
+        "n": 6,
+        "sha": "a8ec0e2",
+        "verdict": "PASS",
+        "mandatory": 0,
+        "text": "none"
+      }
+    ],
+    "verdict": "PASS",
+    "mandatory": 0,
+    "context": "separate read-only agent, same model family"
+  },
+  "notRun": [
+    "any real website",
+    "the Owner live page",
+    "screen reader",
+    "right-to-left pages",
+    "closed shadow roots",
+    "`npm audit`"
+  ],
+  "files": {
+    "Installed_Chrome_A.json": "a53021d7a8efacc42b8c1ecec0ebf4d2b31296b3bd43cbbe39962958b9ffa49f",
+    "Installed_Chrome_B.json": "38d484b8940858b8a9a68569e79db4a14a11b664e0b812bcfb7f42ad05ec149e",
+    "R03-focused-page.png": "5cff1cdbabed4f11d1a83ce02ab9da69bc41535c2a70117eaebe91ed07b5b622",
+    "R03-focused-panel.png": "9b82ca1209d537fae33ef04fbfdf55b2009d9e0283e7f8d90e4a8da144666465",
+    "R03-locked-page.png": "f73ff8bde18742ac211f19915db48b8026067473c26c2b0991cb882e4ea3ec6b",
+    "R03-locked-panel.png": "a3969ab55ffeb64717232611e12a5b02ebaf5e33ac19bdeeb37c735e83b94149",
+    "R12-page-125-page.png": "8bc34c30d41f9d32a66ac2dc5d1fba6c1736986587bc1a4850dc8583e5cfc80c",
+    "R12-page-125-panel.png": "b8859356e1337190221ecf1c292d2ffbea9d5df37a6d1a82c2f645e46eed64e4",
+    "R12-page-80-page.png": "5d8a56eb41a86104fcabb6136ad2fc8bde01d6e96fcaa0f2bba93a865f7de368",
+    "R12-page-80-panel.png": "b8859356e1337190221ecf1c292d2ffbea9d5df37a6d1a82c2f645e46eed64e4",
+    "R12-panel-100.png": "37d88a02020a75ffe9a50fdfd849244ba20110939f8584e7400ed25a9c69bc4c",
+    "R12-panel-125.png": "fa91478df019a44005c3ea3689d4d8d3858d9b1ad60d41a634e490d274b19204",
+    "R12-panel-80.png": "6e1fed3f38d4cd2333a7689be355e1baa4998b1d49e4c9d138b93b0608ae7410",
+    "R14-dark.png": "16915b0539992c3123d852b1fdf2be3229d6a07772e52e0f72a6d2403c0bafc5",
+    "R14-light.png": "b8859356e1337190221ecf1c292d2ffbea9d5df37a6d1a82c2f645e46eed64e4",
+    "approval-form.png": "87de295c0ba64b0d7aed3dbd8d81cb62e917fa579276addaecd8db0a9e3a0b5e",
+    "installed-chrome.probe.mjs.txt": "9a582875bf464b65df1e4bf2a3cd56af3d4be4220919b36b82b85ed62d76d206",
+    "layout.probe.mjs.txt": "0e175c14176ea317f86a98d90ca9aba3f7e5f80877cc0346a398bfff596ea44c"
+  }
+}

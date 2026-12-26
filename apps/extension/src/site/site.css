@@ -1,0 +1,29 @@
+[hidden] { display: none !important; }
+.address { overflow-wrap: anywhere; font-weight: 600; }
+.notice { border-left: 4px solid #b3661e; padding: .5rem .8rem; background: #fdf3e6; color: #4a2c0c; border-radius: .3rem; }
+.narrow { max-width: 44rem; }
+.narrow form { display: grid; gap: 1rem; margin-block: 1rem 2rem; }
+#questions { display: grid; gap: 1rem; }
+.narrow input:not([type="checkbox"]), .narrow select { width: 100%; box-sizing: border-box; }
+.narrow fieldset { border: 1px solid #b7c6bd; border-radius: .5rem; }
+.help { margin: .2rem 0 .5rem; font-size: .85rem; }
+.data-workspace .check, .check { display: flex; align-items: center; gap: .45rem; }
+.check input { flex: none; }
+#sites { list-style: none; padding: 0; display: grid; gap: .75rem; }
+#sites li { border: 1px solid #d0dad2; border-radius: .6rem; padding: .8rem; background: #fff; }
+#sites p { margin: .2rem 0 .6rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .75rem; }
+.data-workspace .tabs [aria-pressed="true"] { background: #215744; color: #fff; border-color: #215744; }
+.mapping { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .8rem; margin-block: 1rem; }
+.mapping select, .mapping input { width: 100%; box-sizing: border-box; }
+.workspace-table th button { white-space: nowrap; }
+.field-card { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; gap: .4rem; margin: 0 0 .6rem; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: .5rem; min-width: 0; }
+.field-card legend { font-weight: 600; overflow-wrap: anywhere; }
+.field-card input[type="text"], .field-card select { box-sizing: border-box; width: 100%; min-width: 0; padding: .4rem; border: 1px solid var(--muted); border-radius: .4rem; background: var(--surface); color: inherit; font: inherit; }
+.field-card small, .field-card .check:nth-of-type(3) { grid-column: 1 / -1; }
+.preview-scroll { overflow-x: auto; margin-block: .75rem; }
+.preview-scroll table { border-collapse: collapse; width: 100%; }
+.preview-scroll th, .preview-scroll td { padding: .4rem; text-align: left; border-bottom: 1px solid var(--line); max-width: 12rem; overflow-wrap: anywhere; vertical-align: top; }
+.preview-scroll caption { text-align: left; padding-block: .3rem; }
+#source { overflow-wrap: anywhere; }
+.field-card .value-warning { padding-left: .5rem; border-left: 3px solid #b3661e; }

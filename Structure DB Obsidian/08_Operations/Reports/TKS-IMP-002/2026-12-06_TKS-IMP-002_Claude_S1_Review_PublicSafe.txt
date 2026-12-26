@@ -1,0 +1,91 @@
+# TKS-IMP-002 / S1: Fixture Grant v2 independent review (Route D, read only)
+
+**Note on the path:** the working path in the handoff lost a backslash. The actual worktree is `.runtime/worktrees/tks-imp-002-prototype`. HEAD there is `4c050f6`, the branch is `proto/tks-imp-002-fixture-vertical-slice`, and the tree is clean.
+
+## Verdict
+
+**002.09 FOUNDATION REVIEW: PASS**
+
+**FIXTURE V2 CONFIGURATION: VERIFIED**
+
+**CONFIGURATION INTEGRITY: VERIFIED, with a limitation.**
+- The raw LF bytes hash to `9f0864dc…0197a` in the Git blob, the worktree and the scratch archive.
+- `build.mjs` refuses to build if the digest doesn't match.
+- Editing CRLF, whitespace, `status` or `approval` all fail the check (probe P6).
+- **Limitation:** the expected digest constant sits in the same repo, in `protected-fixture.ts:4`. Anyone who can edit the config can also edit the constant, so the digest catches accidental drift but is not authority.
+
+**OWNER AUTHORITY MECHANISM: BLOCKED.**
+- No issuance or activation path exists. This is intentional, and it is safe today because `evaluateFixtureOperation` always returns `V2_UNAPPROVED` for v2 (`protected-fixture.ts:74-80`).
+- The packet's proposed mechanism is "a protected, independently reviewed issuance change". On a branch that is local only, with no PR, this has no technical Owner-controlled boundary. An agent commit or an agent-written receipt could look the same as an Owner action.
+- This violates nothing now, but it must be defined and reviewed before any activation (R13.07: "if authority isolation unverified … BLOCKED").
+
+**CAPABILITY PREDICATES: VERIFIED for the disabled candidate.**
+- The predicates are pure, and no capability implies another.
+- Inspect, extract, store and export are kept separate. `export-fresh` needs both extract and export.
+- The validity check `isCurrentFixtureWindow` requires canonical `Z` UTC times, a start that is inclusive, an end that is exclusive and capped at 2027-11-25, and it fails closed on revocation or a NaN clock.
+- No extract, store or export handler exists anywhere in the extension. A search for IndexedDB, downloads, Blob and fetch found nothing.
+
+**V1 INSPECT-ONLY PRESERVED: YES**
+- `inspect` gives `INSPECT_ONLY` on all 9 paths; every other operation gives `CAPABILITY_DENIED`.
+- Forged upgrades all give `GRANT_MISMATCH`: v1 IDs with the v2 digest, a v3 ID, mixed revisions.
+
+**V2 CURRENT STATE: PROPOSED / DISABLED.**
+- `approval`, `notBefore` and `expiresAt` are null, and the object is frozen.
+- `protected-fixture.ts` is not imported by any runtime bundle. The 3 JS bundles contain no v2 identifiers.
+
+**NON-FIXTURE ACCESS DENIED: YES.**
+- Matching is an exact string compare. These were all denied: 21 variants, plus a cloned or widened grant object passed to `authorize`.
+- Variants covered: trailing slash, `?`, `#`, userinfo, `localhost`, `[::1]`, the decimal IP form, other ports, https, case changes, `..`, percent-encoding, and file/javascript/chrome schemes.
+
+**MANDATORY FINDINGS: none** against the disabled candidate at `1ddcb28`.
+
+**REVIEWED_SHA:** `1ddcb28f186511de0982053efefc9ebbcd5c4a36`
+
+**READY FOR OWNER AUTHORIZATION: YES.** This covers only the Owner's decision on rights, scope and capabilities for this candidate. It does not cover activation, which stays BLOCKED as described above.
+
+## Authorization tuple (for the Owner to decide; not authorized by me)
+
+- **Implementation:** `1ddcb28f…`.
+- **Bases:** integration base `9cad4885…` (parents S26 `6ae4b35` and main `f3315fd`, which is PR #6). The reviewed IMP-001 runtime `e69d17d` is an ancestor, and there is no runtime diff between it and the integration base.
+- **Config:** `packages/source-policy/src/fixture-grant-v2.json`, SHA-256 `9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a`.
+- **Identity:** source `owned-fixtures-v1`, grant `owned-fixtures-v2`, revision 2, policy 2.
+- **Origin:** `http://127.0.0.1:4173`.
+- **Paths:** `/fixtures/` + catalogue, table, single, nested, mutation, navigation, alternate, large, stress.
+- **Capabilities:** `inspect-structure`, `extract-fields`, `store-records`, `export-records`.
+- **Expiry:** none issued. The Owner must give an exact UTC start and expiry, no later than `2027-11-25T00:00:00Z`.
+- **Rights:** Source_Registry § "Protected Fixture Grant v2".
+- **Build:** all 7 dist hashes match the packet exactly (`background.js` `cbcfc9ec…`, `content.js` `1e5aaced…`, `sidepanel.js` `2f282830…` and so on).
+
+## Required before the issued revision (separate gate, not blockers today)
+
+1. **Expiry:** the Owner decision must state the exact start and expiry. The packet leaves both open, and no default should ever be assumed.
+2. **New hash:** filling in the interval and approval changes the bytes, so the issued hash will differ from `9f0864dc…`. The issuance change needs its own review, and the Owner must bind that exact issued hash. `9f0864dc…` itself can never be activated.
+3. **Authentic Owner record:** the Owner's approval must come through a channel only the Owner controls, so an agent-written vault note or commit cannot stand in for it.
+4. **Wiring and live checks:** the issued v2 must actually be wired into the broker. Each effect then needs:
+   - a check against the live clock, not a cached `now`;
+   - a runtime integrity check of the shipped bytes;
+   - a new lease stamp, so every v1 lease and selection is invalidated;
+   - checks before and after each await, before every extract, store commit or export (AUTH-06).
+
+## Verification I ran (isolated scratch copy, no repo writes)
+
+- **Hashes:** all 8 changed files match their before and after hashes; the diff from `1ddcb28` to HEAD is docs only, with 0 deletions.
+- **Build:** archive of `1ddcb28` with dependencies resolved inside scratch: build, typecheck and lint pass, and dist matches 7/7.
+  - My first attempt matched only 4/7 because a junctioned `zod` put the worktree path into esbuild's path comments. With dependencies copied it matched 7/7. Reproducing the build depends on where the dependencies sit (noted, not a defect).
+- **Existing tests:** 20/20 unit and integration, plus the security subset, pass.
+- **My probes:** 14/14 pass (9 predicate, 5 broker).
+  - Leases with a v2, legacy or missing stamp are denied, removed and cancelled.
+  - Expiry during injection, during the content reply, before the request, or at toolbar click is denied, with no view published and no lease written.
+- **Not run:** browser e2e (the reported 15/15 is accepted, and its assertions are limited to the stamp change). No v2 effects of any kind.
+- **Not PASS:** no extraction, storage, export or AUTH-06 was exercised, so none of it is counted as passing.
+
+## Nits (not required)
+
+- `background/index.ts:18-20`: a lease whose key and `tabId` don't match is denied but left in storage. This only happens if someone tampers with storage directly.
+- `evaluateFixtureOperation` throws a `TypeError` instead of denying when `live.binding` is missing. Future callers must treat any exception as a denial.
+- `core.autocrlf=true` on this machine. A CRLF checkout would make the build fail on the digest check (which fails safe).
+- R01/R06/R09 PARTIAL and the six 002.08 carry-forwards are untouched by the 8 files. I relied on the report for their state and did not re-audit it.
+
+**Limits held:** no Git or Obsidian writes, no grant activation, no network access.
+
+Scratch files are in `[private reviewer scratch path redacted]`.

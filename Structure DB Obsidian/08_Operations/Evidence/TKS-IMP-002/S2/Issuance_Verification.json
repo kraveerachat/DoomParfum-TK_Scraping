@@ -1,0 +1,382 @@
+{
+  "task": "TKS-IMP-002",
+  "session": "S2",
+  "date": "2026-12-06",
+  "timeZone": "Asia/Bangkok",
+  "route": "A LOCAL_ONLY",
+  "classification": "PUBLIC_SAFE",
+  "branch": "proto/tks-imp-002-fixture-vertical-slice",
+  "start": "4c050f62a15bc8d572c940faa8fe0e7999096cc6",
+  "sourceCheckpoint": "0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e",
+  "sourceInventory": {
+    "apps/extension/src/background/index.ts": {
+      "priorSha256": "e7315463224734dd3ae690ff52e4cdf2c0758839393609da82ef84a046edf555",
+      "sha256": "58e3c7af6ce42a1fca4c33a65431fe702bc25acf06d2fb6d150a84f655ff94fb"
+    },
+    "apps/extension/src/content/index.ts": {
+      "priorSha256": "50cb2e9738fb117aea281e0bf682ca90f87d3736361948ed9514bfc834823484",
+      "sha256": "ac17543fef95847e3d10adf0121f5f466956b45f39bc6ea9edfdc10fc23f1d09"
+    },
+    "packages/source-policy/package.json": {
+      "priorSha256": "7d780d97c0331ab4add911102060ce3ce4a992f5c8e1b7d20f67b2e609927a31",
+      "sha256": "f7f898237264bfbe676636fc130d02429967593615722f2e305e8389002f81a1"
+    },
+    "packages/source-policy/src/fixture-grant-v2-issued-candidate.json": {
+      "priorSha256": null,
+      "sha256": "543b5f6c3507b49b072ecd7ac7fbe3cefccb7e127a10e40f63ed38e1bf96873e"
+    },
+    "packages/source-policy/src/fixture-owner-authority.ts": {
+      "priorSha256": null,
+      "sha256": "9d3ec9adffe4112b64b6c0104d1489db635da416ee969c058e1ee3b1cb3072fb"
+    },
+    "packages/source-policy/src/protected-fixture.ts": {
+      "priorSha256": "2647554feba4c180b5aa5a05a0e9a80e25aa3d4c89257578d68ecbf9281c0140",
+      "sha256": "32ba84d4d48a92f532c33fbae0beb6b1243e48797a0a1c6affb5d79a638c1ed7"
+    },
+    "scripts/build.mjs": {
+      "priorSha256": "183b246acf368a2052bec86f94c7ea62b5c99f10d566e4393b9f0a3e9f872e4b",
+      "sha256": "f78200745a9d82a4172e2bcd98401028a9548a0ff0062fb61855d7b8cf968fa9"
+    },
+    "tests/integration/broker.test.mjs": {
+      "priorSha256": "1756e097bd3b60c463c54ebd5e1e6c2edfb9e2c4e1c70d7f8a121d76b31d7c45",
+      "sha256": "a4e48b60dc596750e180ff24723e5bcc638d5fe3a9f14a7ef7df441222e9f0d3"
+    },
+    "tests/unit/fixture-authority.test.mjs": {
+      "priorSha256": "f11ad48e43bedb7d9ce1f0349281881bde7f173003acde202bf6f3ad7bebd3f7",
+      "sha256": "bd0de8ac0e633b394b8845f9146d5315887bea1b1a0a9a6189b23e4fd01b1058"
+    },
+    "tests/unit/fixture-owner-authority.test.mjs": {
+      "priorSha256": null,
+      "sha256": "2f6d3b28f293585aea22cc9b6d4650238ebd8a8d9c17ed44ddf168437613dc99"
+    }
+  },
+  "approvedMain": "f3315fdf1847b2d752b266bb1f45817facb02207",
+  "planningPr": 6,
+  "implementationPr": null,
+  "programmaticRemoteWrite": false,
+  "independentS1": {
+    "reviewedSha": "1ddcb28f186511de0982053efefc9ebbcd5c4a36",
+    "sessionId": "2f5a013b-58b1-4fa2-b008-f9579da1b68d",
+    "journalLine": 306,
+    "uuid": "5744dd80-ff01-44ce-bcd2-2082118b5390",
+    "parentUuid": "90966c1f-fa32-4ad7-8982-c0eb22da3fd3",
+    "timestampUTC": "2026-12-05T18:01:16.788Z",
+    "cliVersion": "2.1.335",
+    "model": "claude-opus-5-5",
+    "journalSha256AtCapture": "ebcb16aa4e3a4ba864972bb32f6d18172b90486849cf356e7004b3780c65a3a2",
+    "originalUtf8Bytes": 7518,
+    "originalDecodedFinalSha256": "2d25fbc6b51776f4f89cbaa99d9cbd2d8165bf8a7eb5bc12fd1de5e89f8d07b7",
+    "archive": "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-002/2026-12-06_TKS-IMP-002_Claude_S1_Review_PublicSafe.txt",
+    "archiveSha256": "aa745262ab60c2dcc543a3ee9a18360fbe9cf14f1606ef8122c052c259f9c92c",
+    "redactions": [
+      "private prototype checkout prefix",
+      "private reviewer scratch path"
+    ],
+    "foundation": "PASS",
+    "configurationIntegrity": "VERIFIED WITH LIMITATION",
+    "capabilityPredicates": "VERIFIED FOR DISABLED CANDIDATE",
+    "mandatoryFindings": 0,
+    "additionalProbes": "14/14",
+    "reproducibleBuild": "7/7",
+    "browserE2E": "NOT RUN",
+    "ownerAuthority": "BLOCKED",
+    "actualEffects": "NOT RUN",
+    "AUTH-06": "NOT RUN"
+  },
+  "independentS2": "PENDING",
+  "candidatePath": "packages/source-policy/src/fixture-grant-v2-issued-candidate.json",
+  "candidate": {
+    "schema": "tks.fixture-issuance.v1",
+    "state": "CANDIDATE",
+    "sourceId": "owned-fixtures-v1",
+    "grantId": "owned-fixtures-v2",
+    "grantRevision": 2,
+    "policyVersion": 2,
+    "origin": "http://127.0.0.1:4173",
+    "paths": [
+      "/fixtures/catalogue",
+      "/fixtures/table",
+      "/fixtures/single",
+      "/fixtures/nested",
+      "/fixtures/mutation",
+      "/fixtures/navigation",
+      "/fixtures/alternate",
+      "/fixtures/large",
+      "/fixtures/stress"
+    ],
+    "capabilities": [
+      "inspect-structure",
+      "extract-fields",
+      "store-records",
+      "export-records"
+    ],
+    "notBefore": "2026-12-06T00:00:00Z",
+    "expiresAt": "2027-11-25T00:00:00Z",
+    "rightsEvidence": "03_Data/Source_Registry.md#Protected Fixture Grant v2 — reviewed future manual capabilities",
+    "fieldScope": "approved-fixture-recipe-visible-fields-only",
+    "storeDestination": "local-extension-indexeddb",
+    "exportDestination": "local-json-csv-download",
+    "limits": "current grant, global and validated recipe limits; use the lowest",
+    "denied": [
+      "external-origin",
+      "external-asset-fetch",
+      "automation-navigation",
+      "model-disclosure",
+      "hidden-or-secret-fields",
+      "remote-upload"
+    ],
+    "approval": null
+  },
+  "issuedCandidateSha256": "543b5f6c3507b49b072ecd7ac7fbe3cefccb7e127a10e40f63ed38e1bf96873e",
+  "s1ProposedSha256": "9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a",
+  "rightsEvidenceSha256": "5c0a2aafabe6425ddea814e4135609c57ba9210bc831e4b2a096f06e209e115e",
+  "configurationApproval": "ABSENT",
+  "ownerPublicKeyProvisioning": "ABSENT",
+  "ownerOnlyInstalledExecutionBoundaryVerified": false,
+  "runtimeState": "V1 INSPECT ONLY",
+  "v2Activation": "BLOCKED",
+  "build": {
+    "reviewTarget": "0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e",
+    "workspaceLinks": [
+      "@tks/extension",
+      "@tks/contracts",
+      "@tks/picker",
+      "@tks/source-policy"
+    ],
+    "sourceConfigCompared": 37,
+    "buildHashes": {
+      "background.js": "cde3b5d2428748ee34bd71d54639b494e239b94c79e064c7df7cdbb4fd4b608a",
+      "content.js": "3df56294b1bb2c791b27e810af1dcf4dfbd20891a03ddb26eeea52709cc65ef3",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "logSHA256": "70fa676067843dc176c910ae90ff183d57ae18c8ec8f342b7895ce8a37e0f1af",
+    "exit": 0
+  },
+  "buildManifestSha256": "2307f32923a9623d86d3c3dfe3e663a422638c51eb4da4963bab4bdb44d0f30f",
+  "s1DistPreserved": {
+    "background.js": "cbcfc9ec170ae42c006238aa93de5a71c176ab9aa9414a5a102d95ca68d8cd96",
+    "content.js": "1e5aaced2049d88b0b348fa277387bd25af90d2a1943a2bfae5c5f5f550fccbc",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+  },
+  "checks": {
+    "build": {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "logSha256": "70fa676067843dc176c910ae90ff183d57ae18c8ec8f342b7895ce8a37e0f1af"
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unit-integration": {
+      "command": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+      "exit": 0,
+      "logSha256": "59b47b3da933a48dffc111d91de960fb6a5896a9ad72793601bc7db05dbe8d13",
+      "passed": 26
+    },
+    "security-subset": {
+      "command": "node --test tests/unit/security.test.mjs tests/unit/fixture-authority.test.mjs tests/unit/fixture-owner-authority.test.mjs tests/integration/broker.test.mjs",
+      "exit": 0,
+      "logSha256": "2b000f85ad954392bcb12e77f3ebbf5bb856ffa2f9a842113c3390f6875f0917",
+      "passed": 22
+    }
+  },
+  "browser": {
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".runtime/imp002-s2-checks.config.mjs",
+      "-g",
+      "S4 M01 real pointer|S19 R02 R04 R05 R06|S19 R08|EXT-03/05/07|EXT-06/08 stable|EXT-09 navigation|EXT-09 tab switch|EXT-10 panel close|EXT-10 worker stop|EXT-11/SEC-18|EXT-06 parent/child|S24 M1 .*scroll"
+    ],
+    "exit": 0,
+    "stats": {
+      "startTime": "2026-12-05T18:21:25.615Z",
+      "duration": 63921.802,
+      "expected": 15,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-06/08 stable include/exclude, undo and reselect",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-09 navigation revokes consent and rejects stale commands",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-09 tab switch cleans old selection and never injects next tab",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-06 parent/child candidates and manual singleton",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-10 worker stop recovers by revoking old lease",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-11/SEC-18 unauthorized local path denied before injection",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      }
+    ],
+    "jsonSha256": "161e86b038855191dba469dd841e09c83e8930b14582d1167f75e3a229d7d5cb",
+    "logSha256": "7e48eee3671ea258cbeab06d3b233dd506ded2ff11fb39dac990ac19381576b9",
+    "browser": "Playwright Chromium 159.0.8154.6",
+    "evidenceType": "author automated Chromium, v1 harness"
+  },
+  "initialBrowser": {
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".runtime/imp002-s2-checks.config.mjs",
+      "-g",
+      "S4 M01 real pointer|S19 R02 R04 R05 R06|S19 R08|EXT-03/05/07|EXT-06/08 stable|EXT-09 navigation|EXT-09 tab switch|EXT-10 panel close|EXT-10 worker stop|EXT-11/SEC-18|EXT-06 parent/child|S24 M1 .*scroll"
+    ],
+    "exit": 1,
+    "stats": {
+      "startTime": "2026-12-05T18:19:28.758Z",
+      "duration": 69485.769,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "logSha256": "38c31711b578c41a311da8c99930fad34ba92030a1c24ab44408b92bec9c3ae0",
+    "failure": "EXT-11/SEC-18 unauthorized local path remained denied; message assertion did not match new copy. Restored source-specific denial reason."
+  },
+  "notRun": [
+    "AUTH-06",
+    "actual Owner authorization",
+    "actual v2 activation",
+    "extraction",
+    "record storage",
+    "export",
+    "native Owner browser",
+    "full browser suite",
+    "external source",
+    "002.10+"
+  ],
+  "preserved": {
+    "implement001": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "reviewed001": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+    "originalTrackedPaths": 282,
+    "sourceAndConfigHashes": 32,
+    "buildHashes": 7,
+    "backupFiles": 135,
+    "planningWorktrees": {
+      "tks-plan-002": "3723244a49a9d9aa07913db52f6d7ad85f11472f",
+      "tks-plan-003": "e8e03884eeea1f51050cd1cd2798a8fa10c9c679",
+      "tks-plan-004": "469569de32cbad2167b4c595f39d4cb66158225e",
+      "tks-plan-005": "57d0b53b8a7e2e0bf15af1fd986c4e7310442b5c"
+    },
+    "historicalEvidence": "S1 report/evidence and IMP-001 R01/R06/R09 PARTIAL, R04 Owner PASS and six 002.08 carries"
+  },
+  "grantIssued": false,
+  "acceptanceReceipt": false,
+  "productionMutation": false,
+  "remoteFetchThisSession": false
+}

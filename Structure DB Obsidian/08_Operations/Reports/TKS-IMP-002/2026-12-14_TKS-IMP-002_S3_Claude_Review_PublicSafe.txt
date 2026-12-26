@@ -1,0 +1,117 @@
+## TOOL DECISION
+- **Task:** TKS-IMP-002 / S3 independent functional prototype review, read-only (Class D).
+- **Repository and branch:** `proto/tks-imp-002-fixture-vertical-slice`. Local HEAD is `563b6cf`; candidate is `dd36e73`.
+- **Tools used:** Git (read only), Node 24.22.3 with the pinned esbuild, TypeScript, ESLint and Playwright already installed, and Playwright Chromium 159 from `.runtime/browsers`. Nothing was installed.
+- **Mode:** reviewer synthetic effects under `SYNTHETIC_DEVELOPMENT` scope revision 1. I checked the time at 11:25Z, inside the window from 2026-12-14T11:00Z (inclusive) to 2027-01-13T11:00Z (exclusive).
+- **Writes:** no Git or Obsidian writes. Production: NO.
+
+## TOOL EXECUTION REPORT
+- **Environment:** I extracted the candidate's raw Git blobs (`git -c core.autocrlf=false archive dd36e73`) into a disposable copy outside the repository. The pinned `node_modules` was copied in, with workspace junctions pointing at the copy.
+- **First browser attempt failed in my environment only.** The copy's path was so deep that Chromium's IndexedDB files passed the Windows 260-character path limit. The error shown was "Development database unavailable." I re-ran from a short path, `%TEMP%\s3r`, and all tests passed.
+- **Cleanup:** both disposable copies were deleted. All runner directories and exports were disposed. Port 4173 is free. The worktree is still clean at `563b6cf`.
+- **Kept outside the repository:** logs and probe scripts, in `[private reviewer scratch path redacted]`. Log SHA-256 prefixes:
+  - protected browser log `4d3d0272…`
+  - development browser log `36fb2b58…`
+  - probe log `e43e2ac3…`
+  - unit TAP `73373e03…`
+  - security TAP `b555e9b1…`
+
+## Identity and authorization — VERIFIED
+- **Ancestry:** `3ccbbb7` is an ancestor of `dd36e73`, which is an ancestor of `563b6cf`.
+- **Changes after the candidate:** `dd36e73..563b6cf` touches 11 files, all Obsidian records or evidence. No runtime file changed.
+- **Authorization packet:** the packet file `TKS_PLAN_006_S2_Synthetic_Development_Authorization.md` at `3ccbbb7` hashes to `3147fb38…`, matching the authorized SHA-256.
+- **Owner decision text:** the operative text, with LF line endings, hashes to `08bf6594…`. `owner-decision.json` hashes to `82fef91a…`, and the build refuses to run if that hash changes.
+- **Fixture files:** `fixture-server.mjs` (`c173e2f2…`) and `site.mjs` (`0b883fc4…`) match the packet. They are unchanged since `a9214c1`, and the runner checks them every 800 ms.
+- **REPORTED only:** the Owner chat attachment hash `8b2f0a49…` and journal line 14581. Neither is in the repository.
+
+## Testing
+| Item | Status |
+|---|---|
+| Typecheck and lint | **VERIFIED** PASS |
+| Unit/integration 31/31; security subset 27/27 | **VERIFIED** |
+| Protected build | **VERIFIED** 7/7 matches recorded hashes. Against the archived S2 build, 5/7 match. `content.js` and `sidepanel.js` changed on purpose. `background.js`, which holds the ECDSA verifier, is byte-identical to S2. |
+| Development build | **VERIFIED** 10/10 matches recorded hashes |
+| Protected picker browser regression | **VERIFIED** 127/127 |
+| Synthetic development Chromium | **VERIFIED** 3/3 with 6 real downloaded files. The catalogue CSV (`02482289…`) and Unicode CSV (`a1e524c4…`) are byte-identical to the recorded evidence. |
+| Independent probe (my own) | **VERIFIED** 22/22: nested child-group extraction (3), large fixture (100 records, exact gold for names, descriptions and IDs), field include/required editing, pagination, sort, JSON/CSV files, forged/cross-channel messages rejected, `.invalid` HTTP and HTTPS hosts denied, run revocation cleanup |
+| Default-off, copied stale session, scope revocation blocks launch | **VERIFIED** with a second probe, run against the disposable copy's own scope record, not the real one |
+| Owner-native, protected AUTH-06, grant activation, 002.13, PG-MANUAL-1 | **NOT RUN** (out of scope) |
+| Windows Owner-isolation | **BLOCKED** (unchanged) |
+
+**What the three development browser tests really cover:**
+- Test 1 runs the full catalogue path with the real Alt+Shift+Y shortcut and exact gold for rows and CSV. The panel is a popup window, not the real side panel.
+- Test 2 checks the table gold, Parent/Child/Exclude/Undo (without extraction), stale DOM, query denial and run revocation.
+- Test 3 is in-memory integration through a probe page added only to the disposable copy, and it is labelled that way.
+- **Not covered by browser tests:** scope expiry or revocation, the 12-per-minute start limit, the 8 and 32 MiB budgets in a browser, and forged recipe fields. For forged recipe fields I verified the code only (`fields.ts:243-244`).
+
+---
+
+**S3 FUNCTIONAL PROTOTYPE REVIEW: FAIL.** One narrow mandatory retention finding. Functionally the workflow is sound.
+
+**AUTOMATIC COLUMN DETECTION: PASS.** It needs no manual selectors and gives the same result every time. Catalogue gives Name, Description and Fixture link; table gives Column 1 and Column 2; nested gives Note. Each column shows coverage, missing, ambiguous and cardinality counts.
+
+**EXTRACTION CORRECTNESS: PASS.**
+- Catalogue 20, table 4, nested 3 and large 100 all match exact gold, with columns aligned.
+- Only allowlisted fields are extracted, and hidden or `aria-hidden` content is excluded.
+- `href` values are kept only for exact fixture paths.
+- CSV neutralizes formulas (`=+-@`, leading tab, CR or LF, and zero-width or whitespace prefixes).
+- Thai, Unicode, quotes and embedded newlines round-trip correctly.
+- All page text is rendered with `textContent`.
+
+**INDEXEDDB PERSISTENCE: PASS.** Writes use durable (`strict`) transactions. A duplicate ID rolls back. The dataset survives a reload after the source tab closes. Deletion asks for confirmation. Budgets are enforced.
+
+**DATA WORKSPACE: PASS.** Search, sort, the warnings and selected filters, record detail, 50-row pages and selected-row export all work.
+
+**ACTUAL CSV/JSON DOWNLOADS: PASS.** 6 files from the reproduction tests plus 2 from my probe. The runner checks the source page URL, file name and size. Files are disposed on stop or revocation.
+
+**IDENTITY AND SELECTION INTEGRITY: PASS.** Node identities are random per element. The selection reference binds tab, document, session, generation and revision. Undo is checked against the live group. A DOM mutation invalidates the selection. A preview is used once. Content re-checks the whole selection reference and node identity before extracting and again before storing.
+
+**DEVELOPMENT AUTHORIZATION: PASS.** The window is enforced from the wall clock. The scope binds the decision hash and revision. A session must have been refreshed within the last 3 seconds. Scope revocation persists across restarts.
+
+**DEVELOPMENT CONTAINMENT: PASS except M1.**
+- **Network:** a proxy allowlists exactly 11 URLs (9 pages plus CSS and JS). HTTPS tunnels and WebSocket upgrades are refused, DNS for all other hosts is blocked, and non-proxied WebRTC traffic is disabled.
+- **Fixture server identity:** the listener's PID is checked with `netstat`, and responses must match the expected bytes.
+- **Isolation and budgets:** a clean profile with no other extensions, one effect at a time, a start-rate limit, and the size limits.
+- **Limits of the claim:** none of this is tamper-proof against an administrator. A freshly forged session file is accepted, which is out of the stated threat model.
+
+**PROTECTED RELEASE SEPARATION: PASS.**
+- The protected build fails if any `development/` input appears.
+- Protected `Request` and `Reply` are strict objects, so development permits are rejected (also covered by a broker test).
+- Grant v2 status is still `PROPOSED`, and `packages/` is unchanged.
+- Remaining residue is an inert `typeof __TKS_DEV_PICKER__` branch (see O1).
+
+**REPRODUCIBLE BUILDS: PASS.** Protected 7/7 and development 10/10.
+
+### MANDATORY FINDINGS
+
+**M1 — A crashed run's data is not disposed when the Owner revokes the scope.**
+- **Where:** `scripts/synthetic-runner.mjs:136` skips any run whose `discardAt` is still in the future, even if the scope or run is revoked. `:149` makes launch throw on revocation before `disposeExpiredRuns()` runs at `:162`.
+- **Reproduction:**
+  1. Create an owned run directory whose runner PID is dead and whose `discardAt` is now plus 1 hour, containing an export file.
+  2. Call `revokeScope()`. The run is marked revoked and launch is now denied.
+  3. Run `disposeExpiredRuns()`, which is what `--cleanup` does. The export is still there.
+- **Violated requirement:** PLAN-006 "Budgets and lifetime", and the packet's "Retention and revocation" clause: dispose of rows and exports at 24 hours *or at expiry/revocation, whichever comes first*. After revocation no "next active runner" can ever start, and `--cleanup` refuses the run. Data therefore stays up to 24 hours after the run started.
+- **Minimum fix:** in `disposeExpiredRuns`, treat a run as disposable when its PID is dead and either the scope revocation file or the run's `revoke` marker exists. Call that cleanup from `revokeScope()` and before the revocation throw in `launchSynthetic`. Add a unit test of this scenario.
+
+### OPTIONAL PRODUCT IMPROVEMENTS
+- **O1:** protected `content.js` and `sidepanel.js` still contain dead development branches behind `typeof __TKS_DEV_PICKER__` (`content/index.ts:13`, `sidepanel/index.ts:86`). They fail closed and carry no authority. Eliminating the flag at protected build time would remove them; also add the flag name to the pattern check in `synthetic-development.test.mjs:113`.
+- **O2:** the run path is deep. IndexedDB fails when the repository root path is longer than about 75 characters. Use shorter run directory names, or detect the condition.
+- **O3:** the default-off message is a raw "Failed to fetch" instead of "Start a verified development runner." (`scope.ts:44`).
+- **O4:** table columns could take their names from the header (`th`) instead of "Column 1/2".
+- **O5:** candidate fields are found from the first 20 records only (`fields.ts:193`).
+- **O6:** a revocation can race the heartbeat rename for about one cycle (`synthetic-runner.mjs:226-231`).
+- **O7:** CSV writes missing and invalid values as the same empty cell. JSON keeps the difference.
+- **O8:** sorting a mix of numbers and missing values falls back to string comparison.
+- **O9 (information only):** implementation commits (10:49–11:01Z) and the protected 127-case run (10:47Z) happened before the start of the authorized window. The first development-scope effect was at 11:00:00.43Z, after it opened.
+
+**Acceptance boundaries are preserved:**
+- R01/R06/R09 remain PARTIAL.
+- All six 002.08 carry-forward obligations are still tracked.
+- Owner-native acceptance is not claimed or fabricated.
+- No publication, receipt, grant activation, or 002.13 / PG-MANUAL-1 authority.
+
+This review covers a synthetic development prototype only. It is not formal IMP-001/002 acceptance.
+
+**REVIEWED_SHA:** `dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996`. Local HEAD `563b6cf` adds documentation only.
+
+**READY FOR OWNER FUNCTIONAL DEMONSTRATION: YES.** The demo workflow does not depend on M1. Until M1 is fixed, if a runner crashes before the scope is revoked, delete its run directory by hand. M1 then needs a fix and a targeted re-review before a PASS.

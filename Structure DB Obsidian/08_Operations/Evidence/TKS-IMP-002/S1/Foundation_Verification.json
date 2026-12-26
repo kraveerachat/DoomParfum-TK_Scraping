@@ -1,0 +1,355 @@
+{
+  "task": "TKS-IMP-002/S1",
+  "date": "2026-12-06 Asia/Bangkok",
+  "mode": "LOCAL_ONLY fixture foundation",
+  "approvedMain": "f3315fdf1847b2d752b266bb1f45817facb02207",
+  "planningPR": {
+    "number": 6,
+    "mergedAtUtc": "2026-12-05T17:27:32Z",
+    "protectedMainVerified": true
+  },
+  "integration": {
+    "sha": "9cad48857538adee7556aaeb32e0786024766e5e",
+    "parents": [
+      "6ae4b35daffe114badf0ca342a81b08afda7d463",
+      "f3315fdf1847b2d752b266bb1f45817facb02207"
+    ],
+    "conflicts": [
+      "Structure DB Obsidian/00_Home/Project_Status.md",
+      "Structure DB Obsidian/07_Delivery/Planning_PRs/TKS_PR_Workstream_Index.md",
+      "Structure DB Obsidian/08_Operations/Agent_Run_Log.md",
+      "Structure DB Obsidian/08_Operations/Change_Log.md",
+      "Structure DB Obsidian/08_Operations/Decision_Log.md",
+      "Structure DB Obsidian/08_Operations/Tool_Usage_Log.md"
+    ],
+    "sourceHashes": 32,
+    "buildHashes": 7,
+    "mismatches": 0
+  },
+  "runtimeTarget": "1ddcb28f186511de0982053efefc9ebbcd5c4a36",
+  "sourceInventory": [
+    {
+      "path": "apps/extension/src/background/index.ts",
+      "beforeSHA256": "77b139a26c198aba8071f132a125573539db48126929d82cb7e76f54eba0eb79",
+      "afterSHA256": "e7315463224734dd3ae690ff52e4cdf2c0758839393609da82ef84a046edf555"
+    },
+    {
+      "path": "packages/source-policy/src/fixture-grant-v2.json",
+      "beforeSHA256": null,
+      "afterSHA256": "9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a"
+    },
+    {
+      "path": "packages/source-policy/src/index.ts",
+      "beforeSHA256": "de5c43c85ce787d3fefaf833362371ea8bb4334b4356d8f1ca5a72ec1451bfc9",
+      "afterSHA256": "c8fba31845c67af36e81465222962a2975eb10c77082474edcdc10b09b6bc370"
+    },
+    {
+      "path": "packages/source-policy/src/protected-fixture.ts",
+      "beforeSHA256": null,
+      "afterSHA256": "2647554feba4c180b5aa5a05a0e9a80e25aa3d4c89257578d68ecbf9281c0140"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "beforeSHA256": "557166568cf847923c73bc0fadd41a3cb638fe2a52e45886358edbbfa5c17cb8",
+      "afterSHA256": "183b246acf368a2052bec86f94c7ea62b5c99f10d566e4393b9f0a3e9f872e4b"
+    },
+    {
+      "path": "tests/e2e/extension.spec.mjs",
+      "beforeSHA256": "74bb47c2d118b61bbc6c3a37749da9052624f986a13272bda665f0c110060cce",
+      "afterSHA256": "9a1e3121513ba14dc8cdba9c08831ab0b1c79ada68a680eb1046eabffdf25f59"
+    },
+    {
+      "path": "tests/integration/broker.test.mjs",
+      "beforeSHA256": "c8d2b93305c0d4ac6a8cc7f53b86c17f9f317835a8576faeff96e8b70f00b63f",
+      "afterSHA256": "1756e097bd3b60c463c54ebd5e1e6c2edfb9e2c4e1c70d7f8a121d76b31d7c45"
+    },
+    {
+      "path": "tests/unit/fixture-authority.test.mjs",
+      "beforeSHA256": null,
+      "afterSHA256": "f11ad48e43bedb7d9ce1f0349281881bde7f173003acde202bf6f3ad7bebd3f7"
+    }
+  ],
+  "buildInventory": [
+    {
+      "path": "apps/extension/dist/background.js",
+      "beforeSHA256": "f9f55a360e9081adc31c74b89df4ea177b338e380eae0ffb93dc940d380efd7a",
+      "afterSHA256": "cbcfc9ec170ae42c006238aa93de5a71c176ab9aa9414a5a102d95ca68d8cd96"
+    },
+    {
+      "path": "apps/extension/dist/content.js",
+      "beforeSHA256": "1398138d8a4c9af0be608362857b116abf22257cb314af494ce6a6dc953910a0",
+      "afterSHA256": "1e5aaced2049d88b0b348fa277387bd25af90d2a1943a2bfae5c5f5f550fccbc"
+    },
+    {
+      "path": "apps/extension/dist/manifest.json",
+      "beforeSHA256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "afterSHA256": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a"
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.css",
+      "beforeSHA256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "afterSHA256": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27"
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.html",
+      "beforeSHA256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "afterSHA256": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246"
+    },
+    {
+      "path": "apps/extension/dist/sidepanel.js",
+      "beforeSHA256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "afterSHA256": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7"
+    },
+    {
+      "path": "apps/extension/dist/THIRD_PARTY_NOTICES.txt",
+      "beforeSHA256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+      "afterSHA256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  ],
+  "config": {
+    "path": "packages/source-policy/src/fixture-grant-v2.json",
+    "rawLF_SHA256": "9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a",
+    "policyVersion": 2,
+    "grantId": "owned-fixtures-v2",
+    "grantRevision": 2,
+    "sourceId": "owned-fixtures-v1",
+    "status": "PROPOSED",
+    "origin": "http://127.0.0.1:4173",
+    "paths": [
+      "/fixtures/catalogue",
+      "/fixtures/table",
+      "/fixtures/single",
+      "/fixtures/nested",
+      "/fixtures/mutation",
+      "/fixtures/navigation",
+      "/fixtures/alternate",
+      "/fixtures/large",
+      "/fixtures/stress"
+    ],
+    "requestedCapabilities": [
+      "inspect-structure",
+      "extract-fields",
+      "store-records",
+      "export-records"
+    ],
+    "rightsEvidence": "03_Data/Source_Registry.md#Protected Fixture Grant v2 — reviewed future manual capabilities",
+    "notBefore": null,
+    "expiresAt": null,
+    "expiresNoLaterThan": "2027-11-25T00:00:00Z",
+    "approval": null
+  },
+  "checks": {
+    "build": {
+      "command": "node scripts/build.mjs",
+      "exit": 0,
+      "logSHA256": "70fa676067843dc176c910ae90ff183d57ae18c8ec8f342b7895ce8a37e0f1af"
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unit-integration": {
+      "command": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+      "exit": 0,
+      "logSHA256": "7c35494fb997ef77788467b2f7745a86b6593a5903a5c20c3efab3ac20f4ead6",
+      "passCount": 20,
+      "failCount": 0
+    },
+    "security-subset": {
+      "command": "node --test tests/unit/security.test.mjs tests/unit/fixture-authority.test.mjs tests/integration/broker.test.mjs",
+      "exit": 0,
+      "logSHA256": "c0c788d8ac90d2d67b7ee9b6c34c20baa68c1213797e6b8f54f27e1afe0ac0b6",
+      "passCount": 16,
+      "failCount": 0
+    }
+  },
+  "browser": {
+    "command": [
+      "node",
+      "node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      ".runtime/imp002-checks.config.mjs",
+      "-g",
+      "S4 M01 real pointer|S19 R02 R04 R05 R06|S19 R08|EXT-03/05/07|EXT-06/08 stable|EXT-09 navigation|EXT-09 tab switch|EXT-10 panel close|EXT-10 worker stop|EXT-11/SEC-18|EXT-06 parent/child|S24 M1 .*scroll"
+    ],
+    "exit": 0,
+    "pass": 15,
+    "fail": 0,
+    "notFullSuite": true,
+    "evidenceMode": "owned loopback browser harness using v1 only",
+    "pinnedChromium": "159.0.8154.6",
+    "revision": "1255",
+    "cases": [
+      {
+        "name": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-06/08 stable include/exclude, undo and reselect",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-09 navigation revokes consent and rejects stale commands",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-09 tab switch cleans old selection and never injects next tab",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-06 parent/child candidates and manual singleton",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-10 worker stop recovers by revoking old lease",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "EXT-11/SEC-18 unauthorized local path denied before injection",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "name": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "status": "expected",
+        "runs": [
+          "passed"
+        ]
+      }
+    ],
+    "resultSHA256": "0f870a35afe7abcaeb29cde78d743a647924fe3306ea86f6ca80206a59170c81",
+    "logSHA256": "2f7ef98f3dcc12c04743b01de43d8066eeb1e16b15696053e63abc8c0773f085"
+  },
+  "scratchRebuild": {
+    "reviewTarget": "1ddcb28f186511de0982053efefc9ebbcd5c4a36",
+    "workspaceLinks": [
+      "@tks/extension",
+      "@tks/contracts",
+      "@tks/picker",
+      "@tks/source-policy"
+    ],
+    "sourceConfigCompared": 35,
+    "buildHashes": {
+      "background.js": "cbcfc9ec170ae42c006238aa93de5a71c176ab9aa9414a5a102d95ca68d8cd96",
+      "content.js": "1e5aaced2049d88b0b348fa277387bd25af90d2a1943a2bfae5c5f5f550fccbc",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "logSHA256": "70fa676067843dc176c910ae90ff183d57ae18c8ec8f342b7895ce8a37e0f1af",
+    "exit": 0
+  },
+  "previous001": {
+    "runtime": "e69d17d12a8c8b2e49f437a58309b1cac1b133ba",
+    "head": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "trackedFiles": 282,
+    "immutableCopiedToPrototype": 124,
+    "R01": "PARTIAL",
+    "R06": "PARTIAL",
+    "R09": "PARTIAL",
+    "R04": "Owner-reported PASS",
+    "carries00208": 6
+  },
+  "planningTrees": {
+    "tks-plan-002": "3723244a49a9d9aa07913db52f6d7ad85f11472f",
+    "tks-plan-003": "e8e03884eeea1f51050cd1cd2798a8fa10c9c679",
+    "tks-plan-004": "469569de32cbad2167b4c595f39d4cb66158225e",
+    "tks-plan-005": "57d0b53b8a7e2e0bf15af1fd986c4e7310442b5c"
+  },
+  "backupFiles": 135,
+  "independentReview": "PENDING",
+  "ownerGrantAuthorization": "PENDING",
+  "activation": "UNAPPROVED AND DISABLED",
+  "notRun": [
+    "authorized v2 operations",
+    "extraction",
+    "local dataset storage",
+    "CSV/JSON export",
+    "native Owner tests",
+    "full 127 browser suite",
+    "live-source tests",
+    "002.13 or PG-MANUAL-1"
+  ],
+  "remoteWrites": false,
+  "acceptanceReceipt": false,
+  "sourceGrantIssued": false,
+  "productionMutation": false
+}

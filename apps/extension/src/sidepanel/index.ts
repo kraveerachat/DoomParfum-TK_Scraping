@@ -1,5 +1,13 @@
 import { Reply, emptyView, timeout } from '@tks/contracts';
 import type { PickerView, RequestMessage } from '@tks/contracts';
+declare const __TKS_DEV_PICKER__: boolean | undefined;
+type Readiness = 'checking' | 'sourceDenied' | 'browserGesture' | 'runtimeError' | 'verified';
+let readiness: Readiness = 'checking';
+let watch: ((view: PickerView, readiness: Readiness) => void) | undefined;
+export function watchPicker(callback: NonNullable<typeof watch>) {
+    watch = callback;
+    watch(view, readiness);
+}
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 let view: PickerView = emptyView();
 let busy = false;
@@ -38,6 +46,7 @@ function render() {
     }
     el<HTMLButtonElement>('exclude').disabled = busy || !active || !select.value || view.count < 2;
     el<HTMLButtonElement>('include').disabled = busy || !active || !view.excludedIds.length;
+    watch?.(view, readiness);
 }
 async function command(action: RequestMessage['action'], snapshot = view, recordId = el<HTMLSelectElement>('record').value) {
     if (busy) {
@@ -72,7 +81,14 @@ async function command(action: RequestMessage['action'], snapshot = view, record
         const request: RequestMessage = { v: 1, requestId: crypto.randomUUID(), action, tabId, documentId: snapshot.documentId, generation: snapshot.generation, candidateRevision: snapshot.candidateRevision };
         if (action === 'EXCLUDE' || action === 'INCLUDE')
             request.recordId = recordId;
-        const reply = Reply.parse(await timeout(chrome.runtime.sendMessage(request), 5500));
+        const raw = await timeout(chrome.runtime.sendMessage(request), 5500);
+        let reply;
+        if (typeof __TKS_DEV_PICKER__ !== 'undefined') {
+            const { readiness: reported, ...body } = raw;
+            reply = Reply.parse(body);
+            readiness = reported === 'sourceDenied' || reported === 'browserGesture' || reported === 'runtimeError' ? reported :
+                reply.ok ? 'verified' : 'runtimeError';
+        } else reply = Reply.parse(raw);
         if (reply.requestId !== request.requestId)
             throw Error('Mismatched response.');
         if (reply.view)
@@ -83,6 +99,7 @@ async function command(action: RequestMessage['action'], snapshot = view, record
             el('start').focus();
     }
     catch {
+        readiness = 'runtimeError';
         view = { ...emptyView(tabId), state: 'error', message: 'Connection unavailable. Click the toolbar on an owned fixture and try again.' };
     }
     finally {

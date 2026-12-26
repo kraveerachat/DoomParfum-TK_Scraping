@@ -1,0 +1,1043 @@
+{
+  "expectedStart": "a9214c1b7289769a867bbd0a24284f2d9c2acd0a",
+  "mergedMain": "3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98",
+  "planningPR": 7,
+  "mergedBy": "kraveerachat",
+  "mergedAt": "2026-12-14T10:19:39Z",
+  "approvalReceivedAt": "2026-12-14T10:22:15.440Z",
+  "codexJournalLine": 14581,
+  "notBefore": "2026-12-14T11:00:00Z",
+  "expiresAt": "2027-01-13T11:00:00Z",
+  "normativeSha": "8f9a09c87da5abce603123d9cb89276fa4d1f6f0",
+  "normativePatchSha256": "f97ab1c9f11bfbe10ff38c36ff5ea27dc587fd405d17941fdd63adf32c8310fd",
+  "packetSha256": "3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370",
+  "preserved": {
+    "prototypeHead": "a9214c1b7289769a867bbd0a24284f2d9c2acd0a",
+    "s2Runtime": "0d7bec665d1a00bf2243f8a0c2b0a30e133b3d4e",
+    "s2ChangedFileHashes": 10,
+    "s2BuildHashes": {
+      "background.js": "cde3b5d2428748ee34bd71d54639b494e239b94c79e064c7df7cdbb4fd4b608a",
+      "content.js": "3df56294b1bb2c791b27e810af1dcf4dfbd20891a03ddb26eeea52709cc65ef3",
+      "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "sidepanel.js": "2f282830c87f1ed664e7571356be17f2d4819268b438344b9dbf8696f4f8cfe7",
+      "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    "imp001Head": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "imp001SourceConfigHashes": 32,
+    "imp001BuildHashes": 7,
+    "imp001TrackedBytes": 282,
+    "backupHashes": 135
+  },
+  "sourceCheckpoint": "dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996",
+  "mergeCheckpoint": "977370f4136142cb440162247ca4f9faaface4c4",
+  "executionProfile": "SYNTHETIC_DEVELOPMENT",
+  "fileInventory": {
+    ".gitignore": "5b26e80a4c1c307fc57fce9ac1cc47b88f4b0b01ce73c57a015430754f2ccf32",
+    "Structure DB Obsidian/08_Operations/Evidence/TKS-IMP-002/S3/Owner_Development_Decision.md": "b36e37cbd358c775093c535bdf192c234729a0f359aa7d4e9f389e6172a8bd38",
+    "apps/extension/src/content/index.ts": "6966b822c2357c5d2e61ed3361b7705003fc1227ffc4b5b71c263b9c08558bb2",
+    "apps/extension/src/development/background.ts": "f134d2b3b704e294b3e68d3e118347eef1e432ed899a72da5c43cd07d1aeab00",
+    "apps/extension/src/development/content.ts": "6966161c3090b59701cde4dc9d98edafe6ee6c0129b1032e30f53e7459c5cab0",
+    "apps/extension/src/development/contracts.ts": "53054397ff798e9fe0212582c3034a8bca4e42f75d4ec9c00b917c2571b76e4f",
+    "apps/extension/src/development/development.css": "a9e10f190c7946fd61191f64ec7b8f9d029b977264e9e843829d65d71cd51a45",
+    "apps/extension/src/development/export.ts": "12237b5c42605a8f8b07b3c892a843c096693cd66ba835021e81799685ccae47",
+    "apps/extension/src/development/fields.ts": "01127d9182fae036589853fcde7b7bdc530fb185c485abdee7906b7dab9a8d3f",
+    "apps/extension/src/development/owner-decision.json": "82fef91ac5ea5f4920a87d817fb437c9325c7ec7107e1e29569645822d07ca0e",
+    "apps/extension/src/development/preview.html": "a144257884bfcea5b29c150d358849ed96d70a27484afa6e2e3b29d1e1499599",
+    "apps/extension/src/development/scope.ts": "a2803dc79451696d4407abae3fe10f5f60df8477d8fbdac6b6e22596f1710a5e",
+    "apps/extension/src/development/sidepanel.ts": "8c0dd0ac738d60c76161bb48815f0129af1851c40f34ea65c272a9fc1b890a05",
+    "apps/extension/src/development/store.ts": "afa6ef8153aa2bf3144a838b58d1df5c7b5c1d9e5a2c87b38122078f943482a1",
+    "apps/extension/src/development/workspace.html": "7b062ffb6bf2fe54ac318e24b3201718e584a4f20d5d5eb4bc09d18ef548310c",
+    "apps/extension/src/development/workspace.ts": "3faa1e135838d5dfdfd061715fafbefbea60d54301388c2dc11b35472c99a5e7",
+    "apps/extension/src/sidepanel/index.ts": "56f94d0470d02f056088f0f274c3bd3cba2fb1d175ff1f114fa2c28aa230f9fa",
+    "eslint.config.mjs": "ea773bcd9139b974971098699b0864569e6c3d6f500920cef3cb0eca22e517c5",
+    "scripts/build-development.mjs": "a30a2627e245c2371cfa1b1d8641845fb57b65930d7a1b19530a5fa93af96bcc",
+    "scripts/build.mjs": "f0aefcd8ba425311d74e9d4aa2203214eaa316d89ccd4f06e5b7acf337e797d0",
+    "scripts/run-development.mjs": "92f5cc19fe0e2eb4d735f45c06380e1f3e59359ae880ac737dc88b07a59831eb",
+    "scripts/synthetic-runner.mjs": "947db1652c058f171f88a06c9b2a33d09c06b1a47d47e511e32b3788415e6484",
+    "tests/development/local-data-probe.ts": "2c2a337a960460a319d85d15d5bc9a7135f00511b89e22021d4eb155c6675ed7",
+    "tests/development/playwright.config.mjs": "e42027748e5f3d9a3387eaf74e19d1bd1152d07b99bf3f52b987fe8676249346",
+    "tests/development/toolbar.ps1": "0e7ac6165f7617983f6c91cb3ce368ffc0f649996b0720bac3bdfdb8867b1fa0",
+    "tests/development/vertical-slice.spec.mjs": "6ea612502b7037e766e3037ae46d262fe14a12aedf2d4671f3390f114fd8edf8",
+    "tests/integration/broker.test.mjs": "31919dc7caf4a734f979818f080f3b6a027c72c16cf3b1be1ab2793384c803bc",
+    "tests/unit/synthetic-development.test.mjs": "aeb68fa6134054e56de9d6f58c3bcf616f84ae7cd53f4b7cb1cf58d80331ad67",
+    "tsconfig.json": "0aa3a892e2099fc670b3d4debd5e0ace4040d662d5ea576c20784393e7cde46f"
+  },
+  "fixtureSourceHashes": {
+    "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+    "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+  },
+  "verification": {
+    "unit": {
+      "pass": 31,
+      "fail": 0,
+      "skipped": 0,
+      "command": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+      "logSha256": "071671cf00caa25149a1e4723cf10a9fc7c15e579df211fef080661b53d2139d"
+    },
+    "security": {
+      "pass": 27,
+      "fail": 0,
+      "skipped": 0,
+      "command": "node --test tests/unit/security.test.mjs tests/unit/fixture-authority.test.mjs tests/unit/fixture-owner-authority.test.mjs tests/unit/synthetic-development.test.mjs tests/integration/broker.test.mjs",
+      "logSha256": "6aa31499d7e9d019ad720d06f99463e9224f58611b4942296eda5107bb2e123e"
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js apps packages tests scripts",
+      "result": "PASS",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "typecheck": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "result": "PASS",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "protectedPickerAutomated": {
+    "stats": {
+      "startTime": "2026-12-14T10:47:33.595Z",
+      "duration": 434715.87,
+      "expected": 127,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "S4 M01 real pointer travel preserves a locked reviewed group and rejects stale revisions",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 M01/L06 trusted singleton lock survives pointer travel and Manual clears prior history",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 stepped article to li discovers Child and preserves its trusted lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 stepped heading to li discovers Child and preserves its trusted lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 stepped page to li discovers Child and preserves its trusted lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 same-target and sibling-li motion preserve explicit Child and parent transitions",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 refresh preserves valid exclusions and clears positional Undo history",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 changed alternative identities cannot be restored by Undo after refresh",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 absent explicit scope stays reviewed until deliberate Parent or Reselect",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S19 R02 R04 R05 R06 Selecting trace retains scope and rejects incompatible approval history",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 rapid heading Enter rejects stale Child authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 rapid other-group Enter rejects stale Child authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 document-exit Enter has no stale target",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 page-control Enter has no stale target",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 rapid inside-scope hover Enter rejects; mouse lock retains exact Child filters",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 trusted keyboard scope wins over outside pointer",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 trusted keyboard scope rejects redirected focus",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 remove during pending input invalidates without stale lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 hide during pending input invalidates without stale lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 Escape clears pending authority and fresh Enter cannot resurrect it",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S21 R04 document exit preserves same-target Undo history",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 same-origin iframe rapid entry rejects stale Enter",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 same-origin iframe rested entry rejects stale Enter",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 return from iframe to valid LI permits a fresh legitimate lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 keyboard-before-frame respects latest trusted modality",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 keyboard-after-frame respects latest trusted modality",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 iframe boundary cleanup cannot restore old authority after Escape",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S22 F1 unloaded object surface fails closed without child access",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 discovery refresh rejects old revision instead of confirming another scope",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 refreshed candidate membership still invalidates replaced items",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S6 D01 locking after stepped travel preserves reachable Child and Parent alternatives",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01 reviewed child scope survives click and same-target pointer movement",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01 reviewed child scope survives Enter and same-target pointer movement",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01 deliberate parent remains twenty and invalidated child fails closed",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01b pointer-hover Enter rejects unrelated body focus",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N01b pointer-hover Enter rejects unrelated nav focus",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M02-R eligible nested link icon cannot navigate or open a tab",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M02-R eligible nested link Control cannot navigate or open a tab",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M02-R eligible nested link middle cannot navigate or open a tab",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 L04-R relocated overlay cannot survive or confirm inside a hidden container",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N02.2 CONFIRM without lock is explicitly rejected by content boundary",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N02.3 queued panel action retains reviewed snapshot across delayed STATUS",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 focus steering during real Tab cannot replace the reviewed preview",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 M01 focus gate rejects script focus after the genuine Tab window expires",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 EXT-12 keyboard-only table fixture record is reachable",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 EXT-12 keyboard-only single fixture record is reachable",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 L04 overlay host attribute tampering cleans in the mutation microtask",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 alternative scope is revalidated before exposing a stale count",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 eligible link pointerdown handlers cannot navigate before picker capture",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 CSSOM root hiding prevents confirmation even without an attribute mutation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 L04 valid overlay with reserved scrollbar gutter remains selectable and confirmable",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 popup mapping delay fails closed and recovers only its explicit source target",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 M01 synthetic pointer and programmatic focus cannot steer the preview",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 M02 singleton link locks without navigation; cancellation restores normal link behavior",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L03 SEC-01 actual content-script message reaches and is rejected by the broker sender boundary",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L04 overlay is closed and host hiding/removal invalidates safely",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L04 ALG-05 unrelated mutation preserves selection; selected subtree mutation invalidates",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S19 R08 visible same-document control revokes locked unconfirmed authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L02 two host windows keep independent panel targets across focus changes",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-03/05/07/08/SEC-24 shell, confirm, cancel, no duplicate overlay",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-04 overlays track scroll/resize without layout shift",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-06/08 stable include/exclude, undo and reselect",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-09 navigation revokes consent and rejects stale commands",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-09 tab switch cleans old selection and never injects next tab",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-10 panel close watchdog cleans; reopen retains safe idle",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-05 DOM mutation invalidates selected scope",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "SEC-01/04 page messages cannot activate picker or UI script",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-12 keyboard lock/cancel and panel at narrow light/dark widths",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-06 parent/child candidates and manual singleton",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-10 worker stop recovers by revoking old lease",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-11/SEC-18 permission removal cancels; no automatic reactivation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-11/SEC-18 unauthorized local path denied before injection",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-04 hovering a singleton clears old group outlines and outlines the hovered element",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "EXT-07/SEC-02 hovering a page control clears the old candidate and preserves its normal click",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "SEC-01 page-dispatched input cannot lock a group on behalf of the user",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-open rapid pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-open rested pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-closed rapid pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-closed rested pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif rapid pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif rested pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif stepped pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 object rapid pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 object rested pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 embed rapid pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 embed rested pointer Enter has no lock authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 shadow-closed return requires fresh pointer activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F1/F2 oopif return requires fresh pointer activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 script focus intercepted Enter generated click",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 redirected focus intercepted Enter generated click",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 verified focus intercepted Enter generated click",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 A1 script focus without interceptor remains denied",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard direct Enter and generated click consume one compatible activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard minor pointer movement invalidates and fresh Tab restores authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over content preserves keyboard lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Tab scroll with cursor over content preserves keyboard lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 Shift+Tab scroll with cursor over margin preserves keyboard lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S24 M1 single pointer packet into owned frame invalidates keyboard lock",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer mouse matched press activation locks exact filtered scope",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer pen matched press activation locks exact filtered scope",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer touch matched press activation locks exact filtered scope",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer mismatched press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer incomplete press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer reset press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer detached press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer escape press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer cancel press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer navigate press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer denied press cannot authorize activation",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer cancelled touch and stale press cannot authorize later keyboard click",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer none proof cannot authorize a masked new interaction",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer unconsumed proof cannot authorize a masked new interaction",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer consumed proof cannot authorize a masked new interaction",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 pointer actual outside-retained-scope activation rejects without losing exclusions",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard script-controlled Tab focus cannot establish authority",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 F2 independently verified keyboard focus needs no unobservable frame-entry event",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S23 keyboard pointer press without movement revokes focus authority until fresh Tab",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-01 / EXT-05 exact independent catalogue keys, no sidebar",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-02 singleton never becomes repeating group",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-03 table excludes header and footer",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-04 nested groups remain independent",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-01 variable card count and field changes do not hardcode gold selector",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "SEC-02 password, hidden fields, scripts and forms are ineligible",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "ALG-05 locked match-set revalidation rejects replacement",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S5 N02.4 ALG-05 revalidation rejects an added eligible member outside the stored identities",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S4 L01 ALG-01/05 mixed optional children retain the exact scoped membership",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "bounded grouping supports 100 and 1000 cards; reports measured p95",
+        "runs": [
+          "passed"
+        ]
+      }
+    ],
+    "jsonSha256": "227065900d7033b0be9bfef4489add198bf0d497a0e06df841c89616ac43f46b",
+    "command": "node node_modules/@playwright/test/cli.js test",
+    "logSha256": "0691354c829832eabac2a2da46fd2d47c7f4c05b17f05212469869cd812c9209",
+    "sameBuiltBytesAtFinalSource": true,
+    "browser": "Playwright Chromium 159.0.8154.6"
+  },
+  "syntheticBrowser": {
+    "stats": {
+      "startTime": "2026-12-14T11:01:53.108Z",
+      "duration": 18850.714,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "S3 AUTH-05 ALG-06 EXT-13–16 DATA-01 real catalogue selection, automatic fields, browser storage and file downloads",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S3 AUTH-02/03/05, COMP identity: table body, stale DOM, denied path and revoked runner",
+        "runs": [
+          "passed"
+        ]
+      },
+      {
+        "title": "S3 DATA-01 SEC-14/15 in-memory integration with real rollback and Unicode files validated separately",
+        "runs": [
+          "passed"
+        ]
+      }
+    ],
+    "jsonSha256": "d8fd0bf7d22d786e091b4a9e966b0593b7198daaef854f0c62f466d804077ced",
+    "commands": "node node_modules/@playwright/test/cli.js test --config tests/development/playwright.config.mjs",
+    "logSha256": "9a0c4135f80c80ef2657bc275cf0b413f8d269a7400c59e563a08ccb2275d756",
+    "browser": "Playwright Chromium 159.0.8154.6"
+  },
+  "syntheticSignals": {
+    "S3_FILE": [
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "filename": "tks-fictional-d690c8c1-9813-48a2-96cc-39b74aef03a9-decf1c33-7b4f-4d3f-895f-dcac1ae2df88.csv",
+        "bytes": 1556,
+        "sha256": "02482289a93529f428244413b2c1fc1c12bdaa253136c9e71917b7a89b47c920"
+      },
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "filename": "tks-fictional-d690c8c1-9813-48a2-96cc-39b74aef03a9-23235af4-cb57-423a-9521-644acdaf4a14.json",
+        "bytes": 12770,
+        "sha256": "56e425cd3f0f0c6451b753048ea6b7a6b744fcaa52361798c44b9263cd0c486a"
+      },
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "filename": "tks-fictional-d690c8c1-9813-48a2-96cc-39b74aef03a9-a1fc067f-3d30-4e45-a93c-471c0f83a0ce.json",
+        "bytes": 2914,
+        "sha256": "9f70e2e4d32054676ddab39d03fbf4e00232ea2a600ddadb36c8fd17fda9f805"
+      },
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "filename": "tks-fictional-62619df1-3a32-4eb3-a576-2d52eabc6529-81689adf-6eb4-4195-8f50-2094753ac47b.json",
+        "bytes": 3228,
+        "sha256": "f3335d8182ffab3792f12fdc22b8a953e296ee2bc5e1510a612e692553337d65"
+      },
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "filename": "tks-fictional-ee649f16-480b-473d-9b21-d6b1b887ff50-e5ea3bb6-1eff-4fde-b26a-d7d8581ef383.csv",
+        "bytes": 136,
+        "sha256": "a1e524c44319d7731a5d381238a7621fed73573912f9ece19816bef6b7c506ad"
+      },
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "filename": "tks-fictional-ee649f16-480b-473d-9b21-d6b1b887ff50-d3581427-3ff0-45ea-ba14-8069978a9356.json",
+        "bytes": 4028,
+        "sha256": "42e1bd0eb37d7a596fa4a5218acb14fb1398ec3bb599455b537b699789361e9c"
+      }
+    ],
+    "S3_WORKFLOW": [
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "count": 20,
+        "columns": 3,
+        "fileCount": 3,
+        "reopened": true,
+        "deletion": true,
+        "toolbar": "real Chromium shortcut",
+        "panel": "extension popup for automation"
+      }
+    ],
+    "S3_CONTAINMENT": [
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "tableRows": 4,
+        "nestedLiveScopeAndUndo": true,
+        "portConflictDenied": true,
+        "staleDOM": true,
+        "queryDeniedBeforeFixtureResponse": true,
+        "revoked": true,
+        "exportRootRemoved": true
+      }
+    ],
+    "S3_MEMORY": [
+      {
+        "profile": "SYNTHETIC_DEVELOPMENT",
+        "rollback": true,
+        "byteBudget": true,
+        "unicode": true,
+        "optionalAndAmbiguous": true,
+        "formulaNeutralization": true,
+        "actualFiles": 2,
+        "modality": "isolated in-memory integration",
+        "fixtureSourceAccess": false
+      }
+    ]
+  },
+  "builds": {
+    "source": "dd36e73dda2cc50e8a4e38e46ed6fe1c3f35d996",
+    "dependencyReuse": "Physical copy of the existing pinned installation, workspace-local junctions",
+    "hashes": {
+      "dist": {
+        "background.js": "cde3b5d2428748ee34bd71d54639b494e239b94c79e064c7df7cdbb4fd4b608a",
+        "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+        "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+        "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+        "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+        "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f",
+        "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+      },
+      "dist-development": {
+        "background.js": "9e20b49135fe91a710dfc4ad94cd7480d18070927cc233667106b0b10bede0f7",
+        "content.js": "8087d94068ce0b860a2956dd21b24056ca91e7f857f537291cf1d153fe8f1d19",
+        "development.css": "a9e10f190c7946fd61191f64ec7b8f9d029b977264e9e843829d65d71cd51a45",
+        "manifest.json": "fcf6053aaee7f29661ab980228e2982fb379e411fe5ad55cf827ebb189fa723b",
+        "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+        "sidepanel.html": "304a16b74bcea4468a84c41b9d4c13d2b2e0c6ad403cd9b8c5fe646cc344c0d3",
+        "sidepanel.js": "be06470c0f24d255505dc236956b55a4d88ffa60c4586941998cb2dbe76a1395",
+        "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+        "workspace.html": "7b062ffb6bf2fe54ac318e24b3201718e584a4f20d5d5eb4bc09d18ef548310c",
+        "workspace.js": "ef63526c503e10edac42c34f5ee32a03abf68436bfb9bea38cd8e19c4b172411"
+      }
+    },
+    "logSha256": "d26bda3d0af02956840db18fb9597067b3b37dfc244e999e4f7521ac564c7488"
+  },
+  "firstAuthorizedBrowserAttempt": {
+    "startedUtc": "2026-12-14T11:00:00.4310798+00:00",
+    "status": "3 failed before browser effects",
+    "cause": "Harmless Node NO_COLOR startup warning was treated as fixture process failure; fixed by checking exit and listener ownership.",
+    "logSha256": "2ced6dbf0e547644da5671cb04e0544206bdb229269b0e7776eb692e689308ec"
+  },
+  "notRun": [
+    "Owner-native",
+    "protected AUTH-06",
+    "protected grant activation",
+    "002.13",
+    "PG-MANUAL-1",
+    "external sources"
+  ],
+  "runtimePreservation": {
+    "sourceRegistry": "VERIFIED",
+    "s2Verifier": "VERIFIED",
+    "s2Build": "7/7 archived and verified",
+    "imp001": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "backups": 135,
+    "r01r06r09": "PARTIAL",
+    "carryForwards": 6
+  },
+  "independentRuntimeReview": "PENDING",
+  "pr": null,
+  "publication": false,
+  "production": false,
+  "receipt": false
+}

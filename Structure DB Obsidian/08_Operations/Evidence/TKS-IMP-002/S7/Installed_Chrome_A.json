@@ -1,0 +1,634 @@
+{
+  "task": "TKS-IMP-002/S7",
+  "started": "2026-12-25T23:58:59.623Z",
+  "modality": "installed Google Chrome, unmodified OWNER_SITE build, real Side Panel, CDP-injected trusted input",
+  "distBefore": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "approval.html": "b5b5889f2442710a26eb66915664a59c274c986a97dccf82ef191d5347a0b6a0",
+    "approval.js": "67d83f1650c9be0b1e826b30b1b62ab5cf90477da3233daa6354cd08e01a2b04",
+    "background.js": "ba0c1178c11e9be1dd01f8356f23aa754a6d12956f345f7d7e4e37d526ff202b",
+    "content.js": "7d3c5443a690d8a8533a72de8218b58e45c4d9153a09d4fa9ac1de4556732f96",
+    "manifest.json": "db79d92c44ed2145e32f2f1a5f0e052635e1c07bcbe38d1e3be33f8dcbf155d9",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "a9d3628024dc12250fa2e35c73fe10859d84d829036091e93eda9f825ba4c477",
+    "sidepanel.js": "8426ebfaaa970b7c7336aeed2fcaa3daa5d68c2989c2ffd4053b0003c15c4772",
+    "site.css": "cbef50d5209feaa18da1d12f839dc64dac7344f882ecaf8d969104b8cf10ce4f",
+    "workspace.css": "34b2798db6f5c4c124568afcd14d81390ace1fa7c593acea8e86361006d9bc5d",
+    "workspace.html": "eb970f24b26603e123820171f056609891a26934ec2f770be90eae52fd28ac0e",
+    "workspace.js": "c9a1817d4acb9cf5c8adadfb37a900f730fad02c011520a77a5aff5dab5db772"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "extensionId": "lbkglklcbdppcbmamogjmkpmhdpdonnl",
+  "panelTarget": {
+    "type": "page",
+    "url": "chrome-extension://lbkglklcbdppcbmamogjmkpmhdpdonnl/sidepanel.html"
+  },
+  "approvalImage": [
+    {
+      "file": "approval-form.png",
+      "sha256": "87de295c0ba64b0d7aed3dbd8d81cb62e917fa579276addaecd8db0a9e3a0b5e"
+    }
+  ],
+  "failures": 0,
+  "external": [],
+  "profileRemoved": true,
+  "distAfter": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "approval.html": "b5b5889f2442710a26eb66915664a59c274c986a97dccf82ef191d5347a0b6a0",
+    "approval.js": "67d83f1650c9be0b1e826b30b1b62ab5cf90477da3233daa6354cd08e01a2b04",
+    "background.js": "ba0c1178c11e9be1dd01f8356f23aa754a6d12956f345f7d7e4e37d526ff202b",
+    "content.js": "7d3c5443a690d8a8533a72de8218b58e45c4d9153a09d4fa9ac1de4556732f96",
+    "manifest.json": "db79d92c44ed2145e32f2f1a5f0e052635e1c07bcbe38d1e3be33f8dcbf155d9",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "a9d3628024dc12250fa2e35c73fe10859d84d829036091e93eda9f825ba4c477",
+    "sidepanel.js": "8426ebfaaa970b7c7336aeed2fcaa3daa5d68c2989c2ffd4053b0003c15c4772",
+    "site.css": "cbef50d5209feaa18da1d12f839dc64dac7344f882ecaf8d969104b8cf10ce4f",
+    "workspace.css": "34b2798db6f5c4c124568afcd14d81390ace1fa7c593acea8e86361006d9bc5d",
+    "workspace.html": "eb970f24b26603e123820171f056609891a26934ec2f770be90eae52fd28ac0e",
+    "workspace.js": "c9a1817d4acb9cf5c8adadfb37a900f730fad02c011520a77a5aff5dab5db772"
+  },
+  "finished": "2026-12-25T23:59:14.758Z",
+  "journal": [
+    {
+      "utc": "2026-12-25T23:59:03.920Z",
+      "id": "SITE-01-approval-real-panel",
+      "outcome": "observed",
+      "before": "Not approved",
+      "returned": "Click toolbar",
+      "after": "Ready"
+    },
+    {
+      "utc": "2026-12-25T23:59:09.579Z",
+      "id": "R03-nested-enter",
+      "outcome": "observed",
+      "tabs": 1,
+      "focus": {
+        "tag": "A",
+        "text": "Nested 1",
+        "card": "Nested 1",
+        "focus": true,
+        "visible": true
+      },
+      "focused": {
+        "state": "Selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "record-1",
+          "record-2",
+          "record-3",
+          "record-4",
+          "record-5",
+          "record-6",
+          "record-7",
+          "record-8",
+          "record-9",
+          "record-10",
+          "record-11",
+          "record-12",
+          "record-13",
+          "record-14",
+          "record-15",
+          "record-16",
+          "record-17",
+          "record-18",
+          "record-19",
+          "record-20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "locked": {
+        "state": "Locked",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Group locked. Review scope and Confirm Selection.",
+        "options": [
+          "record-1",
+          "record-2",
+          "record-3",
+          "record-4",
+          "record-5",
+          "record-6",
+          "record-7",
+          "record-8",
+          "record-9",
+          "record-10",
+          "record-11",
+          "record-12",
+          "record-13",
+          "record-14",
+          "record-15",
+          "record-16",
+          "record-17",
+          "record-18",
+          "record-19",
+          "record-20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": false,
+        "focus": "start"
+      },
+      "confirmed": {
+        "state": "Confirmed",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Group confirmed. Review the columns below, then save.",
+        "options": [
+          "record-1",
+          "record-2",
+          "record-3",
+          "record-4",
+          "record-5",
+          "record-6",
+          "record-7",
+          "record-8",
+          "record-9",
+          "record-10",
+          "record-11",
+          "record-12",
+          "record-13",
+          "record-14",
+          "record-15",
+          "record-16",
+          "record-17",
+          "record-18",
+          "record-19",
+          "record-20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": ""
+      },
+      "image": [
+        {
+          "file": "R03-focused-page.png",
+          "sha256": "5cff1cdbabed4f11d1a83ce02ab9da69bc41535c2a70117eaebe91ed07b5b622"
+        },
+        {
+          "file": "R03-focused-panel.png",
+          "sha256": "9b82ca1209d537fae33ef04fbfdf55b2009d9e0283e7f8d90e4a8da144666465"
+        },
+        {
+          "file": "R03-locked-page.png",
+          "sha256": "f73ff8bde18742ac211f19915db48b8026067473c26c2b0991cb882e4ea3ec6b"
+        },
+        {
+          "file": "R03-locked-panel.png",
+          "sha256": "a3969ab55ffeb64717232611e12a5b02ebaf5e33ac19bdeeb37c735e83b94149"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T23:59:13.729Z",
+      "id": "R10-keyboard-only",
+      "outcome": "observed",
+      "selecting": {
+        "seen": [
+          {
+            "id": "undo",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "SUMMARY:undefined/Leave out an itemItem, counted",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "record",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "reselect",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "cancel",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "DIV:Preview of the first records",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "open-workspace",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "open-approvals",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "start",
+            "ring": "solid 2.4px",
+            "inView": true
+          }
+        ],
+        "missing": []
+      },
+      "locked": {
+        "seen": [
+          {
+            "id": "SUMMARY:undefined/Leave out an itemItem, counted",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "record",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "exclude",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "confirm",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "reselect",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "cancel",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "DIV:Preview of the first records",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "open-workspace",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "open-approvals",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "start",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "manual",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "undo",
+            "ring": "solid 2.4px",
+            "inView": true
+          }
+        ],
+        "missing": []
+      },
+      "confirmed": {
+        "state": "Confirmed",
+        "count": 8,
+        "scope": "div > div",
+        "message": "Group confirmed. Review the columns below, then save.",
+        "options": [
+          "record-1",
+          "record-2",
+          "record-3",
+          "record-4",
+          "record-5",
+          "record-6",
+          "record-7",
+          "record-8"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": ""
+      },
+      "columns": {
+        "seen": [
+          {
+            "id": "reselect",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "cancel",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Column name for Image",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "SELECT:Type of Image",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Image/Include",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Image/Required",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Column name for Brand",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "SELECT:Type of Brand",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Brand/Include",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Brand/Required",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Column name for Name",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "SELECT:Type of Name",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Name/Include",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Name/Required",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Column name for Link",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "SELECT:Type of Link",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Link/Include",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Link/Required",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Link/Keep the part after “?” in this lin",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Column name for Year",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "SELECT:Type of Year",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Year/Include",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Year/Required",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Column name for Family",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "SELECT:Type of Family",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Family/Include",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "INPUT:Family/Required",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "DIV:Preview of the first records",
+            "ring": "auto 0.8px",
+            "inView": true
+          },
+          {
+            "id": "refresh-preview",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "extract",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "open-workspace",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "open-approvals",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "start",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "manual",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "undo",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "SUMMARY:undefined/Leave out an itemItem, counted",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "record",
+            "ring": "solid 2.4px",
+            "inView": true
+          },
+          {
+            "id": "exclude",
+            "ring": "solid 2.4px",
+            "inView": true
+          }
+        ],
+        "missing": []
+      },
+      "saved": "Saved 8 records. Open Saved data."
+    },
+    {
+      "utc": "2026-12-25T23:59:13.733Z",
+      "id": "R11-accessibility-tree-only",
+      "outcome": "observed",
+      "pick": [
+        {
+          "role": "navigation",
+          "name": "Workspace"
+        },
+        {
+          "role": "heading",
+          "name": "Tk-Web-Scraper"
+        },
+        {
+          "role": "button",
+          "name": "Saved data"
+        },
+        {
+          "role": "button",
+          "name": "Approved sites"
+        },
+        {
+          "role": "status",
+          "name": "",
+          "live": "polite"
+        },
+        {
+          "role": "heading",
+          "name": "Choose the repeating boxes."
+        },
+        {
+          "role": "button",
+          "name": "Start Selection"
+        },
+        {
+          "role": "status",
+          "name": "",
+          "live": "polite"
+        },
+        {
+          "role": "button",
+          "name": "↑ Larger group"
+        },
+        {
+          "role": "button",
+          "name": "↓ Smaller group"
+        },
+        {
+          "role": "button",
+          "name": "Only this item"
+        },
+        {
+          "role": "button",
+          "name": "Undo change"
+        },
+        {
+          "role": "button",
+          "name": "Confirm Selection"
+        },
+        {
+          "role": "button",
+          "name": "Reselect"
+        },
+        {
+          "role": "button",
+          "name": "Cancel Selection"
+        },
+        {
+          "role": "heading",
+          "name": "Review and save."
+        },
+        {
+          "role": "status",
+          "name": "",
+          "live": "polite"
+        },
+        {
+          "role": "button",
+          "name": "Refresh preview"
+        },
+        {
+          "role": "button",
+          "name": "Save records"
+        },
+        {
+          "role": "status",
+          "name": "",
+          "live": "polite"
+        },
+        {
+          "role": "DisclosureTriangle",
+          "name": "Leave out an item"
+        },
+        {
+          "role": "combobox",
+          "name": "Item, counted from the top of the group"
+        },
+        {
+          "role": "button",
+          "name": "Leave out"
+        },
+        {
+          "role": "button",
+          "name": "Put back"
+        }
+      ]
+    }
+  ],
+  "probeSHA256": "9a582875bf464b65df1e4bf2a3cd56af3d4be4220919b36b82b85ed62d76d206"
+}

@@ -1,0 +1,670 @@
+{
+  "task": "TKS-IMP-002/S6",
+  "started": "2026-12-25T20:32:23.855Z",
+  "modality": "installed Google Chrome, unmodified production build, real Side Panel, CDP-injected trusted input",
+  "distBefore": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.113",
+    "revision": "@d5259508ce2741a8a95a777bc5322901f84ffbf2",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "extensionId": "bfhkjhnlgbdmhjjfnefiohollmchejpl",
+  "panelTarget": {
+    "type": "page",
+    "url": "chrome-extension://bfhkjhnlgbdmhjjfnefiohollmchejpl/sidepanel.html"
+  },
+  "manifest": {
+    "action": {
+      "default_title": "Open Tk-Web-Scraper"
+    },
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+    },
+    "description": "Local visual group picker for owned synthetic fixtures. No live extraction.",
+    "manifest_version": 3,
+    "minimum_chrome_version": "116",
+    "name": "Tk-Web-Scraper · Fixture Workbench",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "sidePanel",
+      "storage"
+    ],
+    "side_panel": {
+      "default_path": "sidepanel.html"
+    },
+    "version": "0.1.0"
+  },
+  "panelContext": {
+    "windowType": "normal",
+    "innerWidth": 360,
+    "contexts": [
+      "SIDE_PANEL"
+    ]
+  },
+  "profileRemoved": true,
+  "distAfter": {
+    "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+    "background.js": "fe55addbabeec25950101ff533ed7c187b40cca638eab734c389ea98bf2cdc9b",
+    "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+    "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+    "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+    "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+    "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f"
+  },
+  "finished": "2026-12-25T20:33:04.818Z",
+  "journal": [
+    {
+      "utc": "2026-12-25T20:32:30.857Z",
+      "id": "R01-card-edge",
+      "start": {
+        "x": 35,
+        "y": 189.875
+      },
+      "startElement": "ARTICLE in p01",
+      "atStart": {
+        "state": "selecting",
+        "count": 0,
+        "scope": "No group selected",
+        "message": "Hover previews. Click to lock, or Tab to a record then Enter. Alt+Up/Down changes scope; Escape cancels.",
+        "options": [
+          "No stable IDs"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "end": {
+        "x": 104.80000305175781,
+        "y": 381.3749942779541
+      },
+      "arrived": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "child": {
+        "state": "selecting",
+        "count": 3,
+        "scope": "ul > li",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "note-a",
+          "note-b",
+          "note-c"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "child"
+      },
+      "image": [
+        {
+          "file": "R01-card-edge-arrived-page.png",
+          "sha256": "242ec989662077cddab2b656eac7f5a9a2a65bd9eb438372333b12892b80043b"
+        },
+        {
+          "file": "R01-card-edge-arrived-panel.png",
+          "sha256": "a3598c00a5c6fafc7c0cf3dacffd4b77053ed1cc21a1fbabb50b398061e9b6de"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:32:34.857Z",
+      "id": "R01-card-heading",
+      "start": {
+        "x": 58.79999923706055,
+        "y": 286.9749937057495
+      },
+      "startElement": "A in p01",
+      "atStart": {
+        "state": "selecting",
+        "count": 0,
+        "scope": "No group selected",
+        "message": "Hover previews. Click to lock, or Tab to a record then Enter. Alt+Up/Down changes scope; Escape cancels.",
+        "options": [
+          "No stable IDs"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "end": {
+        "x": 104.80000305175781,
+        "y": 381.3749942779541
+      },
+      "arrived": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "child": {
+        "state": "selecting",
+        "count": 3,
+        "scope": "ul > li",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "note-a",
+          "note-b",
+          "note-c"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "child"
+      },
+      "image": [
+        {
+          "file": "R01-card-heading-arrived-page.png",
+          "sha256": "242ec989662077cddab2b656eac7f5a9a2a65bd9eb438372333b12892b80043b"
+        },
+        {
+          "file": "R01-card-heading-arrived-panel.png",
+          "sha256": "7bcd2d0d4e533bca711583f046798682c21391c227705dc0c894bf4fc778ecad"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:32:38.867Z",
+      "id": "R01-left-page-edge",
+      "start": {
+        "x": 2,
+        "y": 381.3749942779541
+      },
+      "startElement": "HTML",
+      "atStart": {
+        "state": "selecting",
+        "count": 0,
+        "scope": "No group selected",
+        "message": "Hover previews. Click to lock, or Tab to a record then Enter. Alt+Up/Down changes scope; Escape cancels.",
+        "options": [
+          "No stable IDs"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "end": {
+        "x": 104.80000305175781,
+        "y": 381.3749942779541
+      },
+      "arrived": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "start"
+      },
+      "child": {
+        "state": "selecting",
+        "count": 3,
+        "scope": "ul > li",
+        "message": "Click the page to lock. Review count, then Confirm Selection.",
+        "options": [
+          "note-a",
+          "note-b",
+          "note-c"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "child"
+      },
+      "image": [
+        {
+          "file": "R01-left-page-edge-arrived-page.png",
+          "sha256": "242ec989662077cddab2b656eac7f5a9a2a65bd9eb438372333b12892b80043b"
+        },
+        {
+          "file": "R01-left-page-edge-arrived-panel.png",
+          "sha256": "7bcd2d0d4e533bca711583f046798682c21391c227705dc0c894bf4fc778ecad"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:32:50.130Z",
+      "id": "R06",
+      "excluded": {
+        "state": "selecting",
+        "count": 2,
+        "scope": "ul > li",
+        "message": "Filter uses a unique stable record ID within this scope. Review and confirm.",
+        "options": [
+          "note-b",
+          "note-c",
+          "note-a (excluded)"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "exclude"
+      },
+      "parent": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Filter uses a unique stable record ID within this scope. Review and confirm.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "parent"
+      },
+      "focused": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Filter uses a unique stable record ID within this scope. Review and confirm.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "undo"
+      },
+      "hovered": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "undo"
+      },
+      "undone": {
+        "state": "selecting",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "undo"
+      },
+      "quiet": {
+        "state": "selecting",
+        "count": 3,
+        "scope": "ul > li",
+        "message": "Reviewed scope retained. Point inside it to lock, or use Parent/Child or Reselect.",
+        "options": [
+          "note-a",
+          "note-b",
+          "note-c"
+        ],
+        "childDisabled": false,
+        "confirmDisabled": true,
+        "focus": "child"
+      },
+      "image": [
+        {
+          "file": "R06-after-undo-page.png",
+          "sha256": "2876bf9a856f5fb55aae7aa9f4ab56baf17c678afe67a2c5708a32f403fbaecf"
+        },
+        {
+          "file": "R06-after-undo-panel.png",
+          "sha256": "0201bca449bcd4a7b68a2835896be2add6aace30d0348ea190d8bc558b3e3b5b"
+        },
+        {
+          "file": "R06-quiet-child3-page.png",
+          "sha256": "5c7f9a09b1b5a98142fb75c043a1974d04837f05ff2cf468ab2e48adfc391b45"
+        },
+        {
+          "file": "R06-quiet-child3-panel.png",
+          "sha256": "7f9aae94d6d9330beb5712cf12f6e36de0ef43b6cddcb030d0d6879a52b32522"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-25T20:33:03.796Z",
+      "id": "R09",
+      "before": {
+        "view": {
+          "state": "locked",
+          "count": 20,
+          "scope": "section > article",
+          "message": "Selection confirmed for this document. Extraction is not implemented in P1a.",
+          "options": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p08",
+            "p09",
+            "p10",
+            "p11",
+            "p12",
+            "p13",
+            "p14",
+            "p15",
+            "p16",
+            "p17",
+            "p18",
+            "p19",
+            "p20"
+          ],
+          "childDisabled": true,
+          "confirmDisabled": true,
+          "focus": ""
+        },
+        "tab": {
+          "tabId": 195746527,
+          "windowId": 195746526,
+          "url": "http://127.0.0.1:4173/fixtures/catalogue"
+        },
+        "loaderId": "DA0A3066DD4176F195BD19D60300D905",
+        "lease": {
+          "lease:195746527": {
+            "documentId": "953EB60F3685755586F04F70F9F080BB",
+            "generation": 1,
+            "grantStamp": "owned-fixtures-v1:1:1",
+            "tabId": 195746527,
+            "url": "http://127.0.0.1:4173/fixtures/catalogue"
+          }
+        }
+      },
+      "worker": [
+        {
+          "utc": "2026-12-25T20:32:55.847Z",
+          "versionId": "3",
+          "runningStatus": "running",
+          "status": "activated"
+        },
+        {
+          "utc": "2026-12-25T20:32:55.961Z",
+          "versionId": "3",
+          "runningStatus": "stopping",
+          "status": "activated"
+        },
+        {
+          "utc": "2026-12-25T20:32:55.963Z",
+          "versionId": "3",
+          "runningStatus": "stopped",
+          "status": "activated"
+        },
+        {
+          "utc": "2026-12-25T20:32:56.165Z",
+          "versionId": "3",
+          "runningStatus": "starting",
+          "status": "activated"
+        },
+        {
+          "utc": "2026-12-25T20:32:56.165Z",
+          "versionId": "3",
+          "runningStatus": "starting",
+          "status": "activated"
+        },
+        {
+          "utc": "2026-12-25T20:32:56.165Z",
+          "versionId": "3",
+          "runningStatus": "starting",
+          "status": "activated"
+        },
+        {
+          "utc": "2026-12-25T20:32:56.186Z",
+          "versionId": "3",
+          "runningStatus": "running",
+          "status": "activated"
+        }
+      ],
+      "after": {
+        "view": {
+          "state": "error",
+          "count": 0,
+          "scope": "No group selected",
+          "message": "Click the extension toolbar on this fixture to authorize its current tab.",
+          "options": [
+            "No stable IDs"
+          ],
+          "childDisabled": true,
+          "confirmDisabled": true,
+          "focus": ""
+        },
+        "tab": {
+          "tabId": 195746527,
+          "windowId": 195746526,
+          "url": "http://127.0.0.1:4173/fixtures/catalogue"
+        },
+        "loaderId": "DA0A3066DD4176F195BD19D60300D905",
+        "lease": {}
+      },
+      "replay": {
+        "requestId": "8528e034-7a8c-48ff-9597-ed5f32b532ba",
+        "ok": false,
+        "error": {
+          "code": "DENIED",
+          "message": "Click the extension toolbar on this fixture to authorize its current tab.",
+          "retryable": false
+        }
+      },
+      "recovered": {
+        "state": "locked",
+        "count": 20,
+        "scope": "section > article",
+        "message": "Selection confirmed for this document. Extraction is not implemented in P1a.",
+        "options": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p08",
+          "p09",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16",
+          "p17",
+          "p18",
+          "p19",
+          "p20"
+        ],
+        "childDisabled": true,
+        "confirmDisabled": true,
+        "focus": ""
+      },
+      "image": [
+        {
+          "file": "R09-before-stop-page.png",
+          "sha256": "9bede3c19bf19097c2b12edc026c66458e3853d4f5bea5d725a5c87888534b76"
+        },
+        {
+          "file": "R09-before-stop-panel.png",
+          "sha256": "503a25ccf7d34eb625bc535254478a734c38bed85702a6290a9c7712dd87d1a0"
+        },
+        {
+          "file": "R09-after-restart-page.png",
+          "sha256": "271361503f1fcd959ff7865a17081f76484919096244f05eab68df1ab0226818"
+        },
+        {
+          "file": "R09-after-restart-panel.png",
+          "sha256": "d788ccb8a1175cf8ccddabab115b2681e66dff61365445b9d29d186ff37d2913"
+        },
+        {
+          "file": "R09-recovered-page.png",
+          "sha256": "9bede3c19bf19097c2b12edc026c66458e3853d4f5bea5d725a5c87888534b76"
+        },
+        {
+          "file": "R09-recovered-panel.png",
+          "sha256": "503a25ccf7d34eb625bc535254478a734c38bed85702a6290a9c7712dd87d1a0"
+        }
+      ]
+    }
+  ],
+  "probeSHA256": "22a177b83f5360f52f8fa6dcbb9a8bae65979d7473fe514c9d2cd63816fe2b5c"
+}

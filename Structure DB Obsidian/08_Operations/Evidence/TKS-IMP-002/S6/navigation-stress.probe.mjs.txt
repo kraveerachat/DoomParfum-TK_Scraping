@@ -1,0 +1,68 @@
+// S27 evidence probe: UNMODIFIED reviewed production build in installed Google Chrome,
+// real toolbar action (CDP Extensions.triggerAction) and real Side Panel target.
+// Input is CDP-injected, not a human hand. Record that modality; never relabel it.
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const ROOT = process.cwd(), DIST = path.join(ROOT, 'apps/extension/dist'), OUT = path.join(ROOT, '.runtime/s6/stress');
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', ORIGIN = 'http://127.0.0.1:4173';
+rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
+const profile = mkdtempSync(path.join(os.tmpdir(), 'tks-s27-'));
+const sha = b => createHash('sha256').update(b).digest('hex');
+const hashes = () => Object.fromEntries(readdirSync(DIST).sort().map(f => [f, sha(readFileSync(path.join(DIST, f)))]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const journal = []; const log = (id, data) => { journal.push({ utc: new Date().toISOString(), id, ...data }); console.log(id, JSON.stringify(data)); };
+const server = spawn(process.execPath, ['scripts/fixture-server.mjs'], { cwd: ROOT, stdio: 'ignore' });
+let chrome, failed;
+const result = { task: 'TKS-IMP-002/S6', started: new Date().toISOString(), modality: 'installed Google Chrome, unmodified production build, real Side Panel, CDP-injected trusted input', distBefore: hashes() };
+try {
+  for (let i = 0; ; i++) { try { if ((await fetch(`${ORIGIN}/fixtures/catalogue`)).ok) break; } catch {} if (i > 50) throw Error('fixture server'); await sleep(100); }
+  chrome = spawn(CHROME, [`--user-data-dir=${profile}`, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-default-apps', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1', '--window-size=1500,950', '--window-position=40,20', 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  let seq = 0, buf = ''; const waits = new Map(), listeners = new Set();
+  chrome.stdio[4].on('data', d => { buf += d; let i; while ((i = buf.indexOf('\0')) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (m.id) { const w = waits.get(m.id); waits.delete(m.id); m.error ? w.rej(Error(`${w.method}: ${m.error.message}`)) : w.res(m.result); } else listeners.forEach(l => l(m)); } });
+  const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const id = ++seq; waits.set(id, { res, rej, method }); chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0'); });
+  const targets = async () => (await send('Target.getTargets', { filter: [{}] })).targetInfos;
+  const attach = async id => (await send('Target.attachToTarget', { targetId: id, flatten: true })).sessionId;
+  const js = async (s, expression) => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, s); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+  const until = async (what, fn, ms = 9000) => { const end = Date.now() + ms; let last; while (Date.now() < end) { last = await fn(); if (last) return last; await sleep(100); } throw Error(`timeout: ${what}`); };
+  result.browser = await send('Browser.getVersion');
+  const { id: ext } = await send('Extensions.loadUnpacked', { path: DIST }); result.extensionId = ext;
+  const page = (await targets()).find(t => t.type === 'page'); const tabTarget = (await targets()).find(t => t.type === 'tab'); const P = await attach(page.targetId); await send('Page.enable', {}, P);
+  const goto = async name => { await send('Page.navigate', { url: `${ORIGIN}/fixtures/${name}` }, P); await until(`load ${name}`, () => js(P, `document.readyState==='complete' && location.pathname==='/fixtures/${name}'`)); };
+  let S; const panelUrl = `chrome-extension://${ext}/sidepanel.html`;
+  const toolbar = async () => { await send('Extensions.triggerAction', { id: ext, targetId: tabTarget.targetId }); const t = await until('side panel target', async () => (await targets()).find(t => t.url === panelUrl)); if (!S) { S = await attach(t.targetId); result.panelTarget = { type: t.type, url: t.url }; } await until('panel layout', () => js(S, 'innerWidth > 200 && innerHeight > 200')); await sleep(300); try{await until('authorized', async () => (await view()).message.startsWith('Fixture authorized'),3500);}catch(e){ if(globalThis.WW){console.log('FAIL view',JSON.stringify(await view()));for(let k=0;k<3;k++){console.log(JSON.stringify(await js(globalThis.WW,"(async()=>({s:await chrome.storage.session.get(null),t:(await chrome.tabs.query({})).map(t=>[t.id,t.active,t.windowId,t.url]),ev:ev.slice(-14).map(e=>[e[0]-ev[0][0],...e.slice(1)])}))()")));await sleep(700);}console.log('panel trace',JSON.stringify(await js(S,"({now:Date.now()-T0,vis:document.visibilityState,vlog,busyBtn:document.getElementById('start').disabled,calls:calls.slice(-7)})")));await sleep(4000);console.log('later',JSON.stringify(await js(S,"({now:Date.now()-T0,vis:document.visibilityState,calls:calls.slice(-4),msg:document.getElementById('message').textContent.slice(0,40)})")));console.log('panel ctx',JSON.stringify(await js(S,"chrome.windows.getCurrent().then(async w=>({id:w.id,type:w.type,a:(await chrome.tabs.query({active:true,windowId:w.id})).map(t=>[t.id,t.url]),src:document.getElementById('source').textContent}))")),JSON.stringify((await targets()).filter(t=>t.url.includes(ext)).map(t=>[t.type,t.targetId.slice(0,6),t.attached])));} throw e;} };
+  const view = () => js(S, `(()=>{const t=i=>document.getElementById(i).textContent.trim(),d=i=>document.getElementById(i).disabled;return{state:t('state'),count:+t('count'),scope:t('scope'),message:t('message'),options:[...document.querySelectorAll('#record option')].map(o=>o.textContent),childDisabled:d('child'),confirmDisabled:d('confirm'),focus:document.activeElement?.id||''}})()`);
+  const mouse = (s, type, x, y, o = {}) => send('Input.dispatchMouseEvent', { type, x, y, pointerType: 'mouse', ...o }, s);
+  const click = async (s, x, y) => { await mouse(s, 'mouseMoved', x, y); await mouse(s, 'mousePressed', x, y, { button: 'left', buttons: 1, clickCount: 1 }); await mouse(s, 'mouseReleased', x, y, { button: 'left', clickCount: 1 }); };
+  const box = (s, e) => js(s, `(()=>{const e=${e};e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}})()`);
+  const press = async id => { await until(`${id} enabled`, () => js(S, `!document.getElementById('${id}').disabled`)); const b = await box(S, `document.getElementById('${id}')`); await click(S, b.x + b.w / 2, b.y + b.h / 2); };
+  const travel = async (a, b, n = 30) => { for (let i = 0; i <= n; i++) { await mouse(P, 'mouseMoved', a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n); await sleep(8); } };
+  const key = async (s, k, code, vk, modifiers = 0, text) => { await send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', key: k, code, windowsVirtualKeyCode: vk, modifiers, text }, s); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk, modifiers }, s); };
+  const tab = shift => key(S, 'Tab', 'Tab', 9, shift ? 8 : 0), space = () => key(S, ' ', 'Space', 32, 0, ' ');
+  const shot = async (s, name) => { const f = `${name}.png`, b = Buffer.from((await send('Page.captureScreenshot', { format: 'png' }, s)).data, 'base64'); writeFileSync(path.join(OUT, f), b); return { file: f, sha256: sha(b) }; };
+  const shots = async name => [await shot(P, `${name}-page`), await shot(S, `${name}-panel`)];
+  const settle = async pred => { await until('panel state', async () => pred(await view())); await sleep(1200); return view(); };
+  const ok = (c, m) => { if (!c) throw Error(`ASSERT ${m}`); };
+  const LI = n => `document.querySelectorAll('#catalogue article')[${n}].querySelector('li')`;
+
+  await sleep(1500); // extension worker activation after loadUnpacked
+  await goto('nested'); await toolbar();
+  const W=await attach((await targets()).find(t=>t.type==='service_worker'&&t.url.includes(ext)).targetId);
+  globalThis.WW=W; await js(S,"globalThis.T0=Date.now();globalThis.calls=[];globalThis.vlog=[];document.addEventListener('visibilitychange',()=>vlog.push([Date.now()-T0,document.visibilityState]));{const o=chrome.runtime.sendMessage.bind(chrome.runtime);chrome.runtime.sendMessage=async r=>{const c=[r.action,Date.now()-T0];calls.push(c);try{const x=await o(r);c.push(Date.now()-T0,x?.ok,x?.view?.state,(x?.error?.message||x?.view?.message||'').slice(0,30));return x}catch(e){c.push(Date.now()-T0,'THROW',e.message);throw e}}}1"); await js(W,"globalThis.ev=[];chrome.tabs.onUpdated.addListener((i,c)=>ev.push([Date.now(),'upd',c.status||'',c.url||'']));chrome.action.onClicked.addListener(t=>ev.push([Date.now(),'click',t.url]));1");
+  await js(W,"chrome.storage.session.onChanged.addListener(c=>{for(const[k,v]of Object.entries(c))ev.push([Date.now(),v.newValue?'set':'REMOVED',k.slice(0,6),v.newValue?.documentId?'doc':''])});1");
+  for(const gap of [700,700,700]){let good=0;const bad=[];for(let i=0;i<9;i++){
+    await toolbar();await press('start');await until('sel',async()=>(await view()).state==='selecting');await sleep(100*i);
+    await js(W,'ev.length=0;1');await goto(i%2?'nested':'catalogue');await sleep(gap);await send('Extensions.triggerAction',{id:ext,targetId:tabTarget.targetId});await sleep(900);
+    const l=Object.keys(await js(W,'chrome.storage.session.get(null)')).length;if(l)good++;else bad.push(await js(W,"ev.map(e=>[e[0]-ev[0][0],...e.slice(1)])"));}
+    console.log('gap',gap,'authorized',good,'/9',bad.map(x=>JSON.stringify(x)).slice(0,3).join('\n   '));}
+  await send('Browser.close').catch(() => {});
+} catch (e) { failed = e; result.failure = String(e.stack || e); console.error(e); }
+finally {
+  if (chrome && chrome.exitCode === null) { await Promise.race([new Promise(r => chrome.once('exit', r)), sleep(5000)]); if (chrome.exitCode === null) chrome.kill(); }
+  server.kill(); await sleep(800);
+  try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); result.profileRemoved = true; } catch (e) { result.profileRemoved = String(e); }
+  result.distAfter = hashes(); result.finished = new Date().toISOString(); result.journal = journal; result.probeSHA256 = sha(readFileSync(process.argv[1]));
+  writeFileSync(path.join(OUT, 'result.json'), JSON.stringify(result, null, 2)); process.exitCode = failed ? 1 : 0;
+}

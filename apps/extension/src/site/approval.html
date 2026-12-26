@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Approved sites · Tk-Web-Scraper</title><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="site.css"></head>
+<body class="data-workspace"><header class="workspace-bar"><div><strong>Tk-Web-Scraper</strong><span>Approved sites</span></div></header>
+<main class="workspace-main narrow"><h1>Approved sites</h1><p>The tool reads nothing from a site until you approve it here.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<form id="form" hidden autocomplete="off"><h2 id="form-title">Review this site</h2><p id="page-address" class="address"></p>
+<p id="blocked" class="notice" hidden></p><div id="questions">
+<label>Pages you may use<select id="path"></select></label>
+<fieldset id="keys" hidden><legend>Address parts that choose the page, such as a page number</legend><p class="help">Tick a part only if the page needs it. Unticked parts are never saved.</p><div id="key-list"></div></fieldset>
+<label>Address of the terms or licence<input id="terms" type="url" required placeholder="https://" maxlength="1000"></label>
+<label>Date you read them<input id="read-on" type="date" required></label>
+<label>Why you may collect from this site<select id="basis" required><option value="">Choose one</option><option value="own-site">It is my own site</option><option value="written-permission">I have written permission</option><option value="terms-allow">The terms or licence allow collection and storage</option></select></label>
+<label id="reference-row" hidden>Which permission: date, sender and where you keep it<input id="reference" maxlength="400"></label>
+<p class="notice">If the terms forbid collection or are unclear, do not approve the site. Do not collect personal data or pages shown only after you log in. This approval does not allow publishing, sharing, AI use or reusing images.</p>
+<fieldset><legend>Allow the tool to</legend><label class="check"><input type="checkbox" checked disabled>Outline items</label><label class="check"><input type="checkbox" id="extract" checked>Read values</label><label class="check"><input type="checkbox" id="store" checked>Save on this computer</label><label class="check"><input type="checkbox" id="export" checked>Export files</label></fieldset>
+<label>Days until the approval ends, at most 90<input id="days" type="number" min="1" max="90" step="1" value="90" required></label>
+<label>Type the site name to approve it: <span id="host" class="address"></span><input id="typed-host" required spellcheck="false" autocapitalize="off"></label>
+<button class="action" type="submit">Approve this site</button></div></form>
+<section aria-labelledby="sites-title"><h2 id="sites-title">Your sites</h2><p id="empty">No sites yet. Open a page, click the toolbar button, then choose Review this site.</p><ul id="sites"></ul></section></main>
+<script type="module" src="approval.js"></script></body></html>

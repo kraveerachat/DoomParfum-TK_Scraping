@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Workspace · Tk-Web-Scraper</title><link rel="stylesheet" href="development.css"></head>
+<body class="data-workspace">
+<header class="workspace-bar"><div><strong>Tk-Web-Scraper</strong><span>Data Workspace</span></div><span class="environment">DEVELOPMENT / FIXTURE ONLY</span></header>
+<main class="workspace-main">
+    <div class="workspace-top">
+        <div><h1 id="dataset-name">Data Workspace</h1><p id="dataset-source">Select a dataset from this development run.</p></div>
+        <label>Dataset <select id="datasets"><option value="">No datasets yet</option></select></label>
+    </div>
+    <p id="workspace-status" role="status" aria-live="polite"></p>
+    <section id="dataset-tools" hidden aria-label="Dataset controls">
+        <div class="workspace-actions">
+            <label>Search <input id="search" type="search" placeholder="Search records"></label>
+            <label>Filter <select id="filter"><option value="all">All rows</option><option value="issues">Rows with warnings</option><option value="selected">Selected rows</option></select></label>
+            <label>Export rows <select id="export-scope"><option value="all">All records</option><option value="selected">Selected records</option></select></label>
+            <div class="export-buttons"><button id="csv" class="action">Download CSV</button><button id="json">Download JSON</button></div>
+        </div>
+        <p id="dataset-counts"></p>
+        <div class="workspace-table"><table id="records"><caption>Extracted synthetic records</caption></table></div>
+        <div class="workspace-footer"><span id="visible-count"></span><div><button id="previous">Previous</button> <button id="next">Next</button></div><button id="delete" class="destructive">Delete dataset</button></div>
+    </section>
+</main>
+<dialog id="detail"><form method="dialog"><button aria-label="Close record detail">Close</button></form><h2>Record detail</h2><dl id="detail-fields"></dl></dialog>
+<dialog id="confirm-deletion"><h2>Delete this dataset?</h2><p>Exports remain in this run’s disposable download folder until cleanup.</p>
+<form method="dialog"><button value="cancel">Cancel</button> <button value="delete" class="destructive">Delete dataset</button></form></dialog>
+<script type="module" src="workspace.js"></script>
+</body></html>

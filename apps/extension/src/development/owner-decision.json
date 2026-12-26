@@ -1,0 +1,12 @@
+{
+  "profile": "SYNTHETIC_DEVELOPMENT",
+  "scopeRevision": 1,
+  "mergedPlan": "3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98",
+  "packetSha256": "3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370",
+  "receivedAt": "2026-12-14T10:22:15.440Z",
+  "mergedAt": "2026-12-14T10:19:39Z",
+  "notBefore": "2026-12-14T11:00:00Z",
+  "expiresAt": "2027-01-13T11:00:00Z",
+  "ownerMessageSha256": "8b2f0a495165201b8dcea4cb5d5889c1bf9440cd8af966a44e81fd357d543c06",
+  "decisionTextSha256": "08bf6594567cbdfcb61d46985e6049a2eea6818c4d8499171734f049785392eb"
+}

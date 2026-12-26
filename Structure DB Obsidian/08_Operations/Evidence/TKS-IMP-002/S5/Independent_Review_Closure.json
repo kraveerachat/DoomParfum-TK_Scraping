@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-19",
+  "profile": "SYNTHETIC_DEVELOPMENT",
+  "scopeRevision": 1,
+  "branch": "proto/tks-imp-002-fixture-vertical-slice",
+  "previousHead": "ebd915d17c66c0314515bcbb00ec16e1d782d537",
+  "provenance": {
+    "sessionId": "feeae873-b9d1-4414-bfbd-09c52477001f",
+    "journalLine": 965,
+    "entryUuid": "bd9870e2-2058-4bf3-9294-8dfcfc5bfe51",
+    "parentUuid": "66c06589-717c-40c1-8cba-848f6427181f",
+    "timestampUtc": "2026-12-14T13:38:18.569Z",
+    "cliVersion": "2.1.345",
+    "model": "claude-opus-5-5",
+    "journalSha256AtCapture": "82b8b2d4552c75176b353b115034587142e3d89006368837fe54969f6e46f330",
+    "originalDecodedSha256": "6993a2c688184d3d381c0fbfe2f7f6dab088aed05fa2c386eaee343c44ce4628",
+    "originalUtf8Bytes": 7701,
+    "publicSafeArchive": "Structure DB Obsidian/08_Operations/Reports/TKS-IMP-002/2026-12-14_TKS-IMP-002_S4_Claude_ReReview_PublicSafe.txt",
+    "archiveSha256": "6cee4f034563b8353d1e9c38051cc0bef5cbd8794b202935eaa912dd74b0cd9e",
+    "redactedPathCount": 1,
+    "trailingWhitespaceNormalizations": 0
+  },
+  "independentReview": {
+    "reviewedSha": "99096bfdb0c5e7669223ae7686ff664f4e42069e",
+    "reviewedLocalHead": "ebd915d17c66c0314515bcbb00ec16e1d782d537",
+    "targetedReReview": "PASS",
+    "M1": "CLOSED",
+    "mandatoryFindingsRemaining": 0,
+    "overallSyntheticPrototypeReview": "PASS",
+    "ownerFunctionalDemonstration": "READY",
+    "retentionRegression": {
+      "old": {
+        "pass": 0,
+        "total": 4
+      },
+      "fixed": {
+        "pass": 4,
+        "total": 4
+      }
+    },
+    "independentRetentionProbe": {
+      "oldReported": {
+        "pass": 12,
+        "fail": 7,
+        "note": "Old probe stopped on damaged and foreign folders; denominator differs."
+      },
+      "fixed": {
+        "pass": 38,
+        "total": 38
+      }
+    },
+    "unitIntegration": "35/35",
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "protectedBuild": "7/7 unchanged",
+    "developmentBuild": "10/10 unchanged",
+    "verifiedLifecycle": [
+      "Real headless live-run revocation",
+      "Hard-crash cleanup",
+      "Scope and single-run revocation",
+      "Expiry and startup cleanup",
+      "Active-run safety",
+      "Unrelated data and junction protection"
+    ],
+    "developmentBrowserS4": {
+      "test1": {
+        "status": "NOT REPRODUCED",
+        "attempts": [
+          "Preview-refresh race after label edit",
+          "Preview-refresh race after label edit",
+          "Desktop focus guard"
+        ],
+        "oldRunnerControl": "Desktop focus guard"
+      },
+      "test2": "REPRODUCED PASS",
+      "test3": "REPRODUCED PASS"
+    },
+    "s3HistoricalFunctionalReview": {
+      "overall": "FAIL on M1 only",
+      "coreFunctional": "PASS",
+      "protectedBrowser": "127/127",
+      "developmentBrowser": "3/3",
+      "unitIntegration": "31/31",
+      "securitySubset": "27/27 overlapping",
+      "additionalProbes": "22/22",
+      "exactGold": {
+        "catalogue": 20,
+        "table": 4,
+        "nested": 3,
+        "large": 100
+      },
+      "downloads": 8
+    },
+    "reviewerReportedProcessProbeArtifact": "The sole matching process was the reviewer PowerShell query; no leftover runner was observed.",
+    "ownerNative": "OUTSTANDING",
+    "protectedAUTH06": "NOT RUN",
+    "protectedGrant": "DISABLED",
+    "ownerIsolation": "BLOCKED",
+    "R01/R06/R09": "PARTIAL",
+    "carryForwards00208": 6,
+    "externalPilot": "NOT AUTHORIZED",
+    "formalAcceptance": "OUTSTANDING",
+    "implementationPublication": "NOT AUTHORIZED"
+  },
+  "preservationChecks": {
+    "checkedUtc": "2026-12-19T11:10:06.333951+00:00",
+    "sourceSha": "99096bfdb0c5e7669223ae7686ff664f4e42069e",
+    "runtimeFileHashes": {
+      ".gitattributes": "66dbcd6867437bb88128ee8a9553ab8c08a02b11741fe8fe581a61bc57a3251d",
+      ".gitignore": "5b26e80a4c1c307fc57fce9ac1cc47b88f4b0b01ce73c57a015430754f2ccf32",
+      ".npmrc": "78cb85eedb74e221c1344dbe29d0c77b9dfdbbacd0e061d75323f93b06c5a108",
+      "AGENTS.md": "c6dc2378fb858d59995c3934a786122204b50c536a74b1c08216ff52e43c41b6",
+      "DEVELOPMENT_WORKFLOW.md": "0a6a8761bf88136fb7359bff35dbf50426f4a354f9bac4a646a0c01d3f0d8910",
+      "GOVERNANCE.md": "14ef29c83e9cdf7640fc8a10eb96dd8fc974eeefc759c2968863e56b5cbc97e7",
+      "README.md": "e1c4d5606b8801ac8c85b17b9be1dd3da94155bab3447dfc3bd44bfe9987c815",
+      "apps/extension/manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+      "apps/extension/package.json": "080eb12ddc00cdd0d6bdb48798f558342193315e736b19cdf0eb93fe41084496",
+      "apps/extension/src/background/guards.ts": "61ce6663c838eb9e95efb4b6a2c1e52f855f6bc39d104c2d4587ec56de4f53dc",
+      "apps/extension/src/background/index.ts": "58e3c7af6ce42a1fca4c33a65431fe702bc25acf06d2fb6d150a84f655ff94fb",
+      "apps/extension/src/content/index.ts": "6966b822c2357c5d2e61ed3361b7705003fc1227ffc4b5b71c263b9c08558bb2",
+      "apps/extension/src/development/background.ts": "f134d2b3b704e294b3e68d3e118347eef1e432ed899a72da5c43cd07d1aeab00",
+      "apps/extension/src/development/content.ts": "6966161c3090b59701cde4dc9d98edafe6ee6c0129b1032e30f53e7459c5cab0",
+      "apps/extension/src/development/contracts.ts": "53054397ff798e9fe0212582c3034a8bca4e42f75d4ec9c00b917c2571b76e4f",
+      "apps/extension/src/development/development.css": "a9e10f190c7946fd61191f64ec7b8f9d029b977264e9e843829d65d71cd51a45",
+      "apps/extension/src/development/export.ts": "12237b5c42605a8f8b07b3c892a843c096693cd66ba835021e81799685ccae47",
+      "apps/extension/src/development/fields.ts": "01127d9182fae036589853fcde7b7bdc530fb185c485abdee7906b7dab9a8d3f",
+      "apps/extension/src/development/owner-decision.json": "82fef91ac5ea5f4920a87d817fb437c9325c7ec7107e1e29569645822d07ca0e",
+      "apps/extension/src/development/preview.html": "a144257884bfcea5b29c150d358849ed96d70a27484afa6e2e3b29d1e1499599",
+      "apps/extension/src/development/scope.ts": "a2803dc79451696d4407abae3fe10f5f60df8477d8fbdac6b6e22596f1710a5e",
+      "apps/extension/src/development/sidepanel.ts": "8c0dd0ac738d60c76161bb48815f0129af1851c40f34ea65c272a9fc1b890a05",
+      "apps/extension/src/development/store.ts": "afa6ef8153aa2bf3144a838b58d1df5c7b5c1d9e5a2c87b38122078f943482a1",
+      "apps/extension/src/development/workspace.html": "7b062ffb6bf2fe54ac318e24b3201718e584a4f20d5d5eb4bc09d18ef548310c",
+      "apps/extension/src/development/workspace.ts": "3faa1e135838d5dfdfd061715fafbefbea60d54301388c2dc11b35472c99a5e7",
+      "apps/extension/src/sidepanel/index.ts": "56f94d0470d02f056088f0f274c3bd3cba2fb1d175ff1f114fa2c28aa230f9fa",
+      "apps/extension/src/sidepanel/sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+      "apps/extension/src/sidepanel/sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+      "eslint.config.mjs": "ea773bcd9139b974971098699b0864569e6c3d6f500920cef3cb0eca22e517c5",
+      "package-lock.json": "507582959c6140269d6404c6bddf483eae5de78c2d057d9c5dc4afeff4b9a2e3",
+      "package.json": "8eafa2f483c1b6fc79ffd063a14261551b465f4f805955c5f35bfa4471bae2dd",
+      "packages/contracts/package.json": "b2b22253d272aa4f1d03cc03fa06704e6c6d70d44cc3217f8b5af0c9892a74f2",
+      "packages/contracts/src/index.ts": "bf9baacf64f22e64ea9c83a1a6aaf791e3324255f1364cbede26a392f5a9b0d4",
+      "packages/picker/package.json": "442996b73073c18f87dde7d16cb395f049d9eb2b35323f51b727ed6621c855a8",
+      "packages/picker/src/index.ts": "4c2db3d7963556868a26a257486ae6fdedaa7f50176c27dec157c4e10e4754ab",
+      "packages/source-policy/package.json": "f7f898237264bfbe676636fc130d02429967593615722f2e305e8389002f81a1",
+      "packages/source-policy/src/fixture-grant-v2-issued-candidate.json": "543b5f6c3507b49b072ecd7ac7fbe3cefccb7e127a10e40f63ed38e1bf96873e",
+      "packages/source-policy/src/fixture-grant-v2.json": "9f0864dc8287dcf44cc07196cdabdb161a70afe62036a56c296be7691bd0197a",
+      "packages/source-policy/src/fixture-owner-authority.ts": "9d3ec9adffe4112b64b6c0104d1489db635da416ee969c058e1ee3b1cb3072fb",
+      "packages/source-policy/src/index.ts": "c8fba31845c67af36e81465222962a2975eb10c77082474edcdc10b09b6bc370",
+      "packages/source-policy/src/protected-fixture.ts": "32ba84d4d48a92f532c33fbae0beb6b1243e48797a0a1c6affb5d79a638c1ed7",
+      "playwright.config.mjs": "282cf19c8f4565b670156c5cfc7ecad6da9d2f9fba472b29bd53bb4133e510a5",
+      "scripts/build-development.mjs": "a30a2627e245c2371cfa1b1d8641845fb57b65930d7a1b19530a5fa93af96bcc",
+      "scripts/build.mjs": "f0aefcd8ba425311d74e9d4aa2203214eaa316d89ccd4f06e5b7acf337e797d0",
+      "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+      "scripts/run-development.mjs": "92f5cc19fe0e2eb4d735f45c06380e1f3e59359ae880ac737dc88b07a59831eb",
+      "scripts/synthetic-runner.mjs": "5f124b09076ac0720f14f138d209bff67c87aa39b8099ec38ac875383f41b6e3",
+      "scripts/verify-targeted-mutations.mjs": "6ffa271a831e04cce1b31989ac432042fb70af5b93892976c0725f58409e54d6",
+      "tests/development/local-data-probe.ts": "2c2a337a960460a319d85d15d5bc9a7135f00511b89e22021d4eb155c6675ed7",
+      "tests/development/playwright.config.mjs": "e42027748e5f3d9a3387eaf74e19d1bd1152d07b99bf3f52b987fe8676249346",
+      "tests/development/toolbar.ps1": "0e7ac6165f7617983f6c91cb3ce368ffc0f649996b0720bac3bdfdb8867b1fa0",
+      "tests/development/vertical-slice.spec.mjs": "6ea612502b7037e766e3037ae46d262fe14a12aedf2d4671f3390f114fd8edf8",
+      "tests/e2e/extension.spec.mjs": "9a1e3121513ba14dc8cdba9c08831ab0b1c79ada68a680eb1046eabffdf25f59",
+      "tests/e2e/picker.spec.mjs": "238840197ffab3921f65b67773ef19ab6ff8947c0dd88bc17eacd0c7b82526a7",
+      "tests/fixtures/expected.mjs": "8dba61135d2c715c3953539c9b35d008c33f1dffd455845da0caf86f6c1a5272",
+      "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32",
+      "tests/integration/broker.test.mjs": "31919dc7caf4a734f979818f080f3b6a027c72c16cf3b1be1ab2793384c803bc",
+      "tests/integration/development-retention.test.mjs": "185136a8fd4a1126dd198e9833e72c4c94ecc7ab0877ded8af5df6bceeee50ad",
+      "tests/unit/build-security.test.mjs": "53f47a1ac857b04c33c79d3ad3852e47ed0daa9f5ea78ee7eed42b6550eb1840",
+      "tests/unit/fixture-authority.test.mjs": "bd0de8ac0e633b394b8845f9146d5315887bea1b1a0a9a6189b23e4fd01b1058",
+      "tests/unit/fixture-owner-authority.test.mjs": "2f6d3b28f293585aea22cc9b6d4650238ebd8a8d9c17ed44ddf168437613dc99",
+      "tests/unit/security.test.mjs": "2325ae1bd6df39834f6890abb782975ff2d0114f432135823ffa9bacf758e8f0",
+      "tests/unit/synthetic-development.test.mjs": "aeb68fa6134054e56de9d6f58c3bcf616f84ae7cd53f4b7cb1cf58d80331ad67",
+      "tsconfig.json": "0aa3a892e2099fc670b3d4debd5e0ace4040d662d5ea576c20784393e7cde46f"
+    },
+    "buildHashes": {
+      "dist": {
+        "background.js": "cde3b5d2428748ee34bd71d54639b494e239b94c79e064c7df7cdbb4fd4b608a",
+        "content.js": "a9ed3a169e00acdb15da0084a22465c53a53262e86446a6721cb94b1e50df7a2",
+        "manifest.json": "fa4855d86943d615d4dc576d0ac088f3f66af570b932614834f5d1c71732e18a",
+        "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+        "sidepanel.html": "e369bcd754ba12cf52dc92b00695287d4b0121a5fc2139ccf30825b152a8c246",
+        "sidepanel.js": "e87ed8797fc66a2f100a79a036a4b5235281716d1b2c33ec7b3645a2c4686a0f",
+        "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+      },
+      "dist-development": {
+        "background.js": "9e20b49135fe91a710dfc4ad94cd7480d18070927cc233667106b0b10bede0f7",
+        "content.js": "8087d94068ce0b860a2956dd21b24056ca91e7f857f537291cf1d153fe8f1d19",
+        "development.css": "a9e10f190c7946fd61191f64ec7b8f9d029b977264e9e843829d65d71cd51a45",
+        "manifest.json": "fcf6053aaee7f29661ab980228e2982fb379e411fe5ad55cf827ebb189fa723b",
+        "sidepanel.css": "e4aeb6cf868ce8f415bd3118d94987ace95d316369f467c91dd463a8ae97ac27",
+        "sidepanel.html": "304a16b74bcea4468a84c41b9d4c13d2b2e0c6ad403cd9b8c5fe646cc344c0d3",
+        "sidepanel.js": "be06470c0f24d255505dc236956b55a4d88ffa60c4586941998cb2dbe76a1395",
+        "THIRD_PARTY_NOTICES.txt": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
+        "workspace.html": "7b062ffb6bf2fe54ac318e24b3201718e584a4f20d5d5eb4bc09d18ef548310c",
+        "workspace.js": "ef63526c503e10edac42c34f5ee32a03abf68436bfb9bea38cd8e19c4b172411"
+      }
+    },
+    "fixtureHashes": {
+      "scripts/fixture-server.mjs": "c173e2f2939fa8700a1cb654f04b26d0601d1f00436714b7f54183beb8fc45df",
+      "tests/fixtures/site.mjs": "0b883fc4e48bb192caeba0275ad5395ab8e116ea548b70fc49cf2e7010e37d32"
+    },
+    "ownerDecisionSha256": "82fef91ac5ea5f4920a87d817fb437c9325c7ec7107e1e29569645822d07ca0e",
+    "packetSha256": "3147fb3899fa9f37e9f3c5f63c9e3cb5a0c01cbf44be5f392f48276391e83370",
+    "sourceRegistrySha256": "5c0a2aafabe6425ddea814e4135609c57ba9210bc831e4b2a096f06e209e115e",
+    "protectedVerifierSha256": "9d3ec9adffe4112b64b6c0104d1489db635da416ee969c058e1ee3b1cb3072fb",
+    "scopeRevocationMarkerPresent": false,
+    "scopeRunRootEmpty": true,
+    "scopeExpiry": "2027-01-13T11:00:00Z",
+    "imp001Head": "6ae4b35daffe114badf0ca342a81b08afda7d463",
+    "backupHashesVerified": 135,
+    "remoteReadback": {
+      "approvedMain": "3ccbbb71fed1e94b7ef5e9d6f5409df821e88d98",
+      "protected": true,
+      "PR7": "MERGED",
+      "openPRs": []
+    },
+    "newRuntimeTests": "NOT RUN (documentation-only session)"
+  },
+  "optionalObservations": {
+    "O1–O9": "Preserved in S3 archive and S4 report",
+    "O10": "PID reuse may delay disposal of an abandoned revoked run; future process start-time binding.",
+    "O11": "Catalogue label edit may race preview refresh before Extract; headed toolbar focus may be unstable. Future synchronization."
+  },
+  "functionalImplementation": "IMPLEMENTED",
+  "syntheticFunctionalPrototype": "INDEPENDENTLY VERIFIED",
+  "M1": "CLOSED",
+  "demo": "READY; Owner observation pending",
+  "formalAcceptance": "OUTSTANDING",
+  "implementationPublication": "NOT AUTHORIZED",
+  "acceptanceReceipt": false
+}
