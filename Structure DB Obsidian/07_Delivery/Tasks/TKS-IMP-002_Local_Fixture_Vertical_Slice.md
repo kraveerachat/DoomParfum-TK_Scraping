@@ -2,7 +2,7 @@
 id: TKS-IMP-002
 project: DoomParfum-TK_Scraping
 type: task
-status: site-build-reviewed-publication-pending
+status: in-owner-review
 classification: PUBLIC_SAFE
 updated: 2026-12-26
 planning_pr: 6
@@ -10,6 +10,15 @@ development_amendment_pr: 7
 owner_site_plan_pr: 9
 implementation_pr: null
 ---
+
+## TKS-IMP-002 S8 — publication authorized; Draft PR in Owner review
+
+2026-12-26 Asia/Bangkok. The Owner authorized one push of `feat/tks-imp-002` and one Draft PR to main. Reviewed code `a8ec0e220179fa9944359698ed7b28a5ba1054fa` is unchanged and the S7 results stand. The Owner live page is NOT VERIFIED, 002.13 stays open and no receipt exists. PLAN-007 lets the Owner merge on that stated basis. No agent merge. [[2026-12-26_TKS-IMP-002_S8_Report]], [[2026-12-26_TKS-IMP-002_S8_Summary]].
+
+| S8 artifact | SHA-256 |
+|---|---|
+| 08_Operations/Reports/TKS-IMP-002/2026-12-26_TKS-IMP-002_S8_Report.md | `f88d555c1c9c75372406c899cb16bb0208cd0cf8d13016080ceda54d55523fdf` |
+| 08_Operations/Summaries/TKS-IMP-002/2026-12-26_TKS-IMP-002_S8_Summary.md | `a5aeadd58ce98f60ba50611beef23b73e4b509ccc3dd41fa9504eb8791bd2a1f` |
 
 ## TKS-IMP-002 S7 — Owner-approved site build ready for publication decision
 

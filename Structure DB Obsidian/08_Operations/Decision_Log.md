@@ -1,3 +1,7 @@
+## TKS-IMP-002 S8 — publication authorized; Draft PR in Owner review
+
+2026-12-26 Asia/Bangkok. The Owner authorized one push of `feat/tks-imp-002` and one Draft PR to main. Reviewed code `a8ec0e220179fa9944359698ed7b28a5ba1054fa` is unchanged and the S7 results stand. The Owner live page is NOT VERIFIED, 002.13 stays open and no receipt exists. PLAN-007 lets the Owner merge on that stated basis. No agent merge. [[2026-12-26_TKS-IMP-002_S8_Report]], [[2026-12-26_TKS-IMP-002_S8_Summary]].
+
 ## TKS-IMP-002 S7 — Owner-approved site build ready for publication decision
 
 2026-12-26 Asia/Bangkok. The Owner merged PR 9 as `7de680b2f499e2f49b4dbcdd252f5ef423f8de6b`, so TKS-PLAN-007 is in force. Subtasks 002.14, 002.15 and 002.16 are implemented on `feat/tks-imp-002`, reviewed head `a8ec0e220179fa9944359698ed7b28a5ba1054fa`. Unit and integration 92/92, site browser 44/44, protected browser 127/127, development browser 3/3, installed Chrome flows without failure. Independent review PASS with zero mandatory findings after 6 rounds.
